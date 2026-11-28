@@ -2,6 +2,16 @@
   "eipId": 8250,
   "commits": [
     {
+      "sha": "247fb3ff622b0f7b652bdfcb8d58d20170b51e89",
+      "date": "2026-11-28T09:13:55Z",
+      "message": "Update EIP-8250: Use EIP-8141's fee fields in the payload example",
+      "author": "soispoke",
+      "prNumber": null,
+      "patch": "@@ -62,7 +62,7 @@ This EIP replaces the `nonce` field in the EIP-8141 `FRAME_TX_TYPE` payload with\n ```text\n [chain_id, nonce_keys, nonce_seq, sender, frames, signatures, fees, blob_versioned_hashes]\n \n-fees = [max_priority_fee_per_gas, max_fee_per_gas, max_fee_per_blob_gas]\n+fees = [max_fee, max_priority_fee_per_gas]\n ```\n \n `nonce_keys` is a list of `uint256` values; `nonce_seq` is a `uint64`. Each nonce key and `nonce_seq` MUST be encoded as canonical minimal-length RLP integers. The frame layout and all other EIP-8141 transaction fields are unchanged.",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
       "sha": "1a086d5c67cdcf3a134cc571eb4bb4b9bed6fb02",
       "date": "2026-10-19T16:09:06Z",
       "message": "Update EIP-8250: exempt single-use sequence from data pricing",

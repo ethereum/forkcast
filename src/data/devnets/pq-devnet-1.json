@@ -1,0 +1,34 @@
+{
+  "id": "pq-devnet-1",
+  "title": "pq-devnet-1",
+  "sourceUrl": "https://notes.ethereum.org/@ethpandaops/pq-devnet-1",
+  "scrapedAt": "2026-11-29T12:09:56.335Z",
+  "announcements": [
+    "pq-devnet-1 target launch date: 27.11.2026",
+    "**Scope.** Relaunch of [pq-devnet-0](https://notes.ethereum.org/@ethpandaops/pq-devnet-0) on a single newer leanVM release, with staggered aggregators and the key loading and attestation timing problems of pq-devnet-0 fixed. Every client must be on **leanVM bindings v0.19.x** for signer, prover and verifier. A proof made with another revision does not verify."
+  ],
+  "eips": [],
+  "elClientSupport": {
+    "clients": [],
+    "matrix": []
+  },
+  "clClientSupport": {
+    "clients": [],
+    "matrix": []
+  },
+  "goals": {
+    "heading": "Goals",
+    "items": [
+      "**One leanVM release**: every client on bindings v0.19.x, proving in-process without the sidecar.",
+      "**Staggered attestation aggregators** ([`consensus-specs@4595f0fc`](https://github.com/ethereum/consensus-specs/commit/4595f0fc9be7e3611f0187a2ff5fee00e120f751), \"Stagger aggregators and skip redundant aggregates\"): the aggregators of a committee take turns in the order of their aggregation committee. Each stops collecting attestations at its own cutoff and broadcasts at its own due time, `AGGREGATOR_DELAY_BPS` after the one before it, so later aggregators can include late attestations. An aggregator broadcasts only if no aggregate it has received already covers all of its attesters. `AGGREGATE_DUE_BPS_GLOAS` is replaced by `AGGREGATE_DUE_BPS_PQ`.",
+      "**Aggregation sorted**: single attestations on gossip before the aggregation cutoff, and blocks that carry the votes of the slots they cover.",
+      "**Key loading sorted**: validators attest from genesis, and the network keeps finalizing across an XMSS bottom tree boundary.",
+      "**A gossipsub baseline**: aggregation timings measured the same way in every client, to compare against waggle and SEACAST afterwards."
+    ]
+  },
+  "specReferences": {
+    "consensusSpecs": null,
+    "executionSpecs": null
+  },
+  "genesisTime": 1795788000
+}

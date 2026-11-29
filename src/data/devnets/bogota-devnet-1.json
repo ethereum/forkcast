@@ -2,7 +2,7 @@
   "id": "bogota-devnet-1",
   "title": "bogota-devnet-1",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/bogota-devnet-1",
-  "scrapedAt": "2026-10-23T06:47:07.807Z",
+  "scrapedAt": "2026-11-29T12:10:17.537Z",
   "announcements": [
     "bogota-devnet-1 launch date **TBD**.",
     "**Scope.** Second devnet for [EIP-8141 Frame Transactions](https://eips.ethereum.org/EIPS/eip-8141), adding the frame-tx companion EIPs [EIP-8250 Keyed Nonces](https://eips.ethereum.org/EIPS/eip-8250), [EIP-8272 Recent Roots](https://eips.ethereum.org/EIPS/eip-8272) and [EIP-7906 Transaction Assertions](https://eips.ethereum.org/EIPS/eip-7906). Formerly bogota-devnet-1; the frames devnets are now bogota-devnet-*.\nEL-only feature devnet: the EL activates **Bogota** at the Heze fork epoch while the CL side of Heze is suppressed (`FRAMES_ENABLED=true` in ethereum-genesis-generator).\nClients at genesis: geth, reth, ethrex (EL) + lighthouse (CL). nethermind and besu join as non-validating nodes until their branches pass (see [Clients](#Clients))."
@@ -40,6 +40,19 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
+  },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**Frame tx lifecycle e2e**: submit type-`0x06` txs through the public mempool, land them in blocks, verify per-frame receipts (`SUCCESS`/`FAILURE`/`SKIPPED`) across clients.",
+      "**Atomic batches**: multi-EXECUTE-frame txs, rollback semantics when a later frame fails.",
+      "**Keyed nonces (EIP-8250)**: independent nonce domains per sender through the nonce manager; state gas on a key's first use and the per-key access cost; validation-prefix restores can't revert approval effects.",
+      "**Recent roots (EIP-8272)**: verification gas accounting; txs declaring stale or invalid roots are rejected.",
+      "**Transaction assertions (EIP-7906)**: trailing `POST_TX` frames read the tx outcome via `TXTRACE`/`TXDIFF`/`EVENTDATACOPY`; a failing assertion reverts the execution body while the tx stays valid and pays gas; misplaced `POST_TX` frames make the tx invalid.",
+      "**Fork transition**: EL Bogota at the Heze fork epoch while the CL stays on Gloas.",
+      "**Mempool behavior**: dedicated frame-tx mempool section, replacement rules, blob frame txs.",
+      "**Cross-client consensus**: shake out spec ambiguities before more clients implement (test-case tracker: [execution-specs discussion #3358](https://github.com/ethereum/execution-specs/discussions/3358)). spamoor `frametx` and `frametx-fuzz` both run against the devnet-1 genesis."
+    ]
   },
   "specReferences": {
     "consensusSpecs": null,

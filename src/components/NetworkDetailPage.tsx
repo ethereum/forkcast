@@ -202,6 +202,21 @@ function ClientMatrix({
   );
 }
 
+// parseMarkdownCode leaves backticks inside a link's text alone, so a link
+// written as [`org/repo@commit`](url) would show them literally.
+const stripCodeInLinkText = (text: string) => text.replace(/\[`([^`\]]+)`\]/g, '[$1]');
+
+const renderInline = (text: string) =>
+  parseMarkdownCode(parseMarkdownLinks(stripCodeInLinkText(text)));
+
+// Bold is split out first so a `**…**` span can wrap a link or a code span; the
+// shared parsers handle bold last, after links and code have already split it.
+function renderGoal(text: string): ReactNode[] {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? <strong key={i}>{renderInline(part)}</strong> : <span key={i}>{renderInline(part)}</span>,
+  );
+}
+
 const ICON_PATHS: Record<string, string | string[]> = {
   explorer: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
   faucet: 'M12 2C12 2 6 9.5 6 14a6 6 0 0012 0c0-4.5-6-12-6-12z',
@@ -510,6 +525,21 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
             <ForkSchedule rows={buildForkRows(networkEntry.forks, Date.now())} />
             <BlobSchedule schedule={networkEntry.blobSchedule ?? []} />
           </>
+        )}
+
+        {spec.goals && (
+          <section className="mt-8">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+              {spec.goals.heading}
+            </h2>
+            <ul className="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300 marker:text-slate-400">
+              {spec.goals.items.map((item, i) => (
+                <li key={i}>
+                  {renderGoal(item)}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {/* EIP List */}

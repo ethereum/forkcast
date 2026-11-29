@@ -2,7 +2,7 @@
   "id": "bogota-devnet-3",
   "title": "bogota-devnet-3",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/bogota-devnet-3",
-  "scrapedAt": "2026-11-24T18:25:50.763Z",
+  "scrapedAt": "2026-11-29T12:09:58.659Z",
   "announcements": [
     "**Proposed scope** for [ACDT #104](https://github.com/ethereum/pm/issues/2306). Launch is **TBD** (targeting mid-December 2026 after [ACDE #250](https://github.com/ethereum/pm/issues/2316) confirms Hegotá EL scope).",
     "**Scope.** Focused PQ + Frames EL-only devnet while CL settles FOCIL at ACDC. Carries forward the [bogota-devnet-2](https://notes.ethereum.org/@ethpandaops/bogota-devnet-2) EIPs with post-devnet-2 fixes, adds native **leanSPHINCS** to EIP-8141 ([PR-12616](https://github.com/ethereum/EIPs/pull/12616) / [EELS#3957](https://github.com/ethereum/execution-specs/pull/3957)) and two low-complexity cleanups (**EIP-7668**, **EIP-3298**), and swaps **EIP-4758** (Deactivate `SELFDESTRUCT`) for **EIP-8360** (`TCREATE`) so contract devs get a migration path before `SELFDESTRUCT` is deactivated. The EL activates **Bogota** at the Heze fork epoch while the CL stays on Gloas (`FRAMES_ENABLED=true`).",
@@ -77,6 +77,16 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
+  },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**Native leanSPHINCS ([PR-12616](https://github.com/ethereum/EIPs/pull/12616))**: end-to-end `scheme=0x3` frame txs (7,740-byte sigs, 32-byte pubkeys, 12,600 verify gas) across EOA→PQ migrated accounts (EIP-8298 + EIP-8151).",
+      "**Frames & mempool rules**: `MAX_VERIFY_GAS=300_000`, static rejection of unapprovable `SENDER` frames ([PR-12656](https://github.com/ethereum/EIPs/pull/12656)), single-use keyed nonce admission ([PR-12659](https://github.com/ethereum/EIPs/pull/12659)), and ecrecover signer dependency ([PR-12670](https://github.com/ethereum/EIPs/pull/12670)).",
+      "**TCREATE (EIP-8360)**: ephemeral account lifecycle, nested `CREATE`/`CREATE2`, and interaction with active `SELFDESTRUCT` and EIP-7708 ([PR-12367](https://github.com/ethereum/EIPs/pull/12367)).",
+      "**Cleanups (7668 + 3298)**: empty `logsBloom` across receipts/headers and `eth_getLogs` compatibility; zero storage-clear refunds under EIP-8037/frame gas accounting.",
+      "**Regression & stability**: 28-account EIP-8253 fork transition, Besu `SNAP2` + Erigon participation, and zero unexplained missed/orphaned slots."
+    ]
   },
   "specReferences": {
     "consensusSpecs": null,

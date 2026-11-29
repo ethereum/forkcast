@@ -39,6 +39,7 @@ const CATEGORY_TEXT_COLORS: Record<string, string> = {
   nft: 'text-emerald-600 dark:text-emerald-400',
   ssz: 'text-blue-600 dark:text-blue-400',
   daisugi: 'text-cyan-600 dark:text-cyan-400',
+  pq: 'text-sky-600 dark:text-sky-400',
 };
 
 // Card descriptions for series cartographoor doesn't list, which is otherwise where they come from.
@@ -123,8 +124,8 @@ function buildCardItems(activeSeries: ActiveDevnetSeries[], inactiveSeries: Inac
     }
   }
 
-  // A series with specs but no cartographoor entry at all (daisugi, a PQ devnet
-  // written up outside ethpandaops' notes) still gets a card, listing its specs.
+  // A series with specs but no cartographoor entry at all still gets a card,
+  // listing its specs.
   const listed = new Set([...activeSeries, ...inactiveSeries].map((s) => s.categoryKey));
   const unlisted = new Map<string, { id: string; version: number }[]>();
   for (const specId of allSpecIds) {

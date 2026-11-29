@@ -43,6 +43,8 @@ export interface DevnetSpec {
   eips: DevnetSpecEip[];
   elClientSupport: ClientSupportMatrix;
   clClientSupport: ClientSupportMatrix;
+  /** The spec's Goals (or Testing focus) bullets as markdown, when it has that section. */
+  goals?: { heading: string; items: string[] };
   specReferences: {
     consensusSpecs: SpecReference | null;
     executionSpecs: SpecReference | null;

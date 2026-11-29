@@ -2,7 +2,7 @@
   "id": "glamsterdam-devnet-8",
   "title": "Plataberget",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/glamsterdam-devnet-8",
-  "scrapedAt": "2026-10-23T06:47:17.791Z",
+  "scrapedAt": "2026-11-29T12:10:30.515Z",
   "announcements": [
     "Plataberget launched 13.08 2026 with the gloas fork happening in 7 days (20.08.26 20:08) at epoch 1536. **",
     "**Scope.** Short-lived fork-transition devnet: all clients fork together from a big pre-fork state (config similar to devnet-7). EL discovery runs **discv5-only** (per-client flags under Networking); QUIC stays enabled on the CL. The new **builder API** flow (Beacon API / Keymanager / Builder Specs PRs below) is **best effort**. **Repricing numbers are frozen** (ACDT #90) and the EIP has merged; EELS still needs a follow-up release to carry them. Stress goals: SSZ/stable-container performance and builder lifecycle at scale (see Testing focus). devnet-9 (non-finality testing) follows within the month.",
@@ -173,6 +173,16 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
+  },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**Fork transition** (primary goal): all clients through the fork without restarts. Regression checks from devnet-7: Lodestar+Besu/Erigon post-fork head hang, Teku rejecting valid buildoor bids, `debug_traceBlockByHash`, ePBS payload-body reconstruction.",
+      "**SSZ / stable containers (EIP-7688) performance**: devnet-7 showed 10–20% slower processing across clients plus large-Merkle-tree issues with the big validator set. Verify the optimization round landed; compare block-processing/hashing metrics against devnet-7.",
+      "**Builder lifecycle at scale**: each builder can only bid once per slot, so stressing the exit/withdrawal path needs breadth — deposit a few thousand builders, exit them en masse, drain the full-withdrawal sweep. Throughput bounds: deposits target 8/block on the 8282 contract (fee ramps exponentially above target; CL cap `MAX_BUILDER_DEPOSIT_REQUESTS_PER_PAYLOAD` = 64), exits ≤ `MAX_BUILDER_EXIT_REQUESTS_PER_PAYLOAD` = 16/payload, withdrawability +64 epochs, sweep scans ≤ `MAX_BUILDERS_PER_WITHDRAWALS_SWEEP` = 16,384 builders/block, sharing the withdrawal pipeline with the exited-validator sweep. Also stresses the `ProgressiveList` builder registry (ties into the SSZ goal). Note: assertoor `builder-lifecycle.yaml` skips its full-withdrawal step when `MIN_BUILDER_WITHDRAWABILITY_DELAY` ≥ 10 epochs — playbook needs extending for this scenario.",
+      "**discv5-only verification**: each EL must publish — and refresh at the fork — the `eth` forkid ENR entry on its discv5 record; geth's dial-candidate filter drops nodes without it. Confirm bootnode ENR distribution, and watch for besu's silent V4 fallback masking failures.",
+      "**Txpool across the fork**: start spamming before the fork (devnet-7 started post-fork) so pools full of pre-fork-priced txs (EIP-2780 intrinsic gas, create-with-value change) get revalidated at the boundary."
+    ]
   },
   "specReferences": {
     "consensusSpecs": null,

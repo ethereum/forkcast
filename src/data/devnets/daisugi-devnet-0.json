@@ -1,8 +1,8 @@
 {
   "id": "daisugi-devnet-0",
   "title": "daisugi-devnet-0",
-  "sourceUrl": "https://notes.ethereum.org/@pk910/daisugi-devnet-0",
-  "scrapedAt": "2026-11-24T18:25:29.135Z",
+  "sourceUrl": "https://notes.ethereum.org/@ethpandaops/daisugi-devnet-0",
+  "scrapedAt": "2026-11-29T12:09:57.128Z",
   "announcements": [
     "daisugi-devnet-0 launched on **2026-11-18 15:00:00 UTC**. The Daisugi fork activates at epoch 10 (**16:04:00 UTC**).",
     "**Scope.** Post-quantum transaction devnet: native frame transactions (EIP-8141) with keyed nonces (EIP-8250) from genesis, and recursive STARK proof aggregation of post-quantum signatures (EIP-8288) from the Daisugi fork. Daisugi is a CL fork on top of **Electra**; Fulu, Gloas, Heze and the BPO forks are not scheduled.",
@@ -35,6 +35,16 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
+  },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**Fork transition**: Electra to Daisugi at epoch 10, finality through the fork.",
+      "**Post-quantum transactions**: valid proof wrappers are included; corrupt, early (pre-fork) and replayed wrappers are rejected.",
+      "**Proof blocks**: blocks with dependencies carry a proof of roughly 250 kB; all nodes agree on the proof and the block hash.",
+      "**Propagation**: a wrapper sent to one node reaches the others before inclusion.",
+      "**Sync**: a node synced from genesis and one synced from a checkpoint reach the same head."
+    ]
   },
   "specReferences": {
     "consensusSpecs": null,

@@ -2,7 +2,7 @@
   "id": "heze-devnet-0",
   "title": "heze-devnet-0",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/heze-devnet-0",
-  "scrapedAt": "2026-10-23T06:47:19.625Z",
+  "scrapedAt": "2026-11-29T14:21:01.275Z",
   "announcements": [
     "heze-devnet-0 targets to launch on the 31st of Aug 2026.",
     "**Scope.** First devnet for [EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805) on the **Heze** fork. \nClient images build from the common `heze-devnet-0` branch.\n[bogota-devnet-0 ](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track."
@@ -22,6 +22,16 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
+  },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**IL lifecycle e2e**: 16-member IL committee per slot builds/gossips ILs, proposer aggregates, attesters enforce — verify blocks satisfying all stored ILs get voted, non-compliant ones don't.",
+      "**Timing windows**: view freeze cutoff (7500 bps), IL submission deadline (6667 bps), proposer IL cutoff (9167 bps) — check client behavior around the boundaries, especially with late/equivocating ILs.",
+      "**FOCIL × ePBS interaction**: IL satisfaction for `NOT_VALIDATED` payloads (deferred payload processing), the IL bitlist in builder bids, IL compliance when the payload arrives separately from the block.",
+      "**IL req/resp**: syncing/late nodes fetching ILs via the new req/resp protocol ([PR-5424](https://github.com/ethereum/consensus-specs/pull/5424)) and store handling of req/resp-sourced ILs ([PR-5513](https://github.com/ethereum/consensus-specs/pull/5513)).",
+      "**Censorship-resistance validation**: run a censoring proposer/builder and verify IL-forced transactions still land — no purpose-built tooling exists yet (no assertoor tasks, no spamoor IL scenarios)"
+    ]
   },
   "specReferences": {
     "consensusSpecs": null,

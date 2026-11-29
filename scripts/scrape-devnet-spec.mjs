@@ -13,6 +13,7 @@ import {
   renameDevnetSeriesDeep,
 } from './lib/devnet-renames.mjs';
 import { keepTimestampIfUnchanged } from './lib/stable-timestamp.mjs';
+import { parseGoals } from './lib/devnet-goals.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -34,11 +35,7 @@ if (!/^[a-z0-9-]+$/.test(id)) {
   process.exit(1);
 }
 
-// HackMD namespace per series. Specs live under @ethpandaops unless a series is
-// written up elsewhere: daisugi's (a PQ devnet not tied to a fork) are pk910's.
-const HACKMD_NAMESPACES = { daisugi: 'pk910' };
-const series = id.replace(/-devnet-\d+$/, '');
-const SOURCE_URL = `https://notes.ethereum.org/@${HACKMD_NAMESPACES[series] ?? 'ethpandaops'}/${id}`;
+const SOURCE_URL = `https://notes.ethereum.org/@ethpandaops/${id}`;
 const DOWNLOAD_URL = `${SOURCE_URL}/download`;
 const NETWORKS_URL =
   'https://ethpandaops-platform-production-cartographoor.ams3.digitaloceanspaces.com/networks.json';
@@ -308,6 +305,8 @@ async function main() {
       ),
       specReferences: parseSpecReferences(md),
     };
+    const goals = parseGoals(md);
+    if (goals) spec.goals = goals;
   }
 
   // HackMD pages still carry the pre-rename series names in their headings, links

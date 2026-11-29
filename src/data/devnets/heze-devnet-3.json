@@ -2,7 +2,7 @@
   "id": "heze-devnet-3",
   "title": "heze-devnet-3",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/heze-devnet-3",
-  "scrapedAt": "2026-10-23T06:47:21.924Z",
+  "scrapedAt": "2026-11-29T12:09:57.900Z",
   "announcements": [
     "heze-devnet-3 launch date: 21.10.2026",
     "**Scope.** Next spec devnet on the **Heze** fork. Keeps everything from [heze-devnet-2](https://notes.ethereum.org/@ethpandaops/heze-devnet-2) ([EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805), EIP-8015, EIP-8365) and adds EIP-8198 (CL + EL): slots go from 12s to **9s** at the Heze fork.\nExecution runs on ethrex `heze-devnet-3`; consensus clients (Lighthouse, Lodestar, Teku, Prysm) reuse their `heze-devnet-2` images, as the slot duration change is driven by config. 2 nodes per consensus client, 1600 validators.\n[bogota-devnet-0](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track."
@@ -40,6 +40,13 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
+  },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**heze-devnet-2 regression**: FOCIL (IL lifecycle, timing windows, FOCIL × ePBS, IL req/resp), EIP-8015 and EIP-8365 must keep working.",
+      "**EIP-8198**: 12s → 9s slots derived from the fork configuration; IL deadlines and ePBS payload timing at the new slot length. On the EL, the base fee max change is derived from the block spacing (3/32 at 9s), and blob throughput per second is kept by a BPO at the Heze fork epoch (target 11, max 17, update fraction 12241084)."
+    ]
   },
   "specReferences": {
     "consensusSpecs": null,

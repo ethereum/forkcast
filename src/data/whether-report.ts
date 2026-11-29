@@ -73,18 +73,13 @@ export interface WhetherReport {
 }
 
 export const whetherReport: WhetherReport = {
-  date: '2026-11-20',
+  date: '2026-11-29',
   tagline: 'One half-baked take on the state of protocol development.',
   items: [
     {
-      title: 'Devcon',
-      href: 'https://devcon.org',
-      body: "Devcon 8 wrapped up in Mumbai, and one priority that came out of it is [accelerating](https://www.youtube.com/watch?v=rqJ5ir-8hAQ) the post-quantum (or \"post-AI\") roadmap. Watch the Devcon 8 talks [here](https://archive.devcon.org/watch/?event=devcon8&sort=eventId&order=desc). Devcon 9 is [headed to Lisbon](https://x.com/EFDevcon/status/2121216198507643333), October 12-14, 2027.",
-    },
-    {
       title: 'Shipping Glamsterdam',
       fork: 'glamsterdam',
-      body: "It'll be the [largest upgrade](/cadence) by EIP count in Ethereum history and includes major scaling improvements. Deployed on the Sepolia testnet, but further rollout is [paused](https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay) while a security disclosure is analyzed. EIP-8037 and EIP-8038 break eight invariants that deployed contracts may be relying on. Analysis results were discussed at ACDT 103 - no easy fixes and spec changes may introduce new bugs and more delays. Most client teams prefer moving ahead with the upgrade after giving the affected teams time to upgrade. Many affected teams have or will upgrade their contracts in the next several weeks. A Hoodi testnet deployment is penciled in for the week of December 14th, but will be confirmed in a coming ACD call.",
+      body: "Shipping as-is. Seven candidate fixes for the EIP-8037/8038 invariant breaks were explored and [each introduced new ones](/calls/acdt/104), so on [ACDC #192](/calls/acdc/192) clients agreed to keep the spec and give affected apps time to patch. Hoodi forks December 15 at 19:12 UTC. Mainnet is mid-January at the earliest, with late January or February the more honest guess.",
       actions: [
         {
           label: 'Check your contracts',
@@ -96,12 +91,21 @@ export const whetherReport: WhetherReport = {
     {
       title: 'Scoping Hegotá',
       fork: 'hegota',
-      body: "On ACDC #191, client teams generally agreed to accelerate the PQ roadmap. Subsequent ACD calls have reopened the scoping discussion and may result in deprioritizing some currently considered EIPs. The EL has a (now stale?) [priority order](/upgrade/hegota/priority-order) to work from; the CL hasn't ranked their EIPs yet.",
+      body: "(Re)scoping Hegotá will play out over the next few ACD calls. One of the two headliners, FOCIL, is [on the chopping block](/calls/acdc/192): some teams prefer descoping to focus on post-quantum work, while its champions argue a minimal FOCIL fits alongside it. Ideally the decision to remove a headliner is near-unanimous; next scoping call is [ACDC #193](https://github.com/ethereum/pm/issues/2322), December 10. The EL is considering narrowing scope too, with new EL devnets on hold in the meantime while devs consider tweaks to preserve forward compatibility with [EIP-8288](/eips/8288).",
+    },
+    {
+      title: 'Daisugi Devnet',
+      href: '/networks/daisugi-devnet-0',
+      body: "The post-quantum devnet for the execution layer, and the one to try if you're a wallet dev. [daisugi-devnet-0](/networks/daisugi-devnet-0) runs frame transactions with keyed nonces and aggregates their post-quantum signatures into a recursive STARK proof. Teams are invited to deploy against it and report what breaks. This is data gathering, not a scheduled fork. Discussion is welcome in the #pq-el channel of the Eth R&D Discord server. The pq-devnets below are the consensus-layer track.",
+      actions: [
+        { label: 'Get devnet ETH', href: 'https://faucet.daisugi-devnet-0.ethpandaops.io' },
+        { label: 'Read the spec', href: 'https://notes.ethereum.org/@ethpandaops/daisugi-devnet-0' },
+      ],
     },
     {
       title: 'PQ-CL Breakout',
       href: '/calls/pqcl',
-      body: "A new working session on moving the consensus layer to post-quantum signatures kicked off, meeting three times a week. The early calls have worked through how validators register their new keys, what happens to the ones that don't, and whether the new signatures can be aggregated fast enough to keep today's consensus design. A first devnet is in the works.",
+      body: "Two devnets in a week. [pq-devnet-0](/networks/pq-devnet-0) stalled when clients took up to two hours to build their XMSS keys, then recovered; [pq-devnet-1](/networks/pq-devnet-1) launched November 27. The open question is now networking: whether gossipsub can move the new signature proofs fast enough on a mainnet-sized network. Calls will continue weekly, and the XMSS spec freeze target is at the end of January.",
     },
   ],
 };

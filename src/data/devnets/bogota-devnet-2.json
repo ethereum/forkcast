@@ -2,7 +2,7 @@
   "id": "bogota-devnet-2",
   "title": "bogota-devnet-2",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/bogota-devnet-2",
-  "scrapedAt": "2026-10-29T18:28:52.936Z",
+  "scrapedAt": "2026-11-29T12:10:18.338Z",
   "announcements": [
     "bogota-devnet-2 launch is **TBD**. It targeted the week of 2026-10-26, before Devcon, with geth, nethermind and ethrex at genesis ([ACDE #248](https://forkcast.org/calls/acde/248/?summary=notes)). The tests are out and nethermind, ethrex and reth are ready; waiting on geth and the devnet config.",
     "**Scope.** Last EL-only frames devnet: the [bogota-devnet-1](https://notes.ethereum.org/@ethpandaops/bogota-devnet-1) EIPs at their latest spec, plus EIP-8298, EIP-8151, EIP-4758 and EIP-8253. The EL activates **Bogota** at the Heze fork epoch while the CL stays on Gloas (`FRAMES_ENABLED=true`). The first devnet after Devcon is the combined `hegota-devnet-0` (FOCIL + frames).",
@@ -65,6 +65,18 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
+  },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**Fee budget**: base-fee moves absorbed within one `max_fee`; the payer never pays more than `max_fee`; tx invalid below `required_max_fee` ([Fee budget](https://github.com/ethereum/EIPs/blob/f1bcca1b56ee91fe115d2a8d8fd731fd6ca38bb3/EIPS/eip-8141.md#fee-budget)).",
+      "**Signature lengths**: padding an `ARBITRARY` signature invalidates the tx instead of raising the payer's cost.",
+      "**Keyed nonces**: empty key set vs key `0`; single-use keys can't be reused.",
+      "**Post-quantum migration (8298 + 8151)**: an EOA that adopts code loses its ECDSA authority, both for txs and for contracts that `ecrecover` it (e.g. a paymaster signer). Frame txs approved by the adopted code keep working.",
+      "**`SENDALL`**: balance moves, code and storage stay; it errors inside `ASSERT` frames.",
+      "**Fork transition**: all 28 EIP-8253 accounts bumped in the first Bogota block, with identical state roots across clients.",
+      "RPC and tracing gaps from devnet-1 still apply ([known issues](https://notes.ethereum.org/@ethpandaops/bogota-devnet-1#Clients))."
+    ]
   },
   "specReferences": {
     "consensusSpecs": null,

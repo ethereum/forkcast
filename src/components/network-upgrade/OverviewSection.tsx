@@ -108,24 +108,32 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
             </svg>
             <p className="text-purple-800 dark:text-purple-200 text-xs leading-relaxed">
-              The first public testnet,{' '}
               <Link
-                to="/networks/glamsterdam-devnet-8"
+                to="/networks/hoodi"
                 className="font-semibold underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100"
               >
-                Platåberget
+                Hoodi
               </Link>
-              , went live on August 13, 2026.{' '}
-              <Link
-                to="/networks/sepolia"
-                className="font-semibold underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100"
+              {' '}forks December 15 at 19:12 UTC, after{' '}
+              <Link to="/calls/acdc/192" className="underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100">
+                ACDC 192
+              </Link>
+              {' '}agreed to ship the repricing EIPs as-is. Mainnet date TBD. Contract authors: check
+              whether{' '}
+              <a
+                href="https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100"
               >
-                Sepolia
+                EIP-8037/8038 affect you
+              </a>
+              . Wallet and exchange devs: under{' '}
+              <Link to="/eips/2780" className="underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100">
+                EIP-2780
               </Link>
-              {' '}followed on October 6, 2026. Hoodi was due to fork on October 26, but ACDE 248
-              postponed it to allow time to analyze a security disclosure affecting the repricing
-              EIPs. ACDE 249 penciled in the week of December 14, with a final go/no-go on ACDC
-              on November 26.
+              , a plain first transfer to a new address uses 204,600 gas, so estimate gas per
+              transfer.
             </p>
           </div>
         </div>

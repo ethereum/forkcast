@@ -2,6 +2,16 @@
   "eipId": 7928,
   "commits": [
     {
+      "sha": "4921e3152206def7607c068505c659970702042b",
+      "date": "2026-11-30T08:12:09Z",
+      "message": "Update EIP-7928: Record unchanged request queue slots as reads",
+      "author": "tcoratger",
+      "prNumber": null,
+      "patch": "@@ -271,8 +271,8 @@ Record **post-transaction nonces** for:\n - **EIP-4895 (Consensus layer withdrawals):** Recipients are recorded with their final balance after the withdrawal.\n - **EIP-2935 (block hash):** Record system contract storage diffs of the **single** updated storage slot in the ring buffer.\n - **EIP-4788 (beacon root):** Record system contract storage diffs of the **two** updated storage slots in the ring buffer.\n-- **EIP-7002 (withdrawals):** Record system contract storage diffs of storage slots **0–3** (4 slots) after the dequeuing call. The dequeue also reads up to 3 × `MAX_WITHDRAWAL_REQUESTS_PER_BLOCK` queue data slots (from slot 4 onward), which appear as `storage_reads`.\n-- **EIP-7251 (consolidations):** Record system contract storage diffs of storage slots **0–3** (4 slots) after the dequeuing call. The dequeue also reads up to 4 × `MAX_CONSOLIDATION_REQUESTS_PER_BLOCK` queue data slots (from slot 4 onward), which appear as `storage_reads`.\n+- **EIP-7002 (withdrawals):** Storage slots **0–3** (4 slots) are recorded after the dequeuing call under the standard storage read/write rules. The dequeue also reads up to 3 × `MAX_WITHDRAWAL_REQUESTS_PER_BLOCK` queue data slots (from slot 4 onward), which appear as `storage_reads`.\n+- **EIP-7251 (consolidations):** Storage slots **0–3** (4 slots) are recorded after the dequeuing call under the standard storage read/write rules. The dequeue also reads up to 4 × `MAX_CONSOLIDATION_REQUESTS_PER_BLOCK` queue data slots (from slot 4 onward), which appear as `storage_reads`.\n \n ### Engine API\n ",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
       "sha": "05c342fe9105140a92d231186402b38e61d7cdd6",
       "date": "2026-11-28T18:04:44Z",
       "message": "Update EIP-7928: Name EIP-4788 as the omitted pre-execution call",

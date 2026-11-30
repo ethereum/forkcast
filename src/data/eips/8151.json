@@ -34,14 +34,41 @@
     }
   ],
   "laymanDescription": "The signature-checking building block that contracts rely on ignores whether the account it identifies has since moved to a different security model. That lets an old key keep approving token transfers through contracts that can never be updated. This proposal makes it return nothing once the account's code shows it has moved on.",
+  "stakeholderImpacts": {
+    "endUsers": {
+      "description": "Once an account adopts code other than an EIP-7702 delegation, contracts using ecRecover stop accepting its old key's signatures."
+    },
+    "appDevs": {
+      "description": "Successful recovery costs 6100 gas cold or 3200 warm, so fixed-3000-gas calls run out of gas. Recovery in contract code skips the check."
+    },
+    "walletDevs": {
+      "description": "No transaction format or signing change; only the ecRecover precompile is modified."
+    },
+    "toolingInfra": {
+      "description": "With EIP-7928 active, each paid code check records the recovered address in the block access list, kept even after rejection or revert."
+    },
+    "layer2s": {
+      "description": "Fault proofs running L1's ecRecover for L2 results may be wrong when states differ. Adopting L2s must apply the code check and access costs using their own state."
+    },
+    "stakersNodes": {
+      "description": "No staking change; the EIP only modifies the ecRecover precompile."
+    },
+    "clClients": {
+      "description": "No impact; this is an execution-layer change."
+    },
+    "elClients": {
+      "description": "Check the recovered address's raw code with EIP-8038 access gas and, under EIP-7928, a block access list read; EIP-8141 mempools should track recovered signers."
+    }
+  },
   "benefits": [
     "Closes a path where a retired key still authorizes transfers through immutable contracts",
-    "Applies to every deployed contract at once, with no redeployment required",
-    "Returns zero rather than reverting, so contracts already checking for zero need no changes"
+    "Applies to every deployed contract that uses the ecRecover precompile, with no redeployment required",
+    "Returns empty output like an invalid signature, not a revert, so existing failure checks still work"
   ],
   "tradeoffs": [
-    "Every successful recovery costs 100 or 2600 more gas, so tight transactions may fail",
-    "Recovery stops being a pure function, which breaks layer 2 fault proofs assuming otherwise",
+    "Every successful recovery costs 3100 more gas cold or 200 warm, so tight transactions may fail",
+    "Calls forwarding a fixed 3000 gas to the precompile run out of gas whenever recovery succeeds",
+    "Recovery stops being a pure function, so layer 2 fault proofs assuming purity may become incorrect",
     "Contracts doing signature recovery in their own code bypass the restriction entirely"
   ],
   "requires": [

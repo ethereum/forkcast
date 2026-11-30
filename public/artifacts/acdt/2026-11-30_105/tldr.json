@@ -14,15 +14,15 @@
     "hegota_devnet_scoping": [
       {
         "timestamp": "00:11:38",
-        "highlight": "Hegota devnet-3 scope: proof frame + updated setCodeFrom; keep changes slim"
+        "highlight": "bogota-devnet-3 scope: PROOF frame + updated SETCODEFROM; keep changes slim"
       },
       {
         "timestamp": "00:12:50",
-        "highlight": "Aggregation excluded from Hegota devnet series until fork inclusion is confirmed; separate PQ EL devnet proposed"
+        "highlight": "Stefan: keep aggregation out of the bogota devnet series until its Hegota inclusion is confirmed; separate PQ EL devnet proposed"
       },
       {
         "timestamp": "01:31:32",
-        "highlight": "TCREATE + SELFDESTRUCT removal deferred to bogota-devnet-4; ACDE to make scope decision"
+        "highlight": "TCREATE deferred to the top of the list for bogota-devnet-4; ACDE to make the scope decision on TCREATE and SELFDESTRUCT removal"
       }
     ],
     "frames_transaction_envelope": [
@@ -31,8 +31,8 @@
         "highlight": "Four competing proposals (proof frame, signature list, claims list, hybrid) evaluated; converging on proof frame for devnet-3"
       },
       {
-        "timestamp": "00:56:11",
-        "highlight": "Key concern: arbitrary data type in signature list creates edge cases; proof frame more forward-compatible with LeanPCS and future schemes"
+        "timestamp": "00:49:27",
+        "highlight": "Key concern: arbitrary data type in signature list creates edge cases; proof frame more forward-compatible with leanPCS and future schemes"
       },
       {
         "timestamp": "00:56:29",
@@ -45,11 +45,11 @@
     ],
     "setcodefrom_eip8298": [
       {
-        "timestamp": "01:13:07",
-        "highlight": "EIP-8298 setCodeFrom: cannot be called via delegatecall/callcode; code change applied at end of transaction/frame only"
+        "timestamp": "01:13:59",
+        "highlight": "EIP-8298 SETCODEFROM: cannot be called via delegatecall/callcode; code change applied at end of transaction/frame only"
       },
       {
-        "timestamp": "01:15:38",
+        "timestamp": "01:16:27",
         "highlight": "Specs still changing significantly; only Nethermind and ethrex currently support it; more client eyes needed"
       },
       {
@@ -87,30 +87,26 @@
     },
     {
       "timestamp": "01:14:46",
-      "action": "Review and provide feedback on EIP-8298 setCodeFrom spec (PR #12716); flag edge cases",
+      "action": "Review and provide feedback on EIP-8298 SETCODEFROM spec (PR #12716); flag edge cases",
       "owner": "All EL client teams"
     }
   ],
   "decisions": [
-    {
-      "timestamp": "00:07:16",
-      "decision": "No further spec changes for EIP-8037; Hoodi fork date confirmed for Dec 15, 2026"
-    },
     {
       "timestamp": "00:14:11",
       "decision": "Daisugi devnet-0 to be sunset (lacks EIP-8037 and Glamsterdam EIPs)"
     },
     {
       "timestamp": "01:10:20",
-      "decision": "Proof frame (EIP PR #12714) selected as the frames design for Hegota devnet-3"
+      "decision": "PROOF frame (EIPs PR #12714) selected as the frames design for bogota-devnet-3"
     },
     {
       "timestamp": "01:19:12",
-      "decision": "setCodeFrom new version (EIP-8298 with PR #12716 changes) included in bogota-devnet-3"
+      "decision": "bogota-devnet-3 takes the breaking SETCODEFROM update (EIP-8298 per EIPs PR #12716): code change deferred to end of transaction or frame, no DELEGATECALL/CALLCODE"
     },
     {
       "timestamp": "01:31:32",
-      "decision": "TCREATE + SELFDESTRUCT removal deferred to bogota-devnet-4; ACDE to decide on scope"
+      "decision": "TCREATE deferred to the top of the list for bogota-devnet-4; ACDE to decide scope on TCREATE and SELFDESTRUCT removal"
     }
   ],
   "targets": [
@@ -120,11 +116,11 @@
     },
     {
       "timestamp": "01:23:05",
-      "target": "One week to solidify setCodeFrom specs; test release targeting start of next week"
+      "target": "One week to solidify SETCODEFROM specs; test release targeting start of next week"
     },
     {
       "timestamp": "01:33:52",
-      "target": "bogota-devnet-3: proof frame + updated setCodeFrom; launch targeting next week pending spec finalization"
+      "target": "bogota-devnet-3: PROOF frame + updated SETCODEFROM; launch targeting next week pending spec finalization"
     }
   ]
 }

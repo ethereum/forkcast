@@ -1,0 +1,216 @@
+{
+  "meeting": "ACDT #105 - 2026-11-30",
+  "eips": [
+    {
+      "eip": 8037,
+      "title": "State Creation Gas Cost Increase",
+      "weight": "discussed",
+      "summary": "Recap: no further spec changes after Thursday's ACDC, so Hoodi was scheduled for December 15; Daisugi devnet lacks 8037 changes.",
+      "moments": [
+        {
+          "timestamp": "00:07:04",
+          "context": "Dan recapped that on Thursday's ACDC, execution client developers decided there would be no further spec changes for EIP-8037, and that Hoodi could be scheduled."
+        },
+        {
+          "timestamp": "00:14:17",
+          "context": "Stefan noted the Daisugi devnet should be sunset because it lacks EIP-8037 and EIP-7976 changes, so it cannot inform gas pricing decisions."
+        },
+        {
+          "timestamp": "01:13:23",
+          "context": "Jochem said EIP-8298 lets you deploy code cheaply, since under EIP-8037 deploying new code costs 1530 per byte deployed."
+        }
+      ]
+    },
+    {
+      "eip": 7976,
+      "title": "Increase Calldata Floor Cost",
+      "weight": "mentioned",
+      "summary": "Stefan noted Daisugi devnet lacks EIP-7976 calldata floor changes, supporting its sunset.",
+      "moments": [
+        {
+          "timestamp": "00:14:17",
+          "context": "Stefan mentioned the Daisugi devnet doesn't include EIP-7976 calldata floor changes, so it cannot help inform gas pricing decisions."
+        }
+      ]
+    },
+    {
+      "eip": 8365,
+      "title": "Disallow new 0x00 validators",
+      "weight": "discussed",
+      "summary": "Barnabas proposed updating the EIP to gate activation on 0x00 and 0x01 validators instead of rejecting deposits.",
+      "moments": [
+        {
+          "timestamp": "00:17:29",
+          "context": "Barnabas raised his PR updating EIP-8365 to change from rejecting 0x00 validator deposits to making 0x00 and 0x01 validators ineligible for transitioning, and asked for a temperature check from client devs."
+        }
+      ]
+    },
+    {
+      "eip": 6110,
+      "title": "Supply validator deposits on chain",
+      "weight": "mentioned",
+      "summary": "Dustin cited it as an example of why many CL clients no longer operate pre-Pectra.",
+      "moments": [
+        {
+          "timestamp": "00:34:17",
+          "context": "Dustin mentioned EIP-6110 as one of the reasons many CL clients functionally cannot operate pre-Pectra anymore, in the context of organizing networking specs by fork."
+        }
+      ]
+    },
+    {
+      "eip": 2780,
+      "title": "Resource-Based Intrinsic Transaction Gas",
+      "weight": "discussed",
+      "summary": "Maria proposed a mempool rule to drop ETH transfers to new accounts lacking gas for the EIP-2780 state creation cost.",
+      "moments": [
+        {
+          "timestamp": "00:38:47",
+          "context": "Maria explained that under EIP-2780, ETH transfers to new accounts cost more due to state creation costs, and proposed a mempool rule to automatically ignore transactions with insufficient gas for this."
+        },
+        {
+          "timestamp": "00:40:45",
+          "context": "lightclient objected that such a rule would force the mempool to read sender and receiver accounts, increasing the underlying cost of mempool validation."
+        },
+        {
+          "timestamp": "00:41:49",
+          "context": "Toni argued that an ETH transfer to a new account with insufficient gas is still a valid operation and the protocol should not second-guess user intent, as it doesn't for other transactions."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "mentioned",
+      "summary": "Luis noted that the state cost check for 7702 was dropped from intrinsic cost under 8037.",
+      "moments": [
+        {
+          "timestamp": "00:41:15",
+          "context": "Luis mentioned that with EIP-8037, the state cost for EIP-7702 was removed from intrinsic cost, questioning whether moving it into mempool validation makes sense."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Design of the EIP-8141 frame transaction envelope for claims and proofs; the call converged on the PROOF frame for bogota-devnet-3.",
+      "moments": [
+        {
+          "timestamp": "00:44:01",
+          "context": "Dan introduced the main design decision for Bogota devnet 3: what the EIP-8141 frame transaction envelope should look like, with four competing proposals for how to handle claims and proofs."
+        },
+        {
+          "timestamp": "01:01:14",
+          "context": "After lightclient, Toni and Kev each called the choice largely stylistic, Guru said the call was converging on the PROOF frame proposal (ethereum/EIPs PR 12714) for bogota-devnet-3, with details to be iterated on that PR."
+        }
+      ]
+    },
+    {
+      "eip": 8504,
+      "title": "Proof frames for leanSPHINCS signatures",
+      "weight": "mentioned",
+      "summary": "Listed as one of the frame design proposals contributed by ilitteri.",
+      "moments": [
+        {
+          "timestamp": "00:44:10",
+          "context": "EIP-8504 from ilitteri was listed in the chat as one of the proposals for the proof frame design alongside lightclient's PROOF frame and kevaundray's claims list."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Referenced in chat regarding how proofs should bind to transactions for future aggregation.",
+      "moments": [
+        {
+          "timestamp": "01:04:04",
+          "context": "Toni noted in chat that EIP-8288 will need to update and adapt regardless of which frame design is chosen; Csaba added that it matters what is hashed because the signature doesn't travel but proofs should bind."
+        }
+      ]
+    },
+    {
+      "eip": 8298,
+      "title": "SETCODEFROM Code Reuse Instruction",
+      "weight": "discussed",
+      "summary": "Jochem presented spec changes restricting delegate call and deferring code application; called for more reviewer eyes before devnet 3.",
+      "moments": [
+        {
+          "timestamp": "01:13:59",
+          "context": "Jochem presented EIP-8298 SETCODEFROM changes: disallowing delegate call/call code invocation, deferring code application to end of transaction or frame, and requesting more reviewers for edge cases."
+        },
+        {
+          "timestamp": "01:17:50",
+          "context": "Toni noted SETCODEFROM has interactions with SnapSync and requested a paragraph in the EIP addressing that; Jochem agreed to add it."
+        },
+        {
+          "timestamp": "01:18:39",
+          "context": "Carlos asked for a temperature check on whether the new SETCODEFROM version should go into the next devnet; lightclient and Stefan said the new version should be fine."
+        },
+        {
+          "timestamp": "01:20:20",
+          "context": "Dan relayed Iván's chat question of whether bogota-devnet-3 is the PROOF frame plus the new SETCODEFROM, saying he thought the proof frame spec needed more time first."
+        }
+      ]
+    },
+    {
+      "eip": 165,
+      "weight": "mentioned",
+      "summary": "Jochem cited ERC-165 interface checks as an edge case motivating deferred SETCODEFROM application.",
+      "moments": [
+        {
+          "timestamp": "01:15:12",
+          "context": "Jochem mentioned ERC-165 interface checks as an example of why SETCODEFROM code changes should be deferred to end of transaction, since a check could otherwise change the interface mid-execution."
+        }
+      ]
+    },
+    {
+      "eip": 8360,
+      "title": "TCREATE Opcode",
+      "weight": "discussed",
+      "summary": "Andrew and Jochem argued TCREATE should accompany self-destruct deactivation; group decided to defer it to a later devnet.",
+      "moments": [
+        {
+          "timestamp": "01:23:57",
+          "context": "Andrew requested adding TCREATE to Bogota devnet 3 because it enables self-destruct deactivation and would remove technical debt in Erigon."
+        },
+        {
+          "timestamp": "01:25:28",
+          "context": "Jochem argued that disabling self-destruct without TCREATE removes app layer features, and that shipping both together is a net spec gain by eliminating self-destruct edge cases from frames and SETCODEFROM."
+        },
+        {
+          "timestamp": "01:31:19",
+          "context": "Kev suggested making sure minimal frames and leanSPHINCS work correctly before adding TCREATE; Dan proposed proceeding without TCREATE for devnet 3, and in chat it was penciled in for devnet 4 with ACDE to make the scope decision."
+        }
+      ]
+    },
+    {
+      "eip": 8151,
+      "title": "Account Code Restricted ecRecover",
+      "weight": "mentioned",
+      "summary": "Kev listed it among minimal items for the fork alongside frames and leanSPHINCS.",
+      "moments": [
+        {
+          "timestamp": "01:25:27",
+          "context": "Kev asked to make sure frames work by themselves before adding TCREATE and then potentially 8151, adding that he didn't know its status."
+        },
+        {
+          "timestamp": "01:31:19",
+          "context": "Kev mentioned EIP-8151 as potentially part of the minimal set for the fork after frames and leanSPHINCS are confirmed working, but its status was unclear."
+        }
+      ]
+    },
+    {
+      "eip": 8252,
+      "title": "Execution-Layer Reorg State Retention Window",
+      "weight": "mentioned",
+      "summary": "Toni briefly called attention to EIP-8252 in the chat at the end of the call.",
+      "moments": [
+        {
+          "timestamp": "01:35:09",
+          "context": "Toni mentioned in chat to also check out EIP-8252, with Carlos responding they need to talk about it."
+        }
+      ]
+    }
+  ]
+}

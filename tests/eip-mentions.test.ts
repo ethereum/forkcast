@@ -28,6 +28,7 @@ const EIPS_DIR = path.join(ROOT, 'src', 'data', 'eips');
  * than an extraction slip that quietly linkifies a PR number.
  */
 const UNTRACKED_PROPOSALS = new Set([
+  165, // ERC-165: Standard Interface Detection (ACDT 105)
   1271, // ERC-1271: Standard signature validation method for contracts
   2333, // EIP-2333: BLS12-381 key generation
   2334, // EIP-2334: BLS12-381 deterministic account hierarchy

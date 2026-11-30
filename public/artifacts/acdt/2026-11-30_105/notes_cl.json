@@ -1,0 +1,17 @@
+{
+  "meeting": "ACDT #105 - 2026-11-30 (CL Breakout)",
+  "sections": [
+    {
+      "heading": "Payload Availability Bit Change and Sepolia Genesis Sync",
+      "summary": "The consensus-specs PR unsetting the fork slot's payload availability bit is unlikely to cause real issues; Etan will verify with a Sepolia sync.",
+      "timestamp": "00:21:52",
+      "body": "- A recent consensus-specs change ([PR #5808](https://github.com/ethereum/consensus-specs/pull/5808)) unsets the fork slot's payload availability bit during the Gloas fork transition; the underlying issue was reported publicly on the consensus-specs repo, through the bounty program ([issue #26](https://github.com/ethereum-bounty/consensus-specs/issues/26)), and by an Anthropic OSS scanner.\n- The concern: clients syncing Sepolia from genesis would compute a different state root at the fork boundary because the old transition set all availability bits to 1, while the fix now clears the fork slot's bit.\n  - Nethermind already has a [PR](https://github.com/NethermindEth/nethermind/pull/16476) for their embedded beacon node to handle the change.\n  - Nimbus also has a corresponding [change](https://github.com/status-im/nimbus-eth2/pull/9481/changes#r4731254635).\n- Sepolia had a payload revealed at the fork slot, so the bug would not have manifested on that network; it would only matter if the fork-slot block had been missed.\n- Potuz argued the change is benign: the bit is unset at the fork but immediately set again when the first block is processed, so the only observable difference is in the intermediate post-fork, pre-block state — affecting virtually no real use case.\n- Nico Flaig confirmed all Lodestar nodes are already synced; no one is syncing Sepolia from genesis.\n- Barnabas noted 99.999% of operators checkpoint-sync, and those needing archive nodes could use an older client version compatible with the pre-fix spec.\n- Potuz suggested the change could simply be reverted before Hoodi if needed, since it is not a critical fix.\n- No decision to revert was made; Etan committed to attempting a Sepolia genesis sync and reporting back on Discord if it actually fails.\n- The PR does not affect execution-layer clients; the Nethermind link refers to Nethermind's embedded beacon-node component, not its EL."
+    },
+    {
+      "heading": "CL Breakout Agenda and Open Items",
+      "summary": "No other CL-specific topics were raised; the breakout ended early and participants rejoined the EL breakout.",
+      "timestamp": "00:33:01",
+      "body": "- Justin Traglia noted there was nothing else on the CL breakout agenda beyond the payload availability bit discussion.\n- No client teams raised additional topics.\n- The breakout concluded after roughly 12 minutes; participants were directed to the EL breakout room for the remaining discussion."
+    }
+  ]
+}

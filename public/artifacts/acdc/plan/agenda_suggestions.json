@@ -1,63 +1,63 @@
 {
   "series": "ACDC",
-  "generated": "2026-11-23",
-  "for_call": "ACDC #192",
+  "generated": "2026-11-30",
+  "for_call": "ACDC #193",
   "suggestions": [
     {
-      "topic": "EIP-8365: Finalize 0x00 deposit handling (burn vs re-queue balance as 0x01)",
+      "topic": "FOCIL headliner status for Hegota - final decision",
       "priority": "high",
-      "rationale": "Deferred from ACDC #190 with explicit two-week revisit timeline. Decision between burning ETH (simpler) vs Barnabas' proposal to re-queue balance was to be discussed at Devcon and resolved this call.",
+      "rationale": "Deferred twice (ACDC #191, #192) with explicit expectation to decide at next call. Informal tally showed majority EL/CL teams against or at-risk; needs unanimous or near-unanimous support per Ben's criteria. Blocking Hegota scope finalization.",
       "related_eips": [],
       "source": "deferred_decision"
     },
     {
-      "topic": "Post-quantum signature scheme commitment and ecosystem communication plan",
+      "topic": "EIP-8365 final design choice: burn ETH vs re-queue as 0x01 deposit",
       "priority": "high",
-      "rationale": "Identified as top priority by Potuz in ACDC #191. Ecosystem (validators, hardware wallets, staking pools) needs public commitment to begin migration planning. LeanVM audit timeline (Feb 1) adds urgency.",
+      "rationale": "Deferred from ACDC #190 (Oct 29) for two weeks with expectation to resolve after Devcon discussion. Already past expected revisit window. CFI'd but implementation path unclear.",
+      "related_eips": [],
+      "source": "deferred_decision"
+    },
+    {
+      "topic": "Hegota scope rebalancing and CFI/SFI review",
+      "priority": "high",
+      "rationale": "ACDC #192 assigned full scope review to all teams ahead of this call. PQ threat landscape shift (Q-Day 2032→2029) requires prioritization reassessment. FOCIL decision will cascade to other EIPs.",
       "related_eips": [],
       "source": "open_action_item"
     },
     {
-      "topic": "consensus-specs PR#5770 decision: execution payload gossip validation",
+      "topic": "PQ signature scheme public commitment and ecosystem communication",
       "priority": "high",
-      "rationale": "Deferred in ACDC #191 pending Monday ACDT discussion and Sepolia/EIP-8037/8038 resolution. Competing alternative (cayman's payload-root-in-bid PR) also in play. Cross-layer alignment needed.",
-      "related_eips": [],
-      "source": "deferred_decision"
-    },
-    {
-      "topic": "FOCIL scope and PQ compatibility for Hegota",
-      "priority": "medium",
-      "rationale": "Status contested in ACDC #191. CL complexity manageable but PQ interaction and DC compatibility unclear. Decision deferred to future call; sequencing affects Hegota timeline.",
-      "related_eips": [],
-      "source": "deferred_decision"
-    },
-    {
-      "topic": "Hegota headliner decisions: PQ-DC vs PQ Gasper feasibility",
-      "priority": "medium",
-      "rationale": "ACDC #191 explored PQ Gasper as faster path but feasibility uncertain (aggregation, bandwidth, non-finality handling all require investigation). BLS-DC declared dead; DC work must be PQ-DC. Core architectural decision needed.",
-      "related_eips": [],
-      "source": "ongoing_discussion"
-    },
-    {
-      "topic": "ePBS oversized/invalid payload handling cross-layer resolution",
-      "priority": "medium",
-      "rationale": "ACDC #191 flagged malicious payload testing showing up to 12s EL execution times. Action item to discuss in interop channel and bring to ACDT Monday. Need EL/CL alignment on handling strategy.",
+      "rationale": "ACDC #191 flagged this as top priority (Potuz); validators, staking pools, hardware wallets need migration planning window. EF blog discussed Keccak-256 hash function but full signature scheme commitment not yet public.",
       "related_eips": [],
       "source": "open_action_item"
     },
     {
-      "topic": "EIP-8483 (PQ material registration) CFI consideration",
+      "topic": "Glamsterdam consensus-specs release status and Hoodi readiness",
       "priority": "medium",
-      "rationale": "PFI'd out of band in ACDC #191. System contract deployable immediately once PQ scheme finalized; hard fork only copies data to beacon state. Natural next stage progression.",
+      "rationale": "ACDC #192 set spec release for Nov 26-27; Hoodi fork scheduled Dec 15. Need confirmation of release completion, client readiness, and any last-minute issues from testing.",
       "related_eips": [],
       "source": "ongoing_discussion"
     },
     {
-      "topic": "Glamsterdam devnet-11 status and mainnet readiness assessment",
+      "topic": "EIP-8483 (PQ material registration) - CFI → SFI evaluation",
+      "priority": "medium",
+      "rationale": "PFI'd out-of-band in ACDC #191; enables validators/builders to register PQ keys pre-fork via system contract. Critical for PQ migration timeline once signature scheme finalized. Ready for formal stage advancement?",
+      "related_eips": [],
+      "source": "ongoing_discussion"
+    },
+    {
+      "topic": "Keccak-256 as PQ hash function - finalize and document rationale",
+      "priority": "medium",
+      "rationale": "EF blog post circulated at ACDC #192; teams asked to review and provide feedback. Affects leanVM, leanXMSS, leanSPHINCS implementations. Need formal acceptance or objections.",
+      "related_eips": [],
+      "source": "open_action_item"
+    },
+    {
+      "topic": "EL spec branching process for experimental features",
       "priority": "low",
-      "rationale": "Consensus-specs release occurred Oct 30; Lido PR requires explicit devnet testing with estimated launch Nov 16-20. Update on devnet progress and any blocking issues.",
+      "rationale": "ACDC #189 (Oct 15) requested exploration of better branching to support long-running experiments without CFI requirement. No progress shown in subsequent calls but may enable cleaner PQ development workflow.",
       "related_eips": [],
-      "source": "devnet_update"
+      "source": "open_action_item"
     }
   ]
 }

@@ -10,8 +10,8 @@ export const GLAMSTERDAM_TIMELINE_PHASES: TimelinePhase[] = [
   {
     id: 'devnets',
     title: 'Devnets',
-    dateRange: 'Feb – Sep 2026',
-    description: 'Client teams implemented and tested Glamsterdam changes on internal development networks. Devnet-11, the last of the series, ran Sep 9 and has been shut down.',
+    dateRange: 'Feb – Oct 2026',
+    description: 'Client teams implemented and tested Glamsterdam changes on internal development networks. Devnet-12, the last of the series, ran Oct 14 to test builder deposits at the fork transition and has been shut down.',
     status: 'completed'
   },
   {
@@ -31,8 +31,8 @@ export const GLAMSTERDAM_TIMELINE_PHASES: TimelinePhase[] = [
   {
     id: 'hoodi',
     title: 'Hoodi Testnet Deployment',
-    dateRange: 'TBD',
-    description: 'Deploy Glamsterdam to the permissionless validator testnet for final testing. Penciled in for the week of Dec 14, pending a go/no-go on ACDC.',
+    dateRange: 'Dec 15',
+    description: 'Deploy Glamsterdam to the permissionless validator testnet for final testing. Scheduled for Dec 15 at 19:12 UTC.',
     status: 'upcoming'
   },
   {
@@ -246,8 +246,8 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
       phaseId: 'development',
       status: 'completed',
       actualStartDate: 'Feb 2026',
-      actualEndDate: 'Sep 2026',
-      progressNotes: 'Devnet-11 ran Sep 9 and has been shut down',
+      actualEndDate: 'Oct 2026',
+      progressNotes: 'Devnet-12 ran Oct 14 and has been shut down',
       // Only the planned devnets are declared here. Once one launches,
       // enrichDevnetDates takes over its date and status from
       // devnet-launches.json. Devnet-8 doubles as the Platåberget public testnet.
@@ -262,12 +262,15 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
         { name: 'Devnet-7', status: 'upcoming' },
         { name: 'Devnet-8', status: 'upcoming' },
         { name: 'Devnet-9', status: 'upcoming' },
-        // Devnet-10 ran as a short internal test with no published spec, so it
-        // never reaches devnet-launches.json and its status is set by hand.
-        // Cartographoor drops the config of an inactive network, so its launch
-        // date is not recoverable.
-        { name: 'Devnet-10', status: 'completed' },
-        { name: 'Devnet-11', status: 'upcoming' }
+        // Devnet-10 and Devnet-12 ran as short internal tests with no published
+        // spec, so they never reach devnet-launches.json and are set by hand.
+        // Devnet-10 (decoupled consensus testing) date is approximate: still
+        // planned on ACDC #186 (Sep 3), already run by ACDT #095 (Sep 7).
+        { name: 'Devnet-10', status: 'completed', date: 'Sep 5, 2026' },
+        { name: 'Devnet-11', status: 'upcoming' },
+        // Builder-deposit test at the fork transition. Barnabas on ACDC #189
+        // (Oct 15): "launched yesterday, shutting down today".
+        { name: 'Devnet-12', status: 'completed', date: 'Oct 14, 2026' }
       ]
     },
     {
@@ -275,7 +278,7 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
       status: 'in-progress',
       actualStartDate: 'Aug 13, 2026',
       projectedDate: 'Q3 2026',
-      progressNotes: 'Platåberget and Sepolia are forked; Hoodi penciled in for week of Dec 14',
+      progressNotes: 'Platåberget and Sepolia are forked; Hoodi scheduled for Dec 15',
       // Holešky is deprecated, so Glamsterdam gets a purpose-built public testnet
       // (glamsterdam-devnet-8) in its place.
       testnets: [
@@ -288,9 +291,11 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
           dateSource: 'https://forkcast.org/calls/acdc/187#00:30:33'
         },
         {
-          // Penciled in for the week of Dec 14 on ACDE 249, pending a go/no-go on ACDC.
+          // Agreed on ACDC #192: Dec 15, 2026 at 19:12 UTC.
           name: 'Hoodi',
-          status: 'upcoming'
+          status: 'upcoming',
+          date: 'Dec 15, 2026',
+          dateSource: 'https://forkcast.org/calls/acdc/192#00:43:08'
         }
       ]
     },

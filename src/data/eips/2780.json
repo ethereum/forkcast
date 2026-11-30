@@ -38,39 +38,43 @@
       ]
     }
   ],
-  "laymanDescription": "Changes base tx cost for more efficiency in cold/hot state management and improving ETH monetary functions. Lowering basic ETH tranfers to 6,000 gas and charging extra 25,000 for new account creation. Alternative to increasing block gas limit.",
+  "laymanDescription": "Splits the flat 21,000 gas base charge into separate charges for the work a transaction does. A plain ETH transfer to an existing account still uses 21,000 gas. A transfer that creates a new account also pays EIP-8037's new-account state gas (currently 183,600), about 204,600 gas in total. These are gas amounts; the fee also depends on the gas price.",
   "stakeholderImpacts": {
     "endUsers": {
-      "description": "Lower fees means it's easier to use ETH for payments."
+      "description": "Transfers between existing accounts use the same gas as today. A first transfer to a new address uses about ten times as much gas, since it pays for the account it creates. Fees also depend on the gas price, which reflects network capacity and demand."
     },
     "appDevs": {
-      "description": "Changes how fee is managed based on accessed state, lowers base cost for every kind of transaction."
+      "description": "The gas a transaction uses now depends on what it touches: zero-value calls use slightly less, while transfers that create accounts or call EIP-7702 delegated accounts are charged extra gas at runtime."
     },
     "walletDevs": {
-      "description": "The fee cost estimation needs to be updated with new changes and complexity."
+      "description": "Transfers to new addresses need a gas limit that covers the new-account charge. One sent with too little is included, transfers nothing, and is charged its gas limit, so fixed limits like 21,000 and \"send max\" calculations need updating to per-transfer estimates."
     },
     "toolingInfra": {
-      "description": "Transaction analysis needs to distinguish new gas accounting."
+      "description": "Gas estimators should include the new-account charge, and indexers should not assume an included transfer succeeded."
     },
     "layer2s": {
-      "description": "L2s aiming to be EVM compatible need to implement this change, ETH will can better for payments even on L2 chains."
+      "description": "EVM-equivalent L2s need to adopt the new gas accounting, along with the EIP-8037 and EIP-8038 pricing it builds on."
     },
     "stakersNodes": {
-      "description": "No direct impact, state growth should stay constrained."
+      "description": "No direct operational change; pricing new accounts by the state they add helps keep state growth in check."
     },
     "clClients": {
       "description": "No direct impact on consensus."
     },
     "elClients": {
-      "description": "Changes in tx processing and gas accounting, potential performance overhead like gas limit increase"
+      "description": "Rework intrinsic gas into separate intrinsic and runtime phases, including the new-account state charge and the EIP-7702 delegation-target access."
     }
   },
   "benefits": [
-    "Reduces the gas cost barrier for ETH transactions, promoting more frequent usage of the native token.",
-    "Updates legacy fixed cost to new model based on the actual impact of the transaction..",
-    "Improves monetary properties of ETH, making it a better payment tool"
+    "Charges each transaction gas for the resources it consumes, removing the cross-subsidy where simple transactions are overcharged and state-creating ones undercharged.",
+    "Charges new-account creation for the permanent state it adds, helping contain state growth as gas limits rise.",
+    "Charges state-dependent gas only when a transaction incurs it, instead of reserving worst-case gas up front."
   ],
-  "tradeoffs": null,
+  "tradeoffs": [
+    "A first transfer to a new address uses about ten times as much gas as a standard transfer.",
+    "A plain ETH transfer can now fail: one to a new address with too little gas is included and charged but transfers nothing.",
+    "The new-account charge follows EIP-8037's state gas price, so fixed gas limits sized to today's value may need revisiting if it changes."
+  ],
   "requires": [
     2718,
     2929,

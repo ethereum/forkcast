@@ -2,23 +2,23 @@
   "id": "bogota-devnet-3",
   "title": "bogota-devnet-3",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/bogota-devnet-3",
-  "scrapedAt": "2026-11-30T18:29:02.875Z",
+  "scrapedAt": "2026-12-01T18:35:03.383Z",
   "announcements": [
     "**Scope confirmed at [ACDT #105](https://github.com/ethereum/pm/issues/2320) (2026-11-30).** Selected PQ Frames design: **`PROOF` frames ([PR-12714](https://github.com/ethereum/EIPs/pull/12714))** with collaborative follow-up updates incorporating improvements from the Claims List and Hybrid proposals ([execution-specs#4069](https://github.com/ethereum/execution-specs/issues/4069)). **EIP-8298 (`SETCODEFROM`) improvements ([PR-12716](https://github.com/ethereum/EIPs/pull/12716), in progress)** are scoped in for `bogota-devnet-3`. **EIP-8360 (`TCREATE`)** is deferred to `bogota-devnet-4`. Launch is **TBD** pending `tests-bogota-devnet@v3.0.0`.",
     "**Scope.** Focused PQ + Frames EL devnet upgrading [bogota-devnet-2](https://notes.ethereum.org/@ethpandaops/bogota-devnet-2). Keeps the full `bogota-devnet-2` EIP set (including **EIP-4758** `SELFDESTRUCT` removal), adds unaggregated native **leanSPHINCS** to EIP-8141 via the **`PROOF` frames** design ([PR-12714](https://github.com/ethereum/EIPs/pull/12714), plus collaborative follow-up refinements), and updates **EIP-8298** (`SETCODEFROM`) with the deferred-effect / own-code fix ([PR-12716](https://github.com/ethereum/EIPs/pull/12716)). **EIP-8360 (`TCREATE`)** is benched to `bogota-devnet-4`; **EIP-7668** and **EIP-3298** are out of scope. The EL activates **Bogota** at the Heze fork epoch while the CL stays on Gloas (`FRAMES_ENABLED=true`).",
-    "Frame txs and `SETCODEFROM` are **not compatible with devnet-2**: adds unaggregated `leanSPHINCS` via **`PROOF` frames** ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) + follow-up updates), raises `MAX_VERIFY_GAS` to `300_000` ([PR-12644](https://github.com/ethereum/EIPs/pull/12644)), statically rejects unapprovable `SENDER` frames ([PR-12656](https://github.com/ethereum/EIPs/pull/12656)), and updates EIP-8298 `SETCODEFROM` to deferred effect and own-code adoption ([PR-12716](https://github.com/ethereum/EIPs/pull/12716))."
+    "Frame txs and `SETCODEFROM` are **not compatible with devnet-2**: adds unaggregated `leanSPHINCS` via **`PROOF` frames** ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) + follow-up updates) and updates EIP-8298 `SETCODEFROM` to deferred effect, own-code adoption, and creation halt on `SETCODEFROM` + non-empty `RETURN` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716) @ `761fc8a1`). Additional open EIP PRs (`PR-12644`, `PR-12656`, `PR-12659`, `PR-12670`) remain unmerged candidates until pinned in `tests-bogota-devnet@v3.0.0`."
   ],
   "eips": [
     {
       "number": 8141,
-      "title": "Frame Transaction: unaggregated `leanSPHINCS` via `PROOF` frames ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) + collaborative refinements incorporating Claims List / Hybrid features); nonce check boundary (`dc5d5fa6`), EIP-8037 share (`7372d10a`), static rejection of unapprovable `SENDER` frames ([PR-12656](https://github.com/ethereum/EIPs/pull/12656)), `MAX_VERIFY_GAS=300_000` ([PR-12644](https://github.com/ethereum/EIPs/pull/12644)), mempool ecrecover signer dependency ([PR-12670](https://github.com/ethereum/EIPs/pull/12670))",
+      "title": "Frame Transaction: unaggregated `leanSPHINCS` via `PROOF` frames ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) + collaborative follow-up refinements; EELS tracker [Issue-4105](https://github.com/ethereum/execution-specs/issues/4105)); merged updates: nonce check boundary (`dc5d5fa6`), EIP-8037 share (`7372d10a`); open candidates (not yet pinned in `v3.0.0`): [PR-12644](https://github.com/ethereum/EIPs/pull/12644), [PR-12656](https://github.com/ethereum/EIPs/pull/12656), [PR-12670](https://github.com/ethereum/EIPs/pull/12670)",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8141"
     },
     {
       "number": 8250,
-      "title": "Keyed Nonces: single-use keyed txs pass static and mempool checks ([PR-12659](https://github.com/ethereum/EIPs/pull/12659))",
-      "status": "updated",
+      "title": "Keyed Nonces (unchanged in `v3.0.0`; open candidate [PR-12659](https://github.com/ethereum/EIPs/pull/12659))",
+      "status": null,
       "url": "https://eips.ethereum.org/EIPS/eip-8250"
     },
     {
@@ -35,13 +35,13 @@
     },
     {
       "number": 8298,
-      "title": "SETCODEFROM (`0xA7`): deferred code change and own-code check ([PR-12716](https://github.com/ethereum/EIPs/pull/12716), draft EELS [EELS#4103](https://github.com/ethereum/execution-specs/pull/4103))",
+      "title": "SETCODEFROM (`0xA7`): deferred code change, own-code checks, and creation halt on `SETCODEFROM` + non-empty `RETURN` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716) @ `761fc8a1`, draft EELS [EELS#4103](https://github.com/ethereum/execution-specs/pull/4103) updated to `761fc8a1` at `3d9ab531e1`)",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8298"
     },
     {
       "number": 8151,
-      "title": "Account Code Restricted ecRecover: public mempool rules for recovered signers (`8194528a`)",
+      "title": "Account Code Restricted ecRecover: public mempool rules for recovered signers (`8194528a`, open follow-up [PR-12630](https://github.com/ethereum/EIPs/pull/12630))",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8151"
     },
@@ -70,8 +70,8 @@
     "heading": "Testing focus",
     "items": [
       "**Unaggregated native `leanSPHINCS` via `PROOF` frames ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) + follow-up updates)**: end-to-end `mode=4` `PROOF` frame txs across EOA-to-PQ migrated accounts (EIP-8298 + EIP-8151), EIP-8037/7976 calldata-floor gas accounting, arbitrary 32-byte message hash verification, and witness-size / WAN propagation behavior under 2 MiB vs 8 MiB caps.",
-      "**EIP-8298 deferred `SETCODEFROM` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716))**: outermost-frame writeback, own-code restriction blocking `DELEGATECALL` proxy hijacks, EIP-7702 EOA migration, and net-change BAL recording.",
-      "**Frames & mempool rules**: `MAX_VERIFY_GAS=300_000`, static rejection of unapprovable `SENDER` frames ([PR-12656](https://github.com/ethereum/EIPs/pull/12656)), single-use keyed nonce admission ([PR-12659](https://github.com/ethereum/EIPs/pull/12659)), and ecrecover signer dependency ([PR-12670](https://github.com/ethereum/EIPs/pull/12670)).",
+      "**EIP-8298 deferred `SETCODEFROM` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716) @ `761fc8a1`)**: end-of-tx / end-of-frame writeback, own-code restriction blocking `DELEGATECALL` proxy hijacks and initcode helpers, creation halt on `SETCODEFROM` + non-empty `RETURN`, EIP-7702 EOA migration, and net-change BAL recording.",
+      "**Candidate mempool & validation follow-ups (if merged before `v3.0.0` cut)**: `MAX_VERIFY_GAS=300_000` ([PR-12644](https://github.com/ethereum/EIPs/pull/12644)), static rejection of unapprovable `SENDER` frames ([PR-12656](https://github.com/ethereum/EIPs/pull/12656)), single-use keyed nonce admission ([PR-12659](https://github.com/ethereum/EIPs/pull/12659)), and ecrecover signer dependency ([PR-12670](https://github.com/ethereum/EIPs/pull/12670)).",
       "**Regression & stability**: 28-account EIP-8253 fork transition, EIP-4758 `SENDALL` preservation, Besu `SNAP2` + Erigon participation, and zero unexplained missed/orphaned slots."
     ]
   },

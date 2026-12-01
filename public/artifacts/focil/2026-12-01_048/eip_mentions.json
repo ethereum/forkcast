@@ -1,0 +1,121 @@
+{
+  "meeting": "FOCIL #048 - 2026-12-01",
+  "eips": [
+    {
+      "eip": 7805,
+      "title": "Fork-choice enforced Inclusion Lists (FOCIL)",
+      "weight": "discussed",
+      "summary": "Core topic of the call; discussed size-limit fix PR, frames integration, self-paid frames scope, and plan to fold VOPS profile work into 7805.",
+      "moments": [
+        {
+          "timestamp": "00:06:34",
+          "context": "Jihoon opened the call noting a PR to 7805 that addresses the EIP-7934 size-check issue."
+        },
+        {
+          "timestamp": "00:12:01",
+          "context": "Discussion on whether the size-check fix is a stopgap in 7805 or permanent, with Thomas noting it simplifies if 8279 lands."
+        },
+        {
+          "timestamp": "00:20:09",
+          "context": "Thomas proposed folding the FOCIL-and-frames Profile 2 work directly into a section of 7805 rather than keeping it as a separate EIP."
+        },
+        {
+          "timestamp": "00:56:03",
+          "context": "Marc agreed to close the separate 8369 PR and compress the VOPS profile work into a section of the 7805 EIP."
+        }
+      ]
+    },
+    {
+      "eip": 7934,
+      "title": "RLP Execution Block Size Limit",
+      "weight": "discussed",
+      "summary": "Identified as the root cause of the block size limit interaction issue that FOCIL needs a workaround for.",
+      "moments": [
+        {
+          "timestamp": "00:06:34",
+          "context": "Jihoon introduced the 7934 size-check issue as the first agenda item, noting a PR to 7805 addresses it."
+        },
+        {
+          "timestamp": "00:11:07",
+          "context": "Paweł said the main problem is in the block size limit EIP (7934), not in FOCIL, calling its check strange in combination with mempool and other features."
+        }
+      ]
+    },
+    {
+      "eip": 8279,
+      "title": "Block Access List Byte Floor",
+      "weight": "discussed",
+      "summary": "Discussed as the cleaner long-term fix for the size-check issue; noted as CFI for Hegota and complementary to the current FOCIL workaround.",
+      "moments": [
+        {
+          "timestamp": "00:07:37",
+          "context": "Thomas identified 8279 as the EIP that would make the size-check fix more elegant, calling it complementary to the current workaround."
+        },
+        {
+          "timestamp": "00:12:30",
+          "context": "Thomas explained that if 8279 lands, FOCIL can reuse its transaction-validation check, making the whole thing way cleaner."
+        },
+        {
+          "timestamp": "00:15:01",
+          "context": "Jihoon noted 8279 is currently CFI for Hegota and asked whether it would let them replace the size check in FOCIL."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "The call's main topic, referred to as \"frames\": scoping FOCIL to self-paid frames for the FOCIL and frames devnet, with sponsored frames later.",
+      "moments": [
+        {
+          "timestamp": "00:15:49",
+          "context": "Jihoon opened the FOCIL and frames devnet item, to sync on a devnet timeline and the expected outcome given a tight deadline."
+        },
+        {
+          "timestamp": "00:17:41",
+          "context": "Thomas laid out the options: a minimal V0 FOCIL for legacy transactions only, full FOCIL and frames, and a middle ground of FOCIL with self-paid frames only."
+        },
+        {
+          "timestamp": "00:18:18",
+          "context": "Thomas said allowing only self-paid frames into FOCIL removes the invalidation scenarios that come from shared paymasters and builders."
+        },
+        {
+          "timestamp": "00:31:06",
+          "context": "Thomas described the path from self-paid frames to sponsored transactions through canonical paymasters, and later to arbitrary third-party sponsors."
+        },
+        {
+          "timestamp": "00:59:42",
+          "context": "Thomas said the goal is a stable FOCIL that lets frames keep iterating almost independently, so FOCIL is not a blocker for shipping Hegota with frames."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Cited as a future dependency: including many PQ transactions or proofs in ILs comes after 8288 and the PQ CL work.",
+      "moments": [
+        {
+          "timestamp": "00:41:12",
+          "context": "Thomas said the missing piece for including many PQ transactions per IL comes after 8288 and after PQCL are figured out, once networking can handle proofs."
+        },
+        {
+          "timestamp": "00:54:36",
+          "context": "Thomas noted all bandwidth and aggregation questions need to be considered in a post-8288 and PQCL context."
+        }
+      ]
+    },
+    {
+      "eip": 8369,
+      "title": "VOPS Profiles for FOCIL Eligibility",
+      "weight": "discussed",
+      "summary": "Marc agreed to close the 8369 VOPS Profiles PR and fold its content into a section of EIP-7805 instead.",
+      "moments": [
+        {
+          "timestamp": "00:56:03",
+          "context": "Marc confirmed he would close the 8369 PR and compress the VOPS profile work into the main FOCIL EIP (7805)."
+        }
+      ]
+    }
+  ]
+}

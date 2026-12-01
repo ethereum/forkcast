@@ -1,0 +1,47 @@
+{
+  "meeting": "FOCIL #048 - 2026-12-01",
+  "sections": [
+    {
+      "heading": "FOCIL and EIP-7934 Size Check Interaction",
+      "summary": "A stopgap size-check fix for the FOCIL/EIP-7934 incompatibility is accepted; a cleaner long-term fix depends on EIP-8279.",
+      "timestamp": "00:06:18",
+      "body": "- Paweł Bylica [raised an issue](https://ethereum-magicians.org/t/eip-7805-committee-based-fork-choice-enforced-inclusion-lists-focil/21578/18) where EIP-7934 block size limits conflict with FOCIL's requirement to include missing IL transactions.\n- A [fix PR (EIPs #12723)](https://github.com/ethereum/EIPs/pull/12723) adds an EL-side check: before marking an IL transaction as validly missing, verify that adding it would not push the payload over the size limit.\n  - The check is slightly conservative but functional; no CL changes needed.\n- Paweł confirmed the approach is fine for now but expressed unhappiness with the cross-EIP coupling, noting the root problem lies in EIP-7934's block size limit check itself.\n- [EIP-8279](https://eips.ethereum.org/EIPS/eip-8279) (CFI for Hegota) would make transaction size validation cleaner at the protocol level, letting FOCIL reuse it rather than define its own size checks.\n  - Even with EIP-8279, some FOCIL-specific checks would remain, but the logic becomes much simpler.\n- Paweł noted a stylistic concern: FOCIL should reference existing transaction validation rules rather than re-defining what a valid transaction is.\n- Action: participants asked to review [EIPs #12723](https://github.com/ethereum/EIPs/pull/12723)."
+    },
+    {
+      "heading": "FOCIL and Frames Devnet Strategy",
+      "summary": "The team is targeting FOCIL with self-paid frames only as a minimal viable scope, aiming for a multi-client devnet to prove manageable complexity.",
+      "timestamp": "00:15:57",
+      "body": "- The goal is to provide ACD a concrete data point on whether FOCIL + Frames complexity is manageable or a blocker for shipping Hegota.\n- Key specs and PRs in use:\n  - CL: [consensus-specs #5772](https://github.com/ethereum/consensus-specs/pull/5772)\n  - EL: [execution-specs #3777](https://github.com/ethereum/execution-specs/pull/3777)\n  - FOCIL specs: [EIPs #12394](https://github.com/ethereum/EIPs/pull/12394)\n  - VOPS Profiles specs: [EIPs #12396](https://github.com/ethereum/EIPs/pull/12396)\n  - Execution APIs: [execution-apis #960](https://github.com/ethereum/execution-apis/pull/960)\n- Restricting FOCIL to self-paid frames eliminates the complexity of invalidation attacks by shared paymasters and builders (mass invalidation of transactions).\n  - Self-paid frame validation is very close to regular transaction validation.\n  - Remaining edge case: a single account sending multiple self-paid frames that invalidate each other, but this is far simpler than third-party paymaster scenarios.\n- The plan for future expansion: self-paid frames → sponsored transactions via canonical paymasters → sponsored transactions via arbitrary third parties (requiring designs like Matcha).\n- The effort also demonstrates that FOCIL development can proceed in parallel with PQ work without burdening PQ teams.\n- Benchmarking is needed for how long it takes to validate missing IL frame transactions, though not urgent for the initial devnet."
+    },
+    {
+      "heading": "Client Implementation Updates",
+      "summary": "Nethermind+Lodestar devnet-0 is running; Teku started local interop with Nethermind; Besu merged frame and FOCIL branches and plans to begin testing.",
+      "timestamp": "00:17:17",
+      "body": "- Nethermind and Lodestar: devnet-0 is working, Docker image is published, following [execution-apis #960](https://github.com/ethereum/execution-apis/pull/960); paymaster and PQ not yet tested but being run.\n- Lodestar: successfully interoped with Nethermind on FOCIL-frames; attempted Teku interop with minor Engine API issues but chain worked; will retry with updated Teku image.\n- Teku: created a FOCIL Frame devnet-0 branch on top of spec version Beta 5, using execution-apis #960; started local Kurtosis interop with Nethermind shortly before the call; Docker image to be published soon.\n- Besu: merged their frame and FOCIL work branches; implementation believed complete; next step is integration testing with other clients starting immediately.\n- Lighthouse: no updates reported.\n- Nethermind (Daniil) also started work on sponsored transactions in ILs using optional payment tickets for the Canonical Paymaster, shared as [a PR](https://github.com/Marchhill/EIPs/pull/21) for future consideration."
+    },
+    {
+      "heading": "Consolidating FOCIL Frames Spec into EIP-7805",
+      "summary": "Agreement to fold the separate FOCIL+Frames Profile 2 spec (EIP-8369 PR) into a compact section within the main EIP-7805, targeted within a week.",
+      "timestamp": "00:19:56",
+      "body": "- Thomas proposed condensing the existing FOCIL+Frames interaction spec (originally Marc's Profile 2 PR based on the VOPS profile EIP) into a single section within EIP-7805 rather than maintaining a separate EIP.\n  - Goal: keep the FOCIL EIP self-contained and reduce overall spec surface area.\n- Marc agreed and will close the EIP-8369 PR, then collaborate on compressing the content into [EIPs #12394](https://github.com/ethereum/EIPs/pull/12394).\n- Thomas emphasized that if the content cannot fit cleanly into one section, a separate EIP could still be considered, but the preference is consolidation.\n- Target: Jihoon proposed having the EIP PR ready in a week, for discussion at the next breakout; Thomas hoped for much sooner."
+    },
+    {
+      "heading": "FOCIL PQ CL Compatibility",
+      "summary": "No major FOCIL-PQCL interactions identified; CL-side PQ work deferred since PQ Gasper specs are still changing rapidly.",
+      "timestamp": "00:37:00",
+      "body": "- Thomas noted he has not found significant interactions between FOCIL and PQ Gasper or PQDC beyond two basic requirements: (1) pseudo-random committee selection works regardless of consensus mechanism; (2) some bandwidth must be allocated for IL propagation on the CL.\n- Jihoon suggested running FOCIL on top of PQ Gasper (pq-devnet-1) to benchmark real bandwidth, but Thomas cautioned that PQ Gasper specs are changing so rapidly that deep integration now would be wasted effort.\n- Thomas suggested focusing on hardening FOCIL + Frames rather than speccing out FOCIL for PQDC, which has no specs yet; Jihoon agreed.\n- For PQ on the EL side, the most natural near-term demonstration is a single PQ-signed transaction included in an IL — essentially the same flow as any other transaction as long as size constraints are met."
+    },
+    {
+      "heading": "PQ and Bandwidth Concerns for ILs",
+      "summary": "IL bandwidth is comparable to one blob per slot; multiple mitigation options exist (smaller committees, delayed enforcement), and the concern is considered manageable.",
+      "timestamp": "00:38:35",
+      "body": "- Barnabas raised concerns about bandwidth usage when ILs carry recursive proofs in a future post-aggregation world (2-3 years out), and whether ILs would each carry their own proof or be merged.\n- Thomas outlined three responses: (1) one proof per IL is the worst case and can likely be optimized; (2) it should be weighed against all other proof traffic in a post-aggregation network (blobs, EL proofs, CL aggregation); (3) parameters can be tuned — reduce committee size, delay enforcement by one slot to smooth bandwidth over 12 extra seconds.\n- Current bandwidth: 16 ILs × 8 KB is roughly one blob's worth per slot.\n  - Both Thomas and Jihoon rejected the framing of \"attestations vs ILs\" as a false trade-off; ILs require dedicated bandwidth allocation, and if one blob's worth is not considered worthwhile, then FOCIL should not be pursued at all.\n- Nico Flaig noted that FOCIL should look roughly the same in Gasper or DC, suggesting the design is largely consensus-mechanism-agnostic.\n- If PQ Gasper is chosen, attestation/aggregate bandwidth is already larger than IL bandwidth; if PQDC is chosen, the finality gadget spreads bandwidth over time, making ILs even less problematic.\n- No decision needed now; the group acknowledged the importance of voicing these concerns early and designing bandwidth-efficient solutions for the post-aggregation era."
+    },
+    {
+      "heading": "Next Steps and Timeline",
+      "summary": "Next breakout in one week; goal is stable specs within days and more clients joining the FOCIL self-paid frames devnet by then.",
+      "timestamp": "00:57:06",
+      "body": "- Agreement: next FOCIL breakout in one week.\n- Target for next meeting: multiple clients interoping on the FOCIL + self-paid frames devnet, with the consolidated EIP section ready for review.\n- Thomas emphasized wanting to prove FOCIL can be stable independently of ongoing frame design changes (proof frames, transaction assertions), so that FOCIL is demonstrably not a blocker for shipping Hegota.\n- Async collaboration to continue on Discord in the interim."
+    }
+  ]
+}

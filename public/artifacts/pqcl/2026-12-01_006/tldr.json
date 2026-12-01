@@ -4,21 +4,21 @@
     "devnet_status": [
       {
         "timestamp": "00:05:56",
-        "highlight": "PQ DevNet1 stable; 10,465 validators, 23 nodes; unknown external validator drained faucet \u2014 permissioned deposits planned for future devnets"
+        "highlight": "pq-devnet-1 stable; 10,465 validators, 23 nodes; a new vibe-coded client drained the faucet and made deposits \u2014 permissioned deposits planned for future devnets"
       },
       {
         "timestamp": "00:06:39",
-        "highlight": "DevNet1 running ~200 tx/block and 6\u201310 blobs/block; blobs still use KZG proofs, not hash-based"
+        "highlight": "devnet-1 running a stable ~200 transactions and 6\u201310 blobs/block; blobs still use KZG proofs, not hash-based"
       },
       {
         "timestamp": "01:28:57",
-        "highlight": "PQ DevNet2 targeting Tuesday, December 9; 65,000 validators, ~200 nodes (80% supernodes/500 keys, 20% home-node style); est. $40K/month \u2014 run for 2 days only"
+        "highlight": "pq-devnet-2 targeting Tuesday, December 8; 65,000 validators, ~200 nodes (80% supernodes/500 keys, 20% home-node style); est. $40K/month \u2014 run for 2 days only"
       }
     ],
     "measurement_strategy": [
       {
         "timestamp": "00:08:15",
-        "highlight": "ethDreamer proposes common client measurement spec (github.com/ethDreamer/pq-measurement-spec) and rotating committee geometries across 4 configurations per DevNet to baseline GossipSub before testing Waggle/zcast"
+        "highlight": "ethDreamer proposes common client measurement spec (github.com/ethDreamer/pq-measurement-spec) and rotating committee geometries across 4 configurations per devnet to baseline gossipsub before testing Waggle/seacast"
       },
       {
         "timestamp": "00:34:51",
@@ -26,17 +26,17 @@
       },
       {
         "timestamp": "00:21:08",
-        "highlight": "Goal: instrument every node via ZATU for precise propagation/proving/merging measurements; Prysm already supports OTLP; other clients asked to implement measurement spec before DevNet2"
+        "highlight": "Goal: instrument every node via Xatu for precise propagation/proving/merging measurements; Prysm already supports OTLP; other clients asked to implement measurement spec before devnet-2"
       }
     ],
     "networking_protocol_comparison": [
       {
         "timestamp": "00:35:48",
-        "highlight": "Three protocols under comparison: Announce-and-pull (over Waggle), Wolf/segmented broadcast (over Waggle), zcast (over Waggle or GossipSub); Wolf and announce-and-pull may share codebase via config flag"
+        "highlight": "Three protocols under comparison: Announce-and-pull (over Waggle), Woof/segmented broadcast (over Waggle), seacast (over Waggle, with gossipsub bindings); Woof and announce-and-pull may share codebase via config flag"
       },
       {
         "timestamp": "00:36:43",
-        "highlight": "Kamil simulation (32K validators/4K nodes): announce-and-pull latency similar to Wolf with staggering; GossipSub as-is fails in Csaba's simulations at ~800K validators, overflows into next slot"
+        "highlight": "Kamil simulation (32K validators/4K nodes): announce-and-pull latency similar to Waggle segmentation with staggering; GossipSub as-is fails in Csaba's simulations at ~800K validators, overflows into next slot"
       },
       {
         "timestamp": "00:51:15",
@@ -46,11 +46,11 @@
     "xmss_dvt_key_design": [
       {
         "timestamp": "00:57:34",
-        "highlight": "Consensus shifting toward DVT-friendly multi-layer XMSS (EIP-8450); Potuz formerly opposed, now convinced; two-layer approach makes MPC key-gen tractable (~hours\u2013days vs. weeks for single-layer 2^32)"
+        "highlight": "Leaning toward DVT-friendly multi-layer XMSS (two-layer approach, EIP-8450 per chat); Potuz formerly opposed, now convinced; two-layer approach makes MPC key-gen tractable (~hours\u2013days vs. weeks for single-layer 2^32)"
       },
       {
         "timestamp": "01:01:23",
-        "highlight": "Oisin: single-layer MPC costs ~5 Mbps continuous per key; 100 keys \u2248 500 Mbps sustained; two-layer 2^16 leaves is ~100 GB bandwidth per year per key \u2014 large but not impossible"
+        "highlight": "Oisin: MPC hashing costs ~5 Mbps continuous per key; 100+ keys \u2248 500 Mbps sustained; two-layer to 2^16 leaves takes hours to days, single-layer 2^32 weeks or longer per key"
       },
       {
         "timestamp": "01:06:07",
@@ -58,28 +58,28 @@
       },
       {
         "timestamp": "01:09:50",
-        "highlight": "New key derivation ERC-2214 merged; replaces BLS seed for VRF/XMSS derivation; Barnabas targeting inclusion in DevNet2; audit need flagged but cryptographers absent"
+        "highlight": "New key derivation ERC (ethereum/ERCs PR 2214) merged; replaces BLS seed for VRF/XMSS derivation; Barnabas targeting inclusion in devnet-2; audit need flagged but cryptographers absent"
       }
     ],
     "fork_planning": [
       {
         "timestamp": "01:23:30",
-        "highlight": "Hegota = next CL fork; plan is to consume PQ pre-registrations in Hegota (alongside Frames on EL), then ship full PQ transition (Gasper or DC) as a fast-follow fork rather than waiting for regular cadence (~end of 2028)"
+        "highlight": "Discussion, no decision: Hegota (next CL fork) to consume PQ pre-registrations alongside Frames on EL; Potuz and Mark prefer shipping the full PQ transition (Gasper or DC) as a fast-follow fork rather than on the regular cadence"
       },
       {
-        "timestamp": "01:08:13",
-        "highlight": "Decision on PQ Gasper vs. PQ-DC targeted by end of January 2027; requires DevNet2 measurement data first"
+        "timestamp": "01:12:26",
+        "highlight": "Decision on PQ Gasper vs. PQDC targeted by end of January 2027; requires devnet-2 measurement data first"
       },
       {
         "timestamp": "01:13:41",
-        "highlight": "If PQ Gasper looks infeasible, Justin wants a PQ-DC DevNet before final decision \u2014 Barnabas says unrealistic this year; aim for January/early February"
+        "highlight": "If PQ Gasper looks infeasible, Justin wants a PQDC devnet before final decision \u2014 Barnabas says unrealistic this year; aim for January/early February"
       }
     ]
   },
   "action_items": [
     {
       "timestamp": "00:21:08",
-      "action": "All CL client teams: implement measurement spec PRs and rotating committee geometry change before DevNet2",
+      "action": "All CL client teams: implement measurement spec PRs and rotating committee geometry change before devnet-2",
       "owner": "All CL client teams"
     },
     {
@@ -89,36 +89,36 @@
     },
     {
       "timestamp": "01:19:50",
-      "action": "Merge master into PQ branch, generate tests, and provide to clients before DevNet2 commit selection",
+      "action": "Merge master into PQ branch, generate tests, and provide to clients before devnet-2 commit selection",
       "owner": "Justin Traglia"
     }
   ],
   "decisions": [
     {
       "timestamp": "00:20:36",
-      "decision": "Adopt rotating committee geometries and common client instrumentation spec for DevNet2; validate on DevNet1 first this week"
+      "decision": "Adopt rotating committee geometries and common client instrumentation spec for devnet-2; validate on devnet-1 first this week"
     },
     {
       "timestamp": "00:57:34",
-      "decision": "Direction is DVT-friendly multi-layer XMSS; single-layer not ruled out but consensus favors two-layer approach (EIP-8450)"
+      "decision": "No final decision on XMSS key layers: leaning toward DVT-friendly two-layer; to be settled within 2\u20133 months, before pre-registrations freeze"
     },
     {
-      "timestamp": "01:08:13",
-      "decision": "Target end of January 2027 for PQ Gasper vs. PQ-DC decision; contingent on DevNet2 measurement results"
+      "timestamp": "01:12:26",
+      "decision": "Target end of January 2027 for PQ Gasper vs. PQDC decision; contingent on devnet-2 measurement results"
     },
     {
       "timestamp": "01:18:49",
-      "decision": "No call tomorrow; next PQ-CL call scheduled Friday; networking updates to be discussed on ETP call Tuesday"
+      "decision": "No call tomorrow; next PQ-CL call scheduled Friday; networking also to be discussed on a networking call tomorrow"
     }
   ],
   "targets": [
     {
       "timestamp": "01:28:57",
-      "target": "PQ DevNet2 launch \u2014 Tuesday, December 9, 2026; 65K validators, rotating committee geometries, full instrumentation"
+      "target": "pq-devnet-2 launch \u2014 Tuesday, December 8, 2026; 65K validators, rotating committee geometries, full instrumentation"
     },
     {
-      "timestamp": "01:08:13",
-      "target": "PQ Gasper vs. PQ-DC decision \u2014 end of January 2027"
+      "timestamp": "01:12:26",
+      "target": "PQ Gasper vs. PQDC decision \u2014 end of January 2027"
     }
   ]
 }

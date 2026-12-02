@@ -70,6 +70,7 @@ const CORE_PAGES = [
   'upgrade/pectra/index.html',
   'upgrade/fusaka/index.html',
   'rank/index.html',
+  'pqai/index.html',
   '404.html',
 ];
 

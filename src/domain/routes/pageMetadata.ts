@@ -41,6 +41,11 @@ export const staticPageMetadata = {
     title: 'Key Decisions - Forkcast',
     description: 'Key decisions from Ethereum AllCoreDevs meetings.',
   },
+  pqai: {
+    title: 'PQAI - Forkcast',
+    description:
+      'The protocol path for existing Ethereum accounts to survive quantum and math breaks of their signature scheme, read from a wallet perspective.',
+  },
   rank: {
     title: 'EIP Rankings - Forkcast',
     description: 'Rank and compare EIP proposals for upcoming Ethereum network upgrades.',
@@ -128,6 +133,7 @@ export const staticPageRoutes = {
   schedule: '/schedule',
   agenda: '/agenda',
   decisions: '/decisions',
+  pqai: '/pqai',
   rank: '/rank',
   champions: '/champions',
   eipsIndex: '/eips',

@@ -13,47 +13,47 @@
     ],
     "pq_proofs_broadcast_woof": [
       {
-        "timestamp": "00:22:30",
-        "highlight": "PQ attestation aggregates: ~2.4 KB signature, ~250 KB proof per aggregator; 16 subnets \u00d7 4 aggregators = up to 64 proofs (~12.8 MB) to propagate per slot"
+        "timestamp": "00:23:10",
+        "highlight": "PQ attestation aggregates: ~2.4 KB signature, ~250 KB proof per aggregator; 16 committees \u00d7 4 aggregators = up to 64 proofs to propagate per slot"
       },
       {
-        "timestamp": "00:26:50",
+        "timestamp": "00:41:39",
         "highlight": "WOOF protocol: segment proof into 64 chunks (~3 KB each), push to 2 peers for first 250 ms, then announce-only every 50 ms; designed on top of Waggle"
       },
       {
         "timestamp": "00:46:57",
-        "highlight": "Simulations (4K peers, 32K validators): announce-and-pull bandwidth efficiency is comparable to WOOF; adversarial/withholding scenarios not yet tested"
-      },
-      {
-        "timestamp": "01:23:28",
-        "highlight": "Consensus reached: no gossip-sub for proofs; build new proof-broadcast protocol on top of Waggle; protocol name is WOOF"
+        "highlight": "Simulations (4K peers, 32K validators): announce-and-pull used much less bandwidth than WOOF and was not much slower; adversarial/withholding scenarios not yet tested"
       },
       {
         "timestamp": "01:03:19",
         "highlight": "jxs: confusion in PQ calls stems from mixing transport-layer concerns (Waggle vs gossip-sub) with application-level techniques (segmentation, announce-pull); need clearer layering"
+      },
+      {
+        "timestamp": "01:23:28",
+        "highlight": "No objections: no gossip-sub for proofs; build new protocols on top of Waggle; proof protocol name is WOOF"
       }
     ],
     "seacast": [
       {
-        "timestamp": "01:32:33",
-        "highlight": "SEACAST agenda item deferred; Csaba to present at next call"
+        "timestamp": "01:36:29",
+        "highlight": "seacast agenda item deferred; Csaba still wants to present it on a later call"
       }
     ],
     "organizational": [
       {
-        "timestamp": "01:31:48",
-        "highlight": "New earlier timeslot produced best attendance of any P2P networking call to date"
+        "timestamp": "01:31:30",
+        "highlight": "Daniel Knopik (chat): the new earlier timeslot drew strong attendance compared to earlier calls"
       }
     ]
   },
   "action_items": [
     {
-      "timestamp": "01:29:52",
+      "timestamp": "01:29:35",
       "action": "Kamil to open PR in networking specs repo with WOOF spec description for review by CL teams",
       "owner": "Kamil Salakhiev"
     },
     {
-      "timestamp": "01:31:09",
+      "timestamp": "01:31:51",
       "action": "Follow-up call tomorrow (same time) to compare simulation data (WOOF vs announce-and-pull vs segmented-announce-pull) and decide WOOF v1 techniques before Friday PQ CL call",
       "owner": "Kamil Salakhiev, Csaba, all interested parties"
     }
@@ -61,7 +61,7 @@
   "decisions": [
     {
       "timestamp": "01:23:28",
-      "decision": "No gossip-sub for PQ proof propagation; all new proof-broadcast protocols to be built on top of Waggle"
+      "decision": "No gossip-sub for PQ proof propagation; new protocols to be built on top of Waggle (reconfirming the Mumbai agreement)"
     },
     {
       "timestamp": "01:29:00",
@@ -75,11 +75,11 @@
     },
     {
       "timestamp": "01:33:40",
-      "target": "WOOF v1 spec announced to PQ CL call \u2014 Friday, December 5, 2026"
+      "target": "WOOF v1 spec announced to PQ CL call \u2014 Friday, December 4, 2026"
     },
     {
-      "timestamp": "01:34:41",
-      "target": "WOOF v1 deployed to upcoming PQ devnet \u2014 target as soon as spec is finalized"
+      "timestamp": "01:25:36",
+      "target": "PQ devnets with proofs broadcast \u2014 start this week, or next week at the latest"
     }
   ]
 }

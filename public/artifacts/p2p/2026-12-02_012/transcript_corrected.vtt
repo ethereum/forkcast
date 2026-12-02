@@ -78,7 +78,7 @@ Kamil Salakhiev: Stuff they've been working in silver, but… He's not here…
 
 20
 00:03:29.110 --> 00:03:33.010
-Kamil Salakhiev: Yeah, let's just maybe get started with picky proofs.
+Kamil Salakhiev: Yeah, let's just maybe get started with PQ proofs.
 
 21
 00:03:33.720 --> 00:03:41.450
@@ -146,7 +146,7 @@ vlad: around our motivations and so on. So, yeah, so in, the Silver Consensus cl
 
 37
 00:04:52.690 --> 00:04:58.289
-vlad: We didn't use, the existing lib P2P libraries, we wrote our own.
+vlad: We didn't use, the existing libp2p libraries, we wrote our own.
 
 38
 00:04:58.830 --> 00:05:02.889
@@ -178,7 +178,7 @@ vlad: These single-threaded components that talk to each other over, message que
 
 45
 00:05:40.350 --> 00:05:45.660
-vlad: And the term tile comes from Saldana Fire Dancer, if anyone's familiar with that.
+vlad: And the term tile comes from Solana Firedancer, if anyone's familiar with that.
 
 46
 00:05:47.100 --> 00:05:52.440
@@ -210,7 +210,7 @@ vlad: So… we wanted to replace that to use multi-message send for higher throu
 
 53
 00:06:34.660 --> 00:06:40.400
-vlad: Quinn, but only the quick protocol stack, not… the full Quinn UDP.
+vlad: Quinn, but only the QUIC protocol stack, not… the full Quinn UDP.
 
 54
 00:06:40.610 --> 00:06:44.110
@@ -218,7 +218,7 @@ vlad: So Quinn has these, Brexit…
 
 55
 00:06:44.270 --> 00:06:52.370
-vlad: has this quinn-proto crate, which is just the quick protocol stack, so it's a non-blocking Quick state machine, essentially.
+vlad: has this quinn-proto crate, which is just the QUIC protocol stack, so it's a non-blocking QUIC state machine, essentially.
 
 56
 00:06:53.010 --> 00:07:00.440
@@ -250,11 +250,11 @@ vlad: We have the network tile, and this… this is a single-threaded
 
 63
 00:07:42.200 --> 00:07:47.850
-vlad: Socket handler, essentially, and it does all the… The quick stuff, and…
+vlad: Socket handler, essentially, and it does all the… The QUIC stuff, and…
 
 64
 00:07:48.110 --> 00:07:55.969
-vlad: and hands-off from Quick into the different types of P2P streams, so gossip, the different RPCs, and so on.
+vlad: and hands-off from QUIC into the different types of P2P streams, so gossip, the different RPCs, and so on.
 
 65
 00:07:56.480 --> 00:08:03.380
@@ -442,7 +442,7 @@ vlad: over UDP, so on the left-hand side, you have our inbound, the right-hand s
 
 111
 00:12:19.730 --> 00:12:28.740
-vlad: We have the quick endpoint. So, we receive all our UDP packets, we pass them to the Quinproto quick stack, and it does the TLST code and everything.
+vlad: We have the QUIC endpoint. So, we receive all our UDP packets, we pass them to the quinn-proto QUIC stack, and it does the TLS decode and everything.
 
 112
 00:12:30.670 --> 00:12:38.559
@@ -570,7 +570,7 @@ vlad: Peer scoring, and just simply staying connected to other peers initially, 
 
 143
 00:15:41.820 --> 00:15:48.119
-vlad: So I think in that case, kurtosis and lots of debug logging is your friend, if you're thinking of implementing a P2P.
+vlad: So I think in that case, Kurtosis and lots of debug logging is your friend, if you're thinking of implementing a P2P.
 
 144
 00:15:48.570 --> 00:15:55.829
@@ -714,7 +714,7 @@ Kamil Salakhiev: If no questions from others, yeah, just curious, like, what's t
 
 179
 00:19:03.380 --> 00:19:12.929
-Kamil Salakhiev: what can you say, like, the main differences between that and Rust-P2P? So, as I understand, like, yeah, you did a lot of, like, memory optimizations. To be honest, that's quite…
+Kamil Salakhiev: what can you say, like, the main differences between that and rust-libp2p? So, as I understand, like, yeah, you did a lot of, like, memory optimizations. To be honest, that's quite…
 
 180
 00:19:13.620 --> 00:19:22.260
@@ -790,19 +790,19 @@ vlad: Like, you know, on my machine. And it makes…
 
 198
 00:21:15.250 --> 00:21:29.779
-vlad: And it makes a big difference to the send throughput, so you can do, like, silver to lib p2P, and lib p2P to lib p2P, and lib p2P to silver, and lib p2P to silver is the one that shows the most difference, because the send is really bottlenecked.
+vlad: And it makes a big difference to the send throughput, so you can do, like, silver to libp2p, and libp2p to libp2p, and libp2p to silver, and libp2p to silver is the one that shows the most difference, because the send is really bottlenecked.
 
 199
 00:21:29.920 --> 00:21:31.069
-vlad: In the P2P.
+vlad: In libp2p.
 
 200
 00:21:31.980 --> 00:21:43.840
-vlad: Yes, they have GSO Grow, but the point is, if you use single… if you use sendMessage instead of send MMessage, send message, you send a single datagram per system call.
+vlad: Yes, they have GSO/GRO, but the point is, if you use single… if you use sendMessage instead of send MMessage, send message, you send a single datagram per system call.
 
 201
 00:21:44.140 --> 00:21:49.789
-vlad: Whereas send multi-message, like, we send 128 grams per system call.
+vlad: Whereas send multi-message, like, we send 128 datagrams per system call.
 
 202
 00:21:50.190 --> 00:21:51.600
@@ -882,11 +882,11 @@ Kamil Salakhiev: Yes, and then, once we have the subnet proofs, so assuming, lik
 
 221
 00:23:52.670 --> 00:24:00.789
-Kamil Salakhiev: And there, yeah, LeanVM can do 2 to 1, like, merging two proofs into one, or 4 to 1, 8 to 1, 16 to 1, or, like…
+Kamil Salakhiev: And there, yeah, leanVM can do 2 to 1, like, merging two proofs into one, or 4 to 1, 8 to 1, 16 to 1, or, like…
 
 222
 00:24:01.060 --> 00:24:05.690
-Kamil Salakhiev: The higher this entity, the more ground we consume, and…
+Kamil Salakhiev: The higher this arity, the more RAM we consume, and…
 
 223
 00:24:05.830 --> 00:24:08.979
@@ -958,7 +958,7 @@ Kamil Salakhiev: Okay, ignore step 4, actually, that's not how we envisioned tha
 
 240
 00:25:48.290 --> 00:25:57.840
-Kamil Salakhiev: for now, like, assuming the same topology as we have today with PQ Casper, is, yeah, that proposer would collect,
+Kamil Salakhiev: for now, like, assuming the same topology as we have today with PQ Gasper, is, yeah, that proposer would collect,
 
 241
 00:25:58.180 --> 00:26:09.919
@@ -1010,7 +1010,7 @@ vlad: Proofs for a committee get forwarded.
 
 253
 00:27:12.660 --> 00:27:13.979
-vlad: Like, on the DevNets.
+vlad: Like, on the devnets.
 
 254
 00:27:15.000 --> 00:27:20.149
@@ -1022,7 +1022,7 @@ Kamil Salakhiev: Yeah, that's…
 
 256
 00:27:22.180 --> 00:27:28.250
-vlad: that don't add new votes, so… I think if you look at… if you look at the numbers on the DevNets at the moment, for example.
+vlad: that don't add new votes, so… I think if you look at… if you look at the numbers on the devnets at the moment, for example.
 
 257
 00:27:28.410 --> 00:27:34.220
@@ -1030,7 +1030,7 @@ vlad: You basically end up with one proof per… Subnet, not four, just because�
 
 258
 00:27:34.220 --> 00:27:38.040
-Kamil Salakhiev: I think that's… yeah, that's more, like, heavy past scenario.
+Kamil Salakhiev: I think that's… yeah, that's more, like, happy path scenario.
 
 259
 00:27:38.530 --> 00:27:41.499
@@ -1062,7 +1062,7 @@ Kamil Salakhiev: 7.2 seconds into the slot, and then others, they propagate basi
 
 266
 00:28:20.930 --> 00:28:39.409
-Kamil Salakhiev: And I think, vlad what you're saying is that what you're observing in DevNets is, like, once we collected the first proof from the subnet, and then we observed the next proof, we see that, okay, the next proof actually is not better than the previous one, so it doesn't make sense to propagate it, right?
+Kamil Salakhiev: And I think, vlad what you're saying is that what you're observing in devnets is, like, once we collected the first proof from the subnet, and then we observed the next proof, we see that, okay, the next proof actually is not better than the previous one, so it doesn't make sense to propagate it, right?
 
 267
 00:28:40.350 --> 00:28:43.030
@@ -1070,7 +1070,7 @@ vlad: Yeah, so in gossip, it just gets dropped, yeah.
 
 268
 00:28:43.030 --> 00:28:54.460
-Kamil Salakhiev: Yeah, yeah. But I… but yeah, again, I think, like, this more, like, happy-date scenario in… I'm not sure, I think no one knows, like, how this would look like on the mainnet data, like, once we have
+Kamil Salakhiev: Yeah, yeah. But I… but yeah, again, I think, like, this more, like, happy-day scenario in… I'm not sure, I think no one knows, like, how this would look like on the mainnet data, like, once we have
 
 269
 00:28:54.970 --> 00:28:59.590
@@ -1106,7 +1106,7 @@ Kamil Salakhiev: But yeah, it's a good question, because, like, it's an importan
 
 277
 00:29:38.290 --> 00:29:45.830
-Kamil Salakhiev: most of the peers, or… yeah, we just want to have, like, yeah, each peer to hold at least one proof-air subnet, and that's really…
+Kamil Salakhiev: most of the peers, or… yeah, we just want to have, like, yeah, each peer to hold at least one proof per subnet, and that's really…
 
 278
 00:29:45.950 --> 00:29:49.549
@@ -1114,7 +1114,7 @@ Kamil Salakhiev: as I will discuss, like, affects, how we build there.
 
 279
 00:29:49.690 --> 00:29:50.950
-Kamil Salakhiev: Apology here.
+Kamil Salakhiev: Topology here.
 
 280
 00:29:51.220 --> 00:29:52.000
@@ -1134,7 +1134,7 @@ Csaba: I don't know if it's a heuristic scenario, that all four aggregators happ
 
 284
 00:30:20.090 --> 00:30:35.950
-Csaba: But, these kind of robustness questions, I think, which we should… should answer well before even deciding on staggling. So, on staggling, now it went into the specification, like, yes, two days ago, or I don't know how many days ago, but I think the
+Csaba: But, these kind of robustness questions, I think, which we should… should answer well before even deciding on staggering. So, on staggering, now it went into the specification, like, yes, two days ago, or I don't know how many days ago, but I think the
 
 285
 00:30:35.950 --> 00:30:39.669
@@ -1150,7 +1150,7 @@ Csaba: Agreed in some sense, because people have questions on them.
 
 288
 00:30:54.660 --> 00:30:59.270
-Csaba: Yeah, so it was, it was on the Monet 1. And,
+Csaba: Yeah, so it was, it was on the devnet 1. And,
 
 289
 00:30:59.460 --> 00:31:07.459
@@ -1182,7 +1182,7 @@ Kamil Salakhiev: Yeah, we might also consider doing things like, yeah, if we obs
 
 296
 00:31:48.520 --> 00:32:01.239
-Kamil Salakhiev: I don't know, like, some aggregate collected 95% of the signatures from the community. Maybe we should just ignore all the other aggregates from the same community, even if they aggregate, like, 95% plus one. Things like that, yeah, it's…
+Kamil Salakhiev: I don't know, like, some aggregate collected 95% of the signatures from the committee. Maybe we should just ignore all the other aggregates from the same committee, even if they aggregate, like, 95% plus one. Things like that, yeah, it's…
 
 297
 00:32:01.400 --> 00:32:08.420
@@ -1222,7 +1222,7 @@ Csaba: If we can't even support, this, then we are not at a robust point, becaus
 
 306
 00:33:00.690 --> 00:33:07.560
-Csaba: supported, then… then… then… why fall? Why we have four aggregators? I don't know if there's a…
+Csaba: supported, then… then… then… why four? Why we have four aggregators? I don't know if there's a…
 
 307
 00:33:07.960 --> 00:33:15.450
@@ -1254,7 +1254,7 @@ Csaba: 4 is more than one, I subscribe to that, but if we can do three and not f
 
 314
 00:33:49.370 --> 00:33:57.759
-Kamil Salakhiev: I think we just needed some number to start actually doing DevNets, otherwise, if we were debating even, like, doing 3 or 4, it would… we would not even have…
+Kamil Salakhiev: I think we just needed some number to start actually doing devnets, otherwise, if we were debating even, like, doing 3 or 4, it would… we would not even have…
 
 315
 00:33:58.640 --> 00:33:59.210
@@ -1262,7 +1262,7 @@ Kamil Salakhiev: True.
 
 316
 00:33:59.610 --> 00:34:05.510
-Csaba: That's the problem with being DevNets early, that you're locking in some of these decisions, because you have to do devnets and you need implementation.
+Csaba: That's the problem with being devnets early, that you're locking in some of these decisions, because you have to do devnets and you need implementation.
 
 317
 00:34:05.510 --> 00:34:09.560
@@ -1270,7 +1270,7 @@ Kamil Salakhiev: No, no, no, that's why we have all these discussions, I mean, e
 
 318
 00:34:09.739 --> 00:34:26.729
-Csaba: losing zack of these things. So, you know, from that point of view, I think we should just keep that open. Like, the for is a random number, the schedule here is a random schedule, it's, like, random in the sense that there is no…
+Csaba: losing zack of these things. So, you know, from that point of view, I think we should just keep that open. Like, the four is a random number, the schedule here is a random schedule, it's, like, random in the sense that there is no…
 
 319
 00:34:27.319 --> 00:34:34.219
@@ -1278,7 +1278,7 @@ Csaba: nothing scientifically motivated behind it, it just came to be a number.
 
 320
 00:34:34.309 --> 00:34:51.079
-Csaba: And we… we do good to… to question these things, I think, if we need to. But let's first have the simulation, see if, if, like, we can scale to fall, and so on and so forth, and should we… we know which questions should we ask.
+Csaba: And we… we do good to… to question these things, I think, if we need to. But let's first have the simulation, see if, if, like, we can scale to four, and so on and so forth, and should we… we know which questions should we ask.
 
 321
 00:34:52.710 --> 00:34:54.150
@@ -1398,7 +1398,7 @@ Csaba: Ask about the default to one.
 
 350
 00:37:28.520 --> 00:37:37.930
-Csaba: aggregation, is that, like, C21 is a no-go, and 4 to 1 is so much better? Just, well, the 5 to 1 is an inefficient thing?
+Csaba: aggregation, is that, like, 2 to 1 is a no-go, and 4 to 1 is so much better? Just, well, the 5 to 1 is an inefficient thing?
 
 351
 00:37:38.200 --> 00:37:42.799
@@ -1426,7 +1426,7 @@ Csaba: makes it faster to publish some… Yeah, yeah.
 
 357
 00:38:11.990 --> 00:38:26.499
-Kamil Salakhiev: what would be good is just, yeah, end up with some DevNets, so we have these things as parameters, and then, yeah, if we want, we can tweak them, and just, yeah, run another DevNet if you like. Yeah, as soon as we have the code base, we can just…
+Kamil Salakhiev: what would be good is just, yeah, end up with some devnets, so we have these things as parameters, and then, yeah, if we want, we can tweak them, and just, yeah, run another devnet if you like. Yeah, as soon as we have the code base, we can just…
 
 358
 00:38:26.650 --> 00:38:28.860
@@ -1558,11 +1558,11 @@ Kamil Salakhiev: Potential designs, like how we can actually do this.
 
 390
 00:41:29.060 --> 00:41:37.160
-Kamil Salakhiev: And yeah, I think, Cabo, you wanted… also wanted to speak about zkastt 3 after that, we can discuss if you want? Yeah.
+Kamil Salakhiev: And yeah, I think, Csaba, you wanted… also wanted to speak about seacast 3 after that, we can discuss if you want? Yeah.
 
 391
 00:41:39.680 --> 00:41:53.809
-Kamil Salakhiev: Yeah, so, yeah, my idea was pretty simple. Yeah, I just named it as a working name, Wolf, because, like, it's, we're propagating proofs using Waggle. Waggle was built specifically for…
+Kamil Salakhiev: Yeah, so, yeah, my idea was pretty simple. Yeah, I just named it as a working name, Woof, because, like, it's, we're propagating proofs using Waggle. Waggle was built specifically for…
 
 392
 00:41:54.330 --> 00:42:07.290
@@ -1570,15 +1570,15 @@ Kamil Salakhiev: Segmenting large messages and propagating them, so that we can 
 
 393
 00:42:07.580 --> 00:42:16.249
-Kamil Salakhiev: Yeah, in Wolf, yeah, we… it's very similar to… 8.11 design, actually…
+Kamil Salakhiev: Yeah, in Woof, yeah, we… it's very similar to… 8411 design, actually…
 
 394
 00:42:16.880 --> 00:42:23.980
-Kamil Salakhiev: 8411, I would say, in a state that Danielle described, where, yeah, we have a PR into 8411 with
+Kamil Salakhiev: 8411, I would say, in a state that Daniel described, where, yeah, we have a PR into 8411 with
 
 395
 00:42:24.440 --> 00:42:28.309
-Kamil Salakhiev: WAGO on top, so yeah, it's basically inspired by that.
+Kamil Salakhiev: Waggle on top, so yeah, it's basically inspired by that.
 
 396
 00:42:28.570 --> 00:42:30.910
@@ -1586,15 +1586,15 @@ Kamil Salakhiev: It's not, like, all my ideas.
 
 397
 00:42:31.210 --> 00:42:41.730
-Kamil Salakhiev: So yeah, we can just split the proof message into 64 chunks, and then, yeah, CANA for 11 style, we just build the Mercury root on top, and since we have
+Kamil Salakhiev: So yeah, we can just split the proof message into 64 chunks, and then, yeah, CANA for 11 style, we just build the Merkle root on top, and since we have
 
 398
 00:42:42.460 --> 00:42:48.490
-Kamil Salakhiev: Yeah, Linux MSA signature, which can only sign
+Kamil Salakhiev: Yeah, leanXMSS signature, which can only sign
 
 399
 00:42:48.670 --> 00:42:57.970
-Kamil Salakhiev: Yeah, ideally, we don't… we want to avoid, like, signing too many times during the slot, so aggregator just signs this Merco root, so no need to sign all the chunks.
+Kamil Salakhiev: Yeah, ideally, we don't… we want to avoid, like, signing too many times during the slot, so aggregator just signs this Merkle root, so no need to sign all the chunks.
 
 400
 00:42:58.610 --> 00:43:02.299
@@ -1606,7 +1606,7 @@ Kamil Salakhiev: Proof into 64 chunks, so that means each chunk would be approxi
 
 402
 00:43:12.710 --> 00:43:19.349
-Kamil Salakhiev: And then… the Linux MSC signature itself is 2.4 kilobytes, and
+Kamil Salakhiev: And then… the leanXMSS signature itself is 2.4 kilobytes, and
 
 403
 00:43:19.510 --> 00:43:22.839
@@ -1614,7 +1614,7 @@ Kamil Salakhiev: Yeah, we want to avoid sending… obviously, we want to avoid s
 
 404
 00:43:23.110 --> 00:43:31.209
-Kamil Salakhiev: With all the chunks, and what we do is, yeah, if we observe that some peer… because, yeah, we're exchanging these bitmaps, and we see that the pier is missing
+Kamil Salakhiev: With all the chunks, and what we do is, yeah, if we observe that some peer… because, yeah, we're exchanging these bitmaps, and we see that the peer is missing
 
 405
 00:43:31.340 --> 00:43:36.649
@@ -1630,7 +1630,7 @@ Kamil Salakhiev: Yeah, and all the rest, I mean, the remaining chunks we will be
 
 408
 00:43:47.610 --> 00:43:50.029
-Kamil Salakhiev: We can do this with WAGO.
+Kamil Salakhiev: We can do this with Waggle.
 
 409
 00:43:50.250 --> 00:43:51.860
@@ -1638,7 +1638,7 @@ Kamil Salakhiev: It would be…
 
 410
 00:43:52.550 --> 00:44:00.339
-Kamil Salakhiev: In theory, we can do this with gossip sub, but it would be much more awkward, but yeah, in Wagu, we really have this logic of, like, yeah.
+Kamil Salakhiev: In theory, we can do this with gossip sub, but it would be much more awkward, but yeah, in Waggle, we really have this logic of, like, yeah.
 
 411
 00:44:00.480 --> 00:44:02.560
@@ -1686,7 +1686,7 @@ Kamil Salakhiev: Yeah, for the announce, we're announcing basically every 50 mil
 
 422
 00:45:10.780 --> 00:45:16.070
-Kamil Salakhiev: And yeah, then we perform a pool, so yeah, if we…
+Kamil Salakhiev: And yeah, then we perform a pull, so yeah, if we…
 
 423
 00:45:16.130 --> 00:45:20.080
@@ -1738,11 +1738,11 @@ Kamil Salakhiev: That's just one idea.
 
 435
 00:46:26.380 --> 00:46:34.759
-Kamil Salakhiev: And… because another thing that we're also discussing what to do is just basically a nonsense pool.
+Kamil Salakhiev: And… because another thing that we're also discussing what to do is just basically announce and pull.
 
 436
 00:46:35.120 --> 00:46:40.720
-Kamil Salakhiev: And by the way, in my opinion, yeah, it makes sense doing a mountain pool on Wago, we can do this just on top of
+Kamil Salakhiev: And by the way, in my opinion, yeah, it makes sense doing announce and pull on Waggle, we can do this just on top of
 
 437
 00:46:41.160 --> 00:46:43.509
@@ -1750,19 +1750,19 @@ Kamil Salakhiev: Request response.
 
 438
 00:46:44.620 --> 00:46:51.089
-Kamil Salakhiev: protocol build just on raw EP2P streams, but that would mean we need to perform additional multi-stream select
+Kamil Salakhiev: protocol build just on raw libp2p streams, but that would mean we need to perform additional multi-stream select
 
 439
 00:46:51.240 --> 00:46:54.760
-Kamil Salakhiev: And spend one RTC for that. Waggle doesn't have that, so yeah.
+Kamil Salakhiev: And spend one RTT for that. Waggle doesn't have that, so yeah.
 
 440
 00:46:54.980 --> 00:46:57.070
-Kamil Salakhiev: It's a bit more efficient with Wago.
+Kamil Salakhiev: It's a bit more efficient with Waggle.
 
 441
 00:46:57.490 --> 00:47:06.699
-Kamil Salakhiev: And surprisingly, actually, with an onset pool, results were not much worse. So, what we have here in this simulation is,
+Kamil Salakhiev: And surprisingly, actually, with announce and pull, results were not much worse. So, what we have here in this simulation is,
 
 442
 00:47:07.070 --> 00:47:09.419
@@ -1774,7 +1774,7 @@ Kamil Salakhiev: This is the times.
 
 444
 00:47:11.700 --> 00:47:15.680
-Kamil Salakhiev: like, how long it took for Piers to…
+Kamil Salakhiev: like, how long it took for peers to…
 
 445
 00:47:15.810 --> 00:47:20.199
@@ -1786,7 +1786,7 @@ Kamil Salakhiev: And, yeah, if we just use
 
 447
 00:47:24.210 --> 00:47:32.109
-Kamil Salakhiev: The thing, yeah, if we just use WOF as is, so yeah, we receive a chunk, we don't really care if it's chunk for the first proof or the next proof.
+Kamil Salakhiev: The thing, yeah, if we just use Woof as is, so yeah, we receive a chunk, we don't really care if it's chunk for the first proof or the next proof.
 
 448
 00:47:32.540 --> 00:47:37.270
@@ -1798,7 +1798,7 @@ Kamil Salakhiev: We see that,
 
 450
 00:47:41.780 --> 00:47:52.579
-Kamil Salakhiev: We can collect all four proofs in the… well, in the fastest time, but honestly, the difference is not that big, with an onset pool.
+Kamil Salakhiev: We can collect all four proofs in the… well, in the fastest time, but honestly, the difference is not that big, with announce and pull.
 
 451
 00:47:52.900 --> 00:47:57.980
@@ -1806,7 +1806,7 @@ Kamil Salakhiev: But if we really want to optimize for, like, receiving
 
 452
 00:47:58.310 --> 00:48:02.299
-Kamil Salakhiev: One proof to our committee by, like, 95% of the peers.
+Kamil Salakhiev: One proof per committee by, like, 95% of the peers.
 
 453
 00:48:02.640 --> 00:48:10.220
@@ -1854,7 +1854,7 @@ Kamil Salakhiev: And, yeah.
 
 464
 00:49:15.300 --> 00:49:18.020
-Kamil Salakhiev: It seemed like announcement pool was not
+Kamil Salakhiev: It seemed like announce and pull was not
 
 465
 00:49:18.800 --> 00:49:26.279
@@ -1894,11 +1894,11 @@ Kamil Salakhiev: It's not as beneficial, at least in my simulations.
 
 474
 00:50:04.820 --> 00:50:11.650
-Kamil Salakhiev: Than just doing an out-of-pull. It might be beneficial when we really optimize to, like, having one proof per committee as fast as possible.
+Kamil Salakhiev: Than just doing announce and pull. It might be beneficial when we really optimize to, like, having one proof per committee as fast as possible.
 
 475
 00:50:12.140 --> 00:50:14.980
-Kamil Salakhiev: But honestly, yeah, even announce the police.
+Kamil Salakhiev: But honestly, yeah, even announce and pull.
 
 476
 00:50:15.120 --> 00:50:17.079
@@ -1910,7 +1910,7 @@ Kamil Salakhiev: Yeah, sorry, I did not read… I was not reading the chat yet. 
 
 478
 00:50:23.920 --> 00:50:35.930
-Sukun Tarachandani: Yeah, so can you give some intuition as to why Woof is having more duplicates compared to Announcement pool? And, like, is there some parameter tweaking we can do to make it have less duplicates?
+Sukun Tarachandani: Yeah, so can you give some intuition as to why Woof is having more duplicates compared to announce and pull? And, like, is there some parameter tweaking we can do to make it have less duplicates?
 
 479
 00:50:35.930 --> 00:50:44.070
@@ -1946,7 +1946,7 @@ Kamil Salakhiev: If we want.
 
 487
 00:51:21.130 --> 00:51:33.689
-Kamil Salakhiev: Yeah, yeah, what we can change is just, yeah, reduce this push window from maybe 250 milliseconds. We can make it 0 milliseconds, and then it's, yeah, pure. It's very similar to announcement pool, except with two chunks.
+Kamil Salakhiev: Yeah, yeah, what we can change is just, yeah, reduce this push window from maybe 250 milliseconds. We can make it 0 milliseconds, and then it's, yeah, pure. It's very similar to announce and pull, except with two chunks.
 
 488
 00:51:34.000 --> 00:51:36.780
@@ -1962,7 +1962,7 @@ Kamil Salakhiev: Yeah, I did not run this simulation, but yeah, I assume propaga
 
 491
 00:52:00.210 --> 00:52:03.130
-Kamil Salakhiev: I think Vllan raised.
+Kamil Salakhiev: I think vlad raised.
 
 492
 00:52:07.340 --> 00:52:08.139
@@ -1982,7 +1982,7 @@ vlad: I'm sorry, I was just saying that,
 
 496
 00:52:18.340 --> 00:52:21.789
-vlad: This seems very close to zkastt in its approach.
+vlad: This seems very close to seacast in its approach.
 
 497
 00:52:22.030 --> 00:52:26.380
@@ -2022,7 +2022,7 @@ vlad: You know, a common… a common approach there.
 
 506
 00:52:49.860 --> 00:52:56.360
-Kamil Salakhiev: Yeah, I think ZCC has so many features, actually, I would say Wolf is maybe… we can consider it as a subset of features.
+Kamil Salakhiev: Yeah, I think seacast has so many features, actually, I would say Woof is maybe… we can consider it as a subset of features.
 
 507
 00:52:56.670 --> 00:53:04.450
@@ -2034,7 +2034,7 @@ Kamil Salakhiev: I think…
 
 509
 00:53:06.720 --> 00:53:15.249
-Kamil Salakhiev: transition logic is a bit different in Zcast. I will let Caba say about this more. Yeah, I'm not doing resh recording here, it's only segmentation.
+Kamil Salakhiev: transition logic is a bit different in seacast. I will let Csaba say about this more. Yeah, I'm not doing resh recording here, it's only segmentation.
 
 510
 00:53:15.560 --> 00:53:17.500
@@ -2042,7 +2042,7 @@ Kamil Salakhiev: Mmm…
 
 511
 00:53:18.970 --> 00:53:31.830
-Kamil Salakhiev: What else? Oh, yeah, I think, correct me if I'm wrong, but I think in zkastt we have meshes, so we're really pushing to only our mesh peers. So, for example, there could be degree 8,
+Kamil Salakhiev: What else? Oh, yeah, I think, correct me if I'm wrong, but I think in seacast we have meshes, so we're really pushing to only our mesh peers. So, for example, there could be degree 8,
 
 512
 00:53:32.150 --> 00:53:40.869
@@ -2054,11 +2054,11 @@ Kamil Salakhiev: to, basically.
 
 514
 00:53:42.860 --> 00:53:47.839
-Kamil Salakhiev: Yeah, we can say two random beers. Yeah, we're trying to select not really random, but beers with the shortest
+Kamil Salakhiev: Yeah, we can say two random peers. Yeah, we're trying to select not really random, but peers with the shortest
 
 515
 00:53:48.250 --> 00:53:49.559
-Kamil Salakhiev: Sand buffer.
+Kamil Salakhiev: send buffer.
 
 516
 00:53:49.760 --> 00:53:51.509
@@ -2074,7 +2074,7 @@ Kamil Salakhiev: a thing called mesh.
 
 519
 00:54:00.690 --> 00:54:07.240
-Kamil Salakhiev: So, maybe that's… the main differences, I can say. Yeah, maybe Caba wants to add here, like.
+Kamil Salakhiev: So, maybe that's… the main differences, I can say. Yeah, maybe Csaba wants to add here, like.
 
 520
 00:54:07.240 --> 00:54:12.150
@@ -2090,15 +2090,15 @@ Csaba: We are approaching it from a… a bit from a different perspective, but o
 
 523
 00:54:22.800 --> 00:54:31.340
-Csaba: on meshes, there is, again, a bit of a different view there, in the sense that, zkastt
+Csaba: on meshes, there is, again, a bit of a different view there, in the sense that, seacast
 
 524
 00:54:31.690 --> 00:54:37.259
-Csaba: does have… The notion of a selection of peels to which you push or pull.
+Csaba: does have… The notion of a selection of peers to which you push or pull.
 
 525
 00:54:37.380 --> 00:54:54.999
-Csaba: push or announce, and you can, see that as the mesh, but that's also… that can also be a bigger subset, and I guess you also have this subset, like, you're not random doing it over your 200 peels. But I don't know. That's a question, because I… how many peels did you…
+Csaba: push or announce, and you can, see that as the mesh, but that's also… that can also be a bigger subset, and I guess you also have this subset, like, you're not random doing it over your 200 peers. But I don't know. That's a question, because I… how many peers did you…
 
 526
 00:54:55.580 --> 00:55:02.260
@@ -2158,7 +2158,7 @@ Felix (Geth): One thing to compare in the simulations is maybe also the behavior
 
 540
 00:56:34.570 --> 00:56:40.790
-Felix (Geth): with this additional redundancy that you described in your Wolf parameters.
+Felix (Geth): with this additional redundancy that you described in your Woof parameters.
 
 541
 00:56:41.100 --> 00:56:47.020
@@ -2178,7 +2178,7 @@ Csaba: Yeah, just, just on that…
 
 545
 00:57:00.210 --> 00:57:18.610
-Csaba: In zkastt, I did that legwork quite a lot, and that's why I'm settling on some parameters in this parameter space. I have… because if you have these holders, and you are going with this… so there are different parameters that you get, but one is withholders, for example.
+Csaba: In seacast, I did that legwork quite a lot, and that's why I'm settling on some parameters in this parameter space. I have… because if you have these holders, and you are going with this… so there are different parameters that you get, but one is withholders, for example.
 
 546
 00:57:18.610 --> 00:57:26.400
@@ -2210,7 +2210,7 @@ Csaba: the ti…
 
 553
 00:57:54.680 --> 00:58:07.729
-Csaba: all Dell, and these are complexity, but these are Dell, because you want the protocol to be robust. So my feeling is that by the time you add these things, you might get close to what's in, in zkastt.
+Csaba: all Dell, and these are complexity, but these are Dell, because you want the protocol to be robust. So my feeling is that by the time you add these things, you might get close to what's in, in seacast.
 
 554
 00:58:08.450 --> 00:58:11.990
@@ -2226,7 +2226,7 @@ Csaba: Yeah.
 
 557
 00:58:13.420 --> 00:58:20.530
-Kamil Salakhiev: I mean, here in Woofy, we already have some kind of redundancy. We're, like, not pushing to one player, we're pushing to two of them, and we're requesting
+Kamil Salakhiev: I mean, here in Woof, we already have some kind of redundancy. We're, like, not pushing to one peer, we're pushing to two of them, and we're requesting
 
 558
 00:58:20.800 --> 00:58:32.260
@@ -2238,7 +2238,7 @@ Kamil Salakhiev: Here we can, for example, just do a request for the same chunk,
 
 560
 00:58:36.880 --> 00:58:42.730
-Kamil Salakhiev: I don't know, like, oh, sorry, what I'm saying is, like, there, with the non-set pool, yeah, we really have to wait.
+Kamil Salakhiev: I don't know, like, oh, sorry, what I'm saying is, like, there, with announce and pull, yeah, we really have to wait.
 
 561
 00:58:43.890 --> 00:58:45.690
@@ -2270,7 +2270,7 @@ Kamil Salakhiev: Yeah, that's…
 
 568
 00:59:30.590 --> 00:59:37.500
-Kamil Salakhiev: I have gut feeling that, yeah, with Wolf, honestly, that would be a bit better than an answer pool, but yeah, we need to check.
+Kamil Salakhiev: I have gut feeling that, yeah, with Woof, honestly, that would be a bit better than announce and pull, but yeah, we need to check.
 
 569
 00:59:37.790 --> 00:59:38.530
@@ -2306,7 +2306,7 @@ Kamil Salakhiev: For 95% of peers to get, like, 1 proofs, 2 proofs, 3 proofs, 4 
 
 577
 01:00:26.960 --> 01:00:38.169
-Kamil Salakhiev: in our DevNet, in my understanding, so we want proposer to actually have these proofs by the next slot. And then the proposer will create his block, not in the next slot, but slot after.
+Kamil Salakhiev: in our devnet, in my understanding, so we want proposer to actually have these proofs by the next slot. And then the proposer will create his block, not in the next slot, but slot after.
 
 578
 01:00:38.430 --> 01:00:39.650
@@ -2314,7 +2314,7 @@ Kamil Salakhiev: That's my understanding.
 
 579
 01:00:39.780 --> 01:00:43.070
-Kamil Salakhiev: So he has the full slot to actually perform the records for aggregation.
+Kamil Salakhiev: So he has the full slot to actually perform the recursive aggregation.
 
 580
 01:00:43.600 --> 01:00:44.150
@@ -2358,7 +2358,7 @@ Kevaundray Wedderburn: For, like, 4 megabytes.
 
 590
 01:01:30.470 --> 01:01:36.790
-Kamil Salakhiev: Yeah, honestly, here, an absent pool would be the most efficient. I mean, we cannot really get less than one copy per message.
+Kamil Salakhiev: Yeah, honestly, here, announce and pull would be the most efficient. I mean, we cannot really get less than one copy per message.
 
 591
 01:01:37.160 --> 01:01:39.070
@@ -2366,7 +2366,7 @@ Kamil Salakhiev: Yeah.
 
 592
 01:01:39.860 --> 01:01:46.169
-Kamil Salakhiev: It's a bit… Yeah, I think a nonsense pool would be, like, The most efficient bandwidth perspective.
+Kamil Salakhiev: It's a bit… Yeah, I think announce and pull would be, like, The most efficient bandwidth perspective.
 
 593
 01:01:46.290 --> 01:01:49.989
@@ -2386,11 +2386,11 @@ Kamil Salakhiev: Yeah, honestly, that would work, but yeah, we have to, like, re
 
 597
 01:02:08.260 --> 01:02:15.239
-Csaba: Pooling is the most bandwidth sufficient, because you just… there will be only one copy.
+Csaba: Pulling is the most bandwidth efficient, because you just… there will be only one copy.
 
 598
 01:02:15.340 --> 01:02:25.559
-Csaba: traveling for any, for any request, if you, if you're not parallel pooling, which, which many implementations do in gossip-sub. The…
+Csaba: traveling for any, for any request, if you, if you're not parallel pulling, which, which many implementations do in gossip-sub. The…
 
 599
 01:02:26.520 --> 01:02:44.869
@@ -2410,11 +2410,11 @@ Kamil Salakhiev: Actually, I'm not too sure, I don't… I need to double-check w
 
 603
 01:03:16.750 --> 01:03:18.649
-Kamil Salakhiev: Sorry, yes, Joan?
+Kamil Salakhiev: Sorry, yes, João?
 
 604
 01:03:19.740 --> 01:03:27.970
-jxs: No, I just want to make some remarks before Shabba goes, and piggybacking on what about
+jxs: No, I just want to make some remarks before Csaba goes, and piggybacking on what about
 
 605
 01:03:28.420 --> 01:03:32.340
@@ -2422,7 +2422,7 @@ jxs: We've been similar to…
 
 606
 01:03:33.000 --> 01:03:38.469
-jxs: what I think he understands by what he zkastt, and one of the problems that I've been seeing
+jxs: what I think he understands by what he seacast, and one of the problems that I've been seeing
 
 607
 01:03:38.710 --> 01:03:51.770
@@ -2434,7 +2434,7 @@ jxs: Cuz, like… What is, like, some things are just techniques to build on top
 
 609
 01:04:00.250 --> 01:04:05.920
-jxs: networking protocols, like gossip-sub, WAGO, Request Response, as you mentioned yesterday.
+jxs: networking protocols, like gossip-sub, Waggle, Request Response, as you mentioned yesterday.
 
 610
 01:04:06.130 --> 01:04:08.780
@@ -2442,7 +2442,7 @@ jxs: And… other things are…
 
 611
 01:04:08.960 --> 01:04:17.650
-jxs: So… Wego started after following the… The partial messages, learnings, and…
+jxs: So… Waggle started after following the… The partial messages, learnings, and…
 
 612
 01:04:18.220 --> 01:04:20.880
@@ -2474,7 +2474,7 @@ jxs: So… No, it's… Basically, because, like, and just to refer, I see, I see
 
 619
 01:05:01.680 --> 01:05:19.359
-jxs: zkastt mentioned a lot. At this point, I don't know what's zkastt, because yesterday I was in the… I was not in the call. I read the call after, and Caba wrote that zkastt can work on top of Beacreek, or said that zkasttT works on top of BearQ. But if he said we're discussing multi-stream Select, and that's multi-stream Select.
+jxs: seacast mentioned a lot. At this point, I don't know what's seacast, because yesterday I was in the… I was not in the call. I read the call after, and Csaba wrote that seacast can work on top of bare QUIC, or said that seacast works on top of bare QUIC. But if he said we're discussing multi-stream Select, and that's multi-stream Select.
 
 620
 01:05:19.480 --> 01:05:25.069
@@ -2486,7 +2486,7 @@ jxs: the… I'm going to call it application-level protocol, so I think we shoul
 
 622
 01:05:36.810 --> 01:05:48.420
-jxs: network currently depends. Is it techniques on top of a gossip protocol, be it gossip set, be it Waggle? And if so, we gotta… we gotta decide. We wanna go with segmentation, or we wanna go…
+jxs: network currently depends. Is it techniques on top of a gossip protocol, be it gossip-sub, be it Waggle? And if so, we gotta… we gotta decide. We wanna go with segmentation, or we wanna go…
 
 623
 01:05:48.860 --> 01:06:03.139
@@ -2494,11 +2494,11 @@ jxs: full messages. Yeah, I just think we need to agree on these things among ou
 
 624
 01:06:03.420 --> 01:06:09.050
-jxs: gossip-serve, waggle, zkast, etc. If it's woof.
+jxs: gossip-sub, waggle, seacast, etc. If it's woof.
 
 625
 01:06:09.400 --> 01:06:20.570
-jxs: whatever, are just techniques on top of erasure, be it eraser coating, erasure coating, sharding, chunking, etc, on top of…
+jxs: whatever, are just techniques on top of erasure, be it erasure coding, erasure coding, sharding, chunking, etc, on top of…
 
 626
 01:06:20.940 --> 01:06:31.879
@@ -2542,7 +2542,7 @@ Kamil Salakhiev: honestly, I would question even, like, whether we do segmentati
 
 636
 01:07:07.370 --> 01:07:16.649
-Kamil Salakhiev: Because, yeah, we just do announcement full, and then we leave a lot of headroom for other kind of bandwidth, because, like, we have other stuff happening in the network.
+Kamil Salakhiev: Because, yeah, we just do announce and pull, and then we leave a lot of headroom for other kind of bandwidth, because, like, we have other stuff happening in the network.
 
 637
 01:07:17.300 --> 01:07:18.660
@@ -2562,7 +2562,7 @@ Kevaundray Wedderburn: how much time… urge out. His comment was how much time 
 
 641
 01:07:40.520 --> 01:07:46.599
-Kevaundray Wedderburn: Woof… C cost to the, sort of, everyone else.
+Kevaundray Wedderburn: Woof… seacast to the, sort of, everyone else.
 
 642
 01:07:47.340 --> 01:07:57.239
@@ -2582,15 +2582,15 @@ jxs: TCP, if you need a new protocol, then you introduce QUIC, because… so as 
 
 646
 01:08:23.620 --> 01:08:29.549
-jxs: I… my feeling from my team was that people were thinking that for zkastt,
+jxs: I… my feeling from my team was that people were thinking that for seacast,
 
 647
 01:08:29.779 --> 01:08:35.130
-jxs: lived on top, lived at the same level as Wagon, which, from my understanding of Zzkastt, that's not…
+jxs: lived on top, lived at the same level as Waggle, which, from my understanding of seacast, that's not…
 
 648
 01:08:35.390 --> 01:08:55.159
-jxs: That's not it. And saying that zkastt can do… can work also on gossip-sub, but also on LEGO, just introduces confusion, because the main question regarding this is, do we want to do segmentation, or do we not want to do segmentation? If we want to do segmentation, then gossip is not a good protocol, because gossip has all these control messages.
+jxs: That's not it. And saying that seacast can do… can work also on gossip-sub, but also on Waggle, just introduces confusion, because the main question regarding this is, do we want to do segmentation, or do we not want to do segmentation? If we want to do segmentation, then gossip is not a good protocol, because gossip has all these control messages.
 
 649
 01:08:55.750 --> 01:09:02.489
@@ -2606,7 +2606,7 @@ jxs: to improve.
 
 652
 01:09:17.529 --> 01:09:24.949
-jxs: And it's alright if we don't know yet, of course, like, because I was reading Mikhail's message and, like, announced and pull.
+jxs: And it's alright if we don't know yet, of course, like, because I was reading Mikhail's message and, like, announce and pull.
 
 653
 01:09:25.890 --> 01:09:30.639
@@ -2618,11 +2618,11 @@ jxs: But it's just, like, finding out what are these improvements, and why do…
 
 655
 01:09:35.340 --> 01:09:47.600
-jxs: they work. Is it because segmentation? Again, I'm sorry if I'm… I'm repeating, or is it because we need other things from the lower… lower transports? As Kamil was telling me yesterday to port us.
+jxs: they work. Is it because segmentation? Again, I'm sorry if I'm… I'm repeating, or is it because we need other things from the lower… lower transports? As Kamil was telling me yesterday to potuz.
 
 656
 01:09:48.319 --> 01:10:04.390
-jxs: when portals ask to do announce and pull on top of gossip-sub. I don't think that makes sense, not even a request-response protocol, as Kamil explained, because a request and response protocol needs, for every… for every message, a multi-stream select negotiation, and…
+jxs: when potuz ask to do announce and pull on top of gossip-sub. I don't think that makes sense, not even a request-response protocol, as Kamil explained, because a request and response protocol needs, for every… for every message, a multi-stream select negotiation, and…
 
 657
 01:10:04.560 --> 01:10:10.300
@@ -2642,7 +2642,7 @@ jxs: And have names for it instead of, like, I named it… Covers all the stacks
 
 661
 01:10:34.020 --> 01:10:45.180
-jxs: Well, the only reason, and just to conclude, the only reason we come up with Waggle was because these protocols have names in lead P2P, gosIPSP has a name, so…
+jxs: Well, the only reason, and just to conclude, the only reason we come up with Waggle was because these protocols have names in libp2p, gossip-sub has a name, so…
 
 662
 01:10:45.390 --> 01:10:47.319
@@ -2670,7 +2670,7 @@ jxs: I agree with you, with everything you said yesterday, like, it doesn't make
 
 668
 01:11:15.760 --> 01:11:23.399
-jxs: which requires to negotiate the protocol for every message you are disseminating. That introduced an XRRTT, as you referred yesterday.
+jxs: which requires to negotiate the protocol for every message you are disseminating. That introduced an extra RTT, as you referred yesterday.
 
 669
 01:11:26.150 --> 01:11:27.880
@@ -2722,7 +2722,7 @@ Felix (Geth): We have to make these technique choices, and then this combination
 
 681
 01:13:20.400 --> 01:13:37.630
-Felix (Geth): And so if, for example, Kamil is talking about WOF, then really what this is, is, like, it's the application-level proof aggregation and broadcasting protocol on top of WAGO, and this is where this name is coming from. But what exactly is inside of this protocol, and
+Felix (Geth): And so if, for example, Kamil is talking about Woof, then really what this is, is, like, it's the application-level proof aggregation and broadcasting protocol on top of Waggle, and this is where this name is coming from. But what exactly is inside of this protocol, and
 
 682
 01:13:37.830 --> 01:13:43.550
@@ -2730,7 +2730,7 @@ Felix (Geth): So… You know, what… basically what this name means, we are sti
 
 683
 01:13:43.920 --> 01:13:57.740
-Felix (Geth): And so, just to resolve some confusion, also with zkastt, it's kind of like this. zkasttT is literally just a collection of techniques which can be applied on top of any kind of
+Felix (Geth): And so, just to resolve some confusion, also with seacast, it's kind of like this. seacast is literally just a collection of techniques which can be applied on top of any kind of
 
 684
 01:13:58.400 --> 01:14:02.029
@@ -2738,11 +2738,11 @@ Felix (Geth): Broadcasting there that supports streams.
 
 685
 01:14:02.160 --> 01:14:18.700
-Felix (Geth): And so, this is… this is why Caba keeps saying that, yeah, you can… you can, in theory, do this over gossip-sub, or you can, in theory, do this over BearQ streams, or you can do this over Waggle, but really what this just means is that zkastt by itself doesn't really assume that much
+Felix (Geth): And so, this is… this is why Csaba keeps saying that, yeah, you can… you can, in theory, do this over gossip-sub, or you can, in theory, do this over bare QUIC streams, or you can do this over Waggle, but really what this just means is that seacast by itself doesn't really assume that much
 
 686
 01:14:18.740 --> 01:14:34.549
-Felix (Geth): from its underlying transport, but it is just a collection of techniques. In the case of zkastt, it's quite a few techniques, and they are all, like, layered and combined in a certain way, but we should really, as you say, focus on the ideas more.
+Felix (Geth): from its underlying transport, but it is just a collection of techniques. In the case of seacast, it's quite a few techniques, and they are all, like, layered and combined in a certain way, but we should really, as you say, focus on the ideas more.
 
 687
 01:14:34.800 --> 01:14:44.660
@@ -2754,7 +2754,7 @@ Felix (Geth): And, we can…
 
 689
 01:14:47.980 --> 01:14:59.539
-Felix (Geth): if you think about it like that, it's just like, whatever Salva is talking about is probably zkastt and whatever Kamil is talking about is, you know, called Wolf, but these things are very comparable in some sense.
+Felix (Geth): if you think about it like that, it's just like, whatever Csaba is talking about is probably seacast and whatever Kamil is talking about is, you know, called Woof, but these things are very comparable in some sense.
 
 690
 01:15:01.130 --> 01:15:03.780
@@ -2762,11 +2762,11 @@ jxs: Thanks, thanks, Felix. So, exactly that.
 
 691
 01:15:03.780 --> 01:15:06.740
-Sukun Tarachandani: So don't you… Sorry, Joe. Hold on one second.
+Sukun Tarachandani: So don't you… Sorry, João. Hold on one second.
 
 692
 01:15:06.740 --> 01:15:22.910
-jxs: Just one remark, Sukun, yeah, I don't want to spend too much time, but just to address what Felix said, like, if you say zkasttT is a collection of techniques, why not refer to those techniques by their name? Is it erasure coding? Is it just chunking? And then, I think it's…
+jxs: Just one remark, Sukun, yeah, I don't want to spend too much time, but just to address what Felix said, like, if you say seacast is a collection of techniques, why not refer to those techniques by their name? Is it erasure coding? Is it just chunking? And then, I think it's…
 
 693
 01:15:23.130 --> 01:15:29.400
@@ -2774,7 +2774,7 @@ jxs: Way easier to converge on what we do on top of the networking protocol.
 
 694
 01:15:30.900 --> 01:15:44.830
-Felix (Geth): Yeah, so for the… for ZCC specifically, it is a com… like, literally the name is just the aggregate, like, the aggregate of all of the techniques that's been used, right? It is, like, segmented, erasure-coated… what was the A sample? I forgot,
+Felix (Geth): Yeah, so for the… for seacast specifically, it is a com… like, literally the name is just the aggregate, like, the aggregate of all of the techniques that's been used, right? It is, like, segmented, erasure-coded… what was the A sample? I forgot,
 
 695
 01:15:45.990 --> 01:15:48.320
@@ -2782,7 +2782,7 @@ Felix (Geth): Sampled is the S, and then…
 
 696
 01:15:48.600 --> 01:16:10.800
-Felix (Geth): A, I've already forgot, but basically, it's like, the point of zkastt is that it is, like, a combination of all of these techniques, and it's kind of trying to figure out if we put these techniques together, can we achieve efficient large object broadcasts? So, explicitly, the goal of zkastt is more to be for the larger objects, and what we originally had in mind is the payload.
+Felix (Geth): A, I've already forgot, but basically, it's like, the point of seacast is that it is, like, a combination of all of these techniques, and it's kind of trying to figure out if we put these techniques together, can we achieve efficient large object broadcasts? So, explicitly, the goal of seacast is more to be for the larger objects, and what we originally had in mind is the payload.
 
 697
 01:16:10.940 --> 01:16:21.429
@@ -2790,7 +2790,7 @@ Felix (Geth): Because we assume that the payload will grow in the future, and we
 
 698
 01:16:21.430 --> 01:16:36.509
-Felix (Geth): they are not that large overall, so this is why we're kind of seeing it in a different category, like, working on the proofs there. It's gonna be, like, a different kind of protocol. We can probably use zkastt once we have it nailed down, what zc really is.
+Felix (Geth): they are not that large overall, so this is why we're kind of seeing it in a different category, like, working on the proofs there. It's gonna be, like, a different kind of protocol. We can probably use seacast once we have it nailed down, what seacast really is.
 
 699
 01:16:36.510 --> 01:16:41.030
@@ -2798,7 +2798,7 @@ Felix (Geth): And once we have it kind of, you know, have a more targeted spec f
 
 700
 01:16:41.030 --> 01:16:59.980
-Felix (Geth): then, we could also try to use zkastt for the proofs, but it's not really the main goal. I think for the proofs, we all agree that there has to be some kind of custom technique, also because of the aggregation, and it's not that easy to assign, for example, a stable identifier to the aggregate, because it keeps changing over time, and so on, so there are some…
+Felix (Geth): then, we could also try to use seacast for the proofs, but it's not really the main goal. I think for the proofs, we all agree that there has to be some kind of custom technique, also because of the aggregation, and it's not that easy to assign, for example, a stable identifier to the aggregate, because it keeps changing over time, and so on, so there are some…
 
 701
 01:16:59.980 --> 01:17:01.430
@@ -2810,7 +2810,7 @@ jxs: Yeah, but it does.
 
 703
 01:17:04.720 --> 01:17:15.770
-jxs: from what I understand, seek has contradictions in it, in the sense that you cannot say that it builds on top of gossip-sub, and also on top of Waggle, because it's two different things, and…
+jxs: from what I understand, seacast has contradictions in it, in the sense that you cannot say that it builds on top of gossip-sub, and also on top of Waggle, because it's two different things, and…
 
 704
 01:17:16.090 --> 01:17:18.180
@@ -2818,7 +2818,7 @@ jxs: If… if it builds on top of
 
 705
 01:17:18.500 --> 01:17:21.589
-jxs: Of gossip-self, then it should not be zkastt.
+jxs: Of gossip-sub, then it should not be seacast.
 
 706
 01:17:21.710 --> 01:17:28.129
@@ -2826,7 +2826,7 @@ jxs: Because it's two fundamental different things. You either want segmentation
 
 707
 01:17:28.130 --> 01:17:48.349
-Felix (Geth): I think what was… this is also… I criticized this also. I did a long review with Shabba last week about zkastt, also looking in depth at the spec. It was also one of my points of critique that, like, it's a bit confusing right now to have the spec that says you can have it any way you want. We don't really want to have that long-term. Like, basically, our plan is to put zkastt
+Felix (Geth): I think what was… this is also… I criticized this also. I did a long review with Csaba last week about seacast, also looking in depth at the spec. It was also one of my points of critique that, like, it's a bit confusing right now to have the spec that says you can have it any way you want. We don't really want to have that long-term. Like, basically, our plan is to put seacast
 
 708
 01:17:48.350 --> 01:17:50.010
@@ -2834,7 +2834,7 @@ Felix (Geth): On top of Waggle, because…
 
 709
 01:17:59.600 --> 01:18:23.519
-Felix (Geth): different broadcasting protocols. When Caba says you can put zkastt on top of gossip Sub, he doesn't actually mean running Gossip Sub. What he actually means is, you can use the messages of gossip Sub to communicate with the peer, and then zkastt will decide which message is sent when. So it's kind of misleading to say, like, you're not really running Gossip Sub when you run zkastt over gossip Sub, you're just using the same messages that Gossip Sub already has.
+Felix (Geth): different broadcasting protocols. When Csaba says you can put seacast on top of gossip Sub, he doesn't actually mean running Gossip Sub. What he actually means is, you can use the messages of gossip Sub to communicate with the peer, and then seacast will decide which message is sent when. So it's kind of misleading to say, like, you're not really running Gossip Sub when you run seacast over gossip Sub, you're just using the same messages that Gossip Sub already has.
 
 710
 01:18:23.600 --> 01:18:28.760
@@ -2842,11 +2842,11 @@ Felix (Geth): and just, you know, sending them in a different way. So it's… it
 
 711
 01:18:28.870 --> 01:18:51.819
-Felix (Geth): fully comparable. And it's also the same if you say, like, you can put zkast on top of BearQuick. Yeah, you can do it, but then it's like, compared to running it over Waggle, what you're losing is, like, this shared piece of infrastructure that manages all your peers, all your topics, all of your streams, and so on. And, you can… you can absolutely do that if we want to, but I also think it's very misleading to just
+Felix (Geth): fully comparable. And it's also the same if you say, like, you can put seacast on top of bare QUIC. Yeah, you can do it, but then it's like, compared to running it over Waggle, what you're losing is, like, this shared piece of infrastructure that manages all your peers, all your topics, all of your streams, and so on. And, you can… you can absolutely do that if we want to, but I also think it's very misleading to just
 
 712
 01:18:51.820 --> 01:19:04.149
-Felix (Geth): put that in the spec and be like, yeah, if you want, you can have that. We're not really going to do that long-term, and I think Cava is working right now on a more minimized spec for that actually doesn't have all these options in it. It's just more like a…
+Felix (Geth): put that in the spec and be like, yeah, if you want, you can have that. We're not really going to do that long-term, and I think Csaba is working right now on a more minimized spec for that actually doesn't have all these options in it. It's just more like a…
 
 713
 01:19:04.430 --> 01:19:13.680
@@ -2866,15 +2866,15 @@ jxs: And look… Closing remark.
 
 717
 01:19:35.000 --> 01:19:59.950
-Felix (Geth): Yeah, I mean, this is… I'm just more trying to explain it here, like, I mean, it wasn't exactly my idea to propose it like that. I just think Shawa really wanted to make the point that… he wanted to make the same point that you are making, which is that there are techniques, we can combine these techniques to get some kind of result, and then zkastt is just a collection of these techniques, and then once we have chosen the techniques, we can implement them on top of basically any transport.
+Felix (Geth): Yeah, I mean, this is… I'm just more trying to explain it here, like, I mean, it wasn't exactly my idea to propose it like that. I just think Csaba really wanted to make the point that… he wanted to make the same point that you are making, which is that there are techniques, we can combine these techniques to get some kind of result, and then seacast is just a collection of these techniques, and then once we have chosen the techniques, we can implement them on top of basically any transport.
 
 718
 01:19:59.950 --> 01:20:18.009
-Felix (Geth): It is very confusing to then link it to gossip-sub, because people already know the semantics of gossip-sub very well, and when running zkastt over the gossip sub protocol, it basically changes the semantics. So it is also confusing for me, and I also think we should remove that part and just not mention Gossip sub in zkastt.
+Felix (Geth): It is very confusing to then link it to gossip-sub, because people already know the semantics of gossip-sub very well, and when running seacast over the gossip sub protocol, it basically changes the semantics. So it is also confusing for me, and I also think we should remove that part and just not mention Gossip sub in seacast.
 
 719
 01:20:18.200 --> 01:20:33.759
-Csaba: Yeah, yeah, I think, I think we have agreement on that, it's just, these things take time. The, the important type… well, one of the important things that it emphasizes, is that, we need to get a point where Waggle has a Creel
+Csaba: Yeah, yeah, I think, I think we have agreement on that, it's just, these things take time. The, the important type… well, one of the important things that it emphasizes, is that, we need to get a point where Waggle has a clear
 
 720
 01:20:33.850 --> 01:20:41.450
@@ -2890,11 +2890,11 @@ Csaba: I cannot… I have to design around it a little bit. And and I think we a
 
 723
 01:21:03.540 --> 01:21:21.370
-Csaba: And you still need to understand, like, how much quick features you are exposing, for example, because there are ideas there, but WEGO has to have that. The thing of having the gossip-sub thing is more of a historic thing, because the whole thing was coming from.
+Csaba: And you still need to understand, like, how much QUIC features you are exposing, for example, because there are ideas there, but Waggle has to have that. The thing of having the gossip-sub thing is more of a historic thing, because the whole thing was coming from.
 
 724
 01:21:21.370 --> 01:21:39.100
-Csaba: my previous segmented work on, on, on, on DAS, on FUDAS, on PL DAS, on LodAS, well, there was no bugle. So, and, even when it was the time for FUDAS, it was actually a desire to have things, as,
+Csaba: my previous segmented work on, on, on, on DAS, on FullDAS, on PL DAS, on LodAS, well, there was no Waggle. So, and, even when it was the time for FullDAS, it was actually a desire to have things, as,
 
 725
 01:21:39.500 --> 01:21:47.259
@@ -2954,7 +2954,7 @@ Kamil Salakhiev: No one disagreeing, that's good.
 
 739
 01:23:28.860 --> 01:23:37.900
-Kamil Salakhiev: I think we also had an agreement, at least in Mumbai, that, yeah, we want to build new protocols on top of Wago.
+Kamil Salakhiev: I think we also had an agreement, at least in Mumbai, that, yeah, we want to build new protocols on top of Waggle.
 
 740
 01:23:38.360 --> 01:23:40.170
@@ -2982,11 +2982,11 @@ Kamil Salakhiev: Honestly, I think…
 
 746
 01:24:08.780 --> 01:24:14.919
-Kamil Salakhiev: for Wolf, we can design it so that, yeah, it has both. I mean, we can just do a parameter change.
+Kamil Salakhiev: for Woof, we can design it so that, yeah, it has both. I mean, we can just do a parameter change.
 
 747
 01:24:15.370 --> 01:24:17.880
-Kamil Salakhiev: And, yeah, we certainly need to announce the pool.
+Kamil Salakhiev: And, yeah, we certainly need to announce and pull.
 
 748
 01:24:18.010 --> 01:24:19.030
@@ -3018,7 +3018,7 @@ Kamil Salakhiev: No, I did not run this.
 
 755
 01:24:41.120 --> 01:24:59.949
-Csaba: I do announce on pool with segmentation, because, you just change one parameter. So that's the thing, we… I think we should handle these things separately, whether we… but I think Yann had also a comment which was quite nice. Indeed, I just don't have the chat open.
+Csaba: I do announce and pull with segmentation, because, you just change one parameter. So that's the thing, we… I think we should handle these things separately, whether we… but I think Yann had also a comment which was quite nice. Indeed, I just don't have the chat open.
 
 756
 01:25:00.560 --> 01:25:05.010
@@ -3042,7 +3042,7 @@ Csaba: those tolerance, withholding, similar attacks, et cetera, et cetera, et c
 
 761
 01:25:36.920 --> 01:25:44.319
-Kamil Salakhiev: We need to start DevNets this week, or maybe latest next week, with this proofs broadcast.
+Kamil Salakhiev: We need to start devnets this week, or maybe latest next week, with this proofs broadcast.
 
 762
 01:25:44.420 --> 01:25:46.629
@@ -3058,7 +3058,7 @@ Kamil Salakhiev: Yeah, so I think… There is an open question, like, whether we
 
 765
 01:26:05.650 --> 01:26:09.960
-Kamil Salakhiev: Announcement pool, or we just do announcement pool for the full messages.
+Kamil Salakhiev: Announce and pull, or we just do announce and pull for the full messages.
 
 766
 01:26:10.490 --> 01:26:14.419
@@ -3066,7 +3066,7 @@ Kamil Salakhiev: I'm happy to maybe organize another call, tomorrow.
 
 767
 01:26:14.490 --> 01:26:30.710
-Kamil Salakhiev: and get all these numbers, at least for my benchmarks. I'm happy if anyone else, Caba, maybe you, or, like, Vlad, I think was also running simulations, if you have your numbers, and then, yeah, we just sit together, and then, yeah, we discuss all these, like, upsides and downsides.
+Kamil Salakhiev: and get all these numbers, at least for my benchmarks. I'm happy if anyone else, Csaba, maybe you, or, like, Vlad, I think was also running simulations, if you have your numbers, and then, yeah, we just sit together, and then, yeah, we discuss all these, like, upsides and downsides.
 
 768
 01:26:30.810 --> 01:26:31.950
@@ -3074,7 +3074,7 @@ Kamil Salakhiev: A future approach.
 
 769
 01:26:32.570 --> 01:26:38.519
-Kamil Salakhiev: And then on Friday, yeah, we come to PQCO call, and the year.
+Kamil Salakhiev: And then on Friday, yeah, we come to PQCL call, and the year.
 
 770
 01:26:38.870 --> 01:26:42.450
@@ -3106,7 +3106,7 @@ Kamil Salakhiev: Not set in stone. I think the main goal is just, yeah, I mean, 
 
 777
 01:27:14.560 --> 01:27:30.300
-Kamil Salakhiev: Honestly, I'm considering Wolf as a subset of many features that zkastt has, for example. I'm happy to iterate on Wolf, I mean, yeah, you shared your review document. Yeah, so it's not like some final, final version. I just, yeah, we need to have something.
+Kamil Salakhiev: Honestly, I'm considering Woof as a subset of many features that seacast has, for example. I'm happy to iterate on Woof, I mean, yeah, you shared your review document. Yeah, so it's not like some final, final version. I just, yeah, we need to have something.
 
 778
 01:27:30.430 --> 01:27:46.080
@@ -3134,7 +3134,7 @@ Kamil Salakhiev: So, yeah, if we had the same, like, tomorrow, considering all t
 
 784
 01:28:16.480 --> 01:28:34.099
-Felix (Geth): just giving this input, again, that I think for the proof aggregation, it will anyway become some kind of custom protocol, so we might as well just say we are just, you know… like, this name, Wolf is literally… the point of this name is to say that, like, this is the protocol for proofs.
+Felix (Geth): just giving this input, again, that I think for the proof aggregation, it will anyway become some kind of custom protocol, so we might as well just say we are just, you know… like, this name, Woof is literally… the point of this name is to say that, like, this is the protocol for proofs.
 
 785
 01:28:34.110 --> 01:28:38.960
@@ -3142,7 +3142,7 @@ Felix (Geth): So, let's just go with that, and then announce a decision that, ye
 
 786
 01:28:40.400 --> 01:28:48.029
-Felix (Geth): the proofs protocol, we can start with some version. It seems to be good enough for the DevNet now, so let's just go with this…
+Felix (Geth): the proofs protocol, we can start with some version. It seems to be good enough for the devnet now, so let's just go with this…
 
 787
 01:28:48.300 --> 01:28:53.940
@@ -3182,7 +3182,7 @@ Csaba: And…
 
 796
 01:29:35.540 --> 01:29:52.650
-Kamil Salakhiev: Yeah, I think, okay, yeah, so we just need to have a spec… yeah, I have a spec document, but it's just really a Hakimdi describing all the messages and everything. Felix, you have now these networking specs, do you want me to maybe open a PR there with this WOF description, and then, yeah.
+Kamil Salakhiev: Yeah, I think, okay, yeah, so we just need to have a spec… yeah, I have a spec document, but it's just really a HackMD describing all the messages and everything. Felix, you have now these networking specs, do you want me to maybe open a PR there with this Woof description, and then, yeah.
 
 797
 01:29:52.760 --> 01:29:53.699
@@ -3218,7 +3218,7 @@ Kamil Salakhiev: let's discuss techniques. Do we… I mean, I'm happy to, like, 
 
 805
 01:30:40.360 --> 01:30:52.830
-Kamil Salakhiev: broadcast just doing segmentation and doing just announce and pull. And then, yeah, so there was a suggestion just to, like, announcement pool plus segmentation, so basically reducing push window to 0 milliseconds.
+Kamil Salakhiev: broadcast just doing segmentation and doing just announce and pull. And then, yeah, so there was a suggestion just to, like, announce and pull plus segmentation, so basically reducing push window to 0 milliseconds.
 
 806
 01:30:53.230 --> 01:30:57.049
@@ -3250,7 +3250,7 @@ Csaba: the advantages, disadvantages. Like… That might be one way.
 
 813
 01:31:51.090 --> 01:32:09.500
-Kamil Salakhiev: Okay, you know what, just tomorrow, same time, I don't know, like, who joined the call, but yeah, I will have it, I will announce it, maybe throughout the calendar somewhere, and in the group. Whoever can join, you can join, and then, yeah, we can just, yeah, continue these discussions. I'll prepare all the simulations, Xhabi, if you have some more data points.
+Kamil Salakhiev: Okay, you know what, just tomorrow, same time, I don't know, like, who joined the call, but yeah, I will have it, I will announce it, maybe throughout the calendar somewhere, and in the group. Whoever can join, you can join, and then, yeah, we can just, yeah, continue these discussions. I'll prepare all the simulations, Csaba, if you have some more data points.
 
 814
 01:32:09.520 --> 01:32:14.849
@@ -3294,11 +3294,11 @@ Csaba: And, and that would bring us closer to the techniques which I described t
 
 824
 01:32:54.690 --> 01:33:00.669
-Kamil Salakhiev: Okay, yeah, I'll try to ping the SLO teams to also, like, attend tomorrow, where we can do this.
+Kamil Salakhiev: Okay, yeah, I'll try to ping the CL teams to also, like, attend tomorrow, where we can do this.
 
 825
 01:33:01.140 --> 01:33:13.789
-Kevaundray Wedderburn: Yeah, just trying to understand what decisions were made. So, we have a protocol that we're using for proof propagation that we're calling WOF, or we can call it ProofSpec1, it doesn't really matter.
+Kevaundray Wedderburn: Yeah, just trying to understand what decisions were made. So, we have a protocol that we're using for proof propagation that we're calling Woof, or we can call it ProofSpec1, it doesn't really matter.
 
 826
 01:33:14.050 --> 01:33:22.899
@@ -3306,7 +3306,7 @@ Kevaundray Wedderburn: And this is what's gonna be, presented to, let's say, the
 
 827
 01:33:23.170 --> 01:33:32.559
-Kevaundray Wedderburn: And whether it does zkastt under the hood, or whether it does, I don't know, whatever, some sort of segmented broadcasting, doesn't really matter. You're just gonna version it, and then…
+Kevaundray Wedderburn: And whether it does seacast under the hood, or whether it does, I don't know, whatever, some sort of segmented broadcasting, doesn't really matter. You're just gonna version it, and then…
 
 828
 01:33:32.730 --> 01:33:33.920
@@ -3314,15 +3314,15 @@ Kevaundray Wedderburn: We're gonna be fine.
 
 829
 01:33:34.210 --> 01:33:38.469
-Kamil Salakhiev: Yeah, we make a final decision about techniques that we have in this Wolf protocol tomorrow.
+Kamil Salakhiev: Yeah, we make a final decision about techniques that we have in this Woof protocol tomorrow.
 
 830
 01:33:38.610 --> 01:33:47.300
-Kamil Salakhiev: Yeah, whether we do a non-pull, whether we do the segmentation, whether we do only segmentation and plus an autonompool, or maybe… and some other
+Kamil Salakhiev: Yeah, whether we do announce and pull, whether we do the segmentation, whether we do only segmentation and plus announce and pull, or maybe… and some other
 
 831
 01:33:47.300 --> 01:34:01.740
-Kamil Salakhiev: techniques, if Caba presents something, yeah, that's the decision for tomorrow, and then on Friday, for PQCO call, we… I think we have PQCO call on Friday, right? Yeah. Yeah, we come, and then, yeah, we just announce, like, okay, that's the decision, that's the spec.
+Kamil Salakhiev: techniques, if Csaba presents something, yeah, that's the decision for tomorrow, and then on Friday, for PQCL call, we… I think we have PQCL call on Friday, right? Yeah. Yeah, we come, and then, yeah, we just announce, like, okay, that's the decision, that's the spec.
 
 832
 01:34:01.820 --> 01:34:02.610
@@ -3354,7 +3354,7 @@ Kevaundray Wedderburn: Okay.
 
 839
 01:34:13.860 --> 01:34:15.279
-Kamil Salakhiev: It's not for Minnet, definitely.
+Kamil Salakhiev: It's not for mainnet, definitely.
 
 840
 01:34:15.280 --> 01:34:17.640
@@ -3366,7 +3366,7 @@ Kamil Salakhiev: No, no, no, it's not final, it's final for the Friday. It's fin
 
 842
 01:34:24.250 --> 01:34:29.539
-Kamil Salakhiev: it's final for the… let's say it's final for the DevNet, for the upcoming DevNet, okay?
+Kamil Salakhiev: it's final for the… let's say it's final for the devnet, for the upcoming devnet, okay?
 
 843
 01:34:30.590 --> 01:34:32.060
@@ -3378,15 +3378,15 @@ Csaba: It's quite the flight division.
 
 845
 01:34:34.530 --> 01:34:37.279
-Kamil Salakhiev: Bot for a version that goes into the next DevNet?
+Kamil Salakhiev: Bot for a version that goes into the next devnet?
 
 846
 01:34:38.060 --> 01:34:41.620
-Kamil Salakhiev: I insist on having this in LevNet, because, like, that's what we…
+Kamil Salakhiev: I insist on having this in devnet, because, like, that's what we…
 
 847
 01:34:41.650 --> 01:35:00.369
-Kamil Salakhiev: want to start testing. Our assumption was, like, okay, we have that, then the VOPS team will be testing, like, with 100 nodes to 100 notes, 300 notes, and then, yeah, we compare how this align with our simulation results, and then, yeah, we can extrapolate based on, like, what we have in our simulations. We really want to… we really need to start doing that as soon as possible.
+Kamil Salakhiev: want to start testing. Our assumption was, like, okay, we have that, then the VOPS team will be testing, like, with 100 nodes to 100 nodes, 300 nodes, and then, yeah, we compare how this align with our simulation results, and then, yeah, we can extrapolate based on, like, what we have in our simulations. We really want to… we really need to start doing that as soon as possible.
 
 848
 01:35:00.500 --> 01:35:09.490
@@ -3398,7 +3398,7 @@ Kamil Salakhiev: So yeah, let's call it… yeah, we… sorry.
 
 850
 01:35:13.830 --> 01:35:22.610
-Kevaundray Wedderburn: So then do I stop talking about zc, because it's just gonna be under Woof or proof spec 1 now? All the techniques that is gonna happen, or…
+Kevaundray Wedderburn: So then do I stop talking about seacast, because it's just gonna be under Woof or proof spec 1 now? All the techniques that is gonna happen, or…
 
 851
 01:35:23.010 --> 01:35:39.639
@@ -3406,7 +3406,7 @@ Csaba: will be a collection of techniques, in this sense, which has, combination
 
 852
 01:35:42.610 --> 01:35:45.930
-Kevaundray Wedderburn: Okay, so I think, yeah, I just think about this wolf thing now.
+Kevaundray Wedderburn: Okay, so I think, yeah, I just think about this Woof thing now.
 
 853
 01:35:46.370 --> 01:35:49.460
@@ -3442,7 +3442,7 @@ Kamil Salakhiev: If everyone's okay, let's wrap up here.
 
 861
 01:36:29.110 --> 01:36:33.479
-Csaba: Yeah, I do have… but I do want to present the cost on the last call.
+Csaba: Yeah, I do have… but I do want to present seacast on the last call.
 
 862
 01:36:34.720 --> 01:36:35.440

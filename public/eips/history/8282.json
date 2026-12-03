@@ -2,6 +2,16 @@
   "eipId": 8282,
   "commits": [
     {
+      "sha": "0cac848b7c5e1df0bc9753d510f8eae6867dfea5",
+      "date": "2026-12-02T20:25:58Z",
+      "message": "Update EIP-8282: correct top-up credential wording in Rationale",
+      "author": "barnabasbusa",
+      "prNumber": null,
+      "patch": "@@ -187,7 +187,7 @@ This mirrors withdrawals (`0x01`) and consolidations (`0x02`). The execution lay\n \n ### One request for deposits and top-ups\n \n-This matches the validator deposit contract. The proof-of-possession is checked on a `pubkey`'s first appearance, and later deposits credit stake. A top-up cannot redirect a builder's withdrawals because its `withdrawal_credentials` and `signature` are ignored.\n+This matches the validator deposit contract. The proof-of-possession is checked on a `pubkey`'s first appearance, and later deposits credit stake. A top-up cannot redirect a builder's withdrawals because it never changes the builder's `execution_address`. Its `signature` is ignored and its `withdrawal_credentials` are checked only for `BUILDER_WITHDRAWAL_PREFIX`.\n \n ### Exit by `execution_address`\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
       "sha": "a6b4c9f45e68681b4e5d9cd5e453b9dae6e287c0",
       "date": "2026-12-01T17:39:07Z",
       "message": "Update EIP-8282: require the builder credential prefix and document locked funds",
@@ -89,10 +99,10 @@
   ],
   "openPrs": [
     {
-      "number": 12785,
-      "title": "Update EIP-8282: correct top-up credential wording in Rationale",
-      "author": "barnabasbusa",
-      "updatedAt": "2026-12-02T02:28:02Z",
+      "number": 12796,
+      "title": "Update EIP-8282: Use the EIP-8037 system call gas limit",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-03T05:28:13Z",
       "additions": 1,
       "deletions": 1
     }

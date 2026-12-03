@@ -85,7 +85,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which signature scheme',
     concerns: ['walletDevs', 'toolingInfra'],
-    detail: 'leanSPHINCS is what the devnet implements. Whether to also support ML-DSA is debated.',
+    detail: 'leanSPHINCS is what the devnet implements. Whether to also support ML-DSA is debated. The leanSPHINCS parameters are mostly frozen, with a few still open (ACDE #250).',
     tradeoff: 'leanSPHINCS is hash-based, the most conservative assumption, but not a standard. ML-DSA is a NIST standard, but verifying it in the EVM costs about 800k to 1.6M gas.',
     call: { label: 'ACDE #249', path: 'acde/249' },
   },
@@ -101,16 +101,16 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Whether the ecrecover restriction ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'layer2s'],
-    detail: 'EIP-8151 was flagged as high-risk: a preliminary scan shows many contracts depend on ecrecover.',
+    detail: 'EIP-8151 is contested. Some warn that it could lock funds and that a March date would be too short notice; others want it kept. No decision.',
     tradeoff: 'Without it, the old key of a migrated account still signs permits and orders.',
-    call: { label: 'ACDE #249', path: 'acde/249' },
+    call: { label: 'ACDE #250', path: 'acde/250' },
   },
   {
     status: 'open',
     title: 'Hegotá scope',
     concerns: ['walletDevs', 'appDevs', 'layer2s', 'toolingInfra'],
-    detail: 'Scope is being reworked over the next AllCoreDevs calls. On the execution side the options run from frames only to frames plus selected EIPs. On the consensus side, whether to drop the FOCIL headliner to make room for post-quantum work is undecided; the next scoping call is ACDC #193 on 2026-12-10.',
-    call: { label: 'ACDC #192', path: 'acdc/192' },
+    detail: 'Still open; ACDE #250 discussed several paths and chose none. The discussion leans toward a fork limited to post-quantum work. FOCIL\'s champions withdrew their support for it as headliner and all six execution clients prefer removing it; the formal decision is for ACDC #193 on 2026-12-10. No timeline is agreed: views ranged from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17.',
+    call: { label: 'ACDE #250', path: 'acde/250' },
   },
 ];
 
@@ -198,7 +198,7 @@ const walletView: PqaiView = {
     },
     {
       name: 'bogota-devnet-3',
-      status: 'Scope confirmed 2026-11-30. Launch pending the test release.',
+      status: 'Targeting 2026-12-07, scope unchanged.',
       points: [
         'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
         'An EOA migrating to post-quantum wallet code, end to end (EIP-8298 with EIP-8151).',
@@ -210,7 +210,7 @@ const walletView: PqaiView = {
   ],
   // Frames discussion moved to ACDT (ACDT #104).
   callTypes: ['acde', 'acdt', 'pqts', 'awd'],
-  callNote: 'Frames spec discussion now happens at AllCoreDevs - Testing.',
+  callNote: 'Frames spec discussion now happens at AllCoreDevs - Testing. Hegotá scope is discussed at a post-quantum execution-layer breakout on 2026-12-08, then at ACDE on 2026-12-17.',
   reviews: [
     {
       label: 'PROOF frames (EIPs PR 12714)',

@@ -28,6 +28,7 @@ const EIPS_DIR = path.join(ROOT, 'src', 'data', 'eips');
  * than an extraction slip that quietly linkifies a PR number.
  */
 const UNTRACKED_PROPOSALS = new Set([
+  20, // ERC-20: Token Standard (ACDE 250, permit signatures)
   165, // ERC-165: Standard Interface Detection (ACDT 105)
   1271, // ERC-1271: Standard signature validation method for contracts
   2333, // EIP-2333: BLS12-381 key generation
@@ -41,6 +42,7 @@ const UNTRACKED_PROPOSALS = new Set([
   7730, // ERC-7730: Clear signing metadata
   8047, // Not in the compiled EIP corpus
   8403, // Not in the compiled EIP corpus
+  8499, // ERC-8499: Hash-Based Key Derivation from BIP-39 (ACDE 250)
   8517, // ERC-8517: PQ validator keystore (PQCL 5)
 ]);
 

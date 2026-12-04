@@ -2,10 +2,10 @@
   "id": "pq-devnet-2",
   "title": "pq-devnet-2",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/pq-devnet-2",
-  "scrapedAt": "2026-12-01T18:35:24.761Z",
+  "scrapedAt": "2026-12-04T06:35:03.038Z",
   "announcements": [
     "pq-devnet-2 target launch date: 08.12.2026",
-    "**Scope.** Post-quantum keys are derived from the mnemonic with **ERC-8517** instead of from the BLS signing key. Every leanXMSS public key and VRF root changes, so genesis, the precomputed key files and the validator clients move together. Key, root and signature sizes and the key file formats are unchanged."
+    "**Scope.** PQ from genesis, 65,536 validators on 182 nodes. Post-quantum keys come from the mnemonic (ERC-8517) instead of the BLS key, keystores are ERC-8519, and the committee count rotates (`X_COMMITTEE_COUNTS`)."
   ],
   "eips": [],
   "elClientSupport": {
@@ -15,14 +15,6 @@
   "clClientSupport": {
     "clients": [],
     "matrix": []
-  },
-  "goals": {
-    "heading": "Goals",
-    "items": [
-      "**ERC-8517 seeds**: genesis validators and builders get their leanXMSS seed and VRF seed from the ERC-8517 tree of the mnemonic.",
-      "**No BLS in the PQ key path**: a validator client loads its post-quantum seed directly and no longer hashes the BLS secret key.",
-      "**Keys bound to the network and role**: the same mnemonic gives different keys on every chain ID, and a validator and a builder never share a key."
-    ]
   },
   "specReferences": {
     "consensusSpecs": null,

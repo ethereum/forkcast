@@ -42,7 +42,7 @@ export const staticPageMetadata = {
     description: 'Key decisions from Ethereum AllCoreDevs meetings.',
   },
   pqai: {
-    title: 'PQAI - Forkcast',
+    title: 'PQAI Transition - Forkcast',
     description:
       'The protocol path for existing Ethereum accounts to survive quantum and math breaks of their signature scheme, read from a wallet perspective.',
   },

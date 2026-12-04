@@ -210,7 +210,7 @@ const HomePageInner = () => {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-medium text-slate-900 dark:text-slate-100">
-              PQAI: transition to more secure cryptography
+              PQAI Transition: moving to more secure cryptography
             </h3>
           </div>
           <svg className="w-5 h-5 text-slate-400 group-hover:text-purple-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,0 +1,89 @@
+{
+  "meeting": "PQCL #007 - 2026-12-04",
+  "eips": [
+    {
+      "eip": 7805,
+      "title": "Fork-choice enforced Inclusion Lists (FOCIL)",
+      "weight": "mentioned",
+      "summary": "Referred to as FOCIL: to be removed from the Heze consensus-specs branch as part of preparing it.",
+      "moments": [
+        {
+          "timestamp": "00:20:27",
+          "context": "Justin said they will \"remove FOCIL from Heze\" in the consensus specs while adding the PQ registrations feature, in preparation for next Thursday."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "mentioned",
+      "summary": "Referred to as the PQ registrations feature, to be added to the Heze consensus-specs branch.",
+      "moments": [
+        {
+          "timestamp": "00:20:27",
+          "context": "Justin said they will add \"the PQ registrations feature to Heze\"; the PQ specs will then be rebased on top of Heze."
+        }
+      ]
+    },
+    {
+      "eip": 8530,
+      "title": "Post-Quantum Consensus Signatures",
+      "weight": "discussed",
+      "summary": "Spec placement debated: Potuz wanted the PQ specs under this EIP's feature directory; Justin said they span three EIPs.",
+      "moments": [
+        {
+          "timestamp": "00:20:38",
+          "context": "Justin said the PQ specs can't sit under EIP-8530 alone because they span three EIPs (preregistrations, signature changes, execution-request voluntary exits); Potuz suggested making 8530 depend on the other two."
+        },
+        {
+          "timestamp": "00:27:11",
+          "context": "Justin linked the EIP-8530 Ethereum Magicians thread in chat, where the mandatory-preregistration suggestion was raised."
+        }
+      ]
+    },
+    {
+      "eip": 8205,
+      "title": "Withdrawal credentials preregistration",
+      "weight": "discussed",
+      "summary": "Debate over whether withdrawal credentials preregistration should be mandatory after the PQ fork to prevent deposit front-running.",
+      "moments": [
+        {
+          "timestamp": "00:21:52",
+          "context": "Justin raised a suggestion from the Ethereum Magicians thread to make preregistrations mandatory after the PQ migration and refund deposits without one to the deposit's execution address."
+        },
+        {
+          "timestamp": "00:23:42",
+          "context": "Justin clarified he meant 8205 validator preregistrations, not PQ registrations."
+        },
+        {
+          "timestamp": "00:28:25",
+          "context": "Potuz questioned the griefing vector: a front-run deposit would be invalid anyway, so who would care about a refund."
+        },
+        {
+          "timestamp": "00:25:32",
+          "context": "Mark argued the PQ deposit contract should track preregistrations so the CL never has to touch it."
+        },
+        {
+          "timestamp": "00:27:47",
+          "context": "Greg K said EIP-8205 was originally intended to be optional."
+        },
+        {
+          "timestamp": "00:42:45",
+          "context": "Mark posted code in chat: \"this is all of EIP-8205 if we do it in the PQ deposit contract.. one mapping and two asserts\"."
+        }
+      ]
+    },
+    {
+      "eip": 8243,
+      "title": "Batching Attestations at Source",
+      "weight": "mentioned",
+      "summary": "Oisin raised in chat whether the PQ equivalent of batching attestations at source should be considered.",
+      "moments": [
+        {
+          "timestamp": "01:29:52",
+          "context": "Oisin asked in chat whether the PQ equivalent of EIP-8243 Batching Attestations at Source should be considered, noting most stakers run many keys."
+        }
+      ]
+    }
+  ]
+}

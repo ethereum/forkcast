@@ -3,75 +3,71 @@
   "highlights": {
     "devnet_status": [
       {
-        "timestamp": "00:06:55",
-        "highlight": "PQ DevNet 2 readiness confirmed: Lighthouse (image published), Prysm (waggle branch pushed), Ethlambda (CL metrics merged on pq-devnet-1 branch)"
+        "timestamp": "00:06:57",
+        "highlight": "PQ devnet 2 readiness: Lighthouse (image published), Prysm (waggle branch pushed), ethlambda (CL metrics merged on pq-devnet-1 branch)"
       },
       {
-        "timestamp": "00:06:27",
-        "highlight": "Barnabas proposed 2 additional DevNets on Tuesday for Waggle and Waggle Announce Pool; clients targeting readiness by then"
+        "timestamp": "00:06:45",
+        "highlight": "Barnabas proposed 2 additional devnets on Tuesday for Waggle and Waggle announce-and-pull; clients targeting readiness by then"
       },
       {
-        "timestamp": "00:10:24",
-        "highlight": "Ethlambda missing CL metrics per Mark; lambdaclass confirmed fix merged; Mark to run agent review before DevNet 2 launch"
+        "timestamp": "00:10:20",
+        "highlight": "ethlambda missing CL metrics per Mark; ethlambda confirmed fix merged; Mark to run agent review before devnet 2 launch"
       },
       {
         "timestamp": "00:14:59",
-        "highlight": "Kamil froze Waggle spec commit (proofs propagation); Teku confirmed compatible; wire format considered stable unless critical objections raised"
+        "highlight": "Kamil froze the Woof spec commit (Waggle proofs propagation); Teku and Lighthouse reported fine with the wire format; frozen unless critical objections raised"
       }
     ],
     "pq_spec_management": [
       {
-        "timestamp": "00:19:50",
-        "highlight": "Potuz recommends: make Hegota branch the actual registration/migration fork; put I-star PQ specs under specs/features/<EIP> on master"
+        "timestamp": "00:19:24",
+        "highlight": "Potuz recommends: make the Heze branch the actual registrations/ETH1-data fork; put I-star PQ specs under specs/_features/<EIP> on master"
       },
       {
-        "timestamp": "00:20:27",
-        "highlight": "Justin: will remove FOCIL from Hegota and add PQ pre-registrations; will rebase PQ specs on top of Hegota after those changes"
-      },
-      {
-        "timestamp": "00:04:55",
-        "highlight": "PQ key pre-registration approach confirmed: Potuz' EIP-8483 (withdrawal/execution requests) chosen over EIP-8450 (BLS hotkeys)"
+        "timestamp": "00:20:21",
+        "highlight": "Justin: will remove FOCIL from Heze and add PQ pre-registrations ahead of next Thursday; will rebase PQ specs on top of Heze after those changes"
       }
     ],
     "xmss_signature_scheme": [
       {
         "timestamp": "00:41:22",
-        "highlight": "Single-layer XMSS agreed for DevNet 3: ~2x faster aggregation (slightly above MTU, ~1500 bytes) vs 25% faster at sub-MTU (~1200 bytes)"
+        "highlight": "Tom: single-layer XMSS gives ~2x faster aggregation slightly above MTU (~1,500 bytes) or 25% faster at sub-MTU (~1,200 bytes)"
       },
       {
-        "timestamp": "00:44:12",
-        "highlight": "Kamil and networking consensus: being slightly above vs below 1 MTU matters little on QUIC streams; going above MTU is fine for aggregation gains"
+        "timestamp": "00:44:26",
+        "highlight": "Kamil: slightly above vs below 1 MTU matters little on QUIC streams; Csaba cautioned against sitting just above MTU without reason"
       },
       {
-        "timestamp": "01:17:47",
-        "highlight": "DevNet 3 spec changes: single-layer XMSS tree with 2^32 lifetime, Waggle v1, removal of slot-indexed leaf enforcement"
+        "timestamp": "01:38:04",
+        "highlight": "Devnet 3 spec changes: single-layer XMSS tree with 2^32 lifetime, Woof v1 (implies Waggle v1), removal of slot-indexed leaf enforcement"
       },
       {
-        "timestamp": "01:46:56",
+        "timestamp": "01:46:48",
         "highlight": "Potuz: signature scheme must be finalized within ~1 week; PQ deposit contract needs auditing before Hegota; this is the critical bottleneck"
       }
     ],
     "dvt_and_rekeying": [
       {
-        "timestamp": "00:53:04",
-        "highlight": "DVT (Obol): single-layer survivable if PQDC fixes rekeying economics; current consolidation path sacrifices ~22 ETH per rekey for large operators"
+        "timestamp": "01:15:30",
+        "highlight": "DVT (Obol): single-layer survivable if PQDC later fixes rekeying economics; rekeying via consolidations would sacrifice ~22 ETH for a Lido-sized operator (rough estimate)"
       },
       {
-        "timestamp": "01:07:36",
+        "timestamp": "01:07:28",
         "highlight": "Potuz: in-protocol key rotation via new execution request is trivial to implement and preferable to consolidation path; not needed for I-fork"
       },
       {
-        "timestamp": "01:03:10",
+        "timestamp": "00:53:04",
         "highlight": "DVT leaf-index freedom: protocol should not enforce leaf-index/slot synchronization for attestations; DVT operators free to use any counter"
       }
     ],
     "pq_fork_mechanics": [
       {
-        "timestamp": "00:33:23",
-        "highlight": "Potuz proposed: condition PQ fork on finalized checkpoint being \u2265 scheduled epoch \u2212 2, preventing reorg-across-fork and surround-slash attacks"
+        "timestamp": "00:33:43",
+        "highlight": "Potuz proposed: condition PQ fork on finalized checkpoint being ≥ scheduled epoch − 2, preventing reorgs and surround slashings across the fork"
       },
       {
-        "timestamp": "00:39:57",
+        "timestamp": "00:38:42",
         "highlight": "Justin flagged gossip complexity at PQ fork boundary: state used for gossip validation may hold BLS keys while messages carry XMSS signatures"
       }
     ]
@@ -83,46 +79,38 @@
       "owner": "Tom Wambsgans (Emil)"
     },
     {
-      "timestamp": "00:09:42",
+      "timestamp": "00:09:38",
       "action": "Mark to publish telemetry spec v0.6 today; all CL clients upgrade their pq-devnet-2 branch to v0.6 before Tuesday launch",
       "owner": "ethDreamer (Mark) + all CL client teams"
     },
     {
-      "timestamp": "01:46:56",
-      "action": "Finalize XMSS signature scheme parameters by next ACDT to unblock PQ deposit contract audit",
+      "timestamp": "01:46:48",
+      "action": "Finalize XMSS signature scheme parameters by next ACDT to unblock PQ deposit contract audit (Potuz's ask)",
       "owner": "PQ-CL working group"
     }
   ],
   "decisions": [
     {
-      "timestamp": "01:14:30",
-      "decision": "Single-layer XMSS tree adopted for DevNet 3 and forward; double-layer dropped"
+      "timestamp": "01:14:21",
+      "decision": "Single-layer XMSS tree adopted for devnet 3 and forward; double-layer dropped"
     },
     {
-      "timestamp": "01:17:47",
-      "decision": "DevNet 3 spec: single-layer XMSS (2^32 lifetime), Waggle v1, slot-indexed leaf checks removed"
+      "timestamp": "01:38:04",
+      "decision": "Devnet 3 spec: single-layer XMSS (2^32 lifetime), Woof v1, slot-indexed leaf checks removed"
     },
     {
-      "timestamp": "01:14:19",
+      "timestamp": "01:14:16",
       "decision": "Slot-index / leaf-index enforcement removed from attestation validation; DVT operators may use arbitrary leaf counters"
-    },
-    {
-      "timestamp": "00:20:27",
-      "decision": "FOCIL removed from Hegota; PQ pre-registrations added to Hegota; PQ I-star specs rebased on top of Hegota"
-    },
-    {
-      "timestamp": "00:33:23",
-      "decision": "Fork-on-finality condition for PQ fork to be explored: fork triggers only when finalized checkpoint \u2265 scheduled epoch \u2212 2"
     }
   ],
   "targets": [
     {
-      "timestamp": "00:06:27",
-      "target": "PQ DevNet 2 + Waggle DevNets \u2014 Tuesday, December 9, 2026"
+      "timestamp": "00:06:45",
+      "target": "PQ devnet 2 + Waggle devnets — Tuesday, December 8, 2026"
     },
     {
-      "timestamp": "01:21:50",
-      "target": "DevNet 3 \u2014 single-layer XMSS, Waggle v1; timing TBD (a week or more after DevNet 2)"
+      "timestamp": "01:18:20",
+      "target": "Devnet 3 — single-layer XMSS, Woof v1; timing TBD (in a week or a couple of weeks)"
     }
   ]
 }

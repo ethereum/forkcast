@@ -15,7 +15,8 @@
 // Shape: one list of decisions shared by every view, each tagged with the
 // stakeholders it concerns; and one PqaiView per stakeholder, holding what
 // differs between them (goals, direction, closest step, actions, EIP list).
-// Only the wallet view is written. Adding a view is adding an entry to
+// Every stakeholder listed has a view. End users are left out on purpose:
+// they have nothing to follow or do here, their wallet carries the migration. Adding a view is adding an entry to
 // `pqaiViews`; the page needs no change.
 
 import type { EIP } from '../types/eip';
@@ -23,7 +24,7 @@ import type { EIP } from '../types/eip';
 /** Forkcast's own stakeholder keys, as on the upgrade stakeholder pages. */
 export type PqaiStakeholderKey = Extract<
   keyof NonNullable<EIP['stakeholderImpacts']>,
-  'walletDevs' | 'appDevs' | 'endUsers' | 'layer2s' | 'stakersNodes' | 'toolingInfra'
+  'walletDevs' | 'appDevs' | 'layer2s' | 'stakersNodes' | 'toolingInfra'
 >;
 
 export interface PqaiStakeholder {
@@ -36,7 +37,6 @@ export interface PqaiStakeholder {
 export const pqaiStakeholders: PqaiStakeholder[] = [
   { key: 'walletDevs', label: 'Wallet Developers' },
   { key: 'appDevs', label: 'App Developers' },
-  { key: 'endUsers', label: 'End Users' },
   { key: 'layer2s', label: 'Layer 2s' },
   { key: 'stakersNodes', label: 'Stakers & Node Operators' },
   { key: 'toolingInfra', label: 'Tooling & Infrastructure', covers: 'Custodians, HSM vendors, MPC providers' },
@@ -128,6 +128,97 @@ export const pqaiDecisions: PqaiDecision[] = [
     detail: 'Still open; ACDE #250 discussed several paths and chose none. The discussion leans toward a fork limited to post-quantum work. FOCIL\'s champions withdrew their support for it as headliner and all six execution clients prefer removing it; the formal decision is for ACDC #193 on 2026-12-10. No timeline is agreed: views ranged from the end of Q1 2027 to mid-2027. Final scope is due at ACDE on 2026-12-17.',
     call: { label: 'ACDE #250', path: 'acde/250' },
   },
+  {
+    status: 'decided',
+    title: 'Registration is signed by the withdrawal credentials',
+    concerns: ['stakersNodes'],
+    detail: 'In the PQ-CL breakout\'s design, post-quantum material is registered by the execution address in the withdrawal credentials; signing with the validator key was rejected. Registration is restricted to 0x02 validators (PQ-CL #2).',
+    call: { label: 'PQ-CL #1', path: 'pqcl/001' },
+  },
+  {
+    status: 'decided',
+    title: 'Validators that do not register are exited at the switch',
+    concerns: ['stakersNodes'],
+    detail: 'In the breakout\'s design, an unregistered validator is exited when consensus moves to post-quantum signatures, with a withdrawal delay of 16,384 epochs.',
+    call: { label: 'PQ-CL #2', path: 'pqcl/002' },
+  },
+  {
+    status: 'decided',
+    title: 'Single-layer XMSS on the devnets',
+    concerns: ['stakersNodes'],
+    detail: 'From devnet 3 on, the devnets use a single-layer XMSS tree with a 2^32 lifetime; the two-layer design is dropped. Slot-indexed leaf checks are removed, so DVT operators may use their own leaf counters.',
+    call: { label: 'PQ-CL #7', path: 'pqcl/007' },
+  },
+  {
+    status: 'open',
+    title: 'XMSS signature parameters',
+    concerns: ['stakersNodes'],
+    detail: 'The parameters are to be finalised by the next AllCoreDevs - Testing call, to unblock the audit of the post-quantum deposit contract. The XMSS spec freeze is targeted for the end of January 2027 (PQ-CL #5).',
+    call: { label: 'PQ-CL #7', path: 'pqcl/007' },
+  },
+  {
+    status: 'open',
+    title: 'Consensus-side Hegotá scope',
+    concerns: ['stakersNodes'],
+    detail: 'Consensus-layer scope was reopened: FOCIL and seven other EIPs are to be decided in or out at ACDC #193 on 2026-12-10. EIP-8483 registration is proposed for Hegotá (ACDC #191).',
+    call: { label: 'ACDE #250', path: 'acde/250' },
+  },
+  {
+    status: 'open',
+    title: 'Which consensus design, and when it ships',
+    concerns: ['stakersNodes'],
+    detail: 'Post-quantum Gasper or post-quantum decoupled consensus: a decision is targeted for the end of January 2027 and depends on pq-devnet-2 measurements. When the full switch ships was discussed without a decision.',
+    call: { label: 'PQ-CL #6', path: 'pqcl/006' },
+  },
+  {
+    status: 'open',
+    title: 'Whether gossipsub can carry the proofs',
+    concerns: ['stakersNodes'],
+    detail: 'Three alternative ways to propagate aggregation proofs are being compared against gossipsub, by simulation and on the devnets.',
+    call: { label: 'PQ-CL #6', path: 'pqcl/006' },
+  },
+  {
+    status: 'decided',
+    title: 'Hash-based signatures for L1 accounts',
+    concerns: ['toolingInfra'],
+    detail: 'The signatures breakout remains committed to hash-based signatures for L1. Falcon is tracked for ecosystem awareness only.',
+    call: { label: 'PQTS #18', path: 'pqts/018' },
+  },
+  {
+    status: 'decided',
+    title: 'No signature-verification precompile',
+    concerns: ['appDevs', 'toolingInfra'],
+    detail: 'No cryptographic precompile (ML-DSA, Falcon) is to be shipped. The ML-DSA precompile, EIP-8355, was declined for Hegotá at ACDE #247.',
+    call: { label: 'PQTS #14', path: 'pqts/014' },
+  },
+  {
+    status: 'open',
+    title: 'leanSPHINCS key lifetime',
+    concerns: ['toolingInfra'],
+    detail: 'How many signatures one key can produce: 2^24 and 2^30 both remain under consideration. A larger lifetime costs performance on constrained hardware and in MPC signing. Parameter decisions are wanted by the end of January 2027 (PQTS #19).',
+    call: { label: 'PQTS #18', path: 'pqts/018' },
+  },
+  {
+    status: 'open',
+    title: 'JSON-RPC for frame transactions',
+    concerns: ['toolingInfra'],
+    detail: 'Library feedback at the frames breakout: the JSON-RPC for frame transactions is underspecified, with gas estimation, transaction filling and simulation missing. RPC behaviour was later reported as inconsistent across clients (Frame Transaction Breakout #7).',
+    call: { label: 'Frame Transaction Breakout #5', path: 'aa/005' },
+  },
+  {
+    status: 'open',
+    title: 'How contracts with hardcoded ecrecover are upgraded',
+    concerns: ['appDevs'],
+    detail: 'No call has settled this. A preliminary scan presented at ACDE #249 shows many contracts depend on ecrecover.',
+    call: { label: 'ACDE #249', path: 'acde/249' },
+  },
+  {
+    status: 'open',
+    title: 'Blobs still use KZG',
+    concerns: ['layer2s'],
+    detail: 'On the post-quantum consensus devnets, blobs still use KZG proofs, which are not hash-based.',
+    call: { label: 'PQ-CL #6', path: 'pqcl/006' },
+  },
 ];
 
 export interface PqaiLink {
@@ -157,8 +248,6 @@ export interface PqaiStep {
 }
 
 export interface PqaiView {
-  /** Completes "This view keeps what concerns ...". */
-  audience: string;
   goals: string[];
   /** What the EIPs under discussion would change, for this stakeholder. */
   direction: PqaiDirectionItem[];
@@ -174,7 +263,6 @@ export interface PqaiView {
 }
 
 const walletView: PqaiView = {
-  audience: 'a wallet team',
   goals: [
     'Move accounts off ECDSA over secp256k1, the signature scheme every EOA depends on today.',
     'Leave each account able to change how it is validated, as threats change.',
@@ -250,7 +338,273 @@ const walletView: PqaiView = {
   ],
 };
 
+const stakersView: PqaiView = {
+  goals: [
+    'Replace the BLS signatures validators sign with by hash-based ones (XMSS).',
+    'Let validators register their post-quantum material before the switch.',
+  ],
+  directionSub: 'What the EIPs under discussion would change for a validator.',
+  direction: [
+    {
+      horizon: 'next',
+      title: 'Register post-quantum material',
+      text: 'The execution address in a validator\'s withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession, and 32 bytes intended for VRF data. The material would stay unused until a later fork.',
+      eips: [8483],
+      alternatives: [8450],
+    },
+    {
+      horizon: 'later',
+      title: 'Consensus signatures move to XMSS',
+      text: 'Validators that registered would switch to their XMSS keys; those that did not would be exited. XMSS has no native aggregation, so STARK proofs would replace aggregate signatures.',
+      eips: [8530],
+    },
+    {
+      horizon: 'later',
+      title: 'Keys become stateful',
+      text: 'An XMSS key is destroyed if a leaf is used twice. A keystore could no longer be treated as immutable, freely copyable and safe to restore from backup; the proposed format records where the signing state lives.',
+      eips: [8310],
+    },
+  ],
+  steps: [
+    {
+      name: 'pq-devnet-2',
+      status: 'Targeting 2026-12-08.',
+      points: [
+        'Post-quantum from genesis: 65,536 validators on 182 nodes.',
+        'Keys derived from the mnemonic (ERC-8517), in the new keystore format (ERC-8519).',
+        'Committee counts rotate, to measure how proofs propagate.',
+      ],
+      links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/pq-devnet-2' }],
+      testNote: 'A short measurement devnet run by client teams. Follow its results at the PQ-CL breakout.',
+    },
+  ],
+  callTypes: ['pqcl', 'acdc', 'acdt'],
+  callNote: 'Consensus-side Hegotá scope is due at ACDC #193 on 2026-12-10.',
+  reviews: [
+    {
+      label: 'EIP-8483, material registration (forum thread)',
+      why: 'How a validator would register its post-quantum key, and who signs the registration.',
+      href: 'https://ethereum-magicians.org/t/eip-8483-post-quantum-material-registration/30186',
+    },
+    {
+      label: 'EIP-8310, keystore for stateful keys (forum thread)',
+      why: 'Changes how validator keys are stored, backed up and moved between machines.',
+      href: 'https://ethereum-magicians.org/t/eip-8310-post-quantum-keystore-for-stateful-keys/28853',
+    },
+  ],
+  eips: [
+    { id: 8483, role: 'Register post-quantum material' },
+    { id: 8530, role: 'Switch consensus signatures to XMSS' },
+    { id: 8310, role: 'Keystore format for stateful keys' },
+    { id: 8450, role: 'Alternative registry design, in the beacon state' },
+  ],
+};
+
+const PROOF_FRAMES_REVIEW: PqaiReview = {
+  label: 'PROOF frames in EIP-8141 (EIPs PR 12714, draft)',
+  why: 'Defines how a transaction would carry a post-quantum signature.',
+  href: 'https://github.com/ethereum/EIPs/pull/12714',
+};
+
+const BOGOTA_DEVNET_3_SPEC: PqaiLink = {
+  label: 'Devnet spec',
+  href: 'https://notes.ethereum.org/@ethpandaops/bogota-devnet-3',
+};
+
+const toolingView: PqaiView = {
+  goals: [
+    'Sign, carry and display transactions whose signatures are post-quantum.',
+    'Keep key handling safe as signatures grow and, for validators, keys become stateful.',
+  ],
+  directionSub: 'What the EIPs under discussion would change for signers, libraries, explorers and indexers.',
+  direction: [
+    {
+      horizon: 'next',
+      title: 'A new transaction format to parse',
+      text: 'Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both.',
+      eips: [8141],
+    },
+    {
+      horizon: 'next',
+      title: 'Signatures of several kilobytes',
+      text: 'Each transaction would carry its full leanSPHINCS signature: about 7.7 KB, against 65 bytes for ECDSA. The parameters are being finalised.',
+      eips: [8141],
+      note: 'PQTS #19 noted a transaction service whose signature limit is under 5 KB.',
+    },
+    {
+      horizon: 'later',
+      title: 'Validator keys become stateful',
+      text: 'An XMSS key is destroyed if a leaf is used twice. The proposed keystore format adds rules for where the signing state lives, for concurrent signers and for import and export.',
+      eips: [8310],
+    },
+  ],
+  steps: [
+    {
+      name: 'bogota-devnet-3',
+      status: 'Targeting 2026-12-07, scope unchanged.',
+      points: [
+        'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
+        'An EOA migrating to post-quantum wallet code, end to end (EIP-8298 with EIP-8151).',
+      ],
+      links: [BOGOTA_DEVNET_3_SPEC],
+      testNote: 'Read frame transactions and their receipts over RPC once it launches, and report what is missing.',
+    },
+  ],
+  callTypes: ['pqts', 'pqel', 'rpc', 'acdt'],
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
+  reviews: [
+    PROOF_FRAMES_REVIEW,
+    {
+      label: 'EIP-8310, keystore for stateful keys (forum thread)',
+      why: 'Changes how validator keys are stored, backed up and moved between machines.',
+      href: 'https://ethereum-magicians.org/t/eip-8310-post-quantum-keystore-for-stateful-keys/28853',
+    },
+  ],
+  eips: [
+    { id: 8141, role: 'New transaction type and receipts' },
+    { id: 8288, role: 'Aggregate post-quantum signatures into one proof per block' },
+    { id: 8310, role: 'Keystore format for stateful keys' },
+  ],
+};
+
+const appView: PqaiView = {
+  goals: [
+    'Move away from secp256k1.',
+    'Find an upgrade path for contracts that have ecrecover hardcoded.',
+  ],
+  directionSub: 'The question for contracts, and the proposals on the table.',
+  direction: [
+    {
+      horizon: 'next',
+      title: 'Accounts validated by their own code',
+      text: 'An account\'s own code would decide what makes its transaction valid. A contract that checks signatures through ERC-1271 asks the account\'s code, whatever scheme it uses; a contract that calls ecrecover only ever accepts an ECDSA key.',
+      eips: [8141],
+    },
+    {
+      horizon: 'next',
+      title: 'Restricting ecrecover for migrated accounts',
+      text: 'One proposal: ecrecover would stop returning the address of an account that has adopted code. A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account.',
+      eips: [8151],
+      note: 'Contested at ACDE #250, with no decision. An opt-in variant was raised at the same call.',
+    },
+    {
+      horizon: 'later',
+      title: 'A freeze with a recovery path',
+      text: 'Another proposal: a freeze would reject transactions signed with secp256k1 and remove ecrecover. Contracts relying on ecrecover would have to handle empty return data.',
+      eips: [8425],
+      note: 'Not yet discussed at an AllCoreDevs call.',
+    },
+  ],
+  steps: [
+    {
+      name: 'bogota-devnet-3',
+      status: 'Targeting 2026-12-07, scope unchanged.',
+      points: [
+        'An EOA migrating to post-quantum wallet code, end to end (EIP-8298 with EIP-8151).',
+        'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
+      ],
+      links: [BOGOTA_DEVNET_3_SPEC],
+      testNote: 'Run your contracts\' signature checks against an account that has adopted code, once it launches.',
+    },
+  ],
+  callTypes: ['acde', 'pqel', 'acdt'],
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
+  reviews: [
+    {
+      label: 'EIP-8151, ecrecover restriction (forum thread)',
+      why: 'Where to say what the restriction would do to your contracts.',
+      href: 'https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690',
+    },
+    {
+      label: 'EIP-8425, freeze and recovery (forum thread)',
+      why: 'The later step that would remove ecrecover.',
+      href: 'https://ethereum-magicians.org/t/eip-8425-quantum-freeze-and-account-recovery/29770',
+    },
+  ],
+  eips: [
+    { id: 8141, role: 'Validation in account code' },
+    { id: 8151, role: 'Restrict ecrecover for accounts that adopted code' },
+    { id: 8298, role: 'How an account adopts code' },
+    { id: 8425, role: 'Freeze and recovery' },
+  ],
+};
+
+const layer2View: PqaiView = {
+  goals: [
+    'Move blob commitments away from KZG.',
+    'Keep accounts interoperable between L1 and L2 for users.',
+  ],
+  directionSub: 'What the EIPs under discussion would change for a rollup.',
+  direction: [
+    {
+      horizon: 'later',
+      title: 'Blobs without KZG',
+      text: 'One proposal would replace KZG in PeerDAS with Merkle commitments and post-quantum STARK proofs.',
+      eips: [8479],
+      note: 'Not yet on the agenda of an AllCoreDevs call.',
+    },
+    {
+      horizon: 'next',
+      title: 'The same transaction type as L1',
+      text: 'A rollup could adopt frame transactions, so that an account is validated the same way on both layers.',
+      eips: [8141],
+    },
+    {
+      horizon: 'next',
+      title: 'ecrecover would depend on account state',
+      text: 'Under the proposed restriction, ecrecover would read the recovered account\'s code and stop being a pure function of its inputs. A fault proof system that takes the result from the L1 precompile could be wrong when L1 and L2 state differ; an L2 adopting the EIP would apply the check against its own state.',
+      eips: [8151],
+      note: 'Contested at ACDE #250, with no decision.',
+    },
+    {
+      horizon: 'next',
+      title: 'A full signature in every transaction',
+      text: 'Without aggregation, each transaction would carry its full post-quantum signature, several kilobytes against 65 bytes for ECDSA.',
+      eips: [8141],
+      note: 'Raised at ACDE #250 as a heavy cost for optimistic rollups.',
+    },
+    {
+      horizon: 'later',
+      title: 'One proof per block',
+      text: 'The signatures in a block would be aggregated into one proof, so transactions would no longer each carry a full post-quantum signature.',
+      eips: [8288],
+    },
+  ],
+  steps: [
+    {
+      name: 'bogota-devnet-3',
+      status: 'Targeting 2026-12-07, scope unchanged.',
+      points: [
+        'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
+        'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
+      ],
+      links: [BOGOTA_DEVNET_3_SPEC],
+      testNote: 'See how frame transactions and the ecrecover restriction behave before deciding what to adopt.',
+    },
+  ],
+  callTypes: ['acde', 'pqel', 'acdt'],
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
+  reviews: [
+    {
+      label: 'EIP-8151, ecrecover restriction (forum thread)',
+      why: 'Its section on cross-domain and L2 fault proof implications is the one to check.',
+      href: 'https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690',
+    },
+    PROOF_FRAMES_REVIEW,
+  ],
+  eips: [
+    { id: 8479, role: 'Replace KZG for blobs' },
+    { id: 8141, role: 'Frame transactions' },
+    { id: 8151, role: 'Restrict ecrecover for accounts that adopted code' },
+    { id: 8288, role: 'Aggregate post-quantum signatures into one proof per block' },
+  ],
+};
+
 /** The views that are written. A stakeholder without an entry shows as coming soon. */
 export const pqaiViews: Partial<Record<PqaiStakeholderKey, PqaiView>> = {
   walletDevs: walletView,
+  appDevs: appView,
+  layer2s: layer2View,
+  stakersNodes: stakersView,
+  toolingInfra: toolingView,
 };

@@ -9,12 +9,16 @@ import {
   type UpcomingCall,
 } from '../domain/calls/upcomingCalls';
 import { getInclusionStage, getLaymanTitle, getSpecificationUrl, isHeadliner } from '../utils/eip';
+import { getStageAbbreviation } from '../utils';
+import { getInclusionStageColor } from '../utils/colors';
 import { getTodayDateString } from '../utils/localDate';
 import { useAnalytics } from '../hooks/useAnalytics';
 import {
   PQAI_DEFAULT_VIEW,
   PQAI_FORK,
+  PQAI_FORK_LABEL,
   PqaiDecisionStatus,
+  PqaiHorizon,
   PqaiStakeholderKey,
   pqaiDecisions,
   pqaiStakeholders,
@@ -46,6 +50,27 @@ const ForkBadges: React.FC<{ eip: EIP }> = ({ eip }) => {
     </>
   );
 };
+
+/** An EIP link with its stage for `PQAI_FORK`, when it has one. */
+const EipStageChip: React.FC<{ id: number }> = ({ id }) => {
+  const eip = eipById.get(id);
+  const stage = eip ? getInclusionStage(eip, PQAI_FORK) : 'Unknown';
+  return (
+    <span className="inline-flex items-center overflow-hidden rounded text-xs font-medium ring-1 ring-slate-200 dark:ring-slate-600">
+      <span className="bg-white px-2 py-0.5 dark:bg-slate-800">
+        <EipLinkWithTooltip eipId={id} eipMap={eipById} />
+      </span>
+      {stage !== 'Unknown' && (
+        <span className={`px-2 py-0.5 ${getInclusionStageColor(stage)}`}>{getStageAbbreviation(stage)}</span>
+      )}
+    </span>
+  );
+};
+
+const HORIZONS: { horizon: PqaiHorizon; label: string }[] = [
+  { horizon: 'next', label: `Proposed for ${PQAI_FORK_LABEL}` },
+  { horizon: 'later', label: 'Expected in a later upgrade' },
+];
 
 const DECISION_TONE: Record<PqaiDecisionStatus, string> = {
   decided: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300',
@@ -107,7 +132,7 @@ const ExternalLink: React.FC<{ href: string; linkType: string; className: string
 const SectionHeading: React.FC<{ children: React.ReactNode; sub?: string }> = ({ children, sub }) => (
   <div className="mb-3 mt-10">
     <h2 className="text-sm font-medium uppercase tracking-wider text-slate-500 dark:text-slate-300">{children}</h2>
-    {sub && <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">{sub}</p>}
+    {sub && <p className="mt-1 text-xs text-slate-400 dark:text-slate-400">{sub}</p>}
   </div>
 );
 
@@ -120,7 +145,7 @@ const ActionGroup: React.FC<{ verb: string; children: React.ReactNode }> = ({ ve
 
 const PqaiPageInner: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { trackUpgradeView } = useAnalytics();
+  const { trackEvent } = useAnalytics();
   const viewParam = searchParams.get('view') as PqaiStakeholderKey | null;
   const viewKey = viewParam && pqaiViews[viewParam] ? viewParam : PQAI_DEFAULT_VIEW;
   const view = pqaiViews[viewKey]!;
@@ -138,8 +163,8 @@ const PqaiPageInner: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    trackUpgradeView(`pqai-${viewKey}`);
-  }, [viewKey, trackUpgradeView]);
+    trackEvent('PQAI View', { view: viewKey });
+  }, [viewKey, trackEvent]);
 
   const decisions = pqaiDecisions.filter((d) => d.concerns.includes(viewKey));
   const eips = view.eips
@@ -153,7 +178,7 @@ const PqaiPageInner: React.FC = () => {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-6">
       <div className="max-w-4xl mx-auto">
         <div className="mb-6">
-          <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-100">PQAI</h1>
+          <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-100">PQAI Transition</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Ethereum is moving to cryptography that holds against quantum computers and AI-assisted breaks. This view
             keeps what concerns {view.audience}: where it is heading, what is still open, the closest step, and what you can do
@@ -163,7 +188,7 @@ const PqaiPageInner: React.FC = () => {
 
         {/* Stakeholder filter */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs text-slate-400 dark:text-slate-500">Viewing as</span>
+          <span className="mr-1 text-xs text-slate-400 dark:text-slate-400">Viewing as</span>
           {pqaiStakeholders.map((option) => {
             const built = Boolean(pqaiViews[option.key]);
             const active = option.key === viewKey;
@@ -201,16 +226,49 @@ const PqaiPageInner: React.FC = () => {
 
         {/* Current direction */}
         <SectionHeading sub={view.directionSub}>Current direction</SectionHeading>
-        <ul className="ml-0 list-none space-y-2">
-          {view.direction.map((item) => (
-            <li key={item.text} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-slate-700 dark:text-slate-300">
-              <span>{item.text}</span>
-              {item.eips.map((id) => (
-                <EipLinkWithTooltip key={id} eipId={id} eipMap={eipById} />
-              ))}
-            </li>
-          ))}
-        </ul>
+        <div className="space-y-5">
+          {HORIZONS.map(({ horizon, label }) => {
+            const items = view.direction.filter((item) => item.horizon === horizon);
+            if (items.length === 0) return null;
+            return (
+              <div key={horizon}>
+                <h3 className="mb-2 text-xs font-semibold text-slate-700 dark:text-slate-200">{label}</h3>
+                <ul className="ml-0 list-none space-y-2">
+                  {items.map((item) => (
+                    <li
+                      key={item.title}
+                      className="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                        <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{item.title}</h4>
+                        <span className="flex flex-wrap gap-1.5">
+                          {item.eips.map((id) => (
+                            <EipStageChip key={id} id={id} />
+                          ))}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{item.text}</p>
+                      {item.note && (
+                        <p className="mt-2 flex items-baseline gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                          <span aria-hidden className="h-1.5 w-1.5 shrink-0 translate-y-[-1px] rounded-full bg-amber-500 dark:bg-amber-400" />
+                          {item.note}
+                        </p>
+                      )}
+                      {item.alternatives && item.alternatives.length > 0 && (
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                          <span>Alternative:</span>
+                          {item.alternatives.map((id) => (
+                            <EipStageChip key={id} id={id} />
+                          ))}
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
 
         {/* Decided and open */}
         <SectionHeading sub="Each item links to the call it comes from.">Decided and open</SectionHeading>
@@ -278,7 +336,7 @@ const PqaiPageInner: React.FC = () => {
                 ))}
               </ul>
             )}
-            {view.callNote && <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">{view.callNote}</p>}
+            {view.callNote && <p className="mt-3 text-xs text-slate-400 dark:text-slate-400">{view.callNote}</p>}
           </ActionGroup>
 
           <ActionGroup verb="Comment on a spec">
@@ -318,7 +376,7 @@ const PqaiPageInner: React.FC = () => {
               <EipLinkWithTooltip eipId={id} eipMap={eipById} />
               <span className="text-slate-700 dark:text-slate-300">{getLaymanTitle(eip)}</span>
               <ForkBadges eip={eip} />
-              <span className="text-xs text-slate-400 dark:text-slate-500">{role}</span>
+              <span className="text-xs text-slate-400 dark:text-slate-400">{role}</span>
               <span className="ml-auto flex items-center gap-3">
                 {eip.discussionLink && (
                   <ExternalLink href={eip.discussionLink} linkType="discussion" className={mutedLinkClass}>
@@ -338,7 +396,7 @@ const PqaiPageInner: React.FC = () => {
         <ul className="ml-0 list-none divide-y divide-slate-100 dark:divide-slate-800">
           {calls.slice(0, CALLS_SHOWN).map(({ call, eips: touched }) => (
             <li key={mentionCallKey(call)} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 text-sm">
-              <span className="w-24 shrink-0 text-xs text-slate-400 dark:text-slate-500">{call.date}</span>
+              <span className="w-24 shrink-0 text-xs text-slate-400 dark:text-slate-400">{call.date}</span>
               <Link to={`/calls/${call.path}`} className={linkClass}>
                 {callLabel(call)}
               </Link>

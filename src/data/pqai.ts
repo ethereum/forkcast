@@ -44,11 +44,25 @@ export const pqaiStakeholders: PqaiStakeholder[] = [
 
 export const PQAI_FORK = 'Hegota';
 
+/** `PQAI_FORK` as written in prose. */
+export const PQAI_FORK_LABEL = 'Hegotá';
+
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
+/** `next` is proposed for `PQAI_FORK`; `later` is expected in a follow-on upgrade. */
+export type PqaiHorizon = 'next' | 'later';
+
 export interface PqaiDirectionItem {
+  horizon: PqaiHorizon;
+  /** A few words naming the change, shown as the card's heading. */
+  title: string;
   text: string;
+  /** The proposals the text describes. */
   eips: number[];
+  /** Competing proposals for the same piece. */
+  alternatives?: number[];
+  /** A caveat on whether this piece ships, shown beneath the text. */
+  note?: string;
 }
 
 export type PqaiDecisionStatus = 'decided' | 'open';
@@ -69,7 +83,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'decided',
     title: 'Frame transactions are the vehicle',
     concerns: ['walletDevs', 'appDevs', 'layer2s', 'toolingInfra'],
-    detail: 'EIP-8141 is the Hegotá headliner. Dropping frames and building one post-quantum scheme into the protocol instead was rejected for lack of support.',
+    detail: 'EIP-8141 is the Hegotá headliner (ACDE #245). At ACDE #249, replacing frames with a single built-in post-quantum transaction type was dropped for lack of support.',
     call: { label: 'ACDE #249', path: 'acde/249' },
   },
   {
@@ -83,28 +97,35 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which signature scheme',
     concerns: ['walletDevs', 'toolingInfra'],
-    detail: 'leanSPHINCS is what the devnet implements. Whether to also support ML-DSA is debated. The leanSPHINCS parameters are mostly frozen, with a few still open (ACDE #250).',
+    detail: 'leanSPHINCS is what the devnet implements; its parameters are mostly frozen (ACDE #250). An ML-DSA precompile was declined, but whether to also offer ML-DSA is still debated.',
     call: { label: 'ACDE #249', path: 'acde/249' },
   },
   {
     status: 'open',
     title: 'Whether aggregation ships in Hegotá',
     concerns: ['walletDevs', 'layer2s'],
-    detail: 'Aggregation (EIP-8288) is not confirmed for Hegotá. It is being tried separately, on daisugi-devnet-0.',
+    detail: 'Aggregation (EIP-8288) is not expected for Hegotá.',
     call: { label: 'ACDT #105', path: 'acdt/105' },
+  },
+  {
+    status: 'open',
+    title: 'Whether SETCODEFROM ships in Hegotá',
+    concerns: ['walletDevs', 'appDevs', 'toolingInfra'],
+    detail: 'SETCODEFROM (EIP-8298), or an alternative such as EIP-7851, is the biggest open question for a minimal Hegotá scope. It stays on bogota-devnet-3 for practical reasons, not as a decision for the fork.',
+    call: { label: 'ACDE #250', path: 'acde/250' },
   },
   {
     status: 'open',
     title: 'Whether the ecrecover restriction ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'layer2s'],
-    detail: 'EIP-8151 is contested. Some warn that it could lock funds and that a March date would be too short notice; others want it kept. No decision.',
+    detail: 'EIP-8151 is contested. Some warn that it could lock funds and that a March date would be too short notice; others want it kept, since it only applies once an account adopts code. No decision.',
     call: { label: 'ACDE #250', path: 'acde/250' },
   },
   {
     status: 'open',
     title: 'Hegotá scope',
     concerns: ['walletDevs', 'appDevs', 'layer2s', 'toolingInfra'],
-    detail: 'Still open; ACDE #250 discussed several paths and chose none. The discussion leans toward a fork limited to post-quantum work. FOCIL\'s champions withdrew their support for it as headliner and all six execution clients prefer removing it; the formal decision is for ACDC #193 on 2026-12-10. No timeline is agreed: views ranged from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17.',
+    detail: 'Still open; ACDE #250 discussed several paths and chose none. The discussion leans toward a fork limited to post-quantum work. FOCIL\'s champions withdrew their support for it as headliner and all six execution clients prefer removing it; the formal decision is for ACDC #193 on 2026-12-10. No timeline is agreed: views ranged from the end of Q1 2027 to mid-2027. Final scope is due at ACDE on 2026-12-17.',
     call: { label: 'ACDE #250', path: 'acde/250' },
   },
 ];
@@ -155,46 +176,45 @@ export interface PqaiView {
 const walletView: PqaiView = {
   audience: 'a wallet team',
   goals: [
-    'Move accounts off secp256k1, the signature scheme every EOA depends on today.',
+    'Move accounts off ECDSA over secp256k1, the signature scheme every EOA depends on today.',
     'Leave each account able to change how it is validated, as threats change.',
   ],
   directionSub: 'What the EIPs under discussion would change for an account.',
   direction: [
     {
-      text: 'EIP-8141 would let an account\'s own code decide what makes its transaction valid (account abstraction). This would bring no post-quantum signature by itself. It would open the door to any validation logic, which the account could change as threats change.',
+      horizon: 'next',
+      title: 'Validation in account code',
+      text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change.',
       eips: [8141],
     },
     {
-      text: 'Under EIP-7702 and EIP-8298, an existing EOA would keep its address. It would delegate to wallet code, then adopt that code for good; from then on its ECDSA key could no longer send transactions.',
-      eips: [7702, 8298],
+      horizon: 'next',
+      title: 'Keep your address, retire the key',
+      text: 'An existing EOA would keep its address. Through delegated migration code, it would adopt deployed wallet code as its own; from then on its ECDSA key could never again send transactions.',
+      eips: [8298],
+      alternatives: [7851],
     },
     {
-      text: 'EIP-8151 would stop the retired key from working inside contracts: ecrecover would no longer return the address of an account that has moved to code.',
+      horizon: 'next',
+      title: 'Retired key stops working with ecrecover',
+      text: 'ecrecover would no longer return the address of an account that has adopted regular code; a 7702 delegation alone does not count. Contracts that authorize through ecrecover would stop accepting the old key.',
       eips: [8151],
+      note: 'Core devs pushed back at ACDE #250: a fast fork may not give apps that rely on ecrecover time to adapt.',
     },
     {
-      text: 'leanSPHINCS, a hash-based scheme, is the main candidate for the post-quantum signature. Its parameters are being finalised.',
-      eips: [8288],
+      horizon: 'next',
+      title: 'Post-quantum signatures in a PROOF frame',
+      text: 'leanSPHINCS, a hash-based scheme, is the main candidate; its parameters are being finalised. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: about 7.7 KB, against 65 bytes for ECDSA.',
+      eips: [8141],
     },
     {
-      text: 'Post-quantum signatures are large. Under EIP-8288 they would be verified outside the EVM and aggregated into one proof per block.',
+      horizon: 'later',
+      title: 'One proof per block',
+      text: 'The signatures in a block would be aggregated into one proof, so transactions would no longer each carry a full post-quantum signature.',
       eips: [8288],
     },
   ],
   steps: [
-    {
-      name: 'daisugi-devnet-0',
-      status: 'Live since 2026-11-18. Experimental: data gathering, not a scheduled fork.',
-      points: [
-        'Frame transactions (EIP-8141) with keyed nonces (EIP-8250).',
-        'Post-quantum signatures aggregated into one recursive STARK proof per block (EIP-8288).',
-      ],
-      links: [
-        { label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/daisugi-devnet-0' },
-        { label: 'Faucet', href: 'https://faucet.daisugi-devnet-0.ethpandaops.io' },
-      ],
-      testNote: 'Deploy against it and report what breaks, in the #pq-el channel of the Eth R&D Discord.',
-    },
     {
       name: 'bogota-devnet-3',
       status: 'Targeting 2026-12-07, scope unchanged.',
@@ -207,28 +227,26 @@ const walletView: PqaiView = {
       testNote: 'Build and sign a PROOF frame transaction against it once it launches.',
     },
   ],
-  // Frames discussion moved to ACDT (ACDT #104).
-  callTypes: ['acde', 'acdt', 'pqts', 'awd'],
-  callNote: 'Frames spec discussion now happens at AllCoreDevs - Testing. Hegotá scope is discussed at a post-quantum execution-layer breakout on 2026-12-08, then at ACDE on 2026-12-17.',
+  callTypes: ['acde', 'acdt', 'pqel', 'pqts', 'awd'],
+  callNote: 'Frames spec discussion now happens at AllCoreDevs - Testing. Final Hegotá scope is due at ACDE on 2026-12-17.',
   reviews: [
     {
-      label: 'PROOF frames (EIPs PR 12714)',
-      why: 'Defines how your transactions will carry a post-quantum signature.',
+      label: 'PROOF frames in EIP-8141 (EIPs PR 12714, draft)',
+      why: 'Defines how your transactions would carry a post-quantum signature. Its title names EIP-7906, but most of the change is to EIP-8141.',
       href: 'https://github.com/ethereum/EIPs/pull/12714',
     },
     {
-      label: 'SETCODEFROM update (EIPs PR 12716)',
-      why: 'Defines the migration step for existing accounts. Reviewers were requested at ACDT #105.',
-      href: 'https://github.com/ethereum/EIPs/pull/12716',
+      label: 'SETCODEFROM, EIP-8298 (forum thread)',
+      why: 'The migration step for existing accounts, and the biggest open question for a minimal Hegotá scope. Its latest update (PR 12716) was merged on 2026-12-04.',
+      href: 'https://ethereum-magicians.org/t/eip-8298-setcodefrom-code-reuse-instruction/28779',
     },
   ],
   eips: [
     { id: 8141, role: 'Validation in account code' },
-    { id: 7702, role: 'Attach wallet code to an EOA' },
     { id: 8298, role: 'Adopt the code, retire the key' },
-    { id: 8151, role: 'Retire the key inside contracts' },
-    { id: 8288, role: 'Aggregate leanSPHINCS signatures' },
-    { id: 8504, role: 'Alternative frame design, not the one on the devnet' },
+    { id: 8151, role: 'Retire the key for ecrecover' },
+    { id: 8288, role: 'Aggregate post-quantum signatures into one proof per block' },
+    { id: 7851, role: 'Alternative to EIP-8298; declined, raised again at ACDE #250' },
   ],
 };
 

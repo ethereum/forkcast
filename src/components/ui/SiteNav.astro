@@ -23,7 +23,17 @@ const navMaxWidth = isWide ? 'max-w-[1800px]' : 'max-w-4xl';
 const desktopNavDisplay = isWide ? 'hidden lg:flex' : 'hidden md:flex';
 const compactNavDisplay = isWide ? 'lg:hidden' : 'md:hidden';
 
-const navItems = [
+interface NavLink {
+  to: string;
+  label: string;
+  /** Tinted to draw attention to a current priority; drop it once that passes. */
+  highlight?: boolean;
+}
+
+// Leads the bar, ahead of Upgrades, while it is the current priority.
+const pqaiNavItem: NavLink = { to: '/pqai', label: 'PQAI', highlight: true };
+
+const navItems: NavLink[] = [
   { to: '/eips', label: 'EIPs' },
   { to: '/calls', label: 'Calls' },
   { to: '/decisions', label: 'Decisions' },
@@ -89,16 +99,23 @@ const planningMenu = {
 // The running order, shared by the desktop bar and the mobile panel. Planning closes the
 // bar because it is where a reader goes next, not what they came for.
 const navEntries = [
+  { kind: 'link' as const, ...pqaiNavItem },
   upgradesMenu,
   ...navItems.map((item) => ({ kind: 'link' as const, ...item })),
   planningMenu,
 ];
 
-const navLinkClass = (active: boolean) =>
-  `px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-    active
-      ? 'text-purple-700 dark:text-purple-300'
-      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
+const navLinkClass = (active: boolean, highlight = false) =>
+  `px-2 lg:px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+    highlight
+      ? `text-purple-700 dark:text-purple-300 ${
+          active
+            ? 'bg-purple-100 dark:bg-purple-500/20'
+            : 'bg-purple-50 hover:bg-purple-100 dark:bg-purple-500/10 dark:hover:bg-purple-500/20'
+        }`
+      : active
+        ? 'text-purple-700 dark:text-purple-300'
+        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
   }`;
 
 // Sub-items sit a step down in both size and weight so the indent isn't carrying
@@ -146,7 +163,7 @@ const mobileLinkClass = (active: boolean, itemVariant: string) =>
 
       {/* Absolutely centered relative to the nav so widths of logo / right-cluster don't drift it. */}
       <div
-        class={`${desktopNavDisplay} items-center gap-1 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2`}
+        class={`${desktopNavDisplay} items-center gap-0 lg:gap-1 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2`}
       >
         {
           navEntries.map((entry) =>
@@ -155,7 +172,7 @@ const mobileLinkClass = (active: boolean, itemVariant: string) =>
                 <button
                   type="button"
                   aria-haspopup="menu"
-                  class={`flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/40 ${
+                  class={`flex items-center gap-1 px-2 lg:px-3 py-1.5 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/40 ${
                     entry.active
                       ? 'text-purple-700 dark:text-purple-300'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
@@ -213,7 +230,7 @@ const mobileLinkClass = (active: boolean, itemVariant: string) =>
               <a
                 href={canonicalHref(entry.to)}
                 data-astro-prefetch
-                class={navLinkClass(isPathActive(pathname, entry.to))}
+                class={navLinkClass(isPathActive(pathname, entry.to), entry.highlight)}
               >
                 {entry.label}
               </a>
@@ -337,7 +354,7 @@ const mobileLinkClass = (active: boolean, itemVariant: string) =>
               href={canonicalHref(entry.to)}
               data-astro-prefetch
               class={`block px-1 py-2 text-sm ${
-                isPathActive(pathname, entry.to)
+                entry.highlight || isPathActive(pathname, entry.to)
                   ? 'text-purple-700 dark:text-purple-300 font-medium'
                   : 'text-slate-700 dark:text-slate-200'
               }`}

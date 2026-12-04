@@ -44,7 +44,7 @@ export const staticPageMetadata = {
   pqai: {
     title: 'PQAI Transition - Forkcast',
     description:
-      'The protocol path for existing Ethereum accounts to survive quantum and math breaks of their signature scheme, read from a wallet perspective.',
+      'Where Ethereum\'s move to post-quantum cryptography is heading, what is decided and what is open, and what each stakeholder group can do about it.',
   },
   rank: {
     title: 'EIP Rankings - Forkcast',

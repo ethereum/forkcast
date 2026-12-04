@@ -181,8 +181,7 @@ const PqaiPageInner: React.FC = () => {
           <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-100">PQAI Transition</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Ethereum is moving to cryptography that holds against quantum computers and AI-assisted breaks. This view
-            keeps what concerns {view.audience}: where it is heading, what is still open, the closest step, and what you can do
-            about it.
+            covers where it is heading, what is still open, the closest step, and what you can do about it.
           </p>
         </div>
 
@@ -290,33 +289,37 @@ const PqaiPageInner: React.FC = () => {
         </ul>
 
         {/* Closest step */}
-        <SectionHeading sub="The nearest milestones a wallet can act on.">Closest step</SectionHeading>
-        <div className="space-y-3">
-          {view.steps.map((step, index) => (
-            <div
-              key={step.name}
-              className={`rounded-lg border p-4 ${
-                index === 0
-                  ? 'border-purple-200 bg-purple-50/50 dark:border-purple-900/50 dark:bg-purple-950/20'
-                  : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800'
-              }`}
-            >
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                {index > 0 && <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Next</span>}
-                <Link to={`/networks/${step.name}`} className={`text-sm font-semibold ${linkClass}`}>
-                  {step.name}
-                </Link>
-                <span className="text-xs text-slate-500 dark:text-slate-400">{step.status}</span>
-              </div>
-              <p className="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">What it tests</p>
-              <ul className="ml-4 mt-1 list-disc space-y-1 text-sm text-slate-700 dark:text-slate-300">
-                {step.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
+        {view.steps.length > 0 && (
+          <>
+            <SectionHeading sub="The nearest milestones to act on.">Closest step</SectionHeading>
+            <div className="space-y-3">
+              {view.steps.map((step, index) => (
+                <div
+                  key={step.name}
+                  className={`rounded-lg border p-4 ${
+                    index === 0
+                      ? 'border-purple-200 bg-purple-50/50 dark:border-purple-900/50 dark:bg-purple-950/20'
+                      : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    {index > 0 && <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Next</span>}
+                    <Link to={`/networks/${step.name}`} className={`text-sm font-semibold ${linkClass}`}>
+                      {step.name}
+                    </Link>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">{step.status}</span>
+                  </div>
+                  <p className="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">What it tests</p>
+                  <ul className="ml-4 mt-1 list-disc space-y-1 text-sm text-slate-700 dark:text-slate-300">
+                    {step.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         {/* Actions */}
         <SectionHeading>What you can do now</SectionHeading>
@@ -339,33 +342,37 @@ const PqaiPageInner: React.FC = () => {
             {view.callNote && <p className="mt-3 text-xs text-slate-400 dark:text-slate-400">{view.callNote}</p>}
           </ActionGroup>
 
-          <ActionGroup verb="Comment on a spec">
-            <ul className="ml-0 list-none space-y-2">
-              {view.reviews.map((r) => (
-                <li key={r.href} className="text-sm">
-                  <ExternalLink href={r.href} linkType="spec_pr" className={linkClass}>
-                    {r.label}
-                  </ExternalLink>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">{r.why}</span>
-                </li>
-              ))}
-            </ul>
-          </ActionGroup>
-
-          <ActionGroup verb="Test">
-            <ul className="ml-0 list-none space-y-2">
-              {view.steps.map((step) => (
-                <li key={step.name} className="text-sm">
-                  {step.links.map((l) => (
-                    <ExternalLink key={l.href} href={l.href} linkType="devnet" className={`block ${linkClass}`}>
-                      {step.name}: {l.label.toLowerCase()}
+          {view.reviews.length > 0 && (
+            <ActionGroup verb="Comment on a spec">
+              <ul className="ml-0 list-none space-y-2">
+                {view.reviews.map((r) => (
+                  <li key={r.href} className="text-sm">
+                    <ExternalLink href={r.href} linkType="spec_pr" className={linkClass}>
+                      {r.label}
                     </ExternalLink>
-                  ))}
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">{step.testNote}</span>
-                </li>
-              ))}
-            </ul>
-          </ActionGroup>
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">{r.why}</span>
+                  </li>
+                ))}
+              </ul>
+            </ActionGroup>
+          )}
+
+          {view.steps.length > 0 && (
+            <ActionGroup verb="Test">
+              <ul className="ml-0 list-none space-y-2">
+                {view.steps.map((step) => (
+                  <li key={step.name} className="text-sm">
+                    {step.links.map((l) => (
+                      <ExternalLink key={l.href} href={l.href} linkType="devnet" className={`block ${linkClass}`}>
+                        {step.name}: {l.label.toLowerCase()}
+                      </ExternalLink>
+                    ))}
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">{step.testNote}</span>
+                  </li>
+                ))}
+              </ul>
+            </ActionGroup>
+          )}
         </div>
 
         {/* EIPs */}

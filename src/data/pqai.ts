@@ -1,7 +1,7 @@
 // PQAI, by stakeholder view.
 //
 // Job to be done: "As an Ethereum stakeholder I want to know the plan for the
-// PQAI transition, its end result and its trade-offs; then the closest step
+// PQAI transition, where it is heading and its trade-offs; then the closest step
 // and what I can do about it: join a call, comment on a spec, test on a
 // devnet." Each stakeholder group gets its own view of that answer.
 //
@@ -14,7 +14,7 @@
 //
 // Shape: one list of decisions shared by every view, each tagged with the
 // stakeholders it concerns; and one PqaiView per stakeholder, holding what
-// differs between them (goals, end state, closest step, actions, EIP list).
+// differs between them (goals, direction, closest step, actions, EIP list).
 // Only the wallet view is written. Adding a view is adding an entry to
 // `pqaiViews`; the page needs no change.
 
@@ -46,7 +46,7 @@ export const PQAI_FORK = 'Hegota';
 
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
-export interface PqaiEndStateItem {
+export interface PqaiDirectionItem {
   text: string;
   eips: number[];
 }
@@ -57,8 +57,6 @@ export interface PqaiDecision {
   status: PqaiDecisionStatus;
   title: string;
   detail: string;
-  /** What it costs or risks, when the item is a trade-off. */
-  tradeoff?: string;
   /** The stakeholder views that show this item. */
   concerns: PqaiStakeholderKey[];
   /** The call the item comes from, as a Forkcast call path. */
@@ -86,7 +84,6 @@ export const pqaiDecisions: PqaiDecision[] = [
     title: 'Which signature scheme',
     concerns: ['walletDevs', 'toolingInfra'],
     detail: 'leanSPHINCS is what the devnet implements. Whether to also support ML-DSA is debated. The leanSPHINCS parameters are mostly frozen, with a few still open (ACDE #250).',
-    tradeoff: 'leanSPHINCS is hash-based, the most conservative assumption, but not a standard. ML-DSA is a NIST standard, but verifying it in the EVM costs about 800k to 1.6M gas.',
     call: { label: 'ACDE #249', path: 'acde/249' },
   },
   {
@@ -94,7 +91,6 @@ export const pqaiDecisions: PqaiDecision[] = [
     title: 'Whether aggregation ships in Hegotá',
     concerns: ['walletDevs', 'layer2s'],
     detail: 'Aggregation (EIP-8288) is not confirmed for Hegotá. It is being tried separately, on daisugi-devnet-0.',
-    tradeoff: 'Without it, every transaction carries its full signature.',
     call: { label: 'ACDT #105', path: 'acdt/105' },
   },
   {
@@ -102,7 +98,6 @@ export const pqaiDecisions: PqaiDecision[] = [
     title: 'Whether the ecrecover restriction ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'layer2s'],
     detail: 'EIP-8151 is contested. Some warn that it could lock funds and that a March date would be too short notice; others want it kept. No decision.',
-    tradeoff: 'Without it, the old key of a migrated account still signs permits and orders.',
     call: { label: 'ACDE #250', path: 'acde/250' },
   },
   {
@@ -144,9 +139,9 @@ export interface PqaiView {
   /** Completes "This view keeps what concerns ...". */
   audience: string;
   goals: string[];
-  /** Where the transition lands, for this stakeholder. */
-  endState: PqaiEndStateItem[];
-  endStateSub: string;
+  /** What the EIPs under discussion would change, for this stakeholder. */
+  direction: PqaiDirectionItem[];
+  directionSub: string;
   /** The milestones this stakeholder can act on, nearest first. */
   steps: PqaiStep[];
   /** Call types this stakeholder would join. */
@@ -163,22 +158,26 @@ const walletView: PqaiView = {
     'Move accounts off secp256k1, the signature scheme every EOA depends on today.',
     'Leave each account able to change how it is validated, as threats change.',
   ],
-  endStateSub: 'What an account looks like once the transition is done.',
-  endState: [
+  directionSub: 'What the EIPs under discussion would change for an account.',
+  direction: [
     {
-      text: 'Account abstraction: an account\'s own code decides what makes its transaction valid. This brings no post-quantum signature by itself. It opens the door to any validation logic, which the account can change as threats change.',
+      text: 'EIP-8141 would let an account\'s own code decide what makes its transaction valid (account abstraction). This would bring no post-quantum signature by itself. It would open the door to any validation logic, which the account could change as threats change.',
       eips: [8141],
     },
     {
-      text: 'An existing EOA keeps its address. It delegates to wallet code, then adopts that code for good; from then on its ECDSA key can no longer send transactions.',
+      text: 'Under EIP-7702 and EIP-8298, an existing EOA would keep its address. It would delegate to wallet code, then adopt that code for good; from then on its ECDSA key could no longer send transactions.',
       eips: [7702, 8298],
     },
     {
-      text: 'The retired key also stops working inside contracts: ecrecover no longer returns the address of an account that has moved to code.',
+      text: 'EIP-8151 would stop the retired key from working inside contracts: ecrecover would no longer return the address of an account that has moved to code.',
       eips: [8151],
     },
     {
-      text: 'Post-quantum signatures are large. They are verified outside the EVM and aggregated into one proof per block.',
+      text: 'leanSPHINCS, a hash-based scheme, is the main candidate for the post-quantum signature. Its parameters are being finalised.',
+      eips: [8288],
+    },
+    {
+      text: 'Post-quantum signatures are large. Under EIP-8288 they would be verified outside the EVM and aggregated into one proof per block.',
       eips: [8288],
     },
   ],

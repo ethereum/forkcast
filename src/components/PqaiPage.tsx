@@ -1,9 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { EIP } from '../types/eip';
 import { eipById } from '../data/eips';
 import { getCallTypeName } from '../data/calls';
 import { mentionCallKey, mentionCallsForEip, MentionCall } from '../data/eipMentions';
-import { upcomingCalls } from '../domain/calls/upcomingCalls';
+import {
+  fetchUpcomingCallsIfAvailable,
+  upcomingCalls as upcomingCallsSnapshot,
+  type UpcomingCall,
+} from '../domain/calls/upcomingCalls';
 import { getInclusionStage, getLaymanTitle, getSpecificationUrl, isHeadliner } from '../utils/eip';
 import { getTodayDateString } from '../utils/localDate';
 import { useAnalytics } from '../hooks/useAnalytics';
@@ -120,6 +124,18 @@ const PqaiPageInner: React.FC = () => {
   const viewParam = searchParams.get('view') as PqaiStakeholderKey | null;
   const viewKey = viewParam && pqaiViews[viewParam] ? viewParam : PQAI_DEFAULT_VIEW;
   const view = pqaiViews[viewKey]!;
+  // Seeded from the build snapshot, then refreshed live, as on the calls index.
+  const [upcomingCalls, setUpcomingCalls] = useState<UpcomingCall[]>(upcomingCallsSnapshot);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchUpcomingCallsIfAvailable().then((live) => {
+      if (!cancelled && live) setUpcomingCalls(live);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     trackUpgradeView(`pqai-${viewKey}`);
@@ -140,7 +156,7 @@ const PqaiPageInner: React.FC = () => {
           <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-100">PQAI</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Ethereum is moving to cryptography that holds against quantum computers and AI-assisted breaks. This view
-            keeps what concerns {view.audience}: where it lands, what is still open, the closest step, and what you can do
+            keeps what concerns {view.audience}: where it is heading, what is still open, the closest step, and what you can do
             about it.
           </p>
         </div>
@@ -183,10 +199,10 @@ const PqaiPageInner: React.FC = () => {
           ))}
         </ul>
 
-        {/* End state */}
-        <SectionHeading sub={view.endStateSub}>Where it lands</SectionHeading>
+        {/* Current direction */}
+        <SectionHeading sub={view.directionSub}>Current direction</SectionHeading>
         <ul className="ml-0 list-none space-y-2">
-          {view.endState.map((item) => (
+          {view.direction.map((item) => (
             <li key={item.text} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-slate-700 dark:text-slate-300">
               <span>{item.text}</span>
               {item.eips.map((id) => (
@@ -211,12 +227,6 @@ const PqaiPageInner: React.FC = () => {
                 </Link>
               </div>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{d.detail}</p>
-              {d.tradeoff && (
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-medium">Trade-off: </span>
-                  {d.tradeoff}
-                </p>
-              )}
             </li>
           ))}
         </ul>

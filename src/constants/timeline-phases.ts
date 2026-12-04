@@ -38,8 +38,8 @@ export const GLAMSTERDAM_TIMELINE_PHASES: TimelinePhase[] = [
   {
     id: 'mainnet',
     title: 'Mainnet Deployment',
-    dateRange: 'TBD',
-    description: 'Final deployment of Glamsterdam to Ethereum mainnet after successful testnet validation. Date not yet set.',
+    dateRange: 'Jan 26, 2027',
+    description: 'Final deployment of Glamsterdam to Ethereum mainnet after successful testnet validation. Penciled in for Jan 26, 2027 (epoch 505600), to be confirmed once Hoodi forks without issue.',
     status: 'upcoming'
   }
 ];
@@ -302,7 +302,9 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
     {
       phaseId: 'mainnet-deployment',
       status: 'upcoming',
-      progressNotes: 'Date not yet set'
+      // Penciled in on ACDE #250, pending a clean Hoodi fork.
+      projectedDate: 'Jan 26, 2027',
+      progressNotes: 'Penciled in for Jan 26, 2027, pending Hoodi'
     }
   ]
 };

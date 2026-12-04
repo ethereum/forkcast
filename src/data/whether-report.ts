@@ -73,13 +73,13 @@ export interface WhetherReport {
 }
 
 export const whetherReport: WhetherReport = {
-  date: '2026-11-29',
+  date: '2026-12-04',
   tagline: 'One half-baked take on the state of protocol development.',
   items: [
     {
       title: 'Shipping Glamsterdam',
       fork: 'glamsterdam',
-      body: "Shipping as-is. Seven candidate fixes for the EIP-8037/8038 invariant breaks were explored and [each introduced new ones](/calls/acdt/104), so on [ACDC #192](/calls/acdc/192) clients agreed to keep the spec and give affected apps time to patch. Hoodi forks December 15 at 19:12 UTC. Mainnet is mid-January at the earliest, with late January or February the more honest guess.",
+      body: 'Hoodi forks December 15 at 19:12 UTC. Mainnet is penciled in for January 26, locked in only once Hoodi clears without issue ([ACDE #250](/calls/acde/250)). Still shipping as-is: the [EIP-8037/8038](/calls/acdt/104) invariant breaks stay in the spec, so if you have contracts to check, now is the time.',
       actions: [
         {
           label: 'Check your contracts',
@@ -89,23 +89,14 @@ export const whetherReport: WhetherReport = {
       ],
     },
     {
-      title: 'Scoping Hegotá',
+      title: 'Rescoping Hegotá',
       fork: 'hegota',
-      body: "(Re)scoping Hegotá will play out over the next few ACD calls. One of the two headliners, FOCIL, is [on the chopping block](/calls/acdc/192): some teams prefer descoping to focus on post-quantum work, while its champions argue a minimal FOCIL fits alongside it. Ideally the decision to remove a headliner is near-unanimous; next scoping call is [ACDC #193](https://github.com/ethereum/pm/issues/2322), December 10. The EL is considering narrowing scope too, with new EL devnets on hold in the meantime while devs consider tweaks to preserve forward compatibility with [EIP-8288](/eips/8288).",
+      body: "FOCIL is out, pending a sign-off from CL teams on [ACDC #193](https://github.com/ethereum/pm/issues/2322), December 10. Its champions withdrew their support as headliner on [ACDE #250](/calls/acde/250) and all six EL clients agreed. Hegotá's remaining scope and timeline are TBD. Final scope is due at ACDE on December 17.",
     },
     {
-      title: 'Daisugi Devnet',
-      href: '/networks/daisugi-devnet-0',
-      body: "The post-quantum devnet for the execution layer, and the one to try if you're a wallet dev. [daisugi-devnet-0](/networks/daisugi-devnet-0) runs frame transactions with keyed nonces and aggregates their post-quantum signatures into a recursive STARK proof. Teams are invited to deploy against it and report what breaks. This is data gathering, not a scheduled fork. Discussion is welcome in the #pq-el channel of the Eth R&D Discord server. The pq-devnets below are the consensus-layer track.",
-      actions: [
-        { label: 'Get devnet ETH', href: 'https://faucet.daisugi-devnet-0.ethpandaops.io' },
-        { label: 'Read the spec', href: 'https://notes.ethereum.org/@ethpandaops/daisugi-devnet-0' },
-      ],
-    },
-    {
-      title: 'PQ-CL Breakout',
-      href: '/calls/pqcl',
-      body: "Two devnets in a week. [pq-devnet-0](/networks/pq-devnet-0) stalled when clients took up to two hours to build their XMSS keys, then recovered; [pq-devnet-1](/networks/pq-devnet-1) launched November 27. The open question is now networking: whether gossipsub can move the new signature proofs fast enough on a mainnet-sized network. Calls will continue weekly, and the XMSS spec freeze target is at the end of January.",
+      title: 'PQAI',
+      href: '/pqai',
+      body: "There are now two weekly post-quantum breakout calls to align on implementation details. [PQ-EL](/calls/pqel) first meets December 8, aiming to bring a concrete Hegotá plan to ACDE on December 17. [PQ-CL](/calls/pqcl) launches [pq-devnet-2](/networks/pq-devnet-2) on December 8 too, with 65,000 validators, and needs the signature scheme final within about a week so the PQ deposit contract can be audited. The new [PQAI page](/pqai) tracks where the transition is heading, what is still open, and where you can wiegh in.",
     },
   ],
 };

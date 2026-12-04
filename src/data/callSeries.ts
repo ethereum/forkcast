@@ -5,7 +5,7 @@
  * `EipMentions`, say — doesn't pull the 300-entry call list into its bundle.
  * `calls.ts` re-exports both, so existing imports are unaffected.
  */
-export type CallType = 'acdc' | 'acde' | 'acdt' | 'epbs' | 'bal' | 'focil' | 'price' | 'tli' | 'pqts' | 'rpc' | 'zkevm' | 'etm' | 'awd' | 'pqi' | 'fcr' | 'aa' | 'p2p' | 'ssz' | 'ethproofs' | 'pqcl' | 'eipip' | 'eipoh';
+export type CallType = 'acdc' | 'acde' | 'acdt' | 'epbs' | 'bal' | 'focil' | 'price' | 'tli' | 'pqts' | 'rpc' | 'zkevm' | 'etm' | 'awd' | 'pqi' | 'fcr' | 'aa' | 'p2p' | 'ssz' | 'ethproofs' | 'pqcl' | 'pqel' | 'eipip' | 'eipoh';
 
 // Full names for call types (used in tooltips)
 export const callTypeNames: Record<CallType, string> = {
@@ -29,6 +29,7 @@ export const callTypeNames: Record<CallType, string> = {
   ssz: 'SSZ Engine API',
   ethproofs: 'Ethproofs',
   pqcl: 'PQ-CL Breakout',
+  pqel: 'PQ-EL Breakout',
   eipip: 'EIPIP Meeting',
   eipoh: 'EIP Editing Office Hour',
 };

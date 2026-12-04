@@ -42,6 +42,7 @@ const UPCOMING_CALL_SERIES_TO_TYPE: Record<string, CallType> = {
   'p2p networking': 'p2p',
   'ssz engine api': 'ssz',
   'pq-cl breakout': 'pqcl',
+  'pq-el breakout': 'pqel',
   // EIPIP and EIP Editing Office Hour issues carry no Call Series section today;
   // these match the ACDbot display names should one be added. Until then the
   // title checks below resolve them.
@@ -106,6 +107,7 @@ const resolveUpcomingCallTypeFromTitle = (title: string): CallType | undefined =
   if (/All\s*Wallet\s*Devs|AllWalletDevs/i.test(title)) return 'awd';
   if (/SSZ Engine API/i.test(title)) return 'ssz';
   if (/PQ[-\s]?CL/i.test(title)) return 'pqcl';
+  if (/PQ[-\s]?EL\b/i.test(title)) return 'pqel';
 
   return undefined;
 };

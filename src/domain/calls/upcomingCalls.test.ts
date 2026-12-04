@@ -127,6 +127,16 @@ SSZ Engine API`;
       resolveUpcomingCallType('SSZ Engine API #2, July 11, 2026', body)
     ).toBe('ssz');
   });
+
+  it('maps PQ-EL Breakout from the body call series, and from the title alone', () => {
+    const body = `### Call Series
+
+PQ-EL Breakout`;
+
+    expect(resolveUpcomingCallType('PQ-EL Breakout #1, December 8, 2026', body)).toBe('pqel');
+    expect(resolveUpcomingCallType('PQ-EL Breakout #1, December 8, 2026')).toBe('pqel');
+    expect(resolveUpcomingCallType('PQ-CL Breakout #7, December 4, 2026')).toBe('pqcl');
+  });
 });
 
 describe('isUpcomingCallStillRelevant', () => {

@@ -2,22 +2,22 @@
   "id": "bogota-devnet-3",
   "title": "bogota-devnet-3",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/bogota-devnet-3",
-  "scrapedAt": "2026-12-04T18:27:26.152Z",
+  "scrapedAt": "2026-12-05T06:32:12.434Z",
   "announcements": [
     "**Launch target: Monday 2026-12-07**, subject to final sign-off at [ACDT #106](https://github.com/ethereum/pm/issues/2328) (14:00 UTC), release of `tests-bogota-devnet@v3.0.0`, and at least three compliant EL client images. Scope was established at [ACDT #105](https://forkcast.org/calls/acdt/105/?summary=notes) (2026-11-30) and reaffirmed without modification at [ACDE #250](https://forkcast.org/calls/acde/250/?summary=notes) (2026-12-03).",
     "**Scope.** Focused PQ and Frames EL devnet upgrading [bogota-devnet-2](https://notes.ethereum.org/@ethpandaops/bogota-devnet-2). It introduces unaggregated native **leanSPHINCS** verification to EIP-8141 through the **`PROOF` frame** design ([PR-12714](https://github.com/ethereum/EIPs/pull/12714)), retains the full `bogota-devnet-2` EIP set (including **EIP-4758**, slated for removal in `bogota-devnet-4`), and incorporates the revised **EIP-8298 (`SETCODEFROM`)** semantics ([PR-12716](https://github.com/ethereum/EIPs/pull/12716)) as an operational devnet trial rather than a Hegotá fork commitment. The EL activates **Bogota** at the Heze fork epoch whilst the CL remains on Gloas (`FRAMES_ENABLED=true`).",
-    "**Not compatible with `bogota-devnet-2`.** Type `0x06` frame transactions replace the signature list with **`PROOF` frames** ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) @ `c7dc1a4`), and **EIP-8298** (`SETCODEFROM`) adopts deferred writeback, own-code restrictions, and creation failure on non-empty `RETURN` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716) @ `8e888eb`)."
+    "**Not compatible with `bogota-devnet-2`.** Type `0x06` frame transactions replace the signature list with **`PROOF` frames** ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) @ `75fa26cc`, moving `PROOF` to `mode=3`, EIP-7906 `ASSERT` to `mode=4`, and EIP-8250 `TXPARAM` selectors down by one), and **EIP-8298** (`SETCODEFROM`) adopts deferred writeback, own-code restrictions, and creation failure on non-empty `RETURN` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716), merged @ `06f4e92e`)."
   ],
   "eips": [
     {
       "number": 8141,
-      "title": "Frame Transaction: unaggregated `leanSPHINCS` via `PROOF` frames (`0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `TXPARAM_STATE_GAS_LEFT` `0x0B`, pure-context contract verifiers; last call closes 2026-12-05)",
+      "title": "Frame Transaction: unaggregated `leanSPHINCS` via `PROOF` frames (`mode=3`, `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `TXPARAM_STATE_GAS_LEFT` `0x0B`, pure-context contract verifiers; last call closes 2026-12-05)",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8141"
     },
     {
       "number": 8298,
-      "title": "SETCODEFROM (`0xA7`): deferred code adoption, own-code checks, creation halt on non-empty `RETURN`, BAL & `snap/2` rules",
+      "title": "SETCODEFROM (`0xA7`): deferred code adoption, own-code checks, creation halt on non-empty `RETURN`, BAL & `snap/2` rules ([PR-12716](https://github.com/ethereum/EIPs/pull/12716) merged)",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8298"
     },
@@ -29,14 +29,14 @@
     },
     {
       "number": 7906,
-      "title": "Transaction Assertions: storage-kept nonce clarification (`9099f412`)",
+      "title": "Transaction Assertions: storage-kept nonce clarification (`9099f412`); `ASSERT` frame mode moves `3 -> 4` (`75fa26cc`)",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-7906"
     },
     {
       "number": 8250,
-      "title": "Keyed Nonces",
-      "status": null,
+      "title": "Keyed Nonces: `TXPARAM` selectors shift `0x0D`..`0x10` -> `0x0C`..`0x0F`, keyed-nonce tx hashes & vectors (`75fa26cc`)",
+      "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8250"
     },
     {
@@ -74,7 +74,7 @@
         "label": "EIP-8141 (`PROOF` frames)",
         "support": {
           "Geth": "not_supported",
-          "Besu": "not_supported",
+          "Besu": "in_progress",
           "Reth": "in_progress",
           "Nethermind": "in_progress",
           "Erigon": "in_progress",
@@ -117,8 +117,8 @@
   "goals": {
     "heading": "Testing focus",
     "items": [
-      "**Unaggregated native `leanSPHINCS` via `PROOF` frames ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) @ `c7dc1a4`):** End-to-end `mode=4` `PROOF` frame transactions across EOA-to-PQ migrated accounts (EIP-8298 + EIP-8151), claim-only protocol verifiers (`0x81a1` to `0x81a3`) and `HASCLAIM` (`0xb4`), `TXPARAM_STATE_GAS_LEFT` (`0x0B`), pure-context contract verifiers, EIP-8037/7976 calldata-floor gas accounting, arbitrary 32-byte message hash verification, and witness-size / WAN propagation behaviour under 2 MiB versus 8 MiB caps.",
-      "**EIP-8298 deferred `SETCODEFROM` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716) @ `8e888eb`):** End-of-transaction and end-of-frame writeback, own-code restriction blocking `DELEGATECALL`/`CALLCODE` proxy hijacks and initcode helpers, creation halt on `SETCODEFROM` + non-empty `RETURN`, EIP-7702 EOA migration, and net-change BAL recording.",
+      "**Unaggregated native `leanSPHINCS` via `PROOF` frames ([PR-12714](https://github.com/ethereum/EIPs/pull/12714) @ `75fa26cc`):** End-to-end `mode=3` `PROOF` frame transactions across EOA-to-PQ migrated accounts (EIP-8298 + EIP-8151), claim-only protocol verifiers (`0x81a1` to `0x81a3`) and `HASCLAIM` (`0xb4`), `TXPARAM_STATE_GAS_LEFT` (`0x0B`), EIP-7906 `ASSERT` (`mode=4`), EIP-8250 `TXPARAM` selectors (`0x0C` to `0x0F`) and keyed-nonce tx hashes, pure-context contract verifiers, EIP-8037/7976 calldata-floor gas accounting, arbitrary 32-byte message hash verification, and witness-size / WAN propagation behaviour under 2 MiB versus 8 MiB caps.",
+      "**EIP-8298 deferred `SETCODEFROM` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716), merged @ `06f4e92e`):** End-of-transaction and end-of-frame writeback, own-code restriction blocking `DELEGATECALL`/`CALLCODE` proxy hijacks and initcode helpers, creation halt on `SETCODEFROM` + non-empty `RETURN`, EIP-7702 EOA migration, and net-change BAL recording.",
       "**Regression & stability:** 28-account EIP-8253 fork transition, EIP-4758 `SENDALL` preservation, cross-client participation without unexplained missed or orphaned slots."
     ]
   },

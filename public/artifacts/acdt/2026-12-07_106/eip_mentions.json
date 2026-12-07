@@ -1,0 +1,236 @@
+{
+  "meeting": "ACDT #106 - 2026-12-07",
+  "eips": [
+    {
+      "eip": 7709,
+      "title": "Read BLOCKHASH from Storage and Update Cost",
+      "weight": "discussed",
+      "summary": "Withdrawn from Hegota by its champion Ignacio to simplify the fork scope and avoid repricing complexity.",
+      "moments": [
+        {
+          "timestamp": "00:17:23",
+          "context": "Justin announced Ignacio has withdrawn EIP-7709 from Hegota; Ignacio explained the repricing work was not worth the delay and the protocol change can wait for another fork."
+        },
+        {
+          "timestamp": "00:18:10",
+          "context": "Ben Edgington made a governance point that no individual can withdraw an EIP and it must be ratified by All Core Devs Execution."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Frame transaction EIP discussed as core PQ EL component for Hegota devnet scope and spec decisions.",
+      "moments": [
+        {
+          "timestamp": "00:20:00",
+          "context": "Kev listed 8141 as one of three essential PQ EIPs that need to be tested and shipped for Hegota."
+        },
+        {
+          "timestamp": "00:50:41",
+          "context": "lightclient said final specs and implementations for Hegota in January are possible but a very accelerated timeline, and that structural choices like proof frame versus SIG list have to be right from the beginning."
+        },
+        {
+          "timestamp": "01:11:26",
+          "context": "Toni presented the minimal set-key option: a new-prefix delegation pointing to a system contract at 0x8141, with a PQ key in storage used by frames' default account code."
+        },
+        {
+          "timestamp": "01:43:51",
+          "context": "Etan gave an update on the SSZ tree-hash PR for 8141 signing hash computation, saying it provides future extensibility and asking for feedback on the EIPs PR."
+        }
+      ]
+    },
+    {
+      "eip": 8298,
+      "title": "SETCODEFROM Code Reuse Instruction",
+      "weight": "discussed",
+      "summary": "SETCODEFROM opcode debated extensively as a PQ migration mechanism versus simpler alternatives like set-self-delegate.",
+      "moments": [
+        {
+          "timestamp": "00:20:00",
+          "context": "Kev listed 8298 as one of three essential PQ EIPs, noting it was being debated heavily but the key need is any mechanism allowing EOA-to-smart-account migration."
+        },
+        {
+          "timestamp": "01:09:04",
+          "context": "Toni presented slides on SETCODEFROM's broken invariants, such as mass invalidation in frame transactions and code changing on top of existing storage, against a minimal set-key alternative."
+        },
+        {
+          "timestamp": "01:23:41",
+          "context": "CPerezz argued SETCODEFROM is superior but comes with unknowns, and if it cannot be finalized before frames without delaying devnets, a simpler option should be chosen."
+        },
+        {
+          "timestamp": "01:28:12",
+          "context": "Ansgar cautioned that devnet 3 need not be the final version and wallet validation is needed; lightclient countered that devnet 3 is the inflection point for high confidence in the fork scope."
+        }
+      ]
+    },
+    {
+      "eip": 8151,
+      "title": "Account Code Restricted ecRecover",
+      "weight": "discussed",
+      "summary": "Account-code-restricted ecRecover EIP debated over contract breakage risks from gas repricing and return-zero behavior.",
+      "moments": [
+        {
+          "timestamp": "00:20:00",
+          "context": "Kev included 8151 as one of three essential PQ EIPs, noting he was unsure if it was on a devnet yet."
+        },
+        {
+          "timestamp": "01:32:30",
+          "context": "CPerezz said his and Kev's state analysis shows 8151's ecRecover gas change and return-zero behavior would let contracts be drained or lock ETH; Ben Adams and Nico replied that the return-zero behavior is opt-in per account."
+        },
+        {
+          "timestamp": "01:37:29",
+          "context": "lightclient said the precompile could return something other than zero, but agreed the gas price change is a real problem that needs a fix."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "PQ material pre-registration EIP discussed as essential CL-side component requiring cross-layer devnet testing.",
+      "moments": [
+        {
+          "timestamp": "00:20:35",
+          "context": "Potuz wrote 'We need 8343' in chat, a typo for this EIP: he named the pre-registration contract EIP aloud seconds later, and Mario wrote 'EIP-8483 needs in too'."
+        },
+        {
+          "timestamp": "00:20:51",
+          "context": "Potuz said the pre-registration contract EIP has to be in Hegota; asked whether it was a CL item, he said it is EL-only apart from a minor CL-side change."
+        },
+        {
+          "timestamp": "00:37:31",
+          "context": "Potuz proposed scheduling the first combined CL-EL devnet by Friday, listing pre-registrations, eth1 data removal, and 0x00 credential disabling as the CL items."
+        }
+      ]
+    },
+    {
+      "eip": 4337,
+      "weight": "discussed",
+      "summary": "Discussed as an interim PQ migration path using existing smart account infrastructure before frames ship.",
+      "moments": [
+        {
+          "timestamp": "00:25:03",
+          "context": "Fredrik described a 4337-based path that lets users migrate to PQ-secure accounts once leanSPHINCS is finalized, without waiting for frames."
+        },
+        {
+          "timestamp": "00:26:34",
+          "context": "Lightclient warned in chat that 4337 is not directly compatible with frames, so users would need a second migration soon after."
+        },
+        {
+          "timestamp": "00:28:11",
+          "context": "Mislav described a path to migrate 4337 accounts to frames accounts, noting MetaMask, Trust, Ambire and others already run smart accounts, and proposed a shared PQ keystore that existing smart accounts, a formally verified implementation and frames could all use."
+        }
+      ]
+    },
+    {
+      "eip": 8015,
+      "title": "Remove `deposit` and `eth1data` fields",
+      "weight": "discussed",
+      "summary": "Removal of deposit and eth1data fields discussed as trivially included CL cleanup with more work to revert than to keep.",
+      "moments": [
+        {
+          "timestamp": "00:39:02",
+          "context": "Kev questioned why eth1 data removal was needed; Potuz argued it is already implemented by all CL teams, is a trivial SSZ change with no consensus risk, and reverting it would actually add work."
+        },
+        {
+          "timestamp": "00:39:56",
+          "context": "Barnabas confirmed there would be more work to revert the EIP than to keep it, and Kev accepted the reasoning."
+        }
+      ]
+    },
+    {
+      "eip": 7805,
+      "title": "Fork-choice enforced Inclusion Lists (FOCIL)",
+      "weight": "discussed",
+      "summary": "FOCIL's status for Hegota was raised: not formally removed yet, but clients will not work on it while the fork is cut to the PQ minimum.",
+      "moments": [
+        {
+          "timestamp": "00:40:43",
+          "context": "Justin relayed Dustin's chat question whether FOCIL is officially gone; Justin said that hasn't been agreed, and Ben Edgington said it isn't official until Thursday."
+        },
+        {
+          "timestamp": "00:41:46",
+          "context": "Kev said FOCIL is still a headliner officially, but proposed simply not working on it."
+        },
+        {
+          "timestamp": "01:16:30",
+          "context": "Ben Adams compared dropping SETCODEFROM's upgradeability to taking away FOCIL: it keeps the status quo rather than making the chain worse."
+        }
+      ]
+    },
+    {
+      "eip": 7851,
+      "title": "Code-Controlled EOA Delegation",
+      "weight": "discussed",
+      "summary": "Code-controlled EOA delegation proposal discussed as an alternative to SETCODEFROM for disabling ECDSA via self-delegate.",
+      "moments": [
+        {
+          "timestamp": "00:48:38",
+          "context": "Fredrik's agenda item on prioritizing 7851 and 8151 for short-term PQ security was introduced, though he noted frames readiness in January may make a separate minimal fork unnecessary."
+        },
+        {
+          "timestamp": "01:19:16",
+          "context": "Mislav identified 7851 as the code-controlled delegation proposal that lets wallets do an in-place upgrade to disable ECDSA authority using their existing 7702 stack."
+        },
+        {
+          "timestamp": "01:20:47",
+          "context": "Toni said the choice between self-delegate and SETCODEFROM comes down to whether accounts hold delegations or actual code."
+        }
+      ]
+    },
+    {
+      "eip": 3607,
+      "title": "Reject transactions from senders with deployed code",
+      "weight": "mentioned",
+      "summary": "Referenced as the mechanism by which adding code to an account disables ECDSA transaction origination.",
+      "moments": [
+        {
+          "timestamp": "01:08:41",
+          "context": "Toni explained that turning off ECDSA is handled by EIP-3607 when code is added to an account, as part of his slides on the PQ migration design space."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "discussed",
+      "summary": "Referenced throughout as the existing delegation mechanism wallets already support, with discussion of a PQ variant path.",
+      "moments": [
+        {
+          "timestamp": "01:17:07",
+          "context": "Mislav argued wallets prefer 7702-based approaches because there are nearly two years of developer tooling, SDKs, and AI-assisted coding support for the 7702 stack."
+        },
+        {
+          "timestamp": "01:23:19",
+          "context": "Lightclient explained that 7702 accounts with elliptic curves still need a migration path via either SETCODEFROM or set-self-delegate."
+        }
+      ]
+    },
+    {
+      "eip": 8037,
+      "title": "State Creation Gas Cost Increase",
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as context for a proposed gas refund fix for self-destructed accounts.",
+      "moments": [
+        {
+          "timestamp": "01:40:07",
+          "context": "Dragan mentioned in chat adding gas refund of self-destructed accounts at end of transaction as a small fix people requested after EIP-8037."
+        }
+      ]
+    },
+    {
+      "eip": 8163,
+      "title": "Reserve `EXTENSION (0xae)` opcode",
+      "weight": "discussed",
+      "summary": "Extension opcode reservation EIP raised for inclusion in devnet as a no-op formality; deferred to ACDE.",
+      "moments": [
+        {
+          "timestamp": "01:41:41",
+          "context": "Piotr asked for EIP-8163 to be formally included in devnet 3, noting it is a no-op for EL clients and Bogota devnet 3 is already compliant. Mario deferred the request to ACDE."
+        }
+      ]
+    }
+  ]
+}

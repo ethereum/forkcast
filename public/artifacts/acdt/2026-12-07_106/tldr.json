@@ -8,49 +8,49 @@
       },
       {
         "timestamp": "00:12:24",
-        "highlight": "Ethlambda v2.0.1 and Reth Hoodi release today or tomorrow"
+        "highlight": "ethlambda v2.0.1 and Reth Hoodi release today or tomorrow"
       },
       {
         "timestamp": "00:13:07",
-        "highlight": "Grandine already released (3.0.0-rc.5); blog post to be updated after call"
+        "highlight": "Grandine already released (3.0.0-rc.5); blog post to be updated today for Grandine, tomorrow once Reth and Prysm are out"
       }
     ],
     "pq_signature_schemes": [
       {
         "timestamp": "00:14:00",
-        "highlight": "Specs soft-freezing today; signature size finalized at 5.7 KB (144-bit security, single-layer XMSS)"
+        "highlight": "Specs soft-freezing today; signature size roughly 5.7 KB (parameters may still tweak), 144-bit security, single-layer XMSS"
+      },
+      {
+        "timestamp": "00:15:13",
+        "highlight": "Solidity verifier ~400K gas if deployed before H-star; Ledger Nano S keygen ~50s, signing ~20s"
       },
       {
         "timestamp": "00:15:50",
         "highlight": "Previously 8 KB at 128-bit; reduced to 5.7 KB at 144-bit via single-layer decision"
-      },
-      {
-        "timestamp": "00:50:01",
-        "highlight": "Solidity verifier for XMSS ~400K gas; Ledger keygen ~50s, signing ~20s"
       }
     ],
     "hegota_scope_and_timeline": [
       {
         "timestamp": "00:19:09",
-        "highlight": "Strong consensus to remove all non-PQ EIPs from Hegota DevNet; focus on 3 EIPs: 8141, 8298, 8151"
+        "highlight": "Broad support for removing all non-PQ EIPs from the next EL devnet; focus on 3 EIPs: 8141, 8298 (or an alternative), 8151"
       },
       {
-        "timestamp": "00:21:50",
-        "highlight": "Target: mainnet Hegota in April (aim DevNet by Friday, testnets by end of February)"
+        "timestamp": "00:21:42",
+        "highlight": "Fork timing debated without agreement: Kev called April reasonable, Potuz wants to aim for March so mainnet is in April, Ansgar said end of Q1 only works with 2–3 tiny EIPs, otherwise May–June"
       },
       {
-        "timestamp": "00:23:18",
-        "highlight": "CL minimal scope: pre-registration contract, disable 0x00 BLS validators, remove ETH1 data (8015)"
+        "timestamp": "00:37:13",
+        "highlight": "Potuz's CL minimal scope: pre-registration contract (8483), forbid 0x00 BLS withdrawal credentials, remove eth1 data (8015)"
       },
       {
         "timestamp": "00:38:36",
-        "highlight": "First joint CL+EL Hegota DevNet targeting this week (Friday); Barnabas to publish HackMD spec"
+        "highlight": "First joint CL+EL Hegota devnet targeting this week (Friday); Barnabas to publish HackMD spec"
       }
     ],
     "focil_status": [
       {
         "timestamp": "00:40:48",
-        "highlight": "FOCIL effectively removed from Hegota; formal DFI pending ACDE on Thursday"
+        "highlight": "FOCIL not formally removed from Hegota (\"not official till Thursday\"); Kev: still a headliner, but let's not work on it"
       }
     ],
     "consolidation_churn": [
@@ -69,30 +69,30 @@
     ],
     "disable_slashing_proposal": [
       {
-        "timestamp": "01:02:59",
+        "timestamp": "01:02:47",
         "highlight": "Ansgar proposes soft fork to disable slashings; Prysm already has opt-in PR open"
       },
       {
-        "timestamp": "01:05:14",
-        "highlight": "Proposal: ship as default in post-Glamsterdam release rather than hard-fork; discuss at ACDC Thursday"
+        "timestamp": "01:06:20",
+        "highlight": "Fredrik (chat): ship as a flag now, default in a client release right after Glamsterdam; discuss at ACDC Thursday"
       }
     ],
     "el_breakout_setcodefrom_vs_alternatives": [
       {
         "timestamp": "01:08:19",
-        "highlight": "Toni presented 3 options: (1) full setCodeFrom, (2) setCodeFrom + frames integration, (3) minimal set-key pointer only"
+        "highlight": "Toni presented options: SETCODEFROM as is, SETCODEFROM integrated with frames, or a minimal set-key pointer plus PQ key in storage"
       },
       {
-        "timestamp": "01:15:25",
-        "highlight": "lightclient: setCodeFrom and setSelfDelegate are not mutually exclusive; both needed for EOA and smart account paths"
+        "timestamp": "01:21:48",
+        "highlight": "lightclient: set key and set self-delegate are not mutually exclusive; EOA-only wallets need the first, existing smart-account stacks the second"
       },
       {
-        "timestamp": "01:23:40",
-        "highlight": "Carlos: setCodeFrom is superior but carries unknowns; simpler alternatives are hacky; decision needed today/tomorrow"
+        "timestamp": "01:23:41",
+        "highlight": "Carlos: SETCODEFROM is superior but carries unknowns; if it can't be finalized without delaying frames, choose the least invasive alternative"
       },
       {
-        "timestamp": "01:28:37",
-        "highlight": "Ansgar: DevNet 3 choice should not be treated as final; wallets must be consulted before freeze"
+        "timestamp": "01:28:17",
+        "highlight": "Ansgar: devnet 3 choice should not be treated as final; a validation round with wallets is needed afterwards"
       }
     ],
     "eip_8151_ecrecover_concerns": [
@@ -101,80 +101,72 @@
         "highlight": "Carlos: 8151 analysis shows hardcoded gas prices and return-zero behavior will break non-upgradeable contracts with TVL"
       },
       {
-        "timestamp": "01:37:40",
+        "timestamp": "01:37:29",
         "highlight": "lightclient: gas repricing is the confirmed problem; behavior change (return value) may be adjustable"
       },
       {
-        "timestamp": "01:39:01",
-        "highlight": "Consensus: keep 8151 in DevNet 3 for now; decide inclusion after tomorrow's breakout analysis"
+        "timestamp": "01:38:28",
+        "highlight": "Stefan: keep the minimal PQ set, 8151 included, in devnet 3 for now; whether 8151 ships stays open for tomorrow's breakout"
       }
     ],
     "etan_8141_tree_hash_proposal": [
       {
-        "timestamp": "01:43:51",
-        "highlight": "Etan (Nimbus) proposes SSZ tree hashes for 8141 signing hash; PR open, EPF has prior implementations; must decide early"
+        "timestamp": "01:43:42",
+        "highlight": "Etan (Nimbus) proposes SSZ tree hashes for the 8141 signing hash (EIPs PR 12845); EPF has implemented similar SSZ proposals; should be decided early"
       }
     ]
   },
   "action_items": [
     {
       "timestamp": "00:38:49",
-      "action": "Publish HackMD spec for first joint CL+EL Hegota DevNet (this week)",
+      "action": "Publish HackMD spec for first joint CL+EL Hegota devnet (this week)",
       "owner": "Barnabas / Stefan Starflinger"
     },
     {
-      "timestamp": "01:26:39",
-      "action": "Invite wallet devs (MetaMask, Rabby, etc.) to PQ-EL breakout call December 8",
+      "timestamp": "01:26:49",
+      "action": "Invite wallet devs to the PQ-EL breakout call on December 8 (suggested in chat; Mislav agreed)",
       "owner": "marc / wolovim"
     },
     {
-      "timestamp": "01:43:51",
+      "timestamp": "01:45:01",
       "action": "Review Etan's EIP-8141 SSZ tree-hash PR before tomorrow's breakout",
       "owner": "EL teams"
     }
   ],
   "decisions": [
     {
-      "timestamp": "00:19:09",
-      "decision": "All non-PQ EIPs removed from Hegota DevNet scope; only 8141, 8298, 8151 (EL) and pre-registration, 0x00 disable, ETH1 data removal (CL)"
-    },
-    {
-      "timestamp": "00:16:28",
-      "decision": "Single-layer XMSS chosen (not double-layer); 144-bit security; signature size ~5.7 KB"
-    },
-    {
       "timestamp": "00:38:36",
-      "decision": "First joint CL+EL Hegota DevNet to launch this week (target Friday)"
+      "decision": "First joint CL+EL Hegota devnet to launch this week (target Friday)"
     },
     {
-      "timestamp": "01:01:13",
-      "decision": "Consolidation churn increase decision deferred to ACDC Thursday; Hoodi must mirror any mainnet config change"
+      "timestamp": "00:40:06",
+      "decision": "First joint devnet scoped to PQ-minimal EIPs: EL 8141, 8298 (or an alternative, still debated), 8151; CL pre-registration (8483), forbid 0x00 credentials, eth1 data removal (8015)"
     },
     {
-      "timestamp": "01:05:46",
-      "decision": "Disable-slashing discussion deferred to ACDC Thursday; Prysm opt-in flag already exists"
+      "timestamp": "01:00:54",
+      "decision": "Consolidation churn increase decision deferred to ACDC Thursday"
+    },
+    {
+      "timestamp": "01:06:47",
+      "decision": "Disable-slashing discussion deferred to ACDC Thursday; Prysm has an open PR adding an opt-in flag"
     }
   ],
   "targets": [
-    {
-      "timestamp": "00:38:11",
-      "target": "Hegota DevNet 0 (joint CL+EL) - this week (Friday, December 11, 2026)"
-    },
-    {
-      "timestamp": "00:24:18",
-      "target": "Hegota mainnet - April 2026 target (testnets by end of February)"
-    },
     {
       "timestamp": "00:14:00",
       "target": "PQ signature spec soft-freeze - end of day December 7, 2026"
     },
     {
       "timestamp": "00:14:35",
-      "target": "Solidity verifier contracts (shrinks) - Wednesday December 9, 2026"
+      "target": "SPHINCS Solidity verifier contracts - Wednesday December 9, 2026"
+    },
+    {
+      "timestamp": "00:38:11",
+      "target": "Joint CL+EL Hegota devnet (hegota-devnet-0) - this week (Friday, December 11, 2026)"
     },
     {
       "timestamp": "01:46:00",
-      "target": "PQ-EL Breakout #1 - December 8, 2026 (setCodeFrom vs alternatives, 8151 analysis, tree hash)"
+      "target": "PQ-EL Breakout #1 - December 8, 2026 (SETCODEFROM vs alternatives, 8151 analysis, tree hash)"
     }
   ]
 }

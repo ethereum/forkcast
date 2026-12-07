@@ -1,0 +1,47 @@
+{
+  "meeting": "ACDT #106 - 2026-12-07 (CL Breakout)",
+  "sections": [
+    {
+      "heading": "Consolidation Limit Change for Glamsterdam",
+      "summary": "Consensus not to change the consolidation limit in Glamsterdam; defer to Hegota or a small follow-up hard fork instead.",
+      "timestamp": "00:01:26",
+      "body": "- Discussion opened on whether to increase the consolidation limit for Glamsterdam and whether that change should also go to Hoodi.\n- Barnabas argued that if a consolidation limit change goes to mainnet, it should also go to Hoodi to avoid divergent config values, requiring new releases from every client.\n- Justin Traglia and others pushed back: Hoodi forks in ~8 days, and pushing new releases at this stage is undesirable; preferred path is to include changes in Hegota instead.\n- Nico Flaig noted in chat that the pending consolidation queue is currently almost empty and clears in ~27 hours, questioning whether the change is needed at all.\n- Dustin warned in chat that changing Hoodi at this stage could effectively \"kill Hoodi.\"\n- Potuz stated he would prefer not to risk Glamsterdam over this; suggested either using pre-registration in Hegota or increasing consolidation churn in Hegota, with a month of lead time before the PQ fork.\n- Ben Edgington proposed a separate \"Glamsterdam plus epsilon\" hard fork a few weeks after Glamsterdam rather than modifying Glamsterdam itself.\n- Agreement: do not change Glamsterdam for consolidation limits; explore Hegota or a small follow-up fork."
+    },
+    {
+      "heading": "BLS Key Cracking and Slashing Soft Fork",
+      "summary": "Prysm proposed shipping a soft fork to reject mass-slashing blocks in mainnet Glamsterdam releases; decision deferred to Thursday's ACD call.",
+      "timestamp": "00:02:45",
+      "body": "- Potuz raised urgency: if a single BLS key is cracked, an attacker can slash the entire validator set via a single aggregate key break. Rumors (unconfirmed, $10M–$1B range) suggest this may become feasible.\n- Kevaundray asked for concrete sources on the cost rumors; none were provided on the call.\n- Prysm's implementation treats blocks containing slashings as invalid (will not sync them), meaning this needs coordination across clients or could cause a chain split.\n- Potuz suggested a middle ground: allow blocks with up to ~5 attester slashings by default and reject blocks exceeding that threshold, without requiring a flag to enable.\n- A potential DOS vector was identified: if slashings are ignored, validators could slash themselves for free and flood the gossip layer with valid slashing messages.\n- Barnabas expressed discomfort testing any such code straight on mainnet without prior testnet deployment; suggested it should go to Hoodi first.\n- Potuz countered that this is a soft fork, so Hoodi compatibility is not strictly required—slashing on Hoodi does not produce invalid blocks.\n- Mainnet Glamsterdam releases are expected in ~2 weeks, so the decision window is narrow.\n- Decision deferred to Thursday's ACDC call; all client teams urged to weigh in before then.\n- Ben Edgington asked teams to draft EIPs for the slashing soft fork so they can be PFI/CFI'd on Thursday."
+    },
+    {
+      "heading": "PQ Devnet 2 Readiness",
+      "summary": "Local multi-client testing is largely complete with bugs reported; devnet 2 is ready to launch pending a few remaining fixes.",
+      "timestamp": "00:11:14",
+      "body": "- Parithosh ran local tests with most clients and reported bugs in the PQCL channel; some have been fixed.\n- Two sets of bug reports exist: Parithosh's thread and Bhargava's reports, some of which relate to slashing behavior.\n  - If slashing is ultimately removed from the PQ spec, those slashing-related bugs may not need fixing.\n- No client teams raised additional blockers; general consensus that devnet 2 is ready to proceed."
+    },
+    {
+      "heading": "Lowering PTC Size",
+      "summary": "PTC size will be lowered from 128 to 32 for devnet 3 to reduce global-topic traffic; may be revisited if aggregation is added later.",
+      "timestamp": "00:12:44",
+      "body": "- Justin Traglia already lowered PTC size from 512 to 128 in the PQ spec; Potuz proposed going further to 32.\n- Potuz pointed to his posted analysis: at the proposed size a 10% staker would need over a year to gain a PTC majority. Justin recalled ~10 minutes for a 33% staker and about a month at 128; Potuz replied that a 33% staker can already do far more damage.\n- No strong objections from other client teams.\n- Decision: lower PTC size to 32 for devnet 3.\n- Potuz noted these numbers change significantly depending on whether aggregation (e.g., via leanVM) is available; if aggregation is added, PTC size could be raised back."
+    },
+    {
+      "heading": "Signature Concatenation vs. Aggregation for PQ",
+      "summary": "Concatenating PQ signatures without aggregation would support at most ~16,000 validators, and Potuz called even that optimistic; devnet 2 can't test it.",
+      "timestamp": "00:15:24",
+      "body": "- Justin Traglia raised the question of dropping aggregation and simply concatenating PQ signatures.\n- Justin estimated 16,000 or 32,000 validators; Potuz said 32,000 is out of the question and 16,000 quite optimistic.\n- Potuz explained that removing aggregation fundamentally changes the P2P broadcasting model: single attestations flood the network differently than aggregated ones, making devnet 2 (with ~65,000 validators) an inappropriate test environment.\n- Discussion tabled; Potuz judged it not a good investment of time to pursue further on this call."
+    },
+    {
+      "heading": "Disabling 0x01 and 0x00 Deposits and Validator Handling at PQ Fork",
+      "summary": "Barnabas proposed disallowing new 0x01 deposits at Hegota; Potuz noted that restricting PQ pre-registration to 0x02 would exit 0x01 validators at the I fork anyway.",
+      "timestamp": "00:20:37",
+      "body": "- Barnabas proposed extending the existing EIP that disallows 0x00 deposits to also disallow 0x01 deposits at Hegota (H-star), reducing the number of non-PQ validators the network must handle at the PQ fork.\n  - Some entities (e.g., Binance) are still depositing 0x01 validators, though Binance appears to be net-withdrawing.\n- Francesco floated, timeline permitting, EIP-8148 plus registrations only for 0x02 and exiting any 0x01; Potuz said that would achieve Barnabas's goal, exiting 0x01 validators at the I fork.\n- Kevaundray noted in chat that 0x00 withdrawals will need processing unless the balance is burned.\n- Potuz warned that 0x00 validator balances may need to be burned at the PQ fork if BLS keys become vulnerable, since BLS-based credential changes would be unsafe.\n- Barnabas objected to burning, arguing it's the validator's responsibility to upgrade; Potuz countered that BLS changes cannot be allowed if keys are compromised.\n- Barnabas suggested raising the minimum effective balance (e.g., to 64 ETH) as a simpler mechanism to force consolidation and implicitly require 0x02.\n  - Potuz and others cautioned against this, citing community backlash and noting it isn't strictly necessary at the Hegota stage.\n- Francesco noted the option space depends heavily on the PQ fork timeline; if shipping in July, there's time for organic consolidation, but an accelerated timeline may require more aggressive measures.\n- Analysis cited: ~50,000 unique withdrawal credentials exist, so optimal consolidation could reduce the validator set to ~50,000.\n  - Barnabas noted large operators like Binance use separate withdrawal credentials per validator and could consolidate further.\n- Max effective balance increase also discussed; Francesco noted the 2048 ETH cap was set for fork-choice committee security but could likely be raised 2–4× under current security assumptions."
+    },
+    {
+      "heading": "Hegota Scoping Homework for Thursday",
+      "summary": "Ben Edgington asked all client teams to review Hegota EIP statuses before Thursday's call, where scoping should be finalized.",
+      "timestamp": "00:32:27",
+      "body": "- Ben Edgington reminded teams to review all Hegota EIPs and their statuses ahead of Thursday's ACDC call, with the goal of finishing Hegota scoping.\n- The list was posted in the Consensus Dev Discord channel the prior week.\n- Barnabas asked whether new EIPs can still be proposed; Ben confirmed yes, noting only the credential-change contract EIP (Kevaundray's and Potuz's) has been newly proposed so far.\n- Ben asked that anyone wanting to formalize discussed topics (slashing soft fork, consolidation churn changes) create EIPs so they can be PFI/CFI'd on Thursday."
+    }
+  ]
+}

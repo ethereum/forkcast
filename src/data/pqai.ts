@@ -97,7 +97,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which signature scheme',
     concerns: ['walletDevs', 'toolingInfra'],
-    detail: 'leanSPHINCS is what the devnets implement. Its spec was due to soft-freeze on 2026-12-07: signatures of roughly 5.7 KB at 144-bit security, with parameters that may still be tweaked. Adding a NIST scheme (SLH-DSA or ML-DSA) to the minimal fork was raised and met pushback; no change was made.',
+    detail: 'leanSPHINCS is what the devnets implement. Its parameters were expected to be final internally on 2026-12-09, with a full freeze targeted for 2026-12-11 and an audit to follow (PQ-EL #1). Signatures are roughly 5.7 KB at 144-bit security. Adding a NIST scheme (SLH-DSA or ML-DSA) to the minimal fork was raised and met pushback; no change was made.',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
@@ -111,15 +111,15 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which migration mechanism ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'toolingInfra'],
-    detail: 'At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) in the devnet scope. Final Hegotá scope is due at ACDE on 2026-12-17.',
+    detail: 'At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) as the candidate, with no veto. Ratification for Hegotá is expected at ACDC #193 on 2026-12-10; EIP-7851 was declined for Hegotá in September, and that has to be reverted. A ban on reaching SETSELFDELEGATE through DELEGATECALL (EIPs PR 12858) is not in hegota-devnet-0 and is open for ecosystem input before the next devnet.',
     call: { label: 'PQ-EL #1', path: 'pqel/001' },
   },
   {
     status: 'open',
     title: 'Whether the ecrecover restriction ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'layer2s'],
-    detail: 'EIP-8151 stays in the devnet scope; whether it ships is open. An analysis presented at ACDT #106 found that it would break non-upgradeable contracts that hold value, through calls that hardcode the gas for ecrecover and through the changed return value. The gas repricing is the confirmed problem; the return behaviour may be adjustable. Two changes to the EIP are open as pull requests: a lower gas cost for calls that hardcode it (EIPs PR 12854), and a way for a migrated account to vouch for single signatures (EIPs PR 12862).',
-    call: { label: 'ACDT #106', path: 'acdt/106' },
+    detail: 'EIP-8151 stays in the devnet scope; whether it ships is open. An analysis presented at ACDT #106 found that it would break non-upgradeable contracts that hold value, through calls that hardcode the gas for ecrecover and through the changed return value. The gas repricing is the confirmed problem; the return behaviour may be adjustable. Two changes to the EIP are proposed. A way for a migrated account to authorize single signatures (EIPs PR 12862) was accepted into hegota-devnet-0 at PQ-EL Breakout #1, unless clients object within 24 hours. A lower gas cost for calls that hardcode it (EIPs PR 12854) was not decided.',
+    call: { label: 'PQ-EL #1', path: 'pqel/001' },
   },
   {
     status: 'open',
@@ -153,8 +153,8 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'XMSS signature parameters',
     concerns: ['stakersNodes'],
-    detail: 'The leanXMSS spec was due to soft-freeze on 2026-12-07, at 144-bit security, with a single-layer tree. Parameters may still be tweaked.',
-    call: { label: 'ACDT #106', path: 'acdt/106' },
+    detail: 'A freeze of leanXMSS, at least of its shape, was aimed for 2026-12-08, with a release (PQ-CL #8). The spec is at 144-bit security, with a single-layer tree.',
+    call: { label: 'PQ-CL #8', path: 'pqcl/008' },
   },
   {
     status: 'open',
@@ -331,7 +331,7 @@ const walletView: PqaiView = {
     },
   ],
   callTypes: ['acde', 'acdt', 'pqel', 'pqts', 'awd'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [
     SIGNING_HASH_REVIEW,
     {
@@ -437,7 +437,7 @@ const toolingView: PqaiView = {
     },
   ],
   callTypes: ['pqts', 'pqel', 'rpc', 'acdt'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [
     SIGNING_HASH_REVIEW,
   ],
@@ -480,7 +480,7 @@ const appView: PqaiView = {
     },
   ],
   callTypes: ['acde', 'pqel', 'acdt'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [
     {
       label: 'EIP-8151, ecrecover restriction (forum thread)',
@@ -535,7 +535,7 @@ const layer2View: PqaiView = {
     },
   ],
   callTypes: ['acde', 'pqel', 'acdt'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [
     {
       label: 'EIP-8151, ecrecover restriction (forum thread)',

@@ -50,7 +50,7 @@ Ansgar Dietrichs: Okay, let's just get started. I assume some people will still 
 
 13
 00:17:49.630 --> 00:17:54.420
-Ansgar Dietrichs: our first, kind of, dedicated PQ EL breakout,
+Ansgar Dietrichs: our first, kind of, dedicated PQEL breakout,
 
 14
 00:17:55.380 --> 00:18:02.079
@@ -66,11 +66,11 @@ Ansgar Dietrichs: First, so quick recap of where we left things on ACDT yesterda
 
 17
 00:18:31.950 --> 00:18:39.510
-Ansgar Dietrichs: the DevNets, so… there's both the… Bogota DevNet 3,
+Ansgar Dietrichs: the devnets, so… there's both the… planned Bogota devnet 3,
 
 18
 00:18:40.730 --> 00:18:59.750
-Ansgar Dietrichs: which now is kind of minimal in scope, but specifically has still open question around the, setCodeFrom situation, so this is kind of one major topic for us today. And then there is already on the horizon, I think, for the end of the week, planned the first cross-layer Hegotata DevNet.
+Ansgar Dietrichs: which now is kind of minimal in scope, but specifically has still open question around the, SETCODEFROM situation, so this is kind of one major topic for us today. And then there is already on the horizon, I think, for the end of the week, planned the first cross-layer Hegota devnet.
 
 19
 00:18:59.750 --> 00:19:07.180
@@ -86,11 +86,11 @@ Ansgar Dietrichs: Which is…
 
 22
 00:19:15.110 --> 00:19:29.650
-Ansgar Dietrichs: pretty strictly necessary for any PQ fork, so it's important that we start testing this as early as possible. So, goals for this call are twofold. One is specifically make any remaining decisions that help with unblocking DevNets.
+Ansgar Dietrichs: pretty strictly necessary for any PQ fork, so it's important that we start testing this as early as possible. So, goals for this call are twofold. One is specifically make any remaining decisions that help with unblocking devnets.
 
 23
 00:19:29.650 --> 00:19:41.570
-Ansgar Dietrichs: And the other one is, and that's why they were originally scheduled, our goal is working towards having a finalized Hegotata scope by next ACDE on Thursday in a week.
+Ansgar Dietrichs: And the other one is, and that's why they were originally scheduled, our goal is working towards having a finalized Hegota scope by next ACDE on Thursday in a week.
 
 24
 00:19:41.570 --> 00:19:54.830
@@ -102,15 +102,15 @@ Ansgar Dietrichs: With that said, unless there's any kind of immediate general c
 
 26
 00:20:07.210 --> 00:20:23.150
-Ansgar Dietrichs: the signature scheme more generally again, and the question, I know that on the EF side, there was some hurried work still on the SLH-DSA side. Is anyone from the EF on the call that could give an update, if there is any
+Ansgar Dietrichs: the signature scheme more generally again, and the question, I know that on the EF side, there was some hurried work still on the leanSPHINCS side. Is anyone from the EF on the call that could give an update, if there is any
 
 27
 00:20:23.150 --> 00:20:29.080
-Ansgar Dietrichs: Since yesterday, about where that… the status is at for… for SLH-DSA now.
+Ansgar Dietrichs: Since yesterday, about where that… the status is at for… for leanSPHINCS now.
 
 28
 00:20:39.270 --> 00:20:50.780
-Ansgar Dietrichs: If not, I take that as that they are all currently on a call, finalizing the details. Yep, I think SLH-DSA team busy, I guess it's a good sign, actually.
+Ansgar Dietrichs: If not, I take that as that they are all currently on a call, finalizing the details. Yep, I think leanSPHINCS team busy, I guess it's a good sign, actually.
 
 29
 00:20:51.690 --> 00:20:54.539
@@ -146,11 +146,11 @@ Ansgar Dietrichs: Sounds good. And just to clarify, this initial round of audits
 
 37
 00:21:45.390 --> 00:22:00.619
-Kevaundray Wedderburn: It would also be some implementations that we have, so currently, the repository you're working over has a Python implementation, a Solidity, slash Geese, we might add Geese into it, and then there's Lean specs,
+Kevaundray Wedderburn: It would also be some implementations that we have, so currently, the repository you're working over has a Python implementation, a Solidity, slash Geese, we might add Geese into it, and then there's leanSpec,
 
 38
 00:22:00.890 --> 00:22:04.770
-Kevaundray Wedderburn: So there's, like, free… Somewhat implementations there.
+Kevaundray Wedderburn: So there's, like, three… Somewhat implementations there.
 
 39
 00:22:06.610 --> 00:22:14.899
@@ -190,7 +190,7 @@ Ansgar Dietrichs: So basically, what you're saying is the ecosystem, in some sen
 
 48
 00:23:23.640 --> 00:23:33.669
-Kevaundray Wedderburn: Depends what you mean by working against it. I would always wait for the orders to finish, but, like, core devs should be able to just start assuming that this is not gonna change.
+Kevaundray Wedderburn: Depends what you mean by working against it. I would always wait for the audits to finish, but, like, core devs should be able to just start assuming that this is not gonna change.
 
 49
 00:23:35.440 --> 00:23:44.679
@@ -206,7 +206,7 @@ Ansgar Dietrichs: Okay. Awesome, thank you for the update. Then next up, kind of
 
 52
 00:24:09.700 --> 00:24:26.999
-Ansgar Dietrichs: Setcoredrom versus alternatives, and just to recap for people, the primary reason we need something like setCodeFrom or an alternative, is just to allow in-place, account upgrades, so even without any hard fork, anyone can today just deploy a smart contract and be
+Ansgar Dietrichs: SETCODEFROM versus alternatives, and just to recap for people, the primary reason we need something like SETCODEFROM or an alternative, is just to allow in-place, account upgrades, so even without any hard fork, anyone can today just deploy a smart contract and be
 
 53
 00:24:27.090 --> 00:24:46.259
@@ -218,7 +218,7 @@ Ansgar Dietrichs: permanently set, code and revoke the, the old ECDSA key that u
 
 55
 00:24:56.580 --> 00:25:07.619
-Ansgar Dietrichs: one important half of the picture, and there's some concerns around the complexity of setCodeFroms, so simple alternatives are being discussed. Toni, I think you wanted to,
+Ansgar Dietrichs: one important half of the picture, and there's some concerns around the complexity of SETCODEFROMs, so simple alternatives are being discussed. Toni, I think you wanted to,
 
 56
 00:25:07.830 --> 00:25:10.230
@@ -230,15 +230,15 @@ Toni Wahrstaetter: Yeah, I'm happy… happy with providing, like, a summary of w
 
 58
 00:25:16.360 --> 00:25:25.509
-Toni Wahrstaetter: So… On the call yesterday, we discussed… Different options that are… Few does alternatives to setCodeFrom.
+Toni Wahrstaetter: So… On the call yesterday, we discussed… Different options that are… Few does alternatives to SETCODEFROM.
 
 59
 00:25:25.950 --> 00:25:29.640
-Toni Wahrstaetter: And the main problem with setCodeFrom was
+Toni Wahrstaetter: And the main problem with SETCODEFROM was
 
 60
 00:25:29.830 --> 00:25:43.779
-Toni Wahrstaetter: that setCodeFrom sets code into the account's code, so this is good, because it turns off ACDSA, but then at the same time, it comes with this feature that allows accounts to arbitrarily copy
+Toni Wahrstaetter: that SETCODEFROM sets code into the account's code, so this is good, because it turns off ECDSA, but then at the same time, it comes with this feature that allows accounts to arbitrarily copy
 
 61
 00:25:43.970 --> 00:25:47.349
@@ -250,7 +250,7 @@ Toni Wahrstaetter: And then we tried to breaking this… the design space down i
 
 63
 00:25:56.630 --> 00:26:14.540
-Toni Wahrstaetter: do we want to have upgradability? Yes versus no. For example, setCodeFrom answers it with yes, but there would also be an option to do setCodeFrom as one-shot, and then basically deal with users potentially deploying proxy contracts to stay upgradable.
+Toni Wahrstaetter: do we want to have upgradability? Yes versus no. For example, SETCODEFROM answers it with yes, but there would also be an option to do SETCODEFROM as one-shot, and then basically deal with users potentially deploying proxy contracts to stay upgradable.
 
 64
 00:26:15.180 --> 00:26:18.959
@@ -266,15 +266,15 @@ Toni Wahrstaetter: we're, like.
 
 67
 00:26:37.870 --> 00:26:50.250
-Toni Wahrstaetter: somewhere between doing either setCodeFrom as it is today, or we just don't do setCodeFrom, but we do set self-delegate, which is the 7702 equivalent to setCodeFrom.
+Toni Wahrstaetter: somewhere between doing either SETCODEFROM as it is today, or we just don't do SETCODEFROM, but we do set self-delegate, which is the 7702 equivalent to SETCODEFROM.
 
 68
 00:26:50.330 --> 00:27:03.219
-Toni Wahrstaetter: And this came, like, with a few advantages, for example, not requiring changes to balls or to sync, and also it didn't require those, frame mempool edge cases where
+Toni Wahrstaetter: And this came, like, with a few advantages, for example, not requiring changes to BALs or to sync, and also it didn't require those, frame mempool edge cases where
 
 69
 00:27:03.240 --> 00:27:12.959
-Toni Wahrstaetter: inside frames, we now would have to scan contracts if they contain the Z code from OpCode, because they could cause mass invalidation.
+Toni Wahrstaetter: inside frames, we now would have to scan contracts if they contain the SETCODEFROM opcode, because they could cause mass invalidation.
 
 70
 00:27:13.030 --> 00:27:16.300
@@ -290,7 +290,7 @@ Toni Wahrstaetter: So you can all open it.
 
 73
 00:27:27.050 --> 00:27:37.230
-Toni Wahrstaetter: And check it out. We could use it as a conversation starter. Right now, there are, like, EIPs… Eips, there are PRs for both, so setCode from…
+Toni Wahrstaetter: And check it out. We could use it as a conversation starter. Right now, there are, like, EIPs… Eips, there are PRs for both, so SETCODEFROM…
 
 74
 00:27:37.400 --> 00:27:42.960
@@ -318,7 +318,7 @@ Ansgar Dietrichs: design considerations, or something that we're trying to work 
 
 80
 00:28:28.030 --> 00:28:51.459
-Ansgar Dietrichs: related to that is maybe the desire to, like, for forward compatibility for users. So, if we now have a initial wave of PQ migrations, and we allow users to stay with the existing UA, of course, kind of, the whole point of allowing them to stay with their UA would be that they can stay with their UA for the long term, so ideally, they shouldn't be stuck on…
+Ansgar Dietrichs: related to that is maybe the desire to, like, for forward compatibility for users. So, if we now have a initial wave of PQ migrations, and we allow users to stay with the existing EOA, of course, kind of, the whole point of allowing them to stay with their EOA would be that they can stay with their EOA for the long term, so ideally, they shouldn't be stuck on…
 
 81
 00:28:51.460 --> 00:28:53.220
@@ -342,15 +342,15 @@ Ansgar Dietrichs: having your account across chains? Like, what basically, what 
 
 86
 00:29:12.280 --> 00:29:31.380
-Toni Wahrstaetter: Yeah, I think the most important ones are, compatibility with OLEDs, so this is why setCodeFrom or 7702, like systems always work very well. This new ZetKey operation was yesterday flagged as something that might not be natively offered, so I think that's the most important consideration, and then, of course.
+Toni Wahrstaetter: Yeah, I think the most important ones are, compatibility with OLEDs, so this is why SETCODEFROM or 7702, like systems always work very well. This new set key operation was yesterday flagged as something that might not be natively offered, so I think that's the most important consideration, and then, of course.
 
 87
 00:29:31.550 --> 00:29:42.240
-Toni Wahrstaetter: As you meant, as you said, like, upgradability. I think, everyone, or the majority, was, for upgradeability, so the science base moved to.
+Toni Wahrstaetter: As you meant, as you said, like, upgradability. I think, everyone, or the majority, was, for upgradeability, so the design space moved to.
 
 88
 00:29:42.730 --> 00:29:49.150
-Toni Wahrstaetter: Okay, what… how does setCodeForm look like with being upgradable versus, set self-delegate?
+Toni Wahrstaetter: Okay, what… how does SETCODEFROM look like with being upgradable versus, set self-delegate?
 
 89
 00:29:49.320 --> 00:29:59.339
@@ -358,7 +358,7 @@ Toni Wahrstaetter: And… Delegations are already something that is upgradable t
 
 90
 00:29:59.470 --> 00:30:10.550
-Toni Wahrstaetter: with said self-delegate is, like, a smaller step than taking code and making code upgradable. And this was one of the arguments that was brought up, why
+Toni Wahrstaetter: with set self-delegate is, like, a smaller step than taking code and making code upgradable. And this was one of the arguments that was brought up, why
 
 91
 00:30:10.910 --> 00:30:13.230
@@ -374,11 +374,11 @@ Ansgar Dietrichs: Sounds good. So then let's start the discussion, and just to b
 
 94
 00:30:29.120 --> 00:30:44.369
-Ansgar Dietrichs: there is at least a desire, like, we want to have a DevNet 3, as soon as possible, though I will say on the agenda, there was some question around, is they, like, we can revisit that question, but for now, we operate on the assumption we want a DevNet 3 as soon as possible, and
+Ansgar Dietrichs: there is at least a desire, like, we want to have a devnet 3, as soon as possible, though I will say on the agenda, there was some question around, is they, like, we can revisit that question, but for now, we operate on the assumption we want a devnet 3 as soon as possible, and
 
 95
 00:30:44.690 --> 00:30:56.690
-Ansgar Dietrichs: ideally, whatever decision we make for setCodeFrom or not, or alternative, should already be the one that actually ends up in the fork, because otherwise that requires significant rework again. So there's some urgency here to make
+Ansgar Dietrichs: ideally, whatever decision we make for SETCODEFROM or not, or alternative, should already be the one that actually ends up in the fork, because otherwise that requires significant rework again. So there's some urgency here to make
 
 96
 00:30:56.950 --> 00:31:05.129
@@ -390,7 +390,7 @@ Ansgar Dietrichs: With that, yeah, let's go into discussion. Ben, you have your 
 
 98
 00:31:10.500 --> 00:31:24.570
-Ben Adams: Yeah, so, setSelf Delegate is essentially setSelf from… the deploy… how it works is the deployed code is changing, so it's not like it doesn't change the code.
+Ben Adams: Yeah, so, SETSELFDELEGATE is essentially setSelf from… the deploy… how it works is the deployed code is changing, so it's not like it doesn't change the code.
 
 99
 00:31:26.480 --> 00:31:33.599
@@ -418,11 +418,11 @@ Ben Adams: For the code scan, that… that is a problem. I, I admit, I suggested
 
 105
 00:32:06.920 --> 00:32:15.300
-Ben Adams: Add another one, so you start the contract with allow setCodeFrom, and then you only need to check the first byte
+Ben Adams: Add another one, so you start the contract with allow SETCODEFROM, and then you only need to check the first byte
 
 106
 00:32:15.560 --> 00:32:22.309
-Ben Adams: Much like your… you have to do with setSelfDelegate, you have to check the first byte, also.
+Ben Adams: Much like your… you have to do with SETSELFDELEGATE, you have to check the first byte, also.
 
 107
 00:32:25.000 --> 00:32:27.950
@@ -438,7 +438,7 @@ Ben Adams: So, SnapSync, we already have GetHeadHash. That's part of the SnapSyn
 
 110
 00:32:37.770 --> 00:32:50.210
-Ben Adams: The new BAL entry is, so you just… you're sending hash changes, it's not… it's not a big change, but it does reduce the size of BAL for the 96% of contracts that are duplicates.
+Ben Adams: The new BAL entry is, so you just… you're sending hash changes, it's not… it's not a big change, but it does reduce the size of BALs for the 96% of contracts that are duplicates.
 
 111
 00:32:50.600 --> 00:32:54.020
@@ -522,7 +522,7 @@ Vitalik: the fact that we're basically introducing native delegation at the same
 
 131
 00:36:30.500 --> 00:36:36.660
-Vitalik: So, I, like, I, I agree that setCodeFromFrum is, kind of
+Vitalik: So, I, like, I, I agree that SETCODEFROM is, kind of
 
 132
 00:36:37.190 --> 00:36:54.560
@@ -534,7 +534,7 @@ Vitalik: clean it up in the future, and I also think that in-protocol delegation
 
 134
 00:37:05.180 --> 00:37:11.259
-Vitalik: a good thing, and it's great that we're based… that we… with said self-delegate, we would be here.
+Vitalik: a good thing, and it's great that we're based… that we… with set self-delegate, we would be here.
 
 135
 00:37:11.710 --> 00:37:29.339
@@ -546,11 +546,11 @@ Vitalik: less of this kind of short-term complexity, and so I, like, I view it a
 
 137
 00:37:41.520 --> 00:37:55.169
-Vitalik: sort of a… sort of approach, and then it seems like they, yeah… like, it seems like they introduced technical debt of different types, basically, right? Like, setCode4M will require something else to handle BALs.
+Vitalik: sort of a… sort of approach, and then it seems like they, yeah… like, it seems like they introduced technical debt of different types, basically, right? Like, SETCODEFROM will require something else to handle BALs.
 
 138
 00:37:55.170 --> 00:38:11.519
-Vitalik: Whereas setSelf Delegate creates different types of contracts, and I… like, I don't… basically, I don't see either as fatal, because, I'm assuming that the… that… that the two will… that there's, like, a natural point in the future to reunify the two anyway.
+Vitalik: Whereas SETSELFDELEGATE creates different types of contracts, and I… like, I don't… basically, I don't see either as fatal, because, I'm assuming that the… that… that the two will… that there's, like, a natural point in the future to reunify the two anyway.
 
 139
 00:38:11.990 --> 00:38:27.650
@@ -590,7 +590,7 @@ Vitalik: idea of that, kind of approach is basically to be appealing to the kind
 
 148
 00:39:41.850 --> 00:39:49.409
-Vitalik: Like, basically, yeah, either doing sets… doing sets self-delegate or doing set code from. And,
+Vitalik: Like, basically, yeah, either doing sets… doing sets self-delegate or doing SETCODEFROM. And,
 
 149
 00:39:49.530 --> 00:40:07.089
@@ -622,7 +622,7 @@ Vitalik: Hmm.
 
 156
 00:40:58.860 --> 00:41:06.250
-Ansgar Dietrichs: Basically, we would stick with a approach like this and just have another prefix, or would you see that something like setCodeFrom could then still be…
+Ansgar Dietrichs: Basically, we would stick with a approach like this and just have another prefix, or would you see that something like SETCODEFROM could then still be…
 
 157
 00:41:06.390 --> 00:41:15.390
@@ -654,11 +654,11 @@ Ansgar Dietrichs: Discussion. Carlos, you had to end up first?
 
 164
 00:42:00.120 --> 00:42:17.920
-CPerezz: Yeah, I just wanted to, raise something, which is I… I mean, I'm up for whatever core depths think is easier between either of those two, so that basically we don't fall into the risk of delaying the fork because of that. At the same time, just wanted to highlight that
+CPerezz: Yeah, I just wanted to, raise something, which is I… I mean, I'm up for whatever core devs think is easier between either of those two, so that basically we don't fall into the risk of delaying the fork because of that. At the same time, just wanted to highlight that
 
 165
 00:42:18.220 --> 00:42:29.770
-CPerezz: If we had something like setCode from now, we wouldn't be having, basically, any discussions or issues, because everyone can just ship and change into whatever code they want.
+CPerezz: If we had something like SETCODEFROM now, we wouldn't be having, basically, any discussions or issues, because everyone can just ship and change into whatever code they want.
 
 166
 00:42:29.770 --> 00:42:48.520
@@ -666,7 +666,7 @@ CPerezz: for the verified frame, and we wouldn't have any problems whatsoever in
 
 167
 00:42:48.520 --> 00:43:06.320
-CPerezz: And I think this is mainly the most important point on setCodeFrom, which is, if we don't go this route, it will be much harder to reason about the protocol in future upgrades. I'm not saying we shouldn't, or we should do zetCodeFrom, or anything like that, but I think this is the main trade-off we should take into account, and eventually.
+CPerezz: And I think this is mainly the most important point on SETCODEFROM, which is, if we don't go this route, it will be much harder to reason about the protocol in future upgrades. I'm not saying we shouldn't, or we should do SETCODEFROM, or anything like that, but I think this is the main trade-off we should take into account, and eventually.
 
 168
 00:43:06.320 --> 00:43:21.780
@@ -682,11 +682,11 @@ Ansgar Dietrichs: Okay, Ben?
 
 171
 00:43:36.690 --> 00:43:51.629
-Ben Adams: So my worry on set self-delegate, if we did do set code from, as a follow-up in a different fork, is that essentially it would become, like, call code, and like a dead,
+Ben Adams: So my worry on set self-delegate, if we did do SETCODEFROM, as a follow-up in a different fork, is that essentially it would become, like, call code, and like a dead,
 
 172
 00:43:52.210 --> 00:44:00.390
-Ben Adams: OpCode, because there's no… no reason you'd want to use it, since it's… its functionality is entirely covered by setCodeFrom.
+Ben Adams: OpCode, because there's no… no reason you'd want to use it, since it's… its functionality is entirely covered by SETCODEFROM.
 
 173
 00:44:01.270 --> 00:44:11.660
@@ -694,7 +694,7 @@ Ben Adams: Regarding default accounts, if we did a default account as an EVM con
 
 174
 00:44:11.810 --> 00:44:18.829
-Ben Adams: Then you would be… potentially, you could set code from… to that default account.
+Ben Adams: Then you would be… potentially, you could SETCODEFROM… to that default account.
 
 175
 00:44:19.150 --> 00:44:23.069
@@ -702,7 +702,7 @@ Ben Adams: And then that would… With… is it…
 
 176
 00:44:24.010 --> 00:44:31.210
-Ben Adams: with the one that disables UCDSA. So you'd end up with the same code, but it would then disable your signer.
+Ben Adams: with the one that disables ECDSA. So you'd end up with the same code, but it would then disable your signer.
 
 177
 00:44:35.150 --> 00:44:36.920
@@ -718,7 +718,7 @@ Ansgar Dietrichs: I can also pull you back and wait and see. Yeah, Vitalik or To
 
 180
 00:44:54.420 --> 00:45:09.929
-Vitalik: Yeah, one… just one quick sentence is that I think if we do set self-delegate, we should consider just, like, not doing setCodeFrom in the future, and, just, like, opinionatedly saying, like, this is the official in-protocol upgradability thing.
+Vitalik: Yeah, one… just one quick sentence is that I think if we do set self-delegate, we should consider just, like, not doing SETCODEFROM in the future, and, just, like, opinionatedly saying, like, this is the official in-protocol upgradability thing.
 
 181
 00:45:11.190 --> 00:45:15.760
@@ -734,7 +734,7 @@ Vitalik: a tree change would, in any case, like, make the two equivalents to eac
 
 184
 00:45:29.780 --> 00:45:43.569
-Vitalik: Like, essentially the thing that setCodeFrom does, right, is that it just, like, effectively, it instantiates earlier on the structure that, the, the current proposed PBT would later on do in any case.
+Vitalik: Like, essentially the thing that SETCODEFROM does, right, is that it just, like, effectively, it instantiates earlier on the structure that, the, the current proposed PBT would later on do in any case.
 
 185
 00:45:45.310 --> 00:45:51.560
@@ -742,11 +742,11 @@ Ansgar Dietrichs: Okay, I see, so there's some elegance there. Toni, did you als
 
 186
 00:45:52.210 --> 00:45:59.549
-Toni Wahrstaetter: Yeah, I just, I just wanted to say that, so I'm also more leaning for, said self-delegate to meet fees.
+Toni Wahrstaetter: Yeah, I just, I just wanted to say that, so I'm also more leaning for, set self-delegate to meet fees.
 
 187
 00:45:59.700 --> 00:46:05.639
-Toni Wahrstaetter: One thing we haven't really discussed today is, like, the unknowns that come with ZCCROM, so this is…
+Toni Wahrstaetter: One thing we haven't really discussed today is, like, the unknowns that come with SETCODEFROM, so this is…
 
 188
 00:46:05.870 --> 00:46:15.250
@@ -758,7 +758,7 @@ Toni Wahrstaetter: on timelines where we want to get this out as fast as possibl
 
 190
 00:46:24.290 --> 00:46:38.790
-Toni Wahrstaetter: the less risky option here. I definitely agree with, what Vitalik was saying around code versus delegation. If saidCodeFrom would have not had that many side effects already, I would have also been for saidCodeFrom.
+Toni Wahrstaetter: the less risky option here. I definitely agree with, what Vitalik was saying around code versus delegation. If SETCODEFROM would have not had that many side effects already, I would have also been for SETCODEFROM.
 
 191
 00:46:39.110 --> 00:46:45.990
@@ -766,7 +766,7 @@ Toni Wahrstaetter: And regarding default account as a response to Ben, I think w
 
 192
 00:46:46.440 --> 00:46:56.589
-Toni Wahrstaetter: we are now commingling the meaning of default account. Like, default account or default code in frames was originally only intended to be used for, ACDSA.
+Toni Wahrstaetter: we are now commingling the meaning of default account. Like, default account or default code in frames was originally only intended to be used for, ECDSA.
 
 193
 00:46:56.720 --> 00:47:06.160
@@ -790,7 +790,7 @@ Toni Wahrstaetter: as much as possible is doable inside the EVM.
 
 198
 00:47:42.050 --> 00:47:55.260
-Ansgar Dietrichs: And just to clarify, Toni, so a quick question, that means that the default account, meaning the default code logic of a… of the normal UA that hasn't yet done anything else, that is called through frames now.
+Ansgar Dietrichs: And just to clarify, Toni, so a quick question, that means that the default account, meaning the default code logic of a… of the normal EOA that hasn't yet done anything else, that is called through frames now.
 
 199
 00:47:55.260 --> 00:48:02.230
@@ -806,7 +806,7 @@ Toni Wahrstaetter: It would do two… it will have two things. It would have a b
 
 202
 00:48:13.250 --> 00:48:23.170
-Toni Wahrstaetter: It does, and the wallet would then implement all the ERC standards it needs, the signature verification part, which uses hash, hash claim, and so on.
+Toni Wahrstaetter: It does, and the wallet would then implement all the ERC standards it needs, the signature verification part, which uses hash, HASCLAIM, and so on.
 
 203
 00:48:23.960 --> 00:48:27.210
@@ -822,7 +822,7 @@ Nico: The thing, Toni just said is, is exactly, I think the clean, the cleanest 
 
 206
 00:48:42.890 --> 00:48:49.060
-Nico: So just for context, when we started to write asset self-delegate, we presented
+Nico: So just for context, when we started to write set self-delegate, we presented
 
 207
 00:48:49.370 --> 00:49:00.320
@@ -830,7 +830,7 @@ Nico: to ACD, and then, we had the idea to… to go further, which gave, like, s
 
 208
 00:49:00.800 --> 00:49:06.939
-Nico: with the gate, and it ended up being setCodeFrom. I think zetCodeFrame is a…
+Nico: with the gate, and it ended up being SETCODEFROM. I think SETCODEFROM is a…
 
 209
 00:49:08.200 --> 00:49:13.540
@@ -870,7 +870,7 @@ Ansgar Dietrichs: Yep, no worries. And Matt, you're up next?
 
 218
 00:49:56.820 --> 00:50:03.919
-lightclient: I, I just wanted to say I, in general, preferred the approach of setCodeFrum as…
+lightclient: I, I just wanted to say I, in general, preferred the approach of SETCODEFROM as…
 
 219
 00:50:04.140 --> 00:50:10.289
@@ -882,19 +882,19 @@ lightclient: But I think that given… The risks involved with…
 
 221
 00:50:15.830 --> 00:50:23.559
-lightclient: set code from the unknown unknowns, and the timeline that we're trying to work with. I really don't see how we're going to be able to
+lightclient: SETCODEFROM the unknown unknowns, and the timeline that we're trying to work with. I really don't see how we're going to be able to
 
 222
 00:50:23.910 --> 00:50:43.679
-lightclient: you know, confidently go in that direction. And so I've sort of switched my support to using SetSelf Delegate. And regarding, you know, what to do in the future, I still think that SetSelf Delegate fits well with SetCodeFrom, for a handful of reasons. I think, number one.
+lightclient: you know, confidently go in that direction. And so I've sort of switched my support to using SETSELFDELEGATE. And regarding, you know, what to do in the future, I still think that SETSELFDELEGATE fits well with SETCODEFROM, for a handful of reasons. I think, number one.
 
 223
 00:50:44.010 --> 00:51:01.989
-lightclient: It's fairly straightforward for us to convert a self-delegate delegation into a code hash in the future. We just have to walk through the tree and convert these into code hashes. It's possible that we can change the behavior of setSelfDelegates and just equal setCodeFrom in the future.
+lightclient: It's fairly straightforward for us to convert a self-delegate delegation into a code hash in the future. We just have to walk through the tree and convert these into code hashes. It's possible that we can change the behavior of SETSELFDELEGATE and just equal SETCODEFROM in the future.
 
 224
 00:51:03.170 --> 00:51:11.210
-lightclient: So I don't think that, like, doing set self-delegate today, and us doing setCodeFrom in the future necessarily means that it will become something like callCode.
+lightclient: So I don't think that, like, doing set self-delegate today, and us doing SETCODEFROM in the future necessarily means that it will become something like callCode.
 
 225
 00:51:11.710 --> 00:51:17.600
@@ -902,7 +902,7 @@ lightclient: I think that it's… It's just a good way for us to de-risk this mi
 
 226
 00:51:19.090 --> 00:51:31.069
-Ansgar Dietrichs: Okay, sounds good. Ben, you are right now probably speaking as the primary holdout, more and still in favor of setCodeFrom, so I'd be curious, yeah, to hear from you, your updated thoughts.
+Ansgar Dietrichs: Okay, sounds good. Ben, you are right now probably speaking as the primary holdout, more and still in favor of SETCODEFROM, so I'd be curious, yeah, to hear from you, your updated thoughts.
 
 227
 00:51:31.070 --> 00:51:37.739
@@ -914,7 +914,7 @@ Ben Adams: It would need a balance change. Because… Essentially, I can…
 
 229
 00:51:45.430 --> 00:51:50.229
-Ben Adams: start deploying contracts via SetSelf Delegate, using…
+Ben Adams: start deploying contracts via SETSELFDELEGATE, using…
 
 230
 00:51:50.230 --> 00:51:52.289
@@ -950,11 +950,11 @@ Ansgar Dietrichs: so far, it feels like, on this call at least, obviously this i
 
 238
 00:52:38.110 --> 00:52:50.170
-Ansgar Dietrichs: set self-delegate path, I hear from what you're saying, you still… you would prefer set code from… I'm just trying to get a temperature check of, like, how strong that conviction is, how minimal you would be to the…
+Ansgar Dietrichs: set self-delegate path, I hear from what you're saying, you still… you would prefer SETCODEFROM… I'm just trying to get a temperature check of, like, how strong that conviction is, how minimal you would be to the…
 
 239
 00:52:50.170 --> 00:52:56.900
-Ansgar Dietrichs: said self-delegate direction, if it indeed continues to trend that way from a federal opinion.
+Ansgar Dietrichs: set self-delegate direction, if it indeed continues to trend that way from a federal opinion.
 
 240
 00:52:57.220 --> 00:53:16.079
@@ -974,7 +974,7 @@ Ben Adams: So you'd have to… the only way in to have an upgradable wallet is n
 
 244
 00:53:32.110 --> 00:53:38.369
-Ben Adams: something started with an EOA and an EDSE. You can't… you couldn't…
+Ben Adams: something started with an EOA and an ECDSA. You can't… you couldn't…
 
 245
 00:53:38.560 --> 00:53:41.160
@@ -1050,7 +1050,7 @@ Ben Adams: Both of… both of these options should look… both of these options
 
 263
 00:56:08.150 --> 00:56:18.179
-Mislav Javor | Ethlabs: No, no, but I mean, if you re… read the… yeah, I guess then it just, like, looks like a normal contract if it set code from… to the… to the Explorer and stuff like that.
+Mislav Javor | Ethlabs: No, no, but I mean, if you re… read the… yeah, I guess then it just, like, looks like a normal contract if it SETCODEFROM… to the… to the Explorer and stuff like that.
 
 264
 00:56:20.280 --> 00:56:26.770
@@ -1070,7 +1070,7 @@ Ansgar Dietrichs: See, it does seem like there's some back and forth. I've, agai
 
 268
 00:56:44.840 --> 00:56:54.070
-Ansgar Dietrichs: preferring said self-delegate. I'm just trying to see, for me, really, just given the current moment in time, the urgency, I think.
+Ansgar Dietrichs: preferring set self-delegate. I'm just trying to see, for me, really, just given the current moment in time, the urgency, I think.
 
 269
 00:56:54.580 --> 00:56:58.420
@@ -1114,7 +1114,7 @@ Ansgar Dietrichs: Right. And can someone remind me, sorry, this is a really dumb
 
 279
 00:58:31.600 --> 00:58:39.759
-Ansgar Dietrichs: allow said self-delegate from non-UA, originated, from non-UA?
+Ansgar Dietrichs: allow set self-delegate from non-EOA, originated, from non-EOA?
 
 280
 00:58:39.910 --> 00:58:40.890
@@ -1138,7 +1138,7 @@ Ben Adams: It replaces your code.
 
 285
 00:58:51.790 --> 00:58:55.500
-Ben Adams: I mean, it's… Second card from in a different way.
+Ben Adams: I mean, it's… SETCODEFROM in a different way.
 
 286
 00:58:56.220 --> 00:59:05.130
@@ -1146,7 +1146,7 @@ Toni Wahrstaetter: Yeah, right now it's only from 7702 delegations, or from empt
 
 287
 00:59:06.370 --> 00:59:26.309
-Ansgar Dietrichs: Makes sense. But we could at least say in the future hard fork… I'm just trying to understand forward compatibility. In the future hard fork, if we were to be comfortable with the consequences, similar to, like, what we would have to do with setCodeFrom, we could choose to start allowing sets of delegate even from normal smart contracts. I mean, I'm not saying this would be a good choice, but I'm just trying to understand, is there anything that would
+Ansgar Dietrichs: Makes sense. But we could at least say in the future hard fork… I'm just trying to understand forward compatibility. In the future hard fork, if we were to be comfortable with the consequences, similar to, like, what we would have to do with SETCODEFROM, we could choose to start allowing set self-delegate even from normal smart contracts. I mean, I'm not saying this would be a good choice, but I'm just trying to understand, is there anything that would
 
 288
 00:59:26.310 --> 00:59:28.580
@@ -1162,7 +1162,7 @@ jochem-brouwer: Yeah, I mean, like, the main comment is that, if you think about
 
 291
 00:59:46.510 --> 00:59:58.930
-jochem-brouwer: like, these contacts did not opt in to changing their code, and now we certainly make it possible in the postcode to change your code. Like, at least in the current hack of self-delegate, it may not see a delegate call.
+jochem-brouwer: like, these contracts did not opt in to changing their code, and now we certainly make it possible in the postcode to change your code. Like, at least in the current hack of self-delegate, it may not see a delegate call.
 
 292
 00:59:59.220 --> 01:00:05.520
@@ -1182,15 +1182,15 @@ Ansgar Dietrichs: Right. Yeah, okay, I mean, this is anyway premature to now dis
 
 296
 01:00:23.700 --> 01:00:38.179
-Ansgar Dietrichs: Right, okay, Ben, acknowledging, yeah, your holdout, like, then, I'm just trying to force the issue a little bit, like, is there… like, how do other people feel? Again, like, so far, people speaking up have mostly preferred said self-delegate. If someone…
+Ansgar Dietrichs: Right, okay, Ben, acknowledging, yeah, your holdout, like, then, I'm just trying to force the issue a little bit, like, is there… like, how do other people feel? Again, like, so far, people speaking up have mostly preferred set self-delegate. If someone…
 
 297
 01:00:38.300 --> 01:00:51.910
-Ansgar Dietrichs: has strong feelings more in the direction of said quote from, or, of course, yet another approach, and would want to, in some sense, try to prevent the said self-delegate choice, because again, I would want to steer us towards a decision on the call.
+Ansgar Dietrichs: has strong feelings more in the direction of SETCODEFROM, or, of course, yet another approach, and would want to, in some sense, try to prevent the set self-delegate choice, because again, I would want to steer us towards a decision on the call.
 
 298
 01:00:51.910 --> 01:01:00.529
-Ansgar Dietrichs: At least to the DevNet scope, but again, the understanding should be that, like, unless we find major blockers, this will most likely be the shape of the fork.
+Ansgar Dietrichs: At least to the devnet scope, but again, the understanding should be that, like, unless we find major blockers, this will most likely be the shape of the fork.
 
 299
 01:01:00.570 --> 01:01:08.140
@@ -1210,7 +1210,7 @@ Ansgar Dietrichs: Clear.
 
 303
 01:01:33.690 --> 01:01:37.770
-Ansgar Dietrichs: Preference for sets of delegates, so… Mmm…
+Ansgar Dietrichs: Preference for set self-delegate, so… Mmm…
 
 304
 01:01:38.050 --> 01:01:43.100
@@ -1218,7 +1218,7 @@ Ansgar Dietrichs: I just want to make sure we also have room for some other conv
 
 305
 01:01:43.270 --> 01:01:46.909
-Ansgar Dietrichs: as s… Picking the sout delegate path.
+Ansgar Dietrichs: as s… Picking the self-delegate path.
 
 306
 01:01:48.040 --> 01:01:49.029
@@ -1246,7 +1246,7 @@ Ansgar Dietrichs: Yeah, lightclient, do you wanna say… The question?
 
 312
 01:02:05.670 --> 01:02:12.180
-lightclient: Yeah, I'm just trying to hear some people's concrete concerns with that code from.
+lightclient: Yeah, I'm just trying to hear some people's concrete concerns with SETCODEFROM.
 
 313
 01:02:12.320 --> 01:02:15.730
@@ -1254,7 +1254,7 @@ lightclient: Because Ben's arguments are kind of compelling to me.
 
 314
 01:02:16.440 --> 01:02:27.050
-lightclient: I think, like, on my… from my perspective, one of the issues that I've felt with SetCodeFrom is that we're dealing in terms of code hashes when it's not something that we've never done before.
+lightclient: I think, like, on my… from my perspective, one of the issues that I've felt with SETCODEFROM is that we're dealing in terms of code hashes when it's not something that we've never done before.
 
 315
 01:02:27.920 --> 01:02:35.529
@@ -1262,7 +1262,7 @@ lightclient: And so, I worry about… The unknown unknowns that come from Kind o
 
 316
 01:02:35.680 --> 01:02:40.330
-lightclient: Handling protachas like this, and… That's fascinating.
+lightclient: Handling code hashes like this, and… That's fascinating.
 
 317
 01:02:41.300 --> 01:02:44.920
@@ -1298,11 +1298,11 @@ Toni Wahrstaetter: Yeah, I mean, the only really practical issue that popped up 
 
 325
 01:03:36.060 --> 01:03:44.520
-Toni Wahrstaetter: And I think Ben already updated setCodeFrom by having… Clients scan accounts.
+Toni Wahrstaetter: And I think Ben already updated SETCODEFROM by having… Clients scan accounts.
 
 326
 01:03:44.540 --> 01:04:03.109
-Toni Wahrstaetter: for setCodeFrom. So this would be different than other opcodes, like block hash. It's also not allowed to be called inside verify frames, but only if it's on the execution path of the verifyframe. And this is different for setCodeFrom, because here, you're not allowed to call into any contract
+Toni Wahrstaetter: for SETCODEFROM. So this would be different than other opcodes, like block hash. It's also not allowed to be called inside verify frames, but only if it's on the execution path of the verifyframe. And this is different for SETCODEFROM, because here, you're not allowed to call into any contract
 
 327
 01:04:03.180 --> 01:04:05.219
@@ -1310,7 +1310,7 @@ Toni Wahrstaetter: That has an upgrade path.
 
 328
 01:04:05.360 --> 01:04:13.979
-Toni Wahrstaetter: to, setCodeFrom. So this also meant, you couldn't do set code from in a delegate call, whereas
+Toni Wahrstaetter: to, SETCODEFROM. So this also meant, you couldn't do SETCODEFROM in a delegate call, whereas
 
 329
 01:04:14.310 --> 01:04:17.880
@@ -1354,7 +1354,7 @@ Toni Wahrstaetter: can have some other effects. I wouldn't even say the spell is
 
 339
 01:05:21.400 --> 01:05:36.620
-Toni Wahrstaetter: Instead of deploying contracts over and over again, we would just put the hash of the contract in the BAL, because we can trust that if said code run… set code from RAN, then the code already exists in the client, and we can
+Toni Wahrstaetter: Instead of deploying contracts over and over again, we would just put the hash of the contract in the BAL, because we can trust that if SETCODEFROM… SETCODEFROM ran, then the code already exists in the client, and we can
 
 340
 01:05:36.750 --> 01:05:37.910
@@ -1362,7 +1362,7 @@ Toni Wahrstaetter: trust that
 
 341
 01:05:38.090 --> 01:05:46.080
-Toni Wahrstaetter: the hash is enough information in the BALk. So I think those, are not even strong arguments against, setCodeFrom.
+Toni Wahrstaetter: the hash is enough information in the BAL. So I think those, are not even strong arguments against, SETCODEFROM.
 
 342
 01:05:46.410 --> 01:05:50.419
@@ -1418,7 +1418,7 @@ Ben Adams: Because there's, like, lots of different ways to do it.
 
 355
 01:06:43.810 --> 01:06:51.429
-Ben Adams: That break the invariant. And also, 7702 and setSelf-Delegate would be, like, changing the code hash, changing code length.
+Ben Adams: That break the invariant. And also, 7702 and SETSELFDELEGATE would be, like, changing the code hash, changing code length.
 
 356
 01:06:51.860 --> 01:07:01.300
@@ -1442,7 +1442,7 @@ Ansgar Dietrichs: Yeah, could you briefly also, like, say in a kind of, like, co
 
 361
 01:07:22.610 --> 01:07:28.059
-Ansgar Dietrichs: You were saying that self-delegate, you know, dominates the option from setCoreDRM?
+Ansgar Dietrichs: You were saying that self-delegate, you know, dominates the option from SETCODEFROM?
 
 362
 01:07:28.060 --> 01:07:34.420
@@ -1450,7 +1450,7 @@ Vitalik: Oh, yeah, I mean, I think, like, my feelings on this are not too strong
 
 363
 01:07:34.420 --> 01:07:59.279
-Vitalik: swung both ways, but, I mean, I think one is that, I got the impression that it, simplifies BAL stuff quite a bit if, if you do set self-delegate. And, the second is basically that, if we do set code from, then we, basically get in-protocol delegation for free, which is something that
+Vitalik: swung both ways, but, I mean, I think one is that, I got the impression that it, simplifies BAL stuff quite a bit if, if you do set self-delegate. And, the second is basically that, if we do SETCODEFROM, then we, basically get in-protocol delegation for free, which is something that
 
 364
 01:07:59.280 --> 01:08:06.859
@@ -1474,15 +1474,15 @@ Ansgar Dietrichs: Okay. Yes, I mean, that does seem, then, no…
 
 369
 01:08:17.439 --> 01:08:36.039
-Ansgar Dietrichs: super strong, reason, necessarily, in either direction. It does… it does, to me seem like said self-delegates are somewhat more de-risked, in this current moment in time, with, like, just somewhat less surface, somewhat less, kind of, like, of these invariants to think about, somewhat less…
+Ansgar Dietrichs: super strong, reason, necessarily, in either direction. It does… it does, to me seem like set self-delegate are somewhat more de-risked, in this current moment in time, with, like, just somewhat less surface, somewhat less, kind of, like, of these invariants to think about, somewhat less…
 
 370
 01:08:36.180 --> 01:08:41.990
-Ansgar Dietrichs: complexity with BALTs, with SnapSync,
+Ansgar Dietrichs: complexity with BALs, with SnapSync,
 
 371
 01:08:43.310 --> 01:08:58.410
-Ansgar Dietrichs: But these, in some sense, we are… we could choose to pay that cost. So yeah, it's not a super clear choice, I'm just, like, Ben, to maybe come back to you, or I guess Ben and Matt both are at least leaning still towards that quote from…
+Ansgar Dietrichs: But these, in some sense, we are… we could choose to pay that cost. So yeah, it's not a super clear choice, I'm just, like, Ben, to maybe come back to you, or I guess Ben and Matt both are at least leaning still towards SETCODEFROM…
 
 372
 01:08:59.290 --> 01:09:15.560
@@ -1490,7 +1490,7 @@ Ansgar Dietrichs: given just, like, that it is the somewhat more costly option, 
 
 373
 01:09:15.560 --> 01:09:20.590
-Ansgar Dietrichs: Like, it seems like the… just the sensible default choice to go with said self-delegate.
+Ansgar Dietrichs: Like, it seems like the… just the sensible default choice to go with set self-delegate.
 
 374
 01:09:20.590 --> 01:09:29.500
@@ -1498,7 +1498,7 @@ Ansgar Dietrichs: I'm not trying to be super opinionated myself here, though. I'
 
 375
 01:09:29.560 --> 01:09:41.009
-Ansgar Dietrichs: we just make a definite decision, do you two feel strongly that we are currently in a position that we should go with setCodeFrom from, given the current set of opinions in the room?
+Ansgar Dietrichs: we just make a definite decision, do you two feel strongly that we are currently in a position that we should go with SETCODEFROM, given the current set of opinions in the room?
 
 376
 01:09:47.960 --> 01:09:49.840
@@ -1522,7 +1522,7 @@ jochem-brouwer: What are, like, the unknown unknowns?
 
 381
 01:10:15.440 --> 01:10:22.100
-jochem-brouwer: like, I think we all agree that zip code form is, like, the more clean solution, but that the risk is that there might be some
+jochem-brouwer: like, I think we all agree that SETCODEFROM is, like, the more clean solution, but that the risk is that there might be some
 
 382
 01:10:22.370 --> 01:10:24.030
@@ -1530,7 +1530,7 @@ jochem-brouwer: Unknown… unknowns.
 
 383
 01:10:24.220 --> 01:10:34.010
-jochem-brouwer: And the thing is, we've said self-delegate is that we, we now knowingly know that we are adding, like, technical depth for this code, because the intention is to upgrade this thing later again.
+jochem-brouwer: And the thing is, we've set self-delegate is that we, we now knowingly know that we are adding, like, technical depth for this code, because the intention is to upgrade this thing later again.
 
 384
 01:10:34.190 --> 01:10:37.279
@@ -1554,7 +1554,7 @@ Ansgar Dietrichs: Right. I will say, like, I think my own guiding principle here
 
 389
 01:10:59.720 --> 01:11:11.519
-Ansgar Dietrichs: satisfying, because unknown unknowns always means that, looking back, it could just be that we were like, there was nothing there, and we were just spooked. I think that's even, in some sense, the likely outcome we set quote from. It's just…
+Ansgar Dietrichs: satisfying, because unknown unknowns always means that, looking back, it could just be that we were like, there was nothing there, and we were just spooked. I think that's even, in some sense, the likely outcome we SETCODEFROM. It's just…
 
 390
 01:11:11.820 --> 01:11:29.589
@@ -1570,7 +1570,7 @@ Ansgar Dietrichs: I do think you've got…
 
 393
 01:11:35.760 --> 01:11:45.799
-Ben Adams: You've got the same… same unknowns with set codes from… sorry, set self-delegate. We've… we've gone through set code from, you know, quite in detail. We talked through it in Mumbai.
+Ben Adams: You've got the same… same unknowns with SETCODEFROM… sorry, set self-delegate. We've… we've gone through SETCODEFROM, you know, quite in detail. We talked through it in Mumbai.
 
 394
 01:11:46.020 --> 01:11:49.780
@@ -1598,7 +1598,7 @@ Toni Wahrstaetter: So if you would now upgrade the contract, and the pure functi
 
 400
 01:12:30.550 --> 01:12:36.230
-Toni Wahrstaetter: The only thing we have with setSelfDelegate is that we see the prefix.
+Toni Wahrstaetter: The only thing we have with SETSELFDELEGATE is that we see the prefix.
 
 401
 01:12:36.440 --> 01:12:39.170
@@ -1610,11 +1610,11 @@ Toni Wahrstaetter: Because we disallow 7702 contracts to be called in… Verify 
 
 403
 01:12:45.650 --> 01:12:54.130
-lightclient: Again, like, all you have to do is make sure that they can't call a delegate call, or set self-delegate, or set code from.
+lightclient: Again, like, all you have to do is make sure that they can't call a delegate call, or set self-delegate, or SETCODEFROM.
 
 404
 01:12:54.590 --> 01:12:57.430
-lightclient: This doesn't have to be a protocol rule, this is just a CMMPL rule.
+lightclient: This doesn't have to be a protocol rule, this is just a mempool rule.
 
 405
 01:12:57.430 --> 01:13:04.010
@@ -1630,7 +1630,7 @@ lightclient: Yep.
 
 408
 01:13:08.270 --> 01:13:19.879
-Toni Wahrstaetter: But also, at the same time, you know, no one should trust my judgment on, is scanning the code a big problem or not? Like, this is all stuff that I would love to hear from code devs, like.
+Toni Wahrstaetter: But also, at the same time, you know, no one should trust my judgment on, is scanning the code a big problem or not? Like, this is all stuff that I would love to hear from core devs, like.
 
 409
 01:13:20.030 --> 01:13:25.639
@@ -1646,7 +1646,7 @@ Toni Wahrstaetter: Into this, and then implementing it.
 
 412
 01:13:29.590 --> 01:13:38.050
-Ben Adams: SnapSyncync works in the same way, because at the moment… No, no, you… You asked.
+Ben Adams: SnapSync works in the same way, because at the moment… No, no, you… You asked.
 
 413
 01:13:38.050 --> 01:13:39.379
@@ -1702,7 +1702,7 @@ Toni Wahrstaetter: Yup.
 
 426
 01:14:12.810 --> 01:14:15.370
-Ansgar Dietrichs: Lucas, you have earned up for a while already?
+Ansgar Dietrichs: Łukasz, you have earned up for a while already?
 
 427
 01:14:16.740 --> 01:14:25.909
@@ -1710,11 +1710,11 @@ Ansgar Dietrichs: Lucas, you have earned up for a while already?
 
 428
 01:14:25.920 --> 01:14:37.950
-Łukasz Rozmej: what possibly seems the right thing, which a lot of people are… some people are saying it's said call from, while the risking staff, and that's a said delegate.
+Łukasz Rozmej: what possibly seems the right thing, which a lot of people are… some people are saying it's SETCODEFROM, while the risking staff, and that's a said delegate.
 
 429
 01:14:37.950 --> 01:14:51.399
-Łukasz Rozmej: I would say that we are trying to deliver setCodeFrom, and work on that, but in parallel, also work and deliver Zelegate, and so we can pivot it if we find any big unknown that
+Łukasz Rozmej: I would say that we are trying to deliver SETCODEFROM, and work on that, but in parallel, also work and deliver self-delegate, and so we can pivot it if we find any big unknown that
 
 430
 01:14:51.400 --> 01:14:58.790
@@ -1774,7 +1774,7 @@ Ansgar Dietrichs: Yeah.
 
 444
 01:16:58.150 --> 01:17:01.219
-gary: Like, a specific age case I can imagine.
+gary: Like, a specific edge case I can imagine.
 
 445
 01:17:01.840 --> 01:17:21.109
@@ -1786,7 +1786,7 @@ frangio: Yeah, I think,
 
 447
 01:17:25.260 --> 01:17:34.859
-frangio: the… I think setCodeFrom is just too risky. The unknown unknowns in the application layer, we should pay attention to.
+frangio: the… I think SETCODEFROM is just too risky. The unknown unknowns in the application layer, we should pay attention to.
 
 448
 01:17:35.000 --> 01:17:37.940
@@ -1814,7 +1814,7 @@ Ansgar Dietrichs: And… Carlos?
 
 454
 01:18:13.670 --> 01:18:26.809
-CPerezz: Yeah, I was basically gonna say the same, like, if we want to ship in March, I think we need to get out of this call with a decision taken. And the only way we do that is we just need to acknowledge that setCodeFrom might not be the
+CPerezz: Yeah, I was basically gonna say the same, like, if we want to ship in March, I think we need to get out of this call with a decision taken. And the only way we do that is we just need to acknowledge that SETCODEFROM might not be the
 
 455
 01:18:27.360 --> 01:18:41.300
@@ -1838,7 +1838,7 @@ Ansgar Dietrichs: Emm… So, basically… so, I agree with the last two…
 
 460
 01:19:01.640 --> 01:19:18.660
-Ansgar Dietrichs: statements, I do think… Lukaszh, actually, I was thinking about this as well, I do think there is definitely… there would be reason to consider doing something unorthodox, but I think it would only make sense if there was strong consensus that, say, zetCodeFrom was the much desirable option, and we just…
+Ansgar Dietrichs: statements, I do think… Łukasz, actually, I was thinking about this as well, I do think there is definitely… there would be reason to consider doing something unorthodox, but I think it would only make sense if there was strong consensus that, say, SETCODEFROM was the much desirable option, and we just…
 
 461
 01:19:18.660 --> 01:19:22.950
@@ -1862,11 +1862,11 @@ Ansgar Dietrichs: want… want us to make the following decision. Because of unk
 
 466
 01:19:57.890 --> 01:20:02.050
-Ansgar Dietrichs: Is to go with said self-delegate as the candidate.
+Ansgar Dietrichs: Is to go with set self-delegate as the candidate.
 
 467
 01:20:02.250 --> 01:20:11.420
-Ansgar Dietrichs: path here. Obviously, that means immediately vetting it to the same level of thoroughness that we've already done with setCodeFrom from, so…
+Ansgar Dietrichs: path here. Obviously, that means immediately vetting it to the same level of thoroughness that we've already done with SETCODEFROM, so…
 
 468
 01:20:11.420 --> 01:20:27.169
@@ -1874,7 +1874,7 @@ Ansgar Dietrichs: There's always a chance that by the end of the week, we actual
 
 469
 01:20:27.190 --> 01:20:33.249
-Ansgar Dietrichs: as the locked-in choice for Hegotata next Thursday on All Core Devs.
+Ansgar Dietrichs: as the locked-in choice for Hegota next Thursday on All Core Devs.
 
 470
 01:20:33.340 --> 01:20:41.570
@@ -1894,7 +1894,7 @@ Ansgar Dietrichs: then… yeah, thank you, everyone, and I hope this is the righ
 
 474
 01:21:15.200 --> 01:21:27.960
-Ansgar Dietrichs: Justin, you, on the agenda about, like, should we even do DevNet 3? So now, given that, like, this was the main missing piece in terms of locking in the specs for DevNet 3, maybe it's worth briefly pulling that question
+Ansgar Dietrichs: Justin, you, on the agenda about, like, should we even do devnet 3? So now, given that, like, this was the main missing piece in terms of locking in the specs for devnet 3, maybe it's worth briefly pulling that question
 
 475
 01:21:27.990 --> 01:21:39.269
@@ -1902,7 +1902,7 @@ Ansgar Dietrichs: forward now, getting to a clear answer as a group before we th
 
 476
 01:21:39.270 --> 01:21:58.179
-Justin Florentine: Yes, the main reason that I asked the question is that, if I had to do a Bogota DevNet 3, I would be pushing the same build that I'm gonna do for DevNet 0, with the expectation that the PQ registration requests are simply not gonna be called.
+Justin Florentine: Yes, the main reason that I asked the question is that, if I had to do a Bogota devnet 3, I would be pushing the same build that I'm gonna do for devnet 0, with the expectation that the PQ registration requests are simply not gonna be called.
 
 477
 01:21:58.400 --> 01:22:11.029
@@ -1914,7 +1914,7 @@ Justin Florentine: That doesn't include the cross-CL EIP.
 
 479
 01:22:16.640 --> 01:22:28.920
-Ansgar Dietrichs: So, to me, just to clarify briefly before we ask the question for the group, these are two separate things, right? Like, you could still have a single release that you reuse across both DevNets? Like, is there a reason why you couldn't still do that, and we still go ahead with both DevNets?
+Ansgar Dietrichs: So, to me, just to clarify briefly before we ask the question for the group, these are two separate things, right? Like, you could still have a single release that you reuse across both devnets? Like, is there a reason why you couldn't still do that, and we still go ahead with both devnets?
 
 480
 01:22:28.920 --> 01:22:34.299
@@ -1926,11 +1926,11 @@ Ansgar Dietrichs: Right, right, right. Mmm…
 
 482
 01:22:37.680 --> 01:22:47.129
-Ansgar Dietrichs: Yeah, I'd be curious to hear opinions from the group. So far, this is the first time that I've heard the preference to potentially skip DevNet 3, so…
+Ansgar Dietrichs: Yeah, I'd be curious to hear opinions from the group. So far, this is the first time that I've heard the preference to potentially skip devnet 3, so…
 
 483
 01:22:47.250 --> 01:22:54.150
-Ansgar Dietrichs: I mean, one obvious question here would be just timing. I think DevNet 3 would be ready sooner, so we would just lose a few days of…
+Ansgar Dietrichs: I mean, one obvious question here would be just timing. I think devnet 3 would be ready sooner, so we would just lose a few days of…
 
 484
 01:22:54.760 --> 01:22:56.370
@@ -1942,7 +1942,7 @@ Ansgar Dietrichs: Is this not in itself maybe a reason to still go ahead?
 
 486
 01:23:02.290 --> 01:23:07.839
-Justin Florentine: I mean, I don't really think so, it seems like it's wasted work that's gonna have to be redone at Hagoda anyway.
+Justin Florentine: I mean, I don't really think so, it seems like it's wasted work that's gonna have to be redone at Hegota anyway.
 
 487
 01:23:09.030 --> 01:23:18.089
@@ -1970,15 +1970,15 @@ Ansgar Dietrichs: Ivan?
 
 493
 01:23:49.570 --> 01:23:57.700
-Iván | ethrex: Hey, I would like to go just with the MNET0 from the start. Yeah, that's purpose.
+Iván | ethrex: Hey, I would like to go just with the devnet 0 from the start. Yeah, that's purpose.
 
 494
 01:23:59.010 --> 01:24:04.090
-Ansgar Dietrichs: Wait, so can you clarify? You're saying immediately go with Definite… he go to Definite Zero?
+Ansgar Dietrichs: Wait, so can you clarify? You're saying immediately go with devnet… Hegota devnet zero?
 
 495
 01:24:04.660 --> 01:24:10.279
-Iván | ethrex: Yeah, skip Bot Admin 3 and go with kyota 1 from the starts.
+Iván | ethrex: Yeah, skip Bogota devnet 3 and go with Hegota 1 from the starts.
 
 496
 01:24:11.690 --> 01:24:28.259
@@ -1990,7 +1990,7 @@ Ansgar Dietrichs: Especially later, haven't it?
 
 498
 01:24:31.520 --> 01:24:39.430
-Ansgar Dietrichs: I'm just wondering if we were to skip DevNet 3 and go immediately to a cross-layer DevNet, basically, like, is end of week the fastest we can do?
+Ansgar Dietrichs: I'm just wondering if we were to skip devnet 3 and go immediately to a cross-layer devnet, basically, like, is end of week the fastest we can do?
 
 499
 01:24:44.060 --> 01:24:46.639
@@ -2002,7 +2002,7 @@ Ansgar Dietrichs: Yeah, so who on the call could best speak on that?
 
 501
 01:24:53.280 --> 01:25:10.839
-Mario Vega: Maybe, maybe I can speak. So the only problem I see is now the change of self-delegate. I think that's the main blocker, regardless of whether we do bovot net 3 or above other net0, which in my view are exactly the same, so I think we can use the same builds, right?
+Mario Vega: Maybe, maybe I can speak. So the only problem I see is now the change of self-delegate. I think that's the main blocker, regardless of whether we do Bogota devnet 3 or a Hegota devnet 0, which in my view are exactly the same, so I think we can use the same builds, right?
 
 502
 01:25:11.000 --> 01:25:12.460
@@ -2010,7 +2010,7 @@ Mario Vega: But maybe I'm missing something.
 
 503
 01:25:13.520 --> 01:25:24.230
-Ansgar Dietrichs: Yeah, because the question is just then, why, once we have that built, why even spin up a separate EL-only one if the other one is identical? So, like, why then not just have the cross-layer one as the canonical next DevNet?
+Ansgar Dietrichs: Yeah, because the question is just then, why, once we have that built, why even spin up a separate EL-only one if the other one is identical? So, like, why then not just have the cross-layer one as the canonical next devnet?
 
 504
 01:25:25.840 --> 01:25:34.749
@@ -2030,11 +2030,11 @@ Ansgar Dietrichs: it does seem like there might be… yes, so I guess, Stefan, c
 
 508
 01:25:50.750 --> 01:26:09.710
-Stefan Starflinger: Yeah, so if we don't do Bugatt at DevNet 3, then we would, be foregoing some days where we wouldn't be doing some testing, so I don't quite get the point that we would, be doing, or missing out on testing if we go with Booger at DevNet 3.
+Stefan Starflinger: Yeah, so if we don't do Bogota devnet 3, then we would, be foregoing some days where we wouldn't be doing some testing, so I don't quite get the point that we would, be doing, or missing out on testing if we go with Bogota devnet 3.
 
 509
 01:26:09.740 --> 01:26:14.979
-Stefan Starflinger: And the CLs are not ready, so they don't have any code for EcoTeller Definite Zero yet.
+Stefan Starflinger: And the CLs are not ready, so they don't have any code for Hegota devnet zero yet.
 
 510
 01:26:15.430 --> 01:26:21.420
@@ -2042,7 +2042,7 @@ Stefan Starflinger: And, I think it really depends on how fast clients want to g
 
 511
 01:26:22.130 --> 01:26:35.129
-Ansgar Dietrichs: And is there a world where we find one CL to kind of do the initial DevNet with, and others join as they get ready, and we maybe find the fastest one that could be ready by, I don't know, tomorrow? Or is that not realistic?
+Ansgar Dietrichs: And is there a world where we find one CL to kind of do the initial devnet with, and others join as they get ready, and we maybe find the fastest one that could be ready by, I don't know, tomorrow? Or is that not realistic?
 
 512
 01:26:36.520 --> 01:26:43.330
@@ -2054,7 +2054,7 @@ Ansgar Dietrichs: Sounds good. Should we… is there any world we have a CL Brea
 
 514
 01:26:52.760 --> 01:27:00.229
-Ansgar Dietrichs: a, like, separate EL DevNet if we can't de-risk this EL readiness, but it might be worth a try. It might be worth asking if…
+Ansgar Dietrichs: a, like, separate EL devnet if we can't de-risk this EL readiness, but it might be worth a try. It might be worth asking if…
 
 515
 01:27:00.650 --> 01:27:05.979
@@ -2074,7 +2074,7 @@ Ben Adams: I mean, a question could be…
 
 519
 01:27:21.130 --> 01:27:25.440
-Ben Adams: how many ELs were actually implemented, setSelf Delegate.
+Ben Adams: how many ELs were actually implemented, SETSELFDELEGATE.
 
 520
 01:27:25.970 --> 01:27:29.649
@@ -2102,11 +2102,11 @@ Ben Adams: Hear me.
 
 526
 01:27:48.240 --> 01:27:52.880
-Stefan Starflinger: No, for the question before, regarding if someone can jump to the SLCO.
+Stefan Starflinger: No, for the question before, regarding if someone can jump to the CL call.
 
 527
 01:27:56.720 --> 01:28:05.250
-Toni Wahrstätter: Quick question, one… What is the scope of Definitely now? Is it still frames plus?
+Toni Wahrstätter: Quick question, one… What is the scope of devnet now? Is it still frames plus?
 
 528
 01:28:06.670 --> 01:28:17.319
@@ -2122,7 +2122,7 @@ Stefan Starflinger: Yeah, that's what I have said.
 
 531
 01:28:19.140 --> 01:28:21.290
-Justin Florentine: needs to be removed from DevNet 3.
+Justin Florentine: needs to be removed from devnet 3.
 
 532
 01:28:21.890 --> 01:28:24.830
@@ -2130,7 +2130,7 @@ Justin Florentine: So 2… 3 is actually less than 2.
 
 533
 01:28:27.060 --> 01:28:36.650
-Ansgar Dietrichs: Right, so I think it's only frames, restricted EC Recover, set self-delegate, am I missing one? And obviously the…
+Ansgar Dietrichs: Right, so I think it's only frames, restricted ecRecover, set self-delegate, am I missing one? And obviously the…
 
 534
 01:28:36.650 --> 01:28:39.639
@@ -2158,7 +2158,7 @@ Ben Adams: And Lido.
 
 540
 01:28:50.030 --> 01:28:51.760
-Justin Florentine: We did have set code from.
+Justin Florentine: We did have SETCODEFROM.
 
 541
 01:28:52.980 --> 01:28:54.149
@@ -2166,7 +2166,7 @@ Ben Adams: We don't have tests.
 
 542
 01:28:55.040 --> 01:29:07.160
-Ansgar Dietrichs: Yeah, no, I understand, but what I'm saying is, like, now either DevNet… like, Bogota.devNet3 or Hegota.devNet 0 both need to wait until clients have the new sets of delegate implementation and the tests ready. Is that not correct?
+Ansgar Dietrichs: Yeah, no, I understand, but what I'm saying is, like, now either devnet… like, bogota-devnet-3 or hegota-devnet-0 both need to wait until clients have the new set self-delegate implementation and the tests ready. Is that not correct?
 
 543
 01:29:09.980 --> 01:29:11.950
@@ -2186,11 +2186,11 @@ Ansgar Dietrichs: Right, but I think we just now made the decision to change.
 
 547
 01:29:27.820 --> 01:29:35.309
-Ansgar Dietrichs: Unless you're saying, basically, you would want to delay that implementation for DevNet 4, but I… what… but that doesn't seem reasonable.
+Ansgar Dietrichs: Unless you're saying, basically, you would want to delay that implementation for devnet 4, but I… what… but that doesn't seem reasonable.
 
 548
 01:29:35.690 --> 01:29:39.790
-Ben Adams: Oh, no, no, I was just adding it to the argument to keep setCodeFrom from…
+Ben Adams: Oh, no, no, I was just adding it to the argument to keep SETCODEFROM…
 
 549
 01:29:40.450 --> 01:29:49.920
@@ -2198,11 +2198,11 @@ Ansgar Dietrichs: Okay, I'll, you know, like, I'll bring down my hammer on you i
 
 550
 01:29:50.350 --> 01:30:03.719
-Mario Vega: So my… my suggestion would be that we don't wait for Hagota… I mean, we aim for Bogota DevNet 3, and then if the ELs are ready, we switch, to Hagota DevNet 0, because I don't see there's…
+Mario Vega: So my… my suggestion would be that we don't wait for Hegota… I mean, we aim for Bogota devnet 3, and then if the ELs are ready, we switch, to Hegota devnet 0, because I don't see there's…
 
 551
 01:30:03.720 --> 01:30:12.650
-Mario Vega: a significant difference between both of them, so if we can be ready before the CLs are ready, we should just, like, deploy Bogota in the tree.
+Mario Vega: a significant difference between both of them, so if we can be ready before the CLs are ready, we should just, like, deploy Bogota devnet 3.
 
 552
 01:30:13.770 --> 01:30:16.210
@@ -2242,7 +2242,7 @@ Ansgar Dietrichs: And…
 
 561
 01:30:47.750 --> 01:30:58.139
-Toni Wahrstaetter: Of course, we want to do the brain stuff that changes also in that definite. Like, if we have a few more days, we could probably include all of it, and have a more final definite.
+Toni Wahrstaetter: Of course, we want to do the brain stuff that changes also in that devnet. Like, if we have a few more days, we could probably include all of it, and have a more final devnet.
 
 562
 01:30:58.950 --> 01:31:07.880
@@ -2266,7 +2266,7 @@ lightclient: Can we just talk about Etan's proposal now?
 
 567
 01:31:50.520 --> 01:31:53.360
-lightclient: And figure out the DevNuts after.
+lightclient: And figure out the devnets after.
 
 568
 01:31:57.400 --> 01:32:01.229
@@ -2278,7 +2278,7 @@ lightclient: Yeah, please.
 
 570
 01:32:04.500 --> 01:32:14.099
-Etan (Nimbus): So, that's a follow-up from… what we discussed in DEF CON, that… Like, for the frames…
+Etan (Nimbus): So, that's a follow-up from… what we discussed in Devcon, that… Like, for the frames…
 
 571
 01:32:14.400 --> 01:32:19.330
@@ -2290,7 +2290,7 @@ Etan (Nimbus): Where, like, every single field… In… in the frame transaction
 
 573
 01:32:27.230 --> 01:32:31.700
-Etan (Nimbus): can be proven independently as a Merkel proof.
+Etan (Nimbus): can be proven independently as a Merkle proof.
 
 574
 01:32:31.870 --> 01:32:37.110
@@ -2338,11 +2338,11 @@ Etan (Nimbus): So…
 
 585
 01:33:52.910 --> 01:34:07.280
-Etan (Nimbus): For the original proposal until yesterday, how it worked was like that at the fork that turns on kid nonsense, the old transactions would no longer work, and you would have to re-sign the transactions, because the…
+Etan (Nimbus): For the original proposal until yesterday, how it worked was like that at the fork that turns on keyed nonces, the old transactions would no longer work, and you would have to re-sign the transactions, because the…
 
 586
 01:34:07.540 --> 01:34:23.610
-Etan (Nimbus): signing hash would change because a new field gets added. Yesterday, it was changed in a way that, like, the base EIP8141 already knows about keyed nonsense, which is, like, a feature that's not even part of it, but it's already in there.
+Etan (Nimbus): signing hash would change because a new field gets added. Yesterday, it was changed in a way that, like, the base EIP-8141 already knows about keyed nonces, which is, like, a feature that's not even part of it, but it's already in there.
 
 587
 01:34:23.830 --> 01:34:30.179
@@ -2610,7 +2610,7 @@ Ansgar Dietrichs: Okay.
 
 653
 01:41:06.170 --> 01:41:09.310
-Ansgar Dietrichs: Mmm… Vitalika, see you on mute?
+Ansgar Dietrichs: Mmm… Vitalik, see you on mute?
 
 654
 01:41:09.970 --> 01:41:15.979
@@ -2622,7 +2622,7 @@ Vitalik: that, like, SSZ hashing…
 
 656
 01:41:19.640 --> 01:41:41.080
-Vitalik: it, it also has some other, like, opinionated aspects to it that are, like, actually in directions that were recently in the process of revisiting, right? So, like, one obvious one is that, original SSZ was done with, SHA-256, and, now we've basically decided that Kak is,
+Vitalik: it, it also has some other, like, opinionated aspects to it that are, like, actually in directions that were recently in the process of revisiting, right? So, like, one obvious one is that, original SSZ was done with, SHA-256, and, now we've basically decided that Keccak is,
 
 657
 01:41:41.080 --> 01:41:57.730
@@ -2654,7 +2654,7 @@ Vitalik: Nice.
 
 664
 01:42:27.670 --> 01:42:32.399
-lightclient: Because I don't want… I, like, having SSZ and then SSZ2, or SSZL…
+lightclient: Because I don't want… I, like, having SSZ and then SSZ2, or SSZ…
 
 665
 01:42:32.960 --> 01:42:34.979
@@ -2778,11 +2778,11 @@ Etan (Nimbus): like, that's how I implemented this one, is like…
 
 695
 01:44:35.880 --> 01:44:45.430
-Etan (Nimbus): I have this remarkable, for every type, you decide, either it's Shaw or kedjak, and the tree can be mixed. So, it's also an option, but…
+Etan (Nimbus): I have this remerkleable, for every type, you decide, either it's SHA or Keccak, and the tree can be mixed. So, it's also an option, but…
 
 696
 01:44:45.620 --> 01:45:03.090
-Vitalik: Yeah. Actually, one other, question on, all of this is the… well, I guess two questions. It's like, one, in this proposal is the serialization in terms of, like, how it goes into the block and how it gets hashed into the block. Is that still RLP, or is that also SSZd?
+Vitalik: Yeah. Actually, one other, question on, all of this is the… well, I guess two questions. It's like, one, in this proposal is the serialization in terms of, like, how it goes into the block and how it gets hashed into the block. Is that still RLP, or is that also SSZ'd?
 
 697
 01:45:03.850 --> 01:45:08.510
@@ -2834,7 +2834,7 @@ Vitalik: then that's, okay, yeah, so then that'd be, like, that does, though, st
 
 709
 01:46:17.980 --> 01:46:25.890
-Vitalik: like, by default, you'd still have ROP on… on the wire, but, like, in principle, it's…
+Vitalik: like, by default, you'd still have RLP on… on the wire, but, like, in principle, it's…
 
 710
 01:46:25.890 --> 01:46:43.010
@@ -2898,7 +2898,7 @@ Ansgar Dietrichs: Just curious, Vitalik both Vitalik and others as well, like, t
 
 725
 01:47:42.710 --> 01:48:00.420
-Ansgar Dietrichs: somewhat… in some way or another, as a Z structure? The answer seems to be most likely yes. So this leads me to believe that if we do it… if we don't do it now, this does mean that there's at least a very clear possibility we will at some point have to introduce a FramesV2 object.
+Ansgar Dietrichs: somewhat… in some way or another, as SSZ structure? The answer seems to be most likely yes. So this leads me to believe that if we do it… if we don't do it now, this does mean that there's at least a very clear possibility we will at some point have to introduce a FramesV2 object.
 
 726
 01:48:00.590 --> 01:48:12.039
@@ -2934,11 +2934,11 @@ Vitalik: a pure function for the TX hash, which is, pretty encaps… pretty enca
 
 734
 01:49:00.400 --> 01:49:09.849
-Vitalik: I would summarize that as, like, I, yeah, don't… don't have strong feelings in either way, like, if doing it ROP now is the simplest, then that's totally fine, too.
+Vitalik: I would summarize that as, like, I, yeah, don't… don't have strong feelings in either way, like, if doing it RLP now is the simplest, then that's totally fine, too.
 
 735
 01:49:10.830 --> 01:49:17.770
-Ansgar Dietrichs: Right, but what I'm hearing you say is you'd, in some sense, still prefer if we did it as a C, but not by being
+Ansgar Dietrichs: Right, but what I'm hearing you say is you'd, in some sense, still prefer if we did it as SSZ, but not by being
 
 736
 01:49:18.190 --> 01:49:24.450
@@ -3006,7 +3006,7 @@ lightclient: France did not do this.
 
 752
 01:51:17.780 --> 01:51:32.189
-Ansgar Dietrichs: No, it's just the default path, and we just need to make clear decisions, so if we have… like, do we have… I'm very open to it, actually. Like I said, let's discard any option of doing it a different non-standard as a Z path, and just say we would do it standard, and we would later upgrade everything together.
+Ansgar Dietrichs: No, it's just the default path, and we just need to make clear decisions, so if we have… like, do we have… I'm very open to it, actually. Like I said, let's discard any option of doing it a different non-standard as SSZ path, and just say we would do it standard, and we would later upgrade everything together.
 
 753
 01:51:32.250 --> 01:51:40.639
@@ -3038,7 +3038,7 @@ Ansgar Dietrichs: signal.
 
 760
 01:51:54.050 --> 01:51:59.649
-Vitalik: Yeah, we do EL-style CHA-256S, as you know, and then we do Framesv2 later.
+Vitalik: Yeah, we do EL-style SHA-256s, as you know, and then we do Framesv2 later.
 
 761
 01:52:05.140 --> 01:52:08.590
@@ -3114,7 +3114,7 @@ Ansgar Dietrichs: Then, okay, so then first, first, let's do this in sequentiall
 
 779
 01:53:59.990 --> 01:54:14.939
-Ansgar Dietrichs: Is there anyone… because obviously this would be a change already, going back from Katek to… to… to Shah, so do we… does everyone agree this is the one canonical version that we… the variant that we should… we should decide on now? Or would someone want to push back?
+Ansgar Dietrichs: Is there anyone… because obviously this would be a change already, going back from Keccak to… to… to SHA, so do we… does everyone agree this is the one canonical version that we… the variant that we should… we should decide on now? Or would someone want to push back?
 
 780
 01:54:15.560 --> 01:54:16.540
@@ -3126,7 +3126,7 @@ Ansgar Dietrichs: Okay, so then it seems like this would be the canonical versio
 
 782
 01:54:26.390 --> 01:54:35.370
-Ansgar Dietrichs: So then, looking at that versus doing nothing, so frames as is, versus, basically… layup versus SSZ.
+Ansgar Dietrichs: So then, looking at that versus doing nothing, so frames as is, versus, basically… RLP versus SSZ.
 
 783
 01:54:35.820 --> 01:54:36.930
@@ -3214,19 +3214,19 @@ Ansgar Dietrichs: So…
 
 804
 01:56:58.680 --> 01:57:06.709
-Ansgar Dietrichs: to just de-scope, like, consume as much in as we can. It seems like right now there is no clear support to do this in DevNet 3.
+Ansgar Dietrichs: to just de-scope, like, consume as much in as we can. It seems like right now there is no clear support to do this in devnet 3.
 
 805
 01:57:06.930 --> 01:57:12.059
-Ansgar Dietrichs: in OAHOTA DevNet Zero. If, say… because if it's, like.
+Ansgar Dietrichs: in Hegota devnet Zero. If, say… because if it's, like.
 
 806
 01:57:12.310 --> 01:57:31.189
-Ansgar Dietrichs: wait for a few days for people to review. By that time, the DevNet was supposed to go live, so if we start implementations in 2-3 days, it would not be in time for the DevNets, at least, which I think we can then still consider for, like, the next version of DevNets, but I do… I just do want to point out that the threshold will be much higher, because I think the… the hope really is that the…
+Ansgar Dietrichs: wait for a few days for people to review. By that time, the devnet was supposed to go live, so if we start implementations in 2-3 days, it would not be in time for the devnets, at least, which I think we can then still consider for, like, the next version of devnets, but I do… I just do want to point out that the threshold will be much higher, because I think the… the hope really is that the…
 
 807
 01:57:31.260 --> 01:57:38.550
-Ansgar Dietrichs: the upcoming… again, whichever side of DevNets it is, is very close to the final shape, at least, so…
+Ansgar Dietrichs: the upcoming… again, whichever side of devnets it is, is very close to the final shape, at least, so…
 
 808
 01:57:38.860 --> 01:57:42.589
@@ -3242,11 +3242,11 @@ Ben Adams: Right.
 
 811
 01:57:49.940 --> 01:57:53.170
-Ansgar Dietrichs: in the decision that we will not do this in the DevNet 3.
+Ansgar Dietrichs: in the decision that we will not do this in the devnet 3.
 
 812
 01:57:53.800 --> 01:57:59.620
-Ben Adams: But we've already… we've already delayed DevNet 3 by swapping the code delegation.
+Ben Adams: But we've already… we've already delayed devnet 3 by swapping the code delegation.
 
 813
 01:58:02.650 --> 01:58:03.900
@@ -3278,7 +3278,7 @@ Ansgar Dietrichs: You know, like, I only have,
 
 820
 01:58:35.830 --> 01:58:49.619
-Ansgar Dietrichs: Etan and Matt and you speak up in favor, I've just been very skeptical, not yet heard from other clients, like, it doesn't feel like we have a clear decision basis for including this in DevNet 3.
+Ansgar Dietrichs: Etan and Matt and you speak up in favor, I've just been very skeptical, not yet heard from other clients, like, it doesn't feel like we have a clear decision basis for including this in devnet 3.
 
 821
 01:58:51.640 --> 01:58:52.420
@@ -3286,7 +3286,7 @@ Ansgar Dietrichs: Mmm…
 
 822
 01:58:54.360 --> 01:59:04.839
-Ansgar Dietrichs: And same thing, you know, Mario and Chad saying that, like, at least from the test side, said self-delegate is only a minor change, but as a Z frames would be a larger change, so that…
+Ansgar Dietrichs: And same thing, you know, Mario in chat saying that, like, at least from the test side, set self-delegate is only a minor change, but as SSZ frames would be a larger change, so that…
 
 823
 01:59:06.070 --> 01:59:06.780
@@ -3318,7 +3318,7 @@ Ansgar Dietrichs: Okay.
 
 830
 01:59:57.060 --> 02:00:05.240
-Etan (Nimbus): So maybe Definite 4? Like, because so far, Definite 3 is, like, ready, ready, right? Like, with a couple more changes.
+Etan (Nimbus): So maybe devnet 4? Like, because so far, devnet 3 is, like, ready, ready, right? Like, with a couple more changes.
 
 831
 02:00:10.250 --> 02:00:10.869
@@ -3334,11 +3334,11 @@ Etan (Nimbus): That's the other thing.
 
 834
 02:00:14.330 --> 02:00:20.230
-Ansgar Dietrichs: there will, there will certainly be a DevNet 4. I don't think… but, like, I don't know…
+Ansgar Dietrichs: there will, there will certainly be a devnet 4. I don't think… but, like, I don't know…
 
 835
 02:00:20.940 --> 02:00:33.300
-Ansgar Dietrichs: I don't know that we are in a position to make a decision already that we definitely will include this in DevNet 4, because, like, I think, you know, for example, like, Justin Bezu would want some time to… to have a look, form a final opinion.
+Ansgar Dietrichs: I don't know that we are in a position to make a decision already that we definitely will include this in devnet 4, because, like, I think, you know, for example, like, Justin, Besu, would want some time to… to have a look, form a final opinion.
 
 836
 02:00:33.560 --> 02:00:34.850
@@ -3346,15 +3346,15 @@ Ansgar Dietrichs: Mmm…
 
 837
 02:00:34.960 --> 02:00:43.259
-Ansgar Dietrichs: So I think then, still, the default path, in my mind, would be to say no for DevNet 3, and revisit the question for DevNet 4.
+Ansgar Dietrichs: So I think then, still, the default path, in my mind, would be to say no for devnet 3, and revisit the question for devnet 4.
 
 838
 02:00:43.630 --> 02:00:53.679
-Ansgar Dietrichs: Is that… I just want to, in some sense, like, put a stamp on the decision for now, so we can move on? Is everyone okay with basically just making the decision no for DevNet 3?
+Ansgar Dietrichs: Is that… I just want to, in some sense, like, put a stamp on the decision for now, so we can move on? Is everyone okay with basically just making the decision no for devnet 3?
 
 839
 02:00:56.660 --> 02:01:13.839
-Ansgar Dietrichs: Or, I think Stefan is right in saying that it would most, most, most likely, unless we have unexpected cross-layer problems, not actually be Bogota DevNet 4, but instead, Hegotata DevNet1, so the second cross-layer DevNet, which… same thing, though, of course.
+Ansgar Dietrichs: Or, I think Stefan is right in saying that it would most, most, most likely, unless we have unexpected cross-layer problems, not actually be Bogota devnet 4, but instead, Hegota devnet 1, so the second cross-layer devnet, which… same thing, though, of course.
 
 840
 02:01:15.860 --> 02:01:21.080
@@ -3374,7 +3374,7 @@ lightclient: So, if people feel they have enough information to make that decisi
 
 844
 02:01:39.740 --> 02:01:47.250
-lightclient: meet tomorrow again and discuss this, because if we keep this open for Definite 4, I think we'll just…
+lightclient: meet tomorrow again and discuss this, because if we keep this open for devnet 4, I think we'll just…
 
 845
 02:01:47.480 --> 02:01:50.569
@@ -3382,19 +3382,19 @@ lightclient: You know, keep dragging stuff out that doesn't need to be dragged o
 
 846
 02:01:50.830 --> 02:02:05.280
-Ansgar Dietrichs: And just to clarify, I mean, it sounds reasonable, just to clarify, Matt, would you say to make the decision now, if we were to make the decision now, you would also want to hold off the DevNets until it's implemented, or would you just want to make the decision now so we have planning clarity, but it would still only roll out in the next generation of DevNets?
+Ansgar Dietrichs: And just to clarify, I mean, it sounds reasonable, just to clarify, Matt, would you say to make the decision now, if we were to make the decision now, you would also want to hold off the devnets until it's implemented, or would you just want to make the decision now so we have planning clarity, but it would still only roll out in the next generation of devnets?
 
 847
 02:02:06.110 --> 02:02:19.390
-lightclient: I think that, like, my model in my mind is that DevNet 3 should be our best effort at, like, a spec-complete version of frames. And so, I would want to have this in DevNet 3 if that's…
+lightclient: I think that, like, my model in my mind is that devnet 3 should be our best effort at, like, a spec-complete version of frames. And so, I would want to have this in devnet 3 if that's…
 
 848
 02:02:19.730 --> 02:02:33.989
-lightclient: you know, what people are wanting, even if it means, like, a few extra days, because I think that we want DevNet3 to be a bit longer running, like a couple weeks, so that people can also be working on them in pools and adding, like, more robust testing. I don't really…
+lightclient: you know, what people are wanting, even if it means, like, a few extra days, because I think that we want devnet 3 to be a bit longer running, like a couple weeks, so that people can also be working on them in pools and adding, like, more robust testing. I don't really…
 
 849
 02:02:34.070 --> 02:02:39.929
-lightclient: I don't really see it, or it's the last DevNet before we do the combined Hegota to DevNet.
+lightclient: I don't really see it, or it's the last devnet before we do the combined Hegota devnet.
 
 850
 02:02:40.240 --> 02:02:42.070
@@ -3406,23 +3406,23 @@ lightclient: Yeah, plan on more features.
 
 852
 02:02:46.130 --> 02:02:54.230
-Ansgar Dietrichs: Quick question there, then, is… I mean, maybe I'm now overcomplicating it, is there a path where we do a quick DevNet 3, Bogota DevNet 3,
+Ansgar Dietrichs: Quick question there, then, is… I mean, maybe I'm now overcomplicating it, is there a path where we do a quick devnet 3, Bogota devnet 3,
 
 853
 02:02:55.380 --> 02:02:59.910
-Ansgar Dietrichs: probably still already including this at, self-delegged one, but TBD.
+Ansgar Dietrichs: probably still already including this at, self-delegate one, but TBD.
 
 854
 02:02:59.910 --> 02:03:15.470
-Ansgar Dietrichs: And then basically have the HeGotta DevNet 0 be the one that we… that we target as this, like, long-standing one, and so any potential SSZ change would basically, like, we would do the DevNet 3 before, but aim for it for the unified DevNet, or is this now just overcomplete.
+Ansgar Dietrichs: And then basically have the Hegota devnet 0 be the one that we… that we target as this, like, long-standing one, and so any potential SSZ change would basically, like, we would do the devnet 3 before, but aim for it for the unified devnet, or is this now just overcomplete.
 
 855
 02:03:15.470 --> 02:03:25.599
-lightclient: I mean, maybe I'm operating under an old model of thinking about DevNets and the timings of these things, but, like, personally, I feel that the most important thing is that we figure out what
+lightclient: I mean, maybe I'm operating under an old model of thinking about devnets and the timings of these things, but, like, personally, I feel that the most important thing is that we figure out what
 
 856
 02:03:25.600 --> 02:03:42.359
-lightclient: this fork is going to look like on the EL side, and doing the DevNets, like, we can just have, say, Claude make the test, Claude make the DevNets, and we can do it, like, fairly quickly. And so I don't see a point of us just, like, getting a quick DevNet out. To me, that doesn't really move the needle a lot.
+lightclient: this fork is going to look like on the EL side, and doing the devnets, like, we can just have, say, Claude make the test, Claude make the devnets, and we can do it, like, fairly quickly. And so I don't see a point of us just, like, getting a quick devnet out. To me, that doesn't really move the needle a lot.
 
 857
 02:03:43.360 --> 02:03:46.450
@@ -3430,7 +3430,7 @@ Ben Adams: What would… what would… Would that mean that…
 
 858
 02:03:46.760 --> 02:03:50.519
-Ben Adams: Would a quick DevNet just be removing EIPs? It wouldn't be.
+Ben Adams: Would a quick devnet just be removing EIPs? It wouldn't be.
 
 859
 02:03:51.640 --> 02:03:55.820
@@ -3446,11 +3446,11 @@ Ben Adams: Otherwise, we're not… we're not testing anything.
 
 862
 02:03:58.780 --> 02:04:08.489
-lightclient: Yeah, I agree. I mean, so tell me if there's something that we could get the benefit out of getting a quick DevNet 3 out without these final decisions, but, like, in my mind, the most important thing is for us to
+lightclient: Yeah, I agree. I mean, so tell me if there's something that we could get the benefit out of getting a quick devnet 3 out without these final decisions, but, like, in my mind, the most important thing is for us to
 
 863
 02:04:08.960 --> 02:04:21.690
-lightclient: figure out what we have, like, pretty high confidence in, or the shape of this fork being, and then we'll continue to iterate on some of the details over the next, like, month or so, but I don't want to just do DevNet 3 just to…
+lightclient: figure out what we have, like, pretty high confidence in, or the shape of this fork being, and then we'll continue to iterate on some of the details over the next, like, month or so, but I don't want to just do devnet 3 just to…
 
 864
 02:04:21.900 --> 02:04:38.310
@@ -3474,7 +3474,7 @@ Ansgar Dietrichs: But maybe if we just take the first hour of this 2-hour block,
 
 869
 02:05:02.570 --> 02:05:20.139
-Ansgar Dietrichs: first hour of this block, and just have another meeting just on that question. I don't think there's any world where we will have the DevNet out before then anyway, because of the self-delegate question. Does that work for people, and give people enough time to look at the proposal?
+Ansgar Dietrichs: first hour of this block, and just have another meeting just on that question. I don't think there's any world where we will have the devnet out before then anyway, because of the self-delegate question. Does that work for people, and give people enough time to look at the proposal?
 
 870
 02:05:20.360 --> 02:05:26.809
@@ -3494,7 +3494,7 @@ Ansgar Dietrichs: Mmm… I will ask, though, can we briefly clarify, Matt? Like,
 
 874
 02:05:44.130 --> 02:05:59.009
-Ansgar Dietrichs: the as-is, the PR as is, is, still using CHAC? Would… would then the idea be to, like, ASAP, like, today, kind of change that back, change that to CHA, and have this be the decision basis for tomorrow, or…
+Ansgar Dietrichs: the as-is, the PR as is, is, still using Keccak? Would… would then the idea be to, like, ASAP, like, today, kind of change that back, change that to SHA, and have this be the decision basis for tomorrow, or…
 
 875
 02:05:59.140 --> 02:06:01.480
@@ -3518,7 +3518,7 @@ Ansgar Dietrichs: entry.
 
 880
 02:06:24.510 --> 02:06:35.839
-lightclient: Is it a majority in favor of doing it? I don't know, I mean, if the majority is in favor of doing it, I feel like we should just say we're going to do it right now, and then ship the DevNet in the next few days, or the end of the week.
+lightclient: Is it a majority in favor of doing it? I don't know, I mean, if the majority is in favor of doing it, I feel like we should just say we're going to do it right now, and then ship the devnet in the next few days, or the end of the week.
 
 881
 02:06:35.840 --> 02:06:50.130
@@ -3530,11 +3530,11 @@ Ansgar Dietrichs: And that, to me, seems problematic.
 
 883
 02:06:53.700 --> 02:07:05.450
-Ansgar Dietrichs: We don't have to reschedule a call for tomorrow, we can also actually just try to get better at asynchronous decision-making, and we just say that tomorrow on Discord, we will make a final decision on this for the DevNet 3.
+Ansgar Dietrichs: We don't have to reschedule a call for tomorrow, we can also actually just try to get better at asynchronous decision-making, and we just say that tomorrow on Discord, we will make a final decision on this for the devnet 3.
 
 884
 02:07:05.860 --> 02:07:12.989
-Ansgar Dietrichs: Or the Unified DevNet, we can, in a second, finalize that decision as well, but does that work?
+Ansgar Dietrichs: Or the Unified devnet, we can, in a second, finalize that decision as well, but does that work?
 
 885
 02:07:16.360 --> 02:07:18.110
@@ -3562,7 +3562,7 @@ Ansgar Dietrichs: in place today, so that everyone knows that they are discussin
 
 891
 02:08:11.900 --> 02:08:23.000
-Iván | ethrex: Yes, could you make a summary of the… what we decided? What's the final decision on DevNets? Just wanted to know what I need to work after called.
+Iván | ethrex: Yes, could you make a summary of the… what we decided? What's the final decision on devnets? Just wanted to know what I need to work after called.
 
 892
 02:08:23.000 --> 02:08:29.660
@@ -3570,7 +3570,7 @@ Ansgar Dietrichs: Yes, yes, yes, so this is still… this was the other thing th
 
 893
 02:08:29.800 --> 02:08:34.270
-Ansgar Dietrichs: will this… c' "' next DevNet, whether it is
+Ansgar Dietrichs: will this… c' "' next devnet, whether it is
 
 894
 02:08:34.470 --> 02:08:44.810
@@ -3582,7 +3582,7 @@ Ansgar Dietrichs: single layer or cross-layer. I think, personally, it could mak
 
 896
 02:08:54.280 --> 02:09:14.749
-Ansgar Dietrichs: as soon as possible, but having these releases be ready for cross-layer, meaning they include the pre-registration EIP, and by the time we actually cut the releases and we are ready to start the DevNet, we see whether the CL is ready or not. If the CL is not ready, we start a single-layer DevNet. If the CL is ready, we start a cross-layer DevNet, so we just stop having dependencies.
+Ansgar Dietrichs: as soon as possible, but having these releases be ready for cross-layer, meaning they include the pre-registration EIP, and by the time we actually cut the releases and we are ready to start the devnet, we see whether the CL is ready or not. If the CL is not ready, we start a single-layer devnet. If the CL is ready, we start a cross-layer devnet, so we just stop having dependencies.
 
 897
 02:09:14.930 --> 02:09:21.739
@@ -3594,7 +3594,7 @@ Ansgar Dietrichs: Is this a reasonable approach, or do people want to, like, loc
 
 899
 02:09:26.560 --> 02:09:32.729
-Ansgar Dietrichs: Either, say, waiting definitely for cross-layer DevNet, or definitely launching a single-layer DevNet, now.
+Ansgar Dietrichs: Either, say, waiting definitely for cross-layer devnet, or definitely launching a single-layer devnet, now.
 
 900
 02:09:32.950 --> 02:09:33.780
@@ -3638,19 +3638,19 @@ Toni Wahrstätter: Cool.
 
 910
 02:10:26.260 --> 02:10:37.489
-Ansgar Dietrichs: Okay, sounds good. So then, is it okay if we actually say, like, let's abandon all Bogota DevNet 3 plans, and the next DevNet is just going to be cross-layer? It sounds like we are just ready to make that commitment right now.
+Ansgar Dietrichs: Okay, sounds good. So then, is it okay if we actually say, like, let's abandon all Bogota devnet 3 plans, and the next devnet is just going to be cross-layer? It sounds like we are just ready to make that commitment right now.
 
 911
 02:10:39.750 --> 02:10:55.260
-Ansgar Dietrichs: Okay, let's lock that in. Next DevNet will be cross-layer. I want to quickly see if there's any last, decisions that need to be made. I saw two that come to mind. One Ben posted just now in chat. Ben, can you briefly… sorry, I'm out of the loop, can you briefly…
+Ansgar Dietrichs: Okay, let's lock that in. Next devnet will be cross-layer. I want to quickly see if there's any last, decisions that need to be made. I saw two that come to mind. One Ben posted just now in chat. Ben, can you briefly… sorry, I'm out of the loop, can you briefly…
 
 912
 02:10:56.180 --> 02:11:04.520
-Ben Adams: Yeah, so setSelfDelegate has the same issues as setCodeFrom, and one of them is to… we need to, like.
+Ben Adams: Yeah, so SETSELFDELEGATE has the same issues as SETCODEFROM, and one of them is to… we need to, like.
 
 913
 02:11:04.720 --> 02:11:08.330
-Ben Adams: ban… Certain patents.
+Ben Adams: ban… Certain patterns.
 
 914
 02:11:08.950 --> 02:11:11.409
@@ -3658,7 +3658,7 @@ Ben Adams: And I assume we'd wanna…
 
 915
 02:11:11.860 --> 02:11:15.350
-Ben Adams: If we want to do this, we'd want to do it in the… the upcoming DevNet.
+Ben Adams: If we want to do this, we'd want to do it in the… the upcoming devnet.
 
 916
 02:11:15.670 --> 02:11:17.700
@@ -3682,7 +3682,7 @@ jochem-brouwer: Yes, so Toni has commented on this, like, what this breaks and w
 
 921
 02:11:33.620 --> 02:11:50.149
-jochem-brouwer: The thing is that on setCodeSform, we did this analysis that we did not want delegateCall to be used to call setCodeFrom, because this allows that existing contracts can, via DelegateCall scheme, already call setCodeFromForm, so you can overwrite your code.
+jochem-brouwer: The thing is that on SETCODEFROM, we did this analysis that we did not want delegateCall to be used to call SETCODEFROM, because this allows that existing contracts can, via DelegateCall scheme, already call SETCODEFROM, so you can overwrite your code.
 
 922
 02:11:50.360 --> 02:12:06.419
@@ -3690,11 +3690,11 @@ jochem-brouwer: For self-delegate, I think the similar analysis, is there. Of co
 
 923
 02:12:06.540 --> 02:12:15.369
-jochem-brouwer: But I think that we should do this, now, because this would also allow it that, so we have the setCodeFrom,
+jochem-brouwer: But I think that we should do this, now, because this would also allow it that, so we have the ZetCoreFIP,
 
 924
 02:12:15.540 --> 02:12:19.880
-jochem-brouwer: Which BNs the, call from delegate call intercept calls from…
+jochem-brouwer: Which bans the, call from delegate call intercept calls from…
 
 925
 02:12:20.100 --> 02:12:24.059
@@ -3726,7 +3726,7 @@ lightclient: What was the specific thing?
 
 932
 02:12:55.100 --> 02:13:01.759
-Ansgar Dietrichs: The specific thing is to ban, setSelfDelegate from within delegate call frames.
+Ansgar Dietrichs: The specific thing is to ban, SETSELFDELEGATE from within delegate call frames.
 
 933
 02:13:01.760 --> 02:13:03.540
@@ -3738,7 +3738,7 @@ Ansgar Dietrichs: Okay. Yeah, I'm also looking…
 
 935
 02:13:08.770 --> 02:13:18.609
-Toni Wahrstätter: sure if this is actually needed. Like, I think, we should look into jochem-brouwer's PR game. I already commented on there. I think we don't need it.
+Toni Wahrstätter: sure if this is actually needed. Like, I think, we should look into Jochem's PR game. I already commented on there. I think we don't need it.
 
 936
 02:13:21.210 --> 02:13:22.950
@@ -3746,7 +3746,7 @@ Ansgar Dietrichs: Okay, so,
 
 937
 02:13:23.260 --> 02:13:31.510
-Ansgar Dietrichs: it does feel like this is a… like, it's a little bit tricky, because I see, like, two, three remaining open questions that we need to finalize for the DevNet, and one is this one.
+Ansgar Dietrichs: it does feel like this is a… like, it's a little bit tricky, because I see, like, two, three remaining open questions that we need to finalize for the devnet, and one is this one.
 
 938
 02:13:31.640 --> 02:13:38.999
@@ -3758,7 +3758,7 @@ Ansgar Dietrichs: Mmm…
 
 940
 02:13:42.300 --> 02:14:00.069
-Ansgar Dietrichs: we did not touch on any remaining issues, maybe around EC Recover. So, given that we are at the end of this call, I mean, we could maybe go over 2-3 minutes, but basically, like, how do we move forward in terms of, like, how can we, at the fastest pace possible, get to a place where we have all decisions final for the DevNet?
+Ansgar Dietrichs: we did not touch on any remaining issues, maybe around ecRecover. So, given that we are at the end of this call, I mean, we could maybe go over 2-3 minutes, but basically, like, how do we move forward in terms of, like, how can we, at the fastest pace possible, get to a place where we have all decisions final for the devnet?
 
 941
 02:14:03.980 --> 02:14:06.440
@@ -3782,7 +3782,7 @@ Ansgar Dietrichs: Matt, Toni, can you briefly say why you are?
 
 946
 02:14:45.330 --> 02:14:49.760
-Ben Adams: I would… if we can't… if we can't work it out, I'd leave it out of the DevNet.
+Ben Adams: I would… if we can't… if we can't work it out, I'd leave it out of the devnet.
 
 947
 02:14:51.190 --> 02:14:54.299
@@ -3826,7 +3826,7 @@ lightclient: Upgrade or migration.
 
 957
 02:15:51.180 --> 02:15:59.220
-Ben Adams: It's not… It's not banning delegate call itself, it's banning calling setCode from a set self-delegate in.
+Ben Adams: It's not… It's not banning delegate call itself, it's banning calling SETCODEFROM a set self-delegate in.
 
 958
 02:15:59.220 --> 02:15:59.760
@@ -3874,7 +3874,7 @@ Ben Adams: Studios.
 
 969
 02:16:46.889 --> 02:16:49.409
-lightclient: How does Deleg call have anything to do with that?
+lightclient: How does delegate call have anything to do with that?
 
 970
 02:16:52.850 --> 02:16:59.350
@@ -3882,7 +3882,7 @@ Ben Adams: If you're… because now you're… you're delegating to… say if you
 
 971
 02:16:59.889 --> 02:17:03.059
-Ben Adams: You're… Doing setSelf Delegate to…
+Ben Adams: You're… Doing SETSELFDELEGATE to…
 
 972
 02:17:03.590 --> 02:17:09.649
@@ -3930,7 +3930,7 @@ Ansgar Dietrichs: Without these restrictions, And it is an issue, then basically
 
 983
 02:18:17.010 --> 02:18:24.379
-Ansgar Dietrichs: So it just feels like, in some sense, the more conservative approach is to have it be restricted in the start, and consider unrestricting it in a later art fork.
+Ansgar Dietrichs: So it just feels like, in some sense, the more conservative approach is to have it be restricted in the start, and consider unrestricting it in a later hard fork.
 
 984
 02:18:25.120 --> 02:18:27.230
@@ -3986,11 +3986,11 @@ Ben Adams: And therefore not be able to change it. But you could also just chang
 
 997
 02:19:50.050 --> 02:19:50.730
-Ben Adams: Andress.
+Ben Adams: Address.
 
 998
 02:19:50.730 --> 02:20:06.729
-Ansgar Dietrichs: Yeah, so basically, my thinking is, as long as the ACDSA key still works, you can always 7702 re-delegate to a non-proxy contract, so you can always still reach a valid set self-delegate, and if you've already set it via said self-delegate to a proxy, in some sense, you
+Ansgar Dietrichs: Yeah, so basically, my thinking is, as long as the ECDSA key still works, you can always 7702 re-delegate to a non-proxy contract, so you can always still reach a valid set self-delegate, and if you've already set it via set self-delegate to a proxy, in some sense, you
 
 999
 02:20:06.730 --> 02:20:11.580
@@ -4018,7 +4018,7 @@ Toni Wahrstätter: So every… basically, every time you deploy a new contract, 
 
 1005
 02:20:39.710 --> 02:20:40.919
-Toni Wahrstätter: Dedicate call.
+Toni Wahrstätter: Delegate call.
 
 1006
 02:20:41.520 --> 02:20:49.160
@@ -4026,7 +4026,7 @@ Ansgar Dietrichs: I understand. I do think it's a… like, I don't even… I thi
 
 1007
 02:20:49.430 --> 02:21:01.599
-Ansgar Dietrichs: Hegota DevNet 1, and in the Hegota DevNet 1, we just unrestrict this behavior. I think that would be a small enough change to consider it, but I feel like the safe starting point should be to just have it restricted, just… just, again, unknown unknowns.
+Ansgar Dietrichs: Hegota devnet 1, and in the Hegota devnet 1, we just unrestrict this behavior. I think that would be a small enough change to consider it, but I feel like the safe starting point should be to just have it restricted, just… just, again, unknown unknowns.
 
 1008
 02:21:01.750 --> 02:21:12.040
@@ -4034,7 +4034,7 @@ Ansgar Dietrichs: And again, even on mainnet or something, we could ship it rest
 
 1009
 02:21:12.570 --> 02:21:13.989
-Ansgar Dietrichs: jochem-brouwer?
+Ansgar Dietrichs: Jochem?
 
 1010
 02:21:14.420 --> 02:21:22.850
@@ -4046,7 +4046,7 @@ jochem-brouwer: Like, should we secure them, or should they secure themselves, e
 
 1012
 02:21:27.100 --> 02:21:38.919
-jochem-brouwer: I think at this point, what we should do is we should make a decision, but we should also really talk to the app player and the people, really involved with, like, app development, what they think about it.
+jochem-brouwer: I think at this point, what we should do is we should make a decision, but we should also really talk to the app layer and the people, really involved with, like, app development, what they think about it.
 
 1013
 02:21:39.040 --> 02:21:43.140
@@ -4054,11 +4054,11 @@ jochem-brouwer: I think that's maybe the more right thing to hear, because… ye
 
 1014
 02:21:43.640 --> 02:21:57.759
-Ansgar Dietrichs: Yeah, this is good, just to briefly say this. To me, expectation setting means Hyota 0 cannot be the basically final shape of the fog, because Hegotata Definite Zero can only be the final shape with which we approach the app layer, and there will be at least
+Ansgar Dietrichs: Yeah, this is good, just to briefly say this. To me, expectation setting means Hegota 0 cannot be the basically final shape of the fork, because Hegota devnet Zero can only be the final shape with which we approach the app layer, and there will be at least
 
 1015
 02:21:57.760 --> 02:22:11.389
-Ansgar Dietrichs: one round of maybe very, very rushed call for feedback, and I think we have to at least have the flexibility of having Hegota DevNet1 be one round of incorporating feedback. I think this is the only responsible path, like, I don't think we can approach people with saying.
+Ansgar Dietrichs: one round of maybe very, very rushed call for feedback, and I think we have to at least have the flexibility of having Hegota devnet 1 be one round of incorporating feedback. I think this is the only responsible path, like, I don't think we can approach people with saying.
 
 1016
 02:22:11.390 --> 02:22:16.309
@@ -4094,7 +4094,7 @@ lightclient: Like, every attack that you can do with delegate calling and then u
 
 1024
 02:23:23.380 --> 02:23:27.990
-lightclient: Like, there is literally no… the VIN diagram of attacks is identical.
+lightclient: Like, there is literally no… the Venn diagram of attacks is identical.
 
 1025
 02:23:28.980 --> 02:23:29.400
@@ -4118,7 +4118,7 @@ lightclient: That's possible today.
 
 1030
 02:23:41.240 --> 02:24:01.250
-Ansgar Dietrichs: So, I just… okay, let's… decision-making mode. I do, again, like, I'm actually pretty opinionated that we can't anyway, like, have the ambition of having Hegotata DevNet Zero be exactly frozen anyway, so I think it seems like we just don't have a clear… clear majority for making changes to the EIP, so I think…
+Ansgar Dietrichs: So, I just… okay, let's… decision-making mode. I do, again, like, I'm actually pretty opinionated that we can't anyway, like, have the ambition of having Hegota devnet Zero be exactly frozen anyway, so I think it seems like we just don't have a clear… clear majority for making changes to the EIP, so I think…
 
 1031
 02:24:01.250 --> 02:24:09.700
@@ -4126,11 +4126,11 @@ Ansgar Dietrichs: My, like, my recommended decision here would be we just go ahe
 
 1032
 02:24:09.700 --> 02:24:20.700
-Ansgar Dietrichs: questions for the ecosystem that we would have to clarify and make a final decision on between DevNet 0 and DevNet 1, after which we think this will no longer be touchable.
+Ansgar Dietrichs: questions for the ecosystem that we would have to clarify and make a final decision on between devnet 0 and devnet 1, after which we think this will no longer be touchable.
 
 1033
 02:24:20.790 --> 02:24:31.849
-Ansgar Dietrichs: Is this a… is this a reasonable approach? So no changes to the AP, we will not restrict delegate call behavior, in… for headquarter DevNet Zero. Is this okay with people?
+Ansgar Dietrichs: Is this a… is this a reasonable approach? So no changes to the EIP, we will not restrict delegate call behavior, in… for Hegota devnet Zero. Is this okay with people?
 
 1034
 02:24:36.480 --> 02:24:39.409
@@ -4154,11 +4154,11 @@ Ansgar Dietrichs: Okay, sounds good. So, decision made, the PR is not included, 
 
 1039
 02:24:54.020 --> 02:25:07.449
-Ansgar Dietrichs: Last two points that I had on my, on my open… list of open questions, so one of them is the more difficult one, easy recover. People are looking into to what extent just the fact that
+Ansgar Dietrichs: Last two points that I had on my, on my open… list of open questions, so one of them is the more difficult one, ecRecover. People are looking into to what extent just the fact that
 
 1040
 02:25:07.520 --> 02:25:26.379
-Ansgar Dietrichs: Now it is, at least for now, going to be opt-in, in the sense that, like, only if you do in place upgrade your account, and revoke your ACDSA key, only then does your EC Recover behavior change. But, even for everyone else, if we have to do a repricing, that repricing, of course, is disruptive in itself.
+Ansgar Dietrichs: Now it is, at least for now, going to be opt-in, in the sense that, like, only if you do in place upgrade your account, and revoke your ECDSA key, only then does your ecRecover behavior change. But, even for everyone else, if we have to do a repricing, that repricing, of course, is disruptive in itself.
 
 1041
 02:25:26.520 --> 02:25:41.959
@@ -4166,7 +4166,7 @@ Ansgar Dietrichs: Repricing is one kind of a separate lane, that's something tha
 
 1042
 02:25:42.160 --> 02:25:49.029
-Ansgar Dietrichs: authorize individuals' old ACDSA signatures to still go through, basically, so that should have, like, a…
+Ansgar Dietrichs: authorize individuals' old ECDSA signatures to still go through, basically, so that should have, like, a…
 
 1043
 02:25:49.300 --> 02:26:09.249
@@ -4174,11 +4174,11 @@ Ansgar Dietrichs: a way to just, within the context of a single transaction, bas
 
 1044
 02:26:09.250 --> 02:26:18.390
-Ansgar Dietrichs: In this next set of DevNets. I see Carlos and Ben already with their hand up, I think also Toni was working on this, so… but let's start with Carlos.
+Ansgar Dietrichs: In this next set of devnets. I see Carlos and Ben already with their hand up, I think also Toni was working on this, so… but let's start with Carlos.
 
 1045
 02:26:19.100 --> 02:26:31.389
-CPerezz: I mean, we did some initial state analysis and have a bunch of findings related to that, but mostly on the contract side of things, and what disabling is recover basically implies.
+CPerezz: I mean, we did some initial state analysis and have a bunch of findings related to that, but mostly on the contract side of things, and what disabling ecRecover basically implies.
 
 1046
 02:26:31.390 --> 02:26:42.089
@@ -4186,7 +4186,7 @@ CPerezz: Besides of the fact of changing the gas price and users are coding it, 
 
 1047
 02:26:42.090 --> 02:26:55.850
-CPerezz: subtle issues, like, for example, multi-6, that are 2 out of 3, or something like that, and not upgradable, so if two of the three owners migrate, they just basically lock the account forever.
+CPerezz: subtle issues, like, for example, multisigs, that are 2 out of 3, or something like that, and not upgradable, so if two of the three owners migrate, they just basically lock the account forever.
 
 1048
 02:26:55.850 --> 02:27:15.829
@@ -4198,11 +4198,11 @@ CPerezz: So…
 
 1050
 02:27:17.400 --> 02:27:39.960
-CPerezz: I don't think there's an issue to ship 8151 on the DevNets, but when it comes to actually doing it and shipping it with the fork, I'm pro doing it, but we need to do a lot of due diligence, which we are already on. I'm just basically trying to say it's not as simple as it looks like. Like, it's opt-in for accounts, but there are a lot of contracts that can get…
+CPerezz: I don't think there's an issue to ship 8151 on the devnets, but when it comes to actually doing it and shipping it with the fork, I'm pro doing it, but we need to do a lot of due diligence, which we are already on. I'm just basically trying to say it's not as simple as it looks like. Like, it's opt-in for accounts, but there are a lot of contracts that can get…
 
 1051
 02:27:39.960 --> 02:27:43.310
-CPerezz: Significantly screwed, if we pull the drug.
+CPerezz: Significantly screwed, if we pull the rug.
 
 1052
 02:27:43.310 --> 02:27:57.840
@@ -4226,7 +4226,7 @@ Ansgar Dietrichs: Yeah, Toni, I think you have a concrete proposal in mind, at l
 
 1057
 02:28:23.040 --> 02:28:30.770
-Ben Adams: And, well, and then the second one is we'd have to put up the gas for ECD Recover, for everybody.
+Ben Adams: And, well, and then the second one is we'd have to put up the gas for ecRecover, for everybody.
 
 1058
 02:28:31.640 --> 02:28:42.259
@@ -4238,7 +4238,7 @@ Ansgar Dietrichs: Keep the gas price unchanged,
 
 1060
 02:28:46.950 --> 02:28:53.990
-Ansgar Dietrichs: yeah, I think this we can't decide today. I think, at least for the DevNet, we need to just follow the EIP as it is.
+Ansgar Dietrichs: yeah, I think this we can't decide today. I think, at least for the devnet, we need to just follow the EIP as it is.
 
 1061
 02:28:55.340 --> 02:28:56.660
@@ -4246,7 +4246,7 @@ Ansgar Dietrichs: Yeah, but…
 
 1062
 02:28:58.610 --> 02:29:07.220
-Ansgar Dietrichs: But it is an important question, but I don't think we can answer this today. But Toni, can you maybe talk about this idea to allow for individual EC Recover?
+Ansgar Dietrichs: But it is an important question, but I don't think we can answer this today. But Toni, can you maybe talk about this idea to allow for individual ecRecover?
 
 1063
 02:29:07.370 --> 02:29:08.180
@@ -4258,19 +4258,19 @@ Toni Wahrstätter: Yeah, happy to do so. Just to echo what, Carlos was saying ea
 
 1065
 02:29:19.270 --> 02:29:33.710
-Toni Wahrstätter: EC Recover, like, one particular code pattern that breaks, but very different, many different cases, which is, like, which makes the whole situation a little bit more trickier, because, there is not, like, a simple fix that would, like.
+Toni Wahrstätter: ecRecover, like, one particular code pattern that breaks, but very different, many different cases, which is, like, which makes the whole situation a little bit more trickier, because, there is not, like, a simple fix that would, like.
 
 1066
 02:29:33.750 --> 02:29:42.669
-Toni Wahrstätter: rescue them all. But one of them, which I saw, is one that Jochen found, which was, for example, an issue with constant gas.
+Toni Wahrstätter: rescue them all. But one of them, which I saw, is one that Jochem found, which was, for example, an issue with constant gas.
 
 1067
 02:29:43.160 --> 02:29:51.669
-Toni Wahrstätter: And now… Basically, an easy recover that fails costs $2,800.
+Toni Wahrstätter: And now… Basically, an ecRecover that fails costs 2,800.
 
 1068
 02:29:51.670 --> 02:30:11.730
-Toni Wahrstätter: And if it succeeds, it costs 3000S today, so constant gas works again. And this is the same reasoning why this new fix works, just to directly answer DuPen's question, because there is now some leeway, because we now lowered the cost for EC Recover to $2,800, and based on
+Toni Wahrstätter: And if it succeeds, it costs 3,000 today, so constant gas works again. And this is the same reasoning why this new fix works, just to directly answer Ben's question, because there is now some leeway, because we now lowered the cost for ecRecover to 2,800, and based on
 
 1069
 02:30:11.730 --> 02:30:19.169
@@ -4286,19 +4286,19 @@ Toni Wahrstätter: all of them could upgrade today by just creating a new PQ mul
 
 1072
 02:30:45.590 --> 02:30:58.229
-Toni Wahrstätter: what could happen is that one of the signers migrates to PQ, now he has coden in the account, and EC Recover wouldn't work anymore. This would mean the wallet's funds are entirely locked.
+Toni Wahrstätter: what could happen is that one of the signers migrates to PQ, now he has code in the account, and ecRecover wouldn't work anymore. This would mean the wallet's funds are entirely locked.
 
 1073
 02:30:58.540 --> 02:31:01.079
-Toni Wahrstätter: So, EUAs would need to know
+Toni Wahrstätter: So, EOAs would need to know
 
 1074
 02:31:01.210 --> 02:31:11.169
-Toni Wahrstätter: am I a signer in some wallet? Otherwise, easy recovery will never work for me again. And what this, proposal did, it's a PR against 8151,
+Toni Wahrstätter: am I a signer in some wallet? Otherwise, ecRecover will never work for me again. And what this, proposal did, it's a PR against 8151,
 
 1075
 02:31:11.560 --> 02:31:18.720
-Toni Wahrstätter: is… basically putting the EC Recover behind a PQ authorization of your wallet.
+Toni Wahrstätter: is… basically putting the ecRecover behind a PQ authorization of your wallet.
 
 1076
 02:31:19.020 --> 02:31:23.810
@@ -4306,7 +4306,7 @@ Toni Wahrstätter: So the wallet would first authorize, I'm happy with this,
 
 1077
 02:31:24.070 --> 02:31:31.280
-Toni Wahrstätter: EC Recover use, and then EC Recover would still work. And this is, like an SK patch.
+Toni Wahrstätter: ecRecover use, and then ecRecover would still work. And this is, like an escape hatch.
 
 1078
 02:31:31.630 --> 02:31:38.710
@@ -4326,7 +4326,7 @@ Toni Wahrstätter: Especially with the gas. Ben, did that answer your question?
 
 1082
 02:31:57.930 --> 02:32:04.420
-Ben Adams: Sort of. It works through, a… Tea store, so…
+Ben Adams: Sort of. It works through, a… TSTORE, so…
 
 1083
 02:32:04.930 --> 02:32:05.260
@@ -4350,7 +4350,7 @@ Ben Adams: Where you set it, and…
 
 1088
 02:32:15.400 --> 02:32:27.489
-Toni Wahrstätter: Yeah, so it would be like the wallet would do a has claim, so it would check that the PQ authorization is done, and checks out, and then you would do a T-store, where you would write
+Toni Wahrstätter: Yeah, so it would be like the wallet would do a HASCLAIM, so it would check that the PQ authorization is done, and checks out, and then you would do a TSTORE, where you would write
 
 1089
 02:32:27.700 --> 02:32:28.719
@@ -4358,7 +4358,7 @@ Toni Wahrstätter: the hash…
 
 1090
 02:32:28.820 --> 02:32:36.680
-Toni Wahrstätter: that, the ECU recover signs over, you would write that into TSTOR, and the precompile itself would first
+Toni Wahrstätter: that, the ecRecover signs over, you would write that into TSTORE, and the precompile itself would first
 
 1091
 02:32:36.970 --> 02:32:39.390
@@ -4366,15 +4366,15 @@ Toni Wahrstätter: Recover the address, as it does today.
 
 1092
 02:32:39.580 --> 02:32:47.710
-Toni Wahrstätter: Then, as a next step, it would check the account. This is, like, the new rule to turn off EC Recover. It would check the account's code.
+Toni Wahrstätter: Then, as a next step, it would check the account. This is, like, the new rule to turn off ecRecover. It would check the account's code.
 
 1093
 02:32:47.970 --> 02:32:59.020
-Toni Wahrstätter: And then, if the account has code, it would additionally check, is the hash I have just verified in T-Store, in Tempro Storage?
+Toni Wahrstätter: And then, if the account has code, it would additionally check, is the hash I have just verified in TSTORE, in transient storage?
 
 1094
 02:32:59.820 --> 02:33:11.310
-Ben Adams: Yeah, but the temporal storage has a, a time band, so would you have to, like, do a wrapper transaction that called into setting T store that then…
+Ben Adams: Yeah, but the temporal storage has a, a time band, so would you have to, like, do a wrapper transaction that called into setting TSTORE that then…
 
 1095
 02:33:12.570 --> 02:33:13.470
@@ -4386,7 +4386,7 @@ Toni Wahrstätter: Yeah.
 
 1097
 02:33:13.800 --> 02:33:16.940
-Ben Adams: because T-Store… Would die at the end of…
+Ben Adams: because TSTORE… Would die at the end of…
 
 1098
 02:33:17.200 --> 02:33:18.970
@@ -4414,7 +4414,7 @@ Ben Adams: be the origin.
 
 1104
 02:33:36.420 --> 02:33:44.389
-Toni Wahrstätter: Yeah, right, there would be no way around, and it would work, because you can use the hashclaim in the wallet itself.
+Toni Wahrstätter: Yeah, right, there would be no way around, and it would work, because you can use the HASCLAIM in the wallet itself.
 
 1105
 02:33:45.640 --> 02:33:46.900
@@ -4422,7 +4422,7 @@ Toni Wahrstätter: Oh, no, the plane.
 
 1106
 02:33:46.900 --> 02:33:53.139
-Ben Adams: The PQ signing is… I'm all fine with that. It's just how the t-store propagates.
+Ben Adams: The PQ signing is… I'm all fine with that. It's just how the TSTORE propagates.
 
 1107
 02:33:53.140 --> 02:33:58.019
@@ -4470,7 +4470,7 @@ Ansgar Dietrichs: require… I don't know. So, point being, I'm just wondering, 
 
 1118
 02:35:23.580 --> 02:35:31.340
-Ansgar Dietrichs: it doesn't seem obvious that we should include this in the upcoming DevNet yet, because of, like, how fresh this idea is.
+Ansgar Dietrichs: it doesn't seem obvious that we should include this in the upcoming devnet yet, because of, like, how fresh this idea is.
 
 1119
 02:35:31.340 --> 02:35:32.270
@@ -4490,11 +4490,11 @@ Ansgar Dietrichs: Well, Toni Custoni maybe briefly.
 
 1123
 02:35:43.030 --> 02:35:55.719
-Toni Wahrstätter: Yeah, to me, it just feels a bit that we just understood the whole blaster radius of the whole thing, and now we are trying to create, like, escape hatches for users, like jochem-brouwer's EIP, the repricing.
+Toni Wahrstätter: Yeah, to me, it just feels a bit that we just understood the whole blast radius of the whole thing, and now we are trying to create, like, escape hatches for users, like Jochem's EIP, the repricing.
 
 1124
 02:35:55.890 --> 02:36:05.050
-Toni Wahrstätter: Which is a very nice SK patch. This, that I'm proposing is yet another SK patch that is a little bit more tricky, I guess, for implementation than jochem-brouwer's PR.
+Toni Wahrstätter: Which is a very nice escape hatch. This, that I'm proposing is yet another escape hatch that is a little bit more tricky, I guess, for implementation than Jochem's PR.
 
 1125
 02:36:05.280 --> 02:36:10.449
@@ -4514,7 +4514,7 @@ Ansgar Dietrichs: Yeah, go ahead.
 
 1129
 02:36:18.550 --> 02:36:28.680
-Ben Adams: It doesn't matter… for this, it doesn't matter if EDSA is broken, because you can only use the EDSA signature if you've signed with a PQK.
+Ben Adams: It doesn't matter… for this, it doesn't matter if ECDSA is broken, because you can only use the ECDSA signature if you've signed with a PQ key.
 
 1130
 02:36:28.800 --> 02:36:31.130
@@ -4530,7 +4530,7 @@ Ben Adams: So whether it's broken or not, you're… it would be you breaking you
 
 1133
 02:36:38.780 --> 02:36:55.999
-Ansgar Dietrichs: Right. So the only, basically, like, what you're saying is if we basically just not have it be part of the initial fork, and we only enable that feature later, there's no problem in terms of, like, the ACDSA keys in the meantime getting under attack, which I agree with. The only concern is what if whatever purpose the Misick has.
+Ansgar Dietrichs: Right. So the only, basically, like, what you're saying is if we basically just not have it be part of the initial fork, and we only enable that feature later, there's no problem in terms of, like, the ECDSA keys in the meantime getting under attack, which I agree with. The only concern is what if whatever purpose the multisig has.
 
 1134
 02:36:56.150 --> 02:37:11.989
@@ -4554,7 +4554,7 @@ Ansgar Dietrichs: M…
 
 1139
 02:37:39.000 --> 02:37:48.349
-Ansgar Dietrichs: That's obviously one way of doing it, right? Like, you should just move your funds out of your account and keep using your account as just a participant in this multi-stick. As is.
+Ansgar Dietrichs: That's obviously one way of doing it, right? Like, you should just move your funds out of your account and keep using your account as just a participant in this multisig. As is.
 
 1140
 02:37:48.920 --> 02:38:06.850
@@ -4570,7 +4570,7 @@ Toni Wahrstätter: Yeah, my feeling is we should definitely study this a little 
 
 1143
 02:38:18.680 --> 02:38:31.749
-Toni Wahrstätter: When I saw it, it's like a thousand contracts that would, that could run into an issue where one of the EUAs updates, and then the whole, multi-syk breaks. To me, this feels like it's just…
+Toni Wahrstätter: When I saw it, it's like a thousand contracts that would, that could run into an issue where one of the EOAs updates, and then the whole, multisig breaks. To me, this feels like it's just…
 
 1144
 02:38:31.750 --> 02:38:42.360
@@ -4586,19 +4586,19 @@ Ansgar Dietrichs: Yeah, but in… so… so then, very concretely, like, just bri
 
 1147
 02:39:09.140 --> 02:39:28.379
-Ansgar Dietrichs: change yet in HeGotta DevNet 0, but we are making this our top priority to study, to figure out, and potentially have a fully finalized version ready for a DevNet 1 that is the thing that we are comfortable… that is actually mature enough to make it to Mainnet, or…
+Ansgar Dietrichs: change yet in Hegota devnet 0, but we are making this our top priority to study, to figure out, and potentially have a fully finalized version ready for a devnet 1 that is the thing that we are comfortable… that is actually mature enough to make it to Mainnet, or…
 
 1148
 02:39:28.380 --> 02:39:31.660
-Ansgar Dietrichs: What is your recommended course of action here in terms of the DevNets?
+Ansgar Dietrichs: What is your recommended course of action here in terms of the devnets?
 
 1149
 02:39:31.660 --> 02:39:43.240
-Toni Wahrstätter: Yeah, I think that would be it, because the only thing that changes in the protocol is the precompile will do another keyload after loading the code.
+Toni Wahrstätter: Yeah, I think that would be it, because the only thing that changes in the protocol is the precompile will do another TLOAD after loading the code.
 
 1150
 02:39:43.300 --> 02:39:52.420
-Toni Wahrstätter: from the recovered address after EC Recover. So that would be the only change it does. And I just posted the idea today, so it's very fresh.
+Toni Wahrstätter: from the recovered address after ecRecover. So that would be the only change it does. And I just posted the idea today, so it's very fresh.
 
 1151
 02:39:52.620 --> 02:39:56.239
@@ -4618,15 +4618,15 @@ Ansgar Dietrichs: External, kind of.
 
 1155
 02:40:12.270 --> 02:40:27.969
-Ansgar Dietrichs: input on ASAP as well. If this really… this feels like making a decision if we want any mitigation in the hard fork itself, yes or no, and if so, which, seems like it's very plausibly going to be the primary EL site blocker for rolling this out, like, really, really fast.
+Ansgar Dietrichs: input on ASAP as well. If this really… this feels like making a decision if we want any mitigation in the hard fork itself, yes or no, and if so, which, seems like it's very plausibly going to be the primary EL side blocker for rolling this out, like, really, really fast.
 
 1156
 02:40:27.980 --> 02:40:41.239
-Ansgar Dietrichs: So… yeah, that's a good takeaway for the call. And then, can we just, for now, lock in the decision? This will not be on the DevNet, so that we just can move on for just this call? Because, I mean, sorry, like, I will get to you, Carlos, but then afterwards, basically, just…
+Ansgar Dietrichs: So… yeah, that's a good takeaway for the call. And then, can we just, for now, lock in the decision? This will not be on the devnet, so that we just can move on for just this call? Because, I mean, sorry, like, I will get to you, Carlos, but then afterwards, basically, just…
 
 1157
 02:40:41.380 --> 02:40:46.819
-Ansgar Dietrichs: Like, so there's no actionable DevNet, thing here. Carlos?
+Ansgar Dietrichs: Like, so there's no actionable devnet, thing here. Carlos?
 
 1158
 02:40:47.010 --> 02:41:05.960
@@ -4654,7 +4654,7 @@ Ansgar Dietrichs: Yeah, I'd be open to this, because I'm just… I really am a b
 
 1164
 02:42:03.490 --> 02:42:10.100
-Ansgar Dietrichs: I'm open to it. Like, Toni, can you… like, you also yourself were saying you were leaning against having it, trying to have it in the DevNet,
+Ansgar Dietrichs: I'm open to it. Like, Toni, can you… like, you also yourself were saying you were leaning against having it, trying to have it in the devnet,
 
 1165
 02:42:10.100 --> 02:42:19.149
@@ -4670,7 +4670,7 @@ Toni Wahrstätter: Is there this… is there a hash in…
 
 1168
 02:42:28.260 --> 02:42:30.140
-Toni Wahrstätter: Jump Pro Storage, and that's it.
+Toni Wahrstätter: transient storage, and that's it.
 
 1169
 02:42:31.210 --> 02:42:48.920
@@ -4678,7 +4678,7 @@ Ansgar Dietrichs: Right. So… how do clients feel about this? I mean, again, li
 
 1170
 02:42:49.020 --> 02:42:56.589
-Ansgar Dietrichs: That said, it does seem pretty simple from the implementation side. Do we want this as part of the set for HeGoda DevNet Zero, yes or no?
+Ansgar Dietrichs: That said, it does seem pretty simple from the implementation side. Do we want this as part of the set for Hegota devnet Zero, yes or no?
 
 1171
 02:42:56.920 --> 02:43:03.699
@@ -4690,7 +4690,7 @@ Ansgar Dietrichs: I assume maybe many people haven't really looked at it yet, bu
 
 1173
 02:43:12.080 --> 02:43:17.189
-Ansgar Dietrichs: It's basically a very small addition to the easy recover behavior change.
+Ansgar Dietrichs: It's basically a very small addition to the ecRecover behavior change.
 
 1174
 02:43:21.230 --> 02:43:30.249
@@ -4722,7 +4722,7 @@ Ansgar Dietrichs: Okay, okay, okay, okay, no worries. I mean, if we don't have a
 
 1181
 02:43:56.240 --> 02:43:58.760
-Ansgar Dietrichs: I don't want to shove this into the DevNet, just…
+Ansgar Dietrichs: I don't want to shove this into the devnet, just…
 
 1182
 02:43:58.940 --> 02:44:06.340
@@ -4770,7 +4770,7 @@ Ansgar Dietrichs: Oh yeah, no, I do definitely think we need a mitigation, or at
 
 1193
 02:44:51.870 --> 02:44:56.380
-Ansgar Dietrichs: Is this specific thing mature enough to put it right now into the DevNet, or should we just…
+Ansgar Dietrichs: Is this specific thing mature enough to put it right now into the devnet, or should we just…
 
 1194
 02:44:56.500 --> 02:45:00.410
@@ -4786,7 +4786,7 @@ Ansgar Dietrichs: Okay. How do we feel…
 
 1197
 02:45:08.630 --> 02:45:27.390
-Ansgar Dietrichs: Okay, then let's flip… let's flip this, the order, like, how do we feel about saying it's part of the DevNet, and if people that have had no time to look at it at all yet look at it and are like, oh god, this cannot possibly be in the DevNet, please take it to Discord within the next 24 hours, unless there's major protest, it's in the DevNet. Is that… is that so… it is… it is, for now, accepted into the DevNet.
+Ansgar Dietrichs: Okay, then let's flip… let's flip this, the order, like, how do we feel about saying it's part of the devnet, and if people that have had no time to look at it at all yet look at it and are like, oh god, this cannot possibly be in the devnet, please take it to Discord within the next 24 hours, unless there's major protest, it's in the devnet. Is that… is that so… it is… it is, for now, accepted into the devnet.
 
 1198
 02:45:27.390 --> 02:45:29.469
@@ -4842,7 +4842,7 @@ Milos: The small rollback on the… we just would ask for the rollback into…
 
 1211
 02:47:53.720 --> 02:48:00.989
-Milos: the gas refills, that should be a small addition, and there was a PR from Ericon, I think.
+Milos: the gas refunds, that should be a small addition, and there was a PR from Ericon, I think.
 
 1212
 02:48:01.110 --> 02:48:03.860
@@ -4874,7 +4874,7 @@ Ansgar Dietrichs: Hmm… I'll start… And Ben, this time I'll call you before J
 
 1219
 02:49:22.150 --> 02:49:24.989
-Ben Adams: Setcoderom solves this.
+Ben Adams: SETCODEFROM solves this.
 
 1220
 02:49:24.990 --> 02:49:25.740
@@ -4942,7 +4942,7 @@ Milos: Yeah, yeah.
 
 1236
 02:50:34.110 --> 02:50:39.910
-Ben Adams: maybe, maybe 2 months after… one month or two months after Glamsterdamer lands.
+Ben Adams: maybe, maybe 2 months after… one month or two months after Glamsterdam lands.
 
 1237
 02:50:40.540 --> 02:50:41.049
@@ -4950,7 +4950,7 @@ Milos: I got from you.
 
 1238
 02:50:41.050 --> 02:50:46.060
-Ben Adams: We wait for the next walk, which should be not too long after that, again.
+Ben Adams: We wait for the next fork, which should be not too long after that, again.
 
 1239
 02:50:47.190 --> 02:50:51.520
@@ -4966,7 +4966,7 @@ Milos: I understand that it's, like, an ask that is out of PQ.
 
 1242
 02:51:03.030 --> 02:51:14.000
-Milos: We ask it also just because it should be a small change, which I revert to what was before for refills. It's just a very, very high cost, especially
+Milos: We ask it also just because it should be a small change, which I revert to what was before for refunds. It's just a very, very high cost, especially
 
 1243
 02:51:14.120 --> 02:51:23.610
@@ -5006,11 +5006,11 @@ Ansgar Dietrichs: puts potentially… I don't want to sound weird, but, like, bi
 
 1252
 02:52:20.650 --> 02:52:32.930
-Ansgar Dietrichs: My feeling is it's… there's probably no world where we will consider having this part of the upcoming DevNet Zero. Is there anyone from the client side that would actively want to argue for having it in the DevNet? Zero?
+Ansgar Dietrichs: My feeling is it's… there's probably no world where we will consider having this part of the upcoming devnet Zero. Is there anyone from the client side that would actively want to argue for having it in the devnet? Zero?
 
 1253
 02:52:37.870 --> 02:52:52.459
-Ansgar Dietrichs: then otherwise, I would say, like, because I did mean it, that, like, we should take, basically, like, DevNet 0 to DevNet1 should be the iteration where we try as much as at all possible to take ecosystem feedback into consideration. To me, this is one of these pieces of ecosystem feedback, so I do think
+Ansgar Dietrichs: then otherwise, I would say, like, because I did mean it, that, like, we should take, basically, like, devnet 0 to devnet 1 should be the iteration where we try as much as at all possible to take ecosystem feedback into consideration. To me, this is one of these pieces of ecosystem feedback, so I do think
 
 1254
 02:52:52.580 --> 02:52:59.620
@@ -5050,7 +5050,7 @@ Justin Florentine: Same here.
 
 1263
 02:53:46.910 --> 02:53:50.369
-Ben Adams: Because, yeah, I've got PTSD from age 37, so…
+Ben Adams: Because, yeah, I've got PTSD from 8037, so…
 
 1264
 02:53:50.620 --> 02:53:53.369
@@ -5058,7 +5058,7 @@ Ben Adams: If we were to do it, I would prefer to do T-Create.
 
 1265
 02:54:02.860 --> 02:54:13.529
-Ansgar Dietrichs: Right. But then that's definitely not something we're going to consider for DevNet 0 either, right? So then, same prompt that I just said for DevNet1, let's explore, but yeah.
+Ansgar Dietrichs: Right. But then that's definitely not something we're going to consider for devnet 0 either, right? So then, same prompt that I just said for devnet 1, let's explore, but yeah.
 
 1266
 02:54:17.010 --> 02:54:30.149
@@ -5090,7 +5090,7 @@ Ansgar Dietrichs: Do we have… yeah, please, go ahead.
 
 1273
 02:55:08.850 --> 02:55:13.170
-Ansgar Dietrichs: Or maybe just very quickly, jochem-brouwer, was your point still to the previous point?
+Ansgar Dietrichs: Or maybe just very quickly, Jochem, was your point still to the previous point?
 
 1274
 02:55:13.690 --> 02:55:19.140
@@ -5106,7 +5106,7 @@ Nico: No, no, I just wanted to advocate for it, so… I mean, just everyone want
 
 1277
 02:55:32.110 --> 02:55:37.639
-Nico: They did the testing, I think it's from Mesamine, they did the testing, and they have,
+Nico: They did the testing, I think it's from Nethermind, they did the testing, and they have,
 
 1278
 02:55:37.910 --> 02:55:40.369
@@ -5122,7 +5122,7 @@ Nico: Okay. You mean for…
 
 1281
 02:55:45.840 --> 02:55:50.920
-Ansgar Dietrichs: Do we need to align this with, with DevNet rollouts, or can this just be a decision that we…
+Ansgar Dietrichs: Do we need to align this with, with devnet rollouts, or can this just be a decision that we…
 
 1282
 02:55:51.100 --> 02:55:52.310
@@ -5142,7 +5142,7 @@ Ansgar Dietrichs: Okay, okay, so the question is, do we have…
 
 1286
 02:56:07.550 --> 02:56:14.679
-Ansgar Dietrichs: Do people agree that we should increase the VFI gas to 300,000? And jochem-brouwer, you were willing to react to this as well.
+Ansgar Dietrichs: Do people agree that we should increase the verify gas to 300,000? And Jochem, you were willing to react to this as well.
 
 1287
 02:56:15.340 --> 02:56:21.540
@@ -5178,7 +5178,7 @@ jochem-brouwer: like, I'm normally very optimistic, about, like, this,
 
 1295
 02:57:26.330 --> 02:57:39.269
-jochem-brouwer: like, things, what I can look into, but I don't have, like, a lot of bandwidth, given the situation. The thing is that if we change, like, 80 to 87, like, from the app layer side, this looks like a very, simple change.
+jochem-brouwer: like, things, what I can look into, but I don't have, like, a lot of bandwidth, given the situation. The thing is that if we change, like, 8037, like, from the app layer side, this looks like a very, simple change.
 
 1296
 02:57:39.450 --> 02:57:44.610
@@ -5186,7 +5186,7 @@ jochem-brouwer: But the fear what I have is that this is going to interact with 
 
 1297
 02:57:44.690 --> 02:58:01.829
-jochem-brouwer: So, if I go to change something on the gas journaling on the 8.7 side, we also have to change the frame Transaction journaling side, so this is something to look into, like, I can take, like, a little bit of time to it, but maybe point some AI agents to this to
+jochem-brouwer: So, if I go to change something on the gas journaling on the 8037 side, we also have to change the frame Transaction journaling side, so this is something to look into, like, I can take, like, a little bit of time to it, but maybe point some AI agents to this to
 
 1298
 02:58:02.010 --> 02:58:04.580
@@ -5210,7 +5210,7 @@ Ansgar Dietrichs: So… so then… but we have made the decision to not have,
 
 1303
 02:58:11.890 --> 02:58:28.790
-Ansgar Dietrichs: have it in DevNet Zero, at least. So then, I think let's conclude that there, just because of time, and let's just briefly then finalize the question from Nico. So question is, are we comfortable bumping this up right now? I guess, jochem-brouwer, what you're saying is actually, let's wait until we have more confidence in understanding the…
+Ansgar Dietrichs: have it in devnet Zero, at least. So then, I think let's conclude that there, just because of time, and let's just briefly then finalize the question from Nico. So question is, are we comfortable bumping this up right now? I guess, Jochem, what you're saying is actually, let's wait until we have more confidence in understanding the…
 
 1304
 02:58:28.800 --> 02:58:33.920
@@ -5218,7 +5218,7 @@ Ansgar Dietrichs: the behavior in a robust way? How do clients feel about this o
 
 1305
 02:58:33.960 --> 02:58:37.479
-Ansgar Dietrichs: Willingness to right now adjust member rules, or do people want to wait?
+Ansgar Dietrichs: Willingness to right now adjust mempool rules, or do people want to wait?
 
 1306
 02:58:41.530 --> 02:58:50.400
@@ -5226,7 +5226,7 @@ Justin Florentine: I think they need to be adjusted, but I don't really have a s
 
 1307
 02:58:52.260 --> 02:59:04.489
-Ansgar Dietrichs: Right. Then I would say, like, let's just take that decision offline, because it doesn't have to be aligned with the DevNets, so I don't know… think this can go on at its own pace. I mean, I think it's okay, Nico, to basically bring up the urgency and, like.
+Ansgar Dietrichs: Right. Then I would say, like, let's just take that decision offline, because it doesn't have to be aligned with the devnets, so I don't know… think this can go on at its own pace. I mean, I think it's okay, Nico, to basically bring up the urgency and, like.
 
 1308
 02:59:04.490 --> 02:59:12.910
@@ -5262,7 +5262,7 @@ Ansgar Dietrichs: Next Tuesday?
 
 1316
 03:00:15.240 --> 03:00:19.030
-Ansgar Dietrichs: Or do we need more urgency? Is alcohol productive at this point?
+Ansgar Dietrichs: Or do we need more urgency? Is a call productive at this point?
 
 1317
 03:00:23.350 --> 03:00:39.449

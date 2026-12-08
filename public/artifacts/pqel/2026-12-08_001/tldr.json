@@ -3,136 +3,146 @@
   "highlights": {
     "fork_status_and_schedule": [
       {
-        "timestamp": "00:17:49",
-        "highlight": "Goals: finalize Hegota EL scope by next ACDE (Thursday); unblock devnets"
+        "timestamp": "00:19:15",
+        "highlight": "Goals: make the decisions that unblock devnets, and work toward a finalized Hegota scope by ACDE on Thursday, December 17"
       },
       {
-        "timestamp": "02:10:26",
-        "highlight": "bogota-devnet-3 skipped; next devnet is hegota-devnet-0 (cross-layer, targeting end of week); Lodestar image ready, Prysm has open PRs"
+        "timestamp": "02:10:05",
+        "highlight": "bogota-devnet-3 skipped; next devnet is cross-layer hegota-devnet-0. Potuz: Lodestar already has an image, Prysm has three open PRs to squash into a branch"
       },
       {
         "timestamp": "02:07:50",
-        "highlight": "EIP-7851 (setSelfDelegate) was DFI'd in September; must revert that decision at Thursday ACDE"
+        "highlight": "marc (chat): EIP-7851 was DFI'd from Hegota in September; can add reverting that to Thursday's ACD agenda"
       }
     ],
     "pq_signature_scheme": [
       {
-        "timestamp": "00:21:11",
-        "highlight": "SLH-DSA parameters internally final by Thursday; auditor outreach starts tomorrow; ecosystem can begin working against spec now"
+        "timestamp": "00:20:57",
+        "highlight": "Kev: leanSPHINCS parameters expected internally final tomorrow, auditor outreach starting tomorrow/Thursday, final freeze Friday; core devs can assume no further changes"
       }
     ],
     "eip_8298_setcodefrom_vs_setselfdelegate": [
       {
+        "timestamp": "00:47:06",
+        "highlight": "Toni: with SETSELFDELEGATE, frames' default account only does migration (a SETSELFDELEGATE branch plus an ECDSA branch for EOAs); key management, upgradability and ERC standards move to wallets"
+      },
+      {
         "timestamp": "01:19:44",
-        "highlight": "Decision: adopt EIP-7851 (setSelfDelegate) over setCodeFrom for Hegota; unknown unknowns in setCodeFrom deemed too risky given timeline"
+        "highlight": "SETSELFDELEGATE (EIP-7851) chosen over SETCODEFROM (EIP-8298) as the candidate path because of SETCODEFROM's unknown unknowns; no veto; to be vetted immediately and likely ratified for Hegota at Thursday's ACD"
       },
       {
-        "timestamp": "00:44:54",
-        "highlight": "setSelfDelegate: default account handles ECDSA branch + migration opcode; wallet layer handles key management and ERC standards"
-      },
-      {
-        "timestamp": "01:10:00",
-        "highlight": "jochem-brouwer: setSelfDelegate may evolve into setCodeFrom semantics in future (same opcode, extended to non-delegated accounts); discuss async on Discord"
+        "timestamp": "01:21:33",
+        "highlight": "Jochem (chat): SETSELFDELEGATE could later become SETCODEFROM as the same opcode, activated for non-delegated accounts (frangio's idea); to discuss async on Discord"
       }
     ],
     "eip_8141_frames": [
       {
         "timestamp": "01:32:04",
-        "highlight": "Tree-hash / SSZ proposal for frames (EIP PR #12845, keccak-based): enables per-field Merkle proofs and forward-compatible field additions"
+        "highlight": "Etan's tree-hash/SSZ proposal for frames (EIPs PR 12845, Keccak-based): per-field Merkle proofs and fields that can be added or dropped across forks without new tx types"
       },
       {
-        "timestamp": "01:57:49",
-        "highlight": "Decision: SSZ frames NOT in hegota-devnet-0; async decision on Discord by tomorrow; if included it must use standard SHA-256 SSZ (no divergence from CL)"
+        "timestamp": "02:06:53",
+        "highlight": "Whether the next devnet includes SSZ frames will be decided async on Discord tomorrow; candidate is PR 12845 switched to standard SHA-256 SSZ (no divergence from the CL). Justin (Besu) skeptical; Nethermind, ethrex in favor"
       },
       {
-        "timestamp": "02:00:39",
-        "highlight": "Max verify gas stays at 100k for devnet-0; needs proper worst-case mempool benchmarking before increasing to 200k\u2013300k"
+        "timestamp": "02:56:15",
+        "highlight": "Verify-frame gas stays at 100k for now: Jochem wants worst-case mempool benchmarks before raising it to 200k\u2013300k; decision taken offline, not tied to devnets"
       }
     ],
     "eip_8151_ec_recover": [
       {
-        "timestamp": "02:26:31",
-        "highlight": "~1,000 non-upgradable multi-sigs at risk if a signer migrates: EC Recover silently breaks, potentially locking funds"
+        "timestamp": "02:26:19",
+        "highlight": "Carlos: 8151's impact is broader than it looks (non-upgradable 2-of-3 multisigs, Optimism fault proofs, hardcoded gas); findings at github.com/ethereum/pq-chain-analysis"
+      },
+      {
+        "timestamp": "02:30:19",
+        "highlight": "Toni: ~1,000 multisigs could lock funds if a signer migrates and ecRecover stops working for them"
       },
       {
         "timestamp": "02:31:11",
-        "highlight": "Toni's mitigation (PR #12854): upgraded account PQ-authorizes a hash into TSTORE; precompile checks TSTORE before rejecting; included in hegota-devnet-0 pending 24h Discord review"
-      },
-      {
-        "timestamp": "02:27:43",
-        "highlight": "Carlos: EIP-8151 blast radius broader than expected (Optimism fault-proof, hardcoded gas, non-upgradable multi-sigs); due diligence ongoing at github.com/ethereum/pq-chain-analysis"
+        "highlight": "Toni's mitigation (EIPs PR 12862): the upgraded account PQ-authorizes a hash into transient storage, which ecRecover checks before rejecting; accepted into hegota-devnet-0 unless clients object on Discord within 24h"
       }
     ],
     "selfdestruct_tcreate": [
       {
-        "timestamp": "02:46:08",
-        "highlight": "Self-destruct refund restore and T-CREATE both excluded from hegota-devnet-0; Ben/Justin prefer T-CREATE over reverting EIP-6780 if anything; revisit for devnet-1 with ecosystem feedback"
+        "timestamp": "02:46:43",
+        "highlight": "Milos: ~3,000 ephemeral contracts a day self-destruct on mainnet (deposit addresses); asks to restore the SELFDESTRUCT refund (EIPs PR 12249)"
+      },
+      {
+        "timestamp": "02:52:20",
+        "highlight": "Refund restore and TCREATE both out of hegota-devnet-0; clients to look at feasibility for devnet 1. Ben and Justin would rather do TCREATE than change 8037's rules"
       }
     ]
   },
   "action_items": [
     {
-      "timestamp": "02:08:04",
-      "action": "Etan and lightclient coordinate final SHA-256 SSZ frames PR; all teams review and decide async on Discord by tomorrow",
-      "owner": "Etan (Nimbus), lightclient, all EL client teams"
+      "timestamp": "02:07:49",
+      "action": "Coordinate the final SSZ frames PR version today, so everyone decides on the same version async on Discord tomorrow",
+      "owner": "Etan (Nimbus), lightclient"
     },
     {
-      "timestamp": "02:40:49",
-      "action": "Prioritize outreach to multi-sig operators and app layer on EIP-8151 ecRecover impact; use github.com/ethereum/pq-chain-analysis findings",
-      "owner": "CPerezz, Toni Wahrstaetter, ecosystem stakeholders"
+      "timestamp": "02:45:08",
+      "action": "Review Toni's ecRecover mitigation (EIPs PR 12862); object on Discord within 24h or it stays in hegota-devnet-0",
+      "owner": "EL client teams"
     },
     {
-      "timestamp": "02:59:04",
-      "action": "Bring EIP-7851 DFI reversal to Thursday ACDE agenda",
+      "timestamp": "02:40:00",
+      "action": "Get external input ASAP on 8151's ecRecover impact and on whether Hegota needs a mitigation",
+      "owner": "Outreach / stakeholder leads; CPerezz (pq-chain-analysis)"
+    },
+    {
+      "timestamp": "02:52:37",
+      "action": "Check whether the SELFDESTRUCT refund adjustment could fit in the fork, for devnet 1",
+      "owner": "EL client teams"
+    },
+    {
+      "timestamp": "02:07:50",
+      "action": "Add reverting EIP-7851's DFI to Thursday's ACD agenda",
       "owner": "marc | wolovim"
     }
   ],
   "decisions": [
     {
       "timestamp": "01:19:44",
-      "decision": "setCodeFrom (EIP-8298) dropped; EIP-7851 (setSelfDelegate) adopted for Hegota"
+      "decision": "SETSELFDELEGATE (EIP-7851) replaces SETCODEFROM (EIP-8298) as the candidate path for the next devnet; Hegota ratification expected at Thursday's ACD"
     },
     {
       "timestamp": "02:10:26",
-      "decision": "bogota-devnet-3 skipped; next devnet is hegota-devnet-0 (cross-layer)"
+      "decision": "bogota-devnet-3 skipped; next devnet is cross-layer hegota-devnet-0"
     },
     {
-      "timestamp": "01:57:49",
-      "decision": "SSZ/tree-hash encoding NOT in hegota-devnet-0; async Discord decision by tomorrow for subsequent devnet"
+      "timestamp": "02:24:48",
+      "decision": "EIPs PR 12858 (ban DELEGATECALL/CALLCODE to SETSELFDELEGATE) not included in hegota-devnet-0; top of the list for ecosystem input before devnet 1"
     },
     {
-      "timestamp": "02:24:36",
-      "decision": "PR #12858 (ban setSelfDelegate in delegateCall) NOT included in devnet-0; revisit with ecosystem input before devnet-1"
+      "timestamp": "02:45:08",
+      "decision": "EIPs PR 12862 (8151: let a rejected account vouch for single signatures) accepted into hegota-devnet-0, unless there is major objection on Discord within 24h"
     },
     {
-      "timestamp": "02:45:27",
-      "decision": "EIP-8151 ecRecover mitigation PR #12854 tentatively included in hegota-devnet-0; teams may object within 24h on Discord"
-    },
-    {
-      "timestamp": "02:46:08",
-      "decision": "Self-destruct refund restore and T-CREATE excluded from hegota-devnet-0"
-    },
-    {
-      "timestamp": "02:00:39",
-      "decision": "Max verify gas remains at 100k; increase requires dedicated worst-case benchmarking first"
+      "timestamp": "02:52:20",
+      "decision": "SELFDESTRUCT refund restore and TCREATE not in hegota-devnet-0"
     }
   ],
   "targets": [
     {
       "timestamp": "00:21:11",
-      "target": "SLH-DSA parameter freeze \u2014 Friday, December 11, 2026"
+      "target": "leanSPHINCS parameter freeze \u2014 Friday, December 11, 2026"
+    },
+    {
+      "timestamp": "02:07:39",
+      "target": "SSZ frames decision for the next devnet \u2014 Discord, Wednesday, December 9, 2026"
     },
     {
       "timestamp": "02:10:26",
-      "target": "hegota-devnet-0 (cross-layer EL+CL) \u2014 targeting end of week"
+      "target": "hegota-devnet-0 (cross-layer) \u2014 end of this week"
     },
     {
-      "timestamp": "01:19:41",
-      "target": "Hegota EL scope ratification \u2014 ACDE Thursday, December 10, 2026"
+      "timestamp": "00:19:29",
+      "target": "Finalized Hegota scope \u2014 ACDE, Thursday, December 17, 2026"
     },
     {
       "timestamp": "03:00:12",
-      "target": "Next PQ-EL breakout \u2014 Tuesday (following week)"
+      "target": "Next PQ-EL breakout \u2014 Tuesday, December 15, 2026"
     }
   ]
 }

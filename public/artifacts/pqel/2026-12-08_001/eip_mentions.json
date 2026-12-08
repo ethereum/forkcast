@@ -1,0 +1,261 @@
+{
+  "meeting": "PQEL #001 - 2026-12-08",
+  "eips": [
+    {
+      "eip": 8298,
+      "title": "SETCODEFROM Code Reuse Instruction",
+      "weight": "discussed",
+      "summary": "SETCODEFROM weighed against SETSELFDELEGATE (7851) for in-place EOA migration, and dropped as the candidate path over unknown unknowns.",
+      "moments": [
+        {
+          "timestamp": "00:24:09",
+          "context": "Ansgar: SETCODEFROM or an alternative is needed for in-place account upgrades that revoke the old ECDSA key."
+        },
+        {
+          "timestamp": "00:25:25",
+          "context": "Toni: SETCODEFROM's main problem is that it lets accounts copy code arbitrarily and overwrite their account."
+        },
+        {
+          "timestamp": "00:51:19",
+          "context": "Ansgar named Ben the primary holdout for SETCODEFROM; Ben said the unknown unknowns are the same for both."
+        },
+        {
+          "timestamp": "01:19:44",
+          "context": "Ansgar: because of unknown unknowns, set self-delegate replaces SETCODEFROM as the candidate path."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Frames came up as the PQ transport layer, then over Etan's SSZ tree-hash proposal (decided async next day) and the verify-frame gas limit.",
+      "moments": [
+        {
+          "timestamp": "00:24:27",
+          "context": "Ansgar explained that frame transactions provide native transport layer support so PQ transactions don't need relaying."
+        },
+        {
+          "timestamp": "01:32:04",
+          "context": "Etan introduced his PR to change frames from linear hash to SSZ tree hash for Merkle provability and forward compatibility."
+        },
+        {
+          "timestamp": "01:33:40",
+          "context": "Etan: keyed nonces are PFI'd, not SFI'd, yet since yesterday the base EIP-8141 already knows about them, an example of where tree hashing would have helped."
+        },
+        {
+          "timestamp": "01:39:10",
+          "context": "Lightclient expressed moderate support for SSZ frames, saying frames should be the last transaction container format and AI makes implementation feasible."
+        },
+        {
+          "timestamp": "01:47:50",
+          "context": "Etan (chat): the keyed-nonces envelope change was retrofitted yesterday evening (chat says \"8148\", a typo for 8141)."
+        },
+        {
+          "timestamp": "01:54:58",
+          "context": "Justin (Besu): the SSZ proposal adds 5 more EIPs to what 8141 depends on, which worries him."
+        },
+        {
+          "timestamp": "02:54:47",
+          "context": "Nico raised the verify frame gas limit question, advocating for increasing from 100K, while Jochem argued for waiting until more robust mempool testing confirms safety."
+        }
+      ]
+    },
+    {
+      "eip": 7851,
+      "title": "Code-Controlled EOA Delegation",
+      "weight": "discussed",
+      "summary": "Central topic as the SETSELFDELEGATE proposal chosen over SETCODEFROM for PQ EOA migration in Hegota.",
+      "moments": [
+        {
+          "timestamp": "00:27:37",
+          "context": "Toni identified 7851 as the EIP for SETSELFDELEGATE, the 7702 equivalent to SETCODEFROM, requiring fewer changes to BALs, sync, and mempool."
+        },
+        {
+          "timestamp": "00:33:06",
+          "context": "Vitalik argued in favor of SETSELFDELEGATE for forward compatibility, reducing account types, and getting in-protocol delegation for free."
+        },
+        {
+          "timestamp": "00:49:56",
+          "context": "Lightclient switched support to SETSELFDELEGATE due to unknown unknowns with SETCODEFROM and the accelerated timeline."
+        },
+        {
+          "timestamp": "01:19:44",
+          "context": "Ansgar: because of unknown unknowns, the responsible decision is to go with set self-delegate as the candidate path; no one vetoed."
+        },
+        {
+          "timestamp": "02:07:50",
+          "context": "marc (chat): 7851 was DFI'd from Hegota in September; reverting that can go on Thursday's ACD agenda."
+        },
+        {
+          "timestamp": "02:11:04",
+          "context": "Ben raised that SETSELFDELEGATE has similar issues to SETCODEFROM regarding banning certain patterns like delegate call usage."
+        },
+        {
+          "timestamp": "02:15:12",
+          "context": "Lightclient argued against restricting SETSELFDELEGATE in delegate call frames, saying the security model is identical to existing delegate call risks."
+        },
+        {
+          "timestamp": "02:24:48",
+          "context": "Ansgar: decision made, EIPs PR 12858 (ban DELEGATECALL/CALLCODE to SETSELFDELEGATE) not included; top question for ecosystem input before devnet 1."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "discussed",
+      "summary": "Discussed as the existing delegation mechanism that SETSELFDELEGATE builds upon and extends for PQ migration.",
+      "moments": [
+        {
+          "timestamp": "00:29:12",
+          "context": "Toni: compatibility is the most important consideration, which is why SETCODEFROM or 7702-like systems work well; delegations are already upgradable today."
+        },
+        {
+          "timestamp": "00:51:52",
+          "context": "Lightclient noted that 7702 already has delegations so SETSELFDELEGATE is not introducing something new, reducing unknown unknowns."
+        },
+        {
+          "timestamp": "00:53:44",
+          "context": "Jochem framed 7702 delegations as step 1 for EOAs, SETSELFDELEGATE as step 2, and potentially SETCODEFROM in the future."
+        },
+        {
+          "timestamp": "01:06:48",
+          "context": "Ben argued that 7702 and SETSELFDELEGATE already change code hash and code length, so the invariant that code cannot change is already broken."
+        }
+      ]
+    },
+    {
+      "eip": 8151,
+      "title": "Account Code Restricted ecRecover",
+      "weight": "discussed",
+      "summary": "Discussed extensively regarding ecRecover behavior changes, gas repricing concerns, and a new PR to allow PQ-authorized one-off ECDSA signatures.",
+      "moments": [
+        {
+          "timestamp": "00:40:46",
+          "context": "Toni (chat): 7851's new prefix turns ECDSA off via EIP-3607 + 8151; Ryan, Derek and lightclient agreed 8151 needs no change to handle it."
+        },
+        {
+          "timestamp": "02:26:19",
+          "context": "Carlos: initial state analysis shows subtle breakage, e.g. non-upgradable 2-of-3 multisigs that lock if two owners migrate, and Optimism's fault-proof challenge."
+        },
+        {
+          "timestamp": "02:29:33",
+          "context": "Toni: Jochem found an issue with hardcoded gas; the fix lowers a failing ecRecover to 2,800 gas against 3,000 for success (EIPs PR 12854)."
+        },
+        {
+          "timestamp": "02:31:01",
+          "context": "Toni: his PR against 8151 (EIPs PR 12862) puts ecRecover behind a PQ authorization written to transient storage, for the ~1,000 affected multisigs."
+        },
+        {
+          "timestamp": "02:44:33",
+          "context": "Lightclient argued Hegota must be the full PQ solution for EOAs, supporting inclusion of the 8151 mitigation PR in devnet zero."
+        },
+        {
+          "timestamp": "02:45:08",
+          "context": "Ansgar: PR 12862 is accepted into hegota-devnet-0 unless clients object on Discord within 24 hours."
+        }
+      ]
+    },
+    {
+      "eip": 3607,
+      "title": "Reject transactions from senders with deployed code",
+      "weight": "mentioned",
+      "summary": "Referenced as the mechanism that rejects transactions from accounts with deployed code, used alongside 8151 to disable ECDSA.",
+      "moments": [
+        {
+          "timestamp": "00:40:46",
+          "context": "Toni described 7851 as turning ECDSA off using EIP-3607 plus 8151 and installing an upgradable delegation."
+        }
+      ]
+    },
+    {
+      "eip": 8037,
+      "title": "State Creation Gas Cost Increase",
+      "weight": "discussed",
+      "summary": "Referenced regarding state creation gas cost increases and the self-destruct refund rollback discussion for ephemeral contracts.",
+      "moments": [
+        {
+          "timestamp": "01:22:09",
+          "context": "Ben noted that 8037 is pushing up deployments even though 95% are duplicates, and SETCODEFROM would bring duplicate deployments to near zero."
+        },
+        {
+          "timestamp": "02:46:43",
+          "context": "Milos asked to restore gas refunds for SELFDESTRUCT in contracts created in the same transaction (EIPs PR 12249, an update to 8037); ~3,000 such contracts a day on mainnet."
+        },
+        {
+          "timestamp": "02:53:30",
+          "context": "Ben: between changing 8037's rules and TCREATE, he'd be more comfortable doing TCREATE (\"PTSD from 8037\"); Justin: same here."
+        },
+        {
+          "timestamp": "02:57:16",
+          "context": "Jochem expressed concern that changing 8037 gas journaling would interact with frame transaction journaling, adding complexity."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Referenced as a future in-mempool signature and proof aggregation EIP that depends on how frame hashing is defined now.",
+      "moments": [
+        {
+          "timestamp": "01:33:28",
+          "context": "Etan noted that the hash used in frames also goes into aggregation if EIP-8288 is done later, so the hashing decision matters now."
+        }
+      ]
+    },
+    {
+      "eip": 8526,
+      "title": "SSZ Keccak Merkleization",
+      "weight": "mentioned",
+      "summary": "Etan identified his SSZ Keccak Merkleization proposal as the basis for the frames tree-hash PR under discussion.",
+      "moments": [
+        {
+          "timestamp": "01:41:45",
+          "context": "Etan noted that his proposal is Keccak-based, referencing EIP-8526, during the SSZ frames encoding discussion."
+        }
+      ]
+    },
+    {
+      "eip": 8250,
+      "title": "Keyed Nonces for Frame Transactions",
+      "weight": "mentioned",
+      "summary": "Referenced as a keyed nonces proposal that would already require a frames envelope change.",
+      "moments": [
+        {
+          "timestamp": "01:47:47",
+          "context": "Etan (chat): 8250 would already require a frames envelope change, which was retrofitted into the base frames EIP yesterday evening."
+        }
+      ]
+    },
+    {
+      "eip": 999,
+      "title": "Restore Contract Code at 0x863DF6BFa4469f3ead0bE8f9F2AAE51c91A907b4",
+      "weight": "mentioned",
+      "summary": "Jochem referenced EIP-999 flashbacks when discussing the risks of allowing contracts to change code via delegate call.",
+      "moments": [
+        {
+          "timestamp": "02:16:56",
+          "context": "Jochem mentioned EIP-999 flashbacks in the context of discussing sudo-like access patterns with SETSELFDELEGATE in delegate call."
+        }
+      ]
+    },
+    {
+      "eip": 8360,
+      "title": "TCREATE Opcode",
+      "weight": "discussed",
+      "summary": "TCREATE weighed against restoring the SELFDESTRUCT refund; neither goes into hegota-devnet-0.",
+      "moments": [
+        {
+          "timestamp": "02:45:30",
+          "context": "Ansgar: ACDT decided yesterday that TCREATE and SELFDESTRUCT changes are out of the minimal shape; the ask is a refund as a stopgap for what TCREATE is supposed to do."
+        },
+        {
+          "timestamp": "02:53:30",
+          "context": "Ben: if anything, he'd prefer doing T-Create over changing 8037's rules; Justin agreed."
+        }
+      ]
+    }
+  ]
+}

@@ -2,102 +2,19 @@
   "id": "bogota-devnet-3",
   "title": "bogota-devnet-3",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/bogota-devnet-3",
-  "scrapedAt": "2026-12-07T18:27:36.600Z",
-  "announcements": [
-    "**Rescoped to PQ-only EL EIPs on 2026-12-07** ([ACDT #106](https://github.com/ethereum/pm/issues/2328)). Launch requires release of `tests-bogota-devnet@v3.0.0` (PQ-only subset) and at least three compliant EL client images. For the joint CL + EL PQ devnet adding Heze CL and EIP-8483, see [hegota-devnet-0](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0).",
-    "**Scope.** Focused PQ-only EL devnet upgrading [bogota-devnet-2](https://notes.ethereum.org/@ethpandaops/bogota-devnet-2). Retains only the three post-quantum EL EIPs: **EIP-8141** Frame Transactions with unaggregated native **leanSPHINCS** via **`PROOF` frames** ([PR-12714](https://github.com/ethereum/EIPs/pull/12714), merged), revised **EIP-8298 (`SETCODEFROM`)** ([PR-12716](https://github.com/ethereum/EIPs/pull/12716), merged), and **EIP-8151** (`ecRecover` restriction). All non-PQ EL EIPs from `bogota-devnet-2` (**EIP-7906**, **EIP-8250**, **EIP-8272**, **EIP-4758**, **EIP-8253**) are removed. The EL activates **Bogota** at the Heze fork epoch whilst the CL remains on Gloas (`FRAMES_ENABLED=true`).",
-    "**Not compatible with `bogota-devnet-2`.** Type `0x06` frame transactions replace the signature list with **`PROOF` frames** ([PR-12714](https://github.com/ethereum/EIPs/pull/12714), merged @ `7188434f`, `PROOF` at `mode=3`), **EIP-8298** (`SETCODEFROM`) adopts deferred writeback, own-code restrictions, and creation failure on non-empty `RETURN` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716), merged @ `06f4e92e`), and non-PQ EL EIPs (`7906`, `8250`, `8272`, `4758`, `8253`) are removed from the fork."
-  ],
-  "eips": [
-    {
-      "number": 8141,
-      "title": "Frame Transaction: unaggregated `leanSPHINCS` via `PROOF` frames (`mode=3`, `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `TXPARAM_STATE_GAS_LEFT` `0x0B`, pure-context contract verifiers; [PR-12714](https://github.com/ethereum/EIPs/pull/12714) merged)",
-      "status": "updated",
-      "url": "https://eips.ethereum.org/EIPS/eip-8141"
-    },
-    {
-      "number": 8298,
-      "title": "SETCODEFROM (`0xA7`): deferred code adoption, own-code checks, creation halt on non-empty `RETURN`, BAL and `snap/2` rules ([PR-12716](https://github.com/ethereum/EIPs/pull/12716) merged)",
-      "status": "updated",
-      "url": "https://eips.ethereum.org/EIPS/eip-8298"
-    },
-    {
-      "number": 8151,
-      "title": "Account Code Restricted ecRecover: public mempool rules for recovered signers (`8194528a`); L2 fault-proof ([optimism#24500](https://github.com/ethereum-optimism/optimism/issues/24500)) and mainnet lock-fund impact under Hegotá review",
-      "status": "updated",
-      "url": "https://eips.ethereum.org/EIPS/eip-8151"
-    }
-  ],
+  "scrapedAt": "2026-12-08T18:27:18.638Z",
+  "announcements": [],
+  "eips": [],
   "elClientSupport": {
-    "clients": [
-      "Geth",
-      "Besu",
-      "Reth",
-      "Nethermind",
-      "Erigon",
-      "Nimbus-EL",
-      "Ethrex"
-    ],
-    "matrix": [
-      {
-        "eipNumber": 8141,
-        "label": "EIP-8141 (`PROOF` frames)",
-        "support": {
-          "Geth": "not_supported",
-          "Besu": "in_progress",
-          "Reth": "in_progress",
-          "Nethermind": "in_progress",
-          "Erigon": "in_progress",
-          "Nimbus-EL": "not_supported",
-          "Ethrex": "in_progress"
-        }
-      },
-      {
-        "eipNumber": 8298,
-        "label": "EIP-8298 (`PR-12716`)",
-        "support": {
-          "Geth": "not_supported",
-          "Besu": "not_supported",
-          "Reth": "unknown",
-          "Nethermind": "in_progress",
-          "Erigon": "not_supported",
-          "Nimbus-EL": "not_supported",
-          "Ethrex": "unknown"
-        }
-      },
-      {
-        "eipNumber": 8151,
-        "label": "EIP-8151",
-        "support": {
-          "Geth": "supported",
-          "Besu": "supported",
-          "Reth": "supported",
-          "Nethermind": "supported",
-          "Erigon": "in_progress",
-          "Nimbus-EL": "not_supported",
-          "Ethrex": "supported"
-        }
-      }
-    ]
+    "clients": [],
+    "matrix": []
   },
   "clClientSupport": {
     "clients": [],
     "matrix": []
   },
-  "goals": {
-    "heading": "Testing focus",
-    "items": [
-      "**Unaggregated native `leanSPHINCS` via `PROOF` frames ([PR-12714](https://github.com/ethereum/EIPs/pull/12714), merged @ `7188434f`):** End-to-end `mode=3` `PROOF` frame transactions across EOA-to-PQ migrated accounts (EIP-8298 + EIP-8151), claim-only protocol verifiers (`0x81a1` to `0x81a3`) and `HASCLAIM` (`0xb4`), `TXPARAM_STATE_GAS_LEFT` (`0x0B`), pure-context contract verifiers, EIP-8037/7976 calldata-floor gas accounting, arbitrary 32-byte message hash verification, and witness-size / WAN propagation behaviour under 2 MiB versus 8 MiB caps.",
-      "**EIP-8298 deferred `SETCODEFROM` ([PR-12716](https://github.com/ethereum/EIPs/pull/12716), merged @ `06f4e92e`):** End-of-transaction and end-of-frame writeback, own-code restriction blocking `DELEGATECALL`/`CALLCODE` proxy hijacks and initcode helpers, creation halt on `SETCODEFROM` + non-empty `RETURN`, EIP-7702 EOA migration, and net-change BAL and `snap/2` recording.",
-      "**EIP-8151 (`ecRecover` restriction):** Verification that `ecRecover` rejects accounts with code (including migrated PQ accounts) and enforces public mempool rules for recovered signers.",
-      "**Regression & stability:** Clean PQ-only Bogota fork activation without non-PQ EL EIPs (`7906`, `8250`, `8272`, `4758`, `8253`) and cross-client participation without unexplained missed or orphaned slots."
-    ]
-  },
   "specReferences": {
     "consensusSpecs": null,
-    "executionSpecs": {
-      "version": "tests-bogota-devnet@v3.0.0",
-      "url": "https://github.com/ethereum/execution-specs/issues/4069"
-    }
+    "executionSpecs": null
   }
 }

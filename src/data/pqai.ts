@@ -49,6 +49,9 @@ export const PQAI_FORK_LABEL = 'Hegotá';
 
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
+/** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
+export const PQAI_LAST_UPDATED = '2026-12-08';
+
 /** `next` is proposed for `PQAI_FORK`; `later` is expected in a follow-on upgrade. */
 export type PqaiHorizon = 'next' | 'later';
 
@@ -118,21 +121,21 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Whether the ecrecover restriction ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'layer2s'],
-    detail: 'EIP-8151 stays in the devnet scope; whether it ships is open. An analysis presented at ACDT #106 found that it would break non-upgradeable contracts that hold value, through calls that hardcode the gas for ecrecover and through the changed return value. The gas repricing is the confirmed problem; the return behaviour may be adjustable. Two changes to the EIP are proposed. A way for a migrated account to authorize single signatures (EIPs PR 12862) was accepted into hegota-devnet-0 at PQ-EL Breakout #1, unless clients object within 24 hours. A lower gas cost for calls that hardcode it (EIPs PR 12854) was not decided.',
+    detail: 'EIP-8151 stays in the devnet scope; whether it ships is open. An analysis presented at ACDT #106 warned that it would break non-upgradeable contracts that hold value, through calls that hardcode the gas for ecrecover and through the changed return value. The gas repricing is the confirmed problem; the return behaviour may be adjustable. Two changes to the EIP are proposed. A way for a migrated account to authorize single signatures (EIPs PR 12862) was accepted into hegota-devnet-0 at PQ-EL Breakout #1, unless clients object within 24 hours. A lower gas cost for calls that hardcode it (EIPs PR 12854) was not decided.',
     call: { label: 'PQ-EL #1', path: 'pqel/001' },
   },
   {
     status: 'open',
     title: 'Hegotá scope',
     concerns: ['walletDevs', 'appDevs', 'layer2s', 'toolingInfra'],
-    detail: 'Still open. At ACDT #106 there was broad support for limiting the next devnets to what the post-quantum transition needs: on the execution side frames (EIP-8141), a migration mechanism (EIP-7851, which replaced EIP-8298 at PQ-EL Breakout #1) and the ecrecover change (EIP-8151); on the consensus side pre-registration (EIP-8483). The first joint devnet, hegota-devnet-0, has that scope and targets 2026-12-11; bogota-devnet-3 is cancelled. FOCIL is not formally removed until ACDC #193 on 2026-12-10. Fork timing was debated without agreement, from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17.',
+    detail: 'Still open. At ACDT #106 there was broad support for limiting the next devnets to what the post-quantum transition needs: on the execution side frames (EIP-8141), a migration mechanism (EIP-7851, which replaced EIP-8298 at PQ-EL Breakout #1) and the ecrecover change (EIP-8151); on the consensus side pre-registration (EIP-8483). The first joint devnet, hegota-devnet-0, has that scope and targets 2026-12-11; bogota-devnet-3 is cancelled. FOCIL is not formally removed until ACDC #193 on 2026-12-10. Fork timing was debated without agreement, from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17 (PQ-EL #1).',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
     status: 'decided',
     title: 'Registration is signed by the withdrawal credentials',
     concerns: ['stakersNodes'],
-    detail: 'In the PQ-CL breakout\'s design, post-quantum material is registered by the execution address in the withdrawal credentials; signing with the validator key was rejected. Registration is restricted to 0x02 validators (PQ-CL #2).',
+    detail: 'In the PQ-CL breakout\'s design, post-quantum material is registered by the execution address in the withdrawal credentials; signing with the validator key was rejected. EIP-8483 restricts registration to 0x02 validators; at PQ-CL #8 that was questioned, since Lido\'s permissionless CSM validators are 0x01.',
     call: { label: 'PQ-CL #1', path: 'pqcl/001' },
   },
   {
@@ -153,7 +156,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'XMSS signature parameters',
     concerns: ['stakersNodes'],
-    detail: 'A freeze of leanXMSS, at least of its shape, was aimed for 2026-12-08, with a release (PQ-CL #8). The spec is at 144-bit security, with a single-layer tree.',
+    detail: 'A freeze of leanXMSS, at least of its shape, was aimed for 2026-12-08, with a release (PQ-CL #8). The spec is at 144-bit security, with a single-layer tree (ACDT #106).',
     call: { label: 'PQ-CL #8', path: 'pqcl/008' },
   },
   {
@@ -167,7 +170,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which consensus design, and when it ships',
     concerns: ['stakersNodes'],
-    detail: 'Post-quantum Gasper or post-quantum decoupled consensus: a decision is targeted for the end of January 2027 (PQ-CL #6). At PQ-CL #8 a FastPath was proposed: no leanVM aggregation, with only the top validators by stake attesting until leanVM ships. Keeping post-quantum Gasper as the default while FastPath gets its own spec branch was proposed. No decision was made, and when to decide is open.',
+    detail: 'At PQ-CL #8 a FastPath was proposed as an alternative to post-quantum Gasper: no leanVM aggregation, with only the top validators by stake attesting until leanVM ships. Keeping post-quantum Gasper as the default while FastPath gets its own spec branch was proposed. No decision was made; options may go to the community at the PQ-CL Breakout on 2026-12-15, and an irregular ACDC on 2026-12-22 was floated.',
     call: { label: 'PQ-CL #8', path: 'pqcl/008' },
   },
   {
@@ -178,17 +181,17 @@ export const pqaiDecisions: PqaiDecision[] = [
     call: { label: 'PQ-CL #6', path: 'pqcl/006' },
   },
   {
-    status: 'decided',
-    title: 'Glamsterdam keeps its consolidation limits',
+    status: 'open',
+    title: 'Whether Glamsterdam keeps its consolidation limits',
     concerns: ['stakersNodes'],
-    detail: 'A further increase of the consolidation churn, to move stake to 0x02 validators faster, will not go into Glamsterdam. It is deferred to Hegotá or to the pre-registration path.',
+    detail: 'The CL session agreed not to raise the consolidation churn in Glamsterdam, a way to move stake to 0x02 validators faster; it is deferred to Hegotá or to the pre-registration path. The joint session left the formal decision to ACDC #193 on 2026-12-10.',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
     status: 'open',
     title: 'Whether to disable slashings',
     concerns: ['stakersNodes'],
-    detail: 'A soft fork disabling slashings was proposed, on the concern that one broken BLS key could be used to slash others. Deferred to ACDC #193; one client has an opt-in flag in review.',
+    detail: 'A soft fork disabling attester slashings was proposed, on the concern that one broken BLS key could be used to slash the whole validator set; proposer slashings would stay (PQ-CL #8). Deferred to ACDC #193; one client has an opt-in flag in review.',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
@@ -209,7 +212,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'leanSPHINCS key lifetime',
     concerns: ['toolingInfra'],
-    detail: 'How many signatures one key can produce: 2^24 and 2^30 both remain under consideration. A larger lifetime costs performance on constrained hardware and in MPC signing. Parameter decisions are wanted by the end of January 2027 (PQTS #19).',
+    detail: 'How many signatures one key can produce: 2^24 and 2^30 were both under consideration. A larger lifetime costs performance on constrained hardware and in MPC signing. The leanSPHINCS parameters are to freeze on 2026-12-11 (PQ-EL #1).',
     call: { label: 'PQTS #18', path: 'pqts/018' },
   },
   {
@@ -223,7 +226,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'How contracts with hardcoded ecrecover are upgraded',
     concerns: ['appDevs'],
-    detail: 'No call has settled this. An analysis presented at ACDT #106 found that EIP-8151 would break non-upgradeable contracts that hold value, where they hardcode the gas for ecrecover or rely on its return value.',
+    detail: 'No call has settled this. An analysis presented at ACDT #106 warned that EIP-8151 would break non-upgradeable contracts that hold value, where they hardcode the gas for ecrecover or rely on its return value. At PQ-EL Breakout #1, a way for a migrated account to authorize single signatures (EIPs PR 12862) went into hegota-devnet-0 unless clients object; a lower gas cost for calls that hardcode it (EIPs PR 12854) is undecided.',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
@@ -278,7 +281,7 @@ export interface PqaiView {
 
 const SIGNING_HASH_REVIEW: PqaiReview = {
   label: 'SSZ tree hashes for the EIP-8141 signing hash (EIPs PR 12845)',
-  why: 'ACDT #106 asked for an early decision.',
+  why: 'Whether the next devnet adopts it, as standard SHA-256 SSZ, goes to an async decision on Discord on 2026-12-09 (PQ-EL #1).',
   href: 'https://github.com/ethereum/EIPs/pull/12845',
 };
 
@@ -391,7 +394,7 @@ const stakersView: PqaiView = {
     },
   ],
   callTypes: ['pqcl', 'acdc', 'acdt'],
-  callNote: 'Consensus-side Hegotá scope is due at ACDC #193 on 2026-12-10. The next PQ-CL Breakout is on 2026-12-15.',
+  callNote: 'Consensus-side Hegotá scope is due at ACDC #193 on 2026-12-10. The next PQ-CL Breakout is on 2026-12-11.',
   reviews: [
     {
       label: 'EIP-8483, material registration (forum thread)',

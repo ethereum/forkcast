@@ -242,7 +242,7 @@ export interface PqaiLink {
 
 export interface PqaiReview {
   label: string;
-  why: string;
+  why?: string;
   href: string;
 }
 
@@ -258,7 +258,7 @@ export interface PqaiStep {
   points: string[];
   links: PqaiLink[];
   /** What to do with it, shown under its links in the Test box. */
-  testNote: string;
+  testNote?: string;
 }
 
 export interface PqaiView {
@@ -278,7 +278,7 @@ export interface PqaiView {
 
 const SIGNING_HASH_REVIEW: PqaiReview = {
   label: 'SSZ tree hashes for the EIP-8141 signing hash (EIPs PR 12845)',
-  why: 'Changes what a wallet or library hashes before signing a frame transaction. ACDT #106 asked for an early decision.',
+  why: 'ACDT #106 asked for an early decision.',
   href: 'https://github.com/ethereum/EIPs/pull/12845',
 };
 
@@ -291,8 +291,8 @@ const walletView: PqaiView = {
   direction: [
     {
       horizon: 'next',
-      title: 'Validation in account code',
-      text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change.',
+      title: 'Validation in account code, with a post-quantum signature',
+      text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is the main candidate; its parameters are being finalised. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: roughly 5.7 KB, against 65 bytes for ECDSA.',
       eips: [8141],
     },
     {
@@ -310,16 +310,11 @@ const walletView: PqaiView = {
       note: 'Core devs pushed back at ACDE #250: a fast fork may not give apps that rely on ecrecover time to adapt.',
     },
     {
-      horizon: 'next',
-      title: 'Post-quantum signatures in a PROOF frame',
-      text: 'leanSPHINCS, a hash-based scheme, is the main candidate; its parameters are being finalised. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: roughly 5.7 KB, against 65 bytes for ECDSA.',
-      eips: [8141],
-    },
-    {
       horizon: 'later',
       title: 'One proof per block',
       text: 'The signatures in a block would be aggregated into one proof, so transactions would no longer each carry a full post-quantum signature.',
       eips: [8288],
+      note: 'Not expected for Hegotá (ACDT #105).',
     },
   ],
   steps: [
@@ -373,12 +368,7 @@ const stakersView: PqaiView = {
       title: 'Consensus signatures move to XMSS',
       text: 'Validators that registered would switch to their XMSS keys; those that did not would be exited. XMSS has no native aggregation, so STARK proofs would replace aggregate signatures.',
       eips: [8530],
-    },
-    {
-      horizon: 'later',
-      title: 'Keys become stateful',
-      text: 'An XMSS key is destroyed if a leaf is used twice. A keystore could no longer be treated as immutable, freely copyable and safe to restore from backup; the proposed format records where the signing state lives.',
-      eips: [8310],
+      note: 'When this ships was discussed without a decision (PQ-CL #6).',
     },
   ],
   steps: [
@@ -391,17 +381,15 @@ const stakersView: PqaiView = {
         'Committee counts rotate, to measure how proofs propagate.',
       ],
       links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/pq-devnet-2' }],
-      testNote: 'A short measurement devnet run by client teams. Follow its results at the PQ-CL breakout.',
     },
     {
       name: 'pq-devnet-3',
-      status: 'Launch date to be set.',
+      status: 'Draft scope. Launch date to be set.',
       points: [
         'Single-layer XMSS.',
         'Post-quantum consensus built on top of Heze.',
       ],
       links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/pq-devnet-3' }],
-      testNote: 'Still a draft scope.',
     },
   ],
   callTypes: ['pqcl', 'acdc', 'acdt'],
@@ -409,19 +397,12 @@ const stakersView: PqaiView = {
   reviews: [
     {
       label: 'EIP-8483, material registration (forum thread)',
-      why: 'How a validator would register its post-quantum key, and who signs the registration.',
       href: 'https://ethereum-magicians.org/t/eip-8483-post-quantum-material-registration/30186',
-    },
-    {
-      label: 'EIP-8310, keystore for stateful keys (forum thread)',
-      why: 'Changes how validator keys are stored, backed up and moved between machines.',
-      href: 'https://ethereum-magicians.org/t/eip-8310-post-quantum-keystore-for-stateful-keys/28853',
     },
   ],
   eips: [
     { id: 8483, role: 'Register post-quantum material' },
     { id: 8530, role: 'Switch consensus signatures to XMSS' },
-    { id: 8310, role: 'Keystore format for stateful keys' },
     { id: 8450, role: 'Alternative registry design, in the beacon state' },
   ],
 };
@@ -435,28 +416,15 @@ const BOGOTA_DEVNET_3_SPEC: PqaiLink = {
 const toolingView: PqaiView = {
   goals: [
     'Sign, carry and display transactions whose signatures are post-quantum.',
-    'Keep key handling safe as signatures grow and, for validators, keys become stateful.',
   ],
   directionSub: 'What the EIPs under discussion would change for signers, libraries, explorers and indexers.',
   direction: [
     {
       horizon: 'next',
-      title: 'A new transaction format to parse',
-      text: 'Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both.',
-      eips: [8141],
-    },
-    {
-      horizon: 'next',
-      title: 'Signatures of several kilobytes',
-      text: 'Each transaction would carry its full leanSPHINCS signature: roughly 5.7 KB, against 65 bytes for ECDSA. The parameters are being finalised.',
+      title: 'A new transaction format, with larger signatures',
+      text: 'Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both. Each transaction would carry its full leanSPHINCS signature: roughly 5.7 KB, against 65 bytes for ECDSA. The parameters are being finalised.',
       eips: [8141],
       note: 'PQTS #19 noted a transaction service whose signature limit is under 5 KB.',
-    },
-    {
-      horizon: 'later',
-      title: 'Validator keys become stateful',
-      text: 'An XMSS key is destroyed if a leaf is used twice. The proposed keystore format adds rules for where the signing state lives, for concurrent signers and for import and export.',
-      eips: [8310],
     },
   ],
   steps: [
@@ -468,23 +436,16 @@ const toolingView: PqaiView = {
         'An EOA migrating to post-quantum wallet code, end to end (EIP-8298 with EIP-8151).',
       ],
       links: [BOGOTA_DEVNET_3_SPEC],
-      testNote: 'Read frame transactions and their receipts over RPC once it launches, and report what is missing.',
     },
   ],
   callTypes: ['pqts', 'pqel', 'rpc', 'acdt'],
   callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
   reviews: [
     SIGNING_HASH_REVIEW,
-    {
-      label: 'EIP-8310, keystore for stateful keys (forum thread)',
-      why: 'Changes how validator keys are stored, backed up and moved between machines.',
-      href: 'https://ethereum-magicians.org/t/eip-8310-post-quantum-keystore-for-stateful-keys/28853',
-    },
   ],
   eips: [
     { id: 8141, role: 'New transaction type and receipts' },
     { id: 8288, role: 'Aggregate post-quantum signatures into one proof per block' },
-    { id: 8310, role: 'Keystore format for stateful keys' },
   ],
 };
 
@@ -498,7 +459,7 @@ const appView: PqaiView = {
     {
       horizon: 'next',
       title: 'Accounts validated by their own code',
-      text: 'An account\'s own code would decide what makes its transaction valid. A contract that checks signatures through ERC-1271 asks the account\'s code, whatever scheme it uses; a contract that calls ecrecover only ever accepts an ECDSA key.',
+      text: 'An account\'s own code would decide what makes its transaction valid.',
       eips: [8141],
     },
     {
@@ -507,13 +468,6 @@ const appView: PqaiView = {
       text: 'One proposal: ecrecover would stop returning the address of an account that has adopted code. A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account.',
       eips: [8151],
       note: 'Contested at ACDE #250, with no decision. An opt-in variant was raised at the same call.',
-    },
-    {
-      horizon: 'later',
-      title: 'A freeze with a recovery path',
-      text: 'Another proposal: a freeze would reject transactions signed with secp256k1 and remove ecrecover. Contracts relying on ecrecover would have to handle empty return data.',
-      eips: [8425],
-      note: 'Not yet discussed at an AllCoreDevs call.',
     },
   ],
   steps: [
@@ -525,7 +479,6 @@ const appView: PqaiView = {
         'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
       ],
       links: [BOGOTA_DEVNET_3_SPEC],
-      testNote: 'Run your contracts\' signature checks against an account that has adopted code, once it launches.',
     },
   ],
   callTypes: ['acde', 'pqel', 'acdt'],
@@ -533,20 +486,13 @@ const appView: PqaiView = {
   reviews: [
     {
       label: 'EIP-8151, ecrecover restriction (forum thread)',
-      why: 'Where to say what the restriction would do to your contracts.',
       href: 'https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690',
-    },
-    {
-      label: 'EIP-8425, freeze and recovery (forum thread)',
-      why: 'The later step that would remove ecrecover.',
-      href: 'https://ethereum-magicians.org/t/eip-8425-quantum-freeze-and-account-recovery/29770',
     },
   ],
   eips: [
     { id: 8141, role: 'Validation in account code' },
     { id: 8151, role: 'Restrict ecrecover for accounts that adopted code' },
     { id: 8298, role: 'How an account adopts code' },
-    { id: 8425, role: 'Freeze and recovery' },
   ],
 };
 
@@ -558,17 +504,11 @@ const layer2View: PqaiView = {
   directionSub: 'What the EIPs under discussion would change for a rollup.',
   direction: [
     {
-      horizon: 'later',
-      title: 'Blobs without KZG',
-      text: 'One proposal would replace KZG in PeerDAS with Merkle commitments and post-quantum STARK proofs.',
-      eips: [8479],
-      note: 'Not yet on the agenda of an AllCoreDevs call.',
-    },
-    {
       horizon: 'next',
-      title: 'The same transaction type as L1',
-      text: 'A rollup could adopt frame transactions, so that an account is validated the same way on both layers.',
+      title: 'Frame transactions on a rollup',
+      text: 'A rollup could adopt the same transaction type as L1, so that an account is validated the same way on both layers. Without aggregation, each transaction would carry its full post-quantum signature, several kilobytes against 65 bytes for ECDSA.',
       eips: [8141],
+      note: 'The signature size was raised at ACDE #250 as a heavy cost for optimistic rollups.',
     },
     {
       horizon: 'next',
@@ -578,17 +518,11 @@ const layer2View: PqaiView = {
       note: 'Contested at ACDE #250, with no decision.',
     },
     {
-      horizon: 'next',
-      title: 'A full signature in every transaction',
-      text: 'Without aggregation, each transaction would carry its full post-quantum signature, several kilobytes against 65 bytes for ECDSA.',
-      eips: [8141],
-      note: 'Raised at ACDE #250 as a heavy cost for optimistic rollups.',
-    },
-    {
       horizon: 'later',
       title: 'One proof per block',
       text: 'The signatures in a block would be aggregated into one proof, so transactions would no longer each carry a full post-quantum signature.',
       eips: [8288],
+      note: 'Not expected for Hegotá (ACDT #105).',
     },
   ],
   steps: [
@@ -600,7 +534,6 @@ const layer2View: PqaiView = {
         'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
       ],
       links: [BOGOTA_DEVNET_3_SPEC],
-      testNote: 'See how frame transactions and the ecrecover restriction behave before deciding what to adopt.',
     },
   ],
   callTypes: ['acde', 'pqel', 'acdt'],
@@ -608,12 +541,10 @@ const layer2View: PqaiView = {
   reviews: [
     {
       label: 'EIP-8151, ecrecover restriction (forum thread)',
-      why: 'Its section on cross-domain and L2 fault proof implications is the one to check.',
       href: 'https://ethereum-magicians.org/t/eip-8151-account-code-restricted-ecrecover/27690',
     },
   ],
   eips: [
-    { id: 8479, role: 'Replace KZG for blobs' },
     { id: 8141, role: 'Frame transactions' },
     { id: 8151, role: 'Restrict ecrecover for accounts that adopted code' },
     { id: 8288, role: 'Aggregate post-quantum signatures into one proof per block' },

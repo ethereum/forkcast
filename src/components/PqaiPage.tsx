@@ -350,7 +350,7 @@ const PqaiPageInner: React.FC = () => {
                     <ExternalLink href={r.href} linkType="spec_pr" className={linkClass}>
                       {r.label}
                     </ExternalLink>
-                    <span className="block text-xs text-slate-500 dark:text-slate-400">{r.why}</span>
+                    {r.why && <span className="block text-xs text-slate-500 dark:text-slate-400">{r.why}</span>}
                   </li>
                 ))}
               </ul>
@@ -367,7 +367,9 @@ const PqaiPageInner: React.FC = () => {
                         {step.name}: {l.label.toLowerCase()}
                       </ExternalLink>
                     ))}
-                    <span className="block text-xs text-slate-500 dark:text-slate-400">{step.testNote}</span>
+                    {step.testNote && (
+                      <span className="block text-xs text-slate-500 dark:text-slate-400">{step.testNote}</span>
+                    )}
                   </li>
                 ))}
               </ul>

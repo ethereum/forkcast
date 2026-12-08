@@ -90,7 +90,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'decided',
     title: 'PROOF frames carry the signature, on the next devnet',
     concerns: ['walletDevs', 'toolingInfra'],
-    detail: 'Of four designs for carrying post-quantum signatures in a frame transaction, the PROOF frame was selected for bogota-devnet-3, with leanSPHINCS, unaggregated.',
+    detail: 'Of four designs for carrying post-quantum signatures in a frame transaction, the PROOF frame was selected for the next devnet, with leanSPHINCS, unaggregated.',
     call: { label: 'ACDT #105', path: 'acdt/105' },
   },
   {
@@ -109,23 +109,23 @@ export const pqaiDecisions: PqaiDecision[] = [
   },
   {
     status: 'open',
-    title: 'Whether SETCODEFROM ships in Hegotá',
+    title: 'Which migration mechanism ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'toolingInfra'],
-    detail: 'The migration mechanism is still debated. Three options were presented at ACDT #106: SETCODEFROM (EIP-8298) as it is, SETCODEFROM integrated with frames, or a minimal pointer to a post-quantum key held in storage. The choice made for the devnet is not to be treated as final, and a validation round with wallets is expected afterwards. PQ-EL Breakout #1 takes it up on 2026-12-08.',
-    call: { label: 'ACDT #106', path: 'acdt/106' },
+    detail: 'At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) in the devnet scope. Final Hegotá scope is due at ACDE on 2026-12-17.',
+    call: { label: 'PQ-EL #1', path: 'pqel/001' },
   },
   {
     status: 'open',
     title: 'Whether the ecrecover restriction ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'layer2s'],
-    detail: 'EIP-8151 stays in the devnet scope; whether it ships is open. An analysis presented at ACDT #106 found that it would break non-upgradeable contracts that hold value, through calls that hardcode the gas for ecrecover and through the changed return value. The gas repricing is the confirmed problem; the return behaviour may be adjustable.',
+    detail: 'EIP-8151 stays in the devnet scope; whether it ships is open. An analysis presented at ACDT #106 found that it would break non-upgradeable contracts that hold value, through calls that hardcode the gas for ecrecover and through the changed return value. The gas repricing is the confirmed problem; the return behaviour may be adjustable. Two changes to the EIP are open as pull requests: a lower gas cost for calls that hardcode it (EIPs PR 12854), and a way for a migrated account to vouch for single signatures (EIPs PR 12862).',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
     status: 'open',
     title: 'Hegotá scope',
     concerns: ['walletDevs', 'appDevs', 'layer2s', 'toolingInfra'],
-    detail: 'Still open. At ACDT #106 there was broad support for limiting the next devnets to what the post-quantum transition needs: on the execution side frames (EIP-8141), a migration mechanism (EIP-8298 or an alternative) and the ecrecover change (EIP-8151); on the consensus side pre-registration (EIP-8483). A first joint devnet with that scope targets 2026-12-11. FOCIL is not formally removed until ACDC #193 on 2026-12-10. Fork timing was debated without agreement, from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17.',
+    detail: 'Still open. At ACDT #106 there was broad support for limiting the next devnets to what the post-quantum transition needs: on the execution side frames (EIP-8141), a migration mechanism (EIP-7851, which replaced EIP-8298 at PQ-EL Breakout #1) and the ecrecover change (EIP-8151); on the consensus side pre-registration (EIP-8483). The first joint devnet, hegota-devnet-0, has that scope and targets 2026-12-11; bogota-devnet-3 is cancelled. FOCIL is not formally removed until ACDC #193 on 2026-12-10. Fork timing was debated without agreement, from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17.',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
@@ -167,8 +167,8 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which consensus design, and when it ships',
     concerns: ['stakersNodes'],
-    detail: 'Post-quantum Gasper or post-quantum decoupled consensus: a decision is targeted for the end of January 2027 and depends on pq-devnet-2 measurements. When the full switch ships was discussed without a decision.',
-    call: { label: 'PQ-CL #6', path: 'pqcl/006' },
+    detail: 'Post-quantum Gasper or post-quantum decoupled consensus: a decision is targeted for the end of January 2027 (PQ-CL #6). At PQ-CL #8 a FastPath was proposed: no leanVM aggregation, with only the top validators by stake attesting until leanVM ships. Keeping post-quantum Gasper as the default while FastPath gets its own spec branch was proposed. No decision was made, and when to decide is open.',
+    call: { label: 'PQ-CL #8', path: 'pqcl/008' },
   },
   {
     status: 'open',
@@ -298,9 +298,9 @@ const walletView: PqaiView = {
     {
       horizon: 'next',
       title: 'Keep your address, retire the key',
-      text: 'An existing EOA would keep its address. Through delegated migration code, it would adopt deployed wallet code as its own; from then on its ECDSA key could never again send transactions.',
-      eips: [8298],
-      alternatives: [7851],
+      text: 'An existing EOA would keep its address. It would delegate to deployed wallet code and permanently retire its ECDSA key; the wallet code could change the delegation later.',
+      eips: [7851],
+      note: 'EIP-7851 replaced SETCODEFROM (EIP-8298) in the devnet scope at PQ-EL Breakout #1. Final scope is due at ACDE on 2026-12-17.',
     },
     {
       horizon: 'next',
@@ -319,33 +319,31 @@ const walletView: PqaiView = {
   ],
   steps: [
     {
-      name: 'bogota-devnet-3',
-      status: 'Rescoped to post-quantum EIPs only on 2026-12-07. Launch waits for the test release and three client images.',
+      name: 'hegota-devnet-0',
+      status: 'Targeting 2026-12-11.',
       points: [
         'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
-        'An EOA migrating to post-quantum wallet code with the revised SETCODEFROM (EIP-8298).',
+        'An EOA migrating to post-quantum wallet code with SETSELFDELEGATE (EIP-7851).',
         'The ecrecover change (EIP-8151).',
       ],
-      links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/bogota-devnet-3' }],
+      links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/hegota-devnet-0' }],
       testNote: 'Build and sign a PROOF frame transaction against it once it launches.',
     },
   ],
   callTypes: ['acde', 'acdt', 'pqel', 'pqts', 'awd'],
-  callNote: 'PQ-EL Breakout #1 on 2026-12-08 covers the migration mechanism, EIP-8151 and the signing hash; wallet developers are invited. Final Hegotá scope is due at ACDE on 2026-12-17.',
+  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17.',
   reviews: [
     SIGNING_HASH_REVIEW,
     {
-      label: 'SETCODEFROM, EIP-8298 (forum thread)',
-      why: 'The migration step for existing accounts, and the biggest open question for a minimal Hegotá scope. Its latest update (PR 12716) was merged on 2026-12-04.',
-      href: 'https://ethereum-magicians.org/t/eip-8298-setcodefrom-code-reuse-instruction/28779',
+      label: 'SETSELFDELEGATE, EIP-7851 (forum thread)',
+      href: 'https://ethereum-magicians.org/t/eip-7851-code-controlled-eoa-delegation/22344',
     },
   ],
   eips: [
     { id: 8141, role: 'Validation in account code' },
-    { id: 8298, role: 'Adopt the code, retire the key' },
+    { id: 7851, role: 'Delegate to wallet code, retire the key' },
     { id: 8151, role: 'Retire the key for ecrecover' },
     { id: 8288, role: 'Aggregate post-quantum signatures into one proof per block' },
-    { id: 7851, role: 'Alternative to EIP-8298; declined, raised again at ACDE #250' },
   ],
 };
 
@@ -374,7 +372,7 @@ const stakersView: PqaiView = {
   steps: [
     {
       name: 'pq-devnet-2',
-      status: 'Targeting 2026-12-08.',
+      status: 'Launched 2026-12-08.',
       points: [
         'Post-quantum from genesis: 65,536 validators on 182 nodes.',
         'Keys derived from the mnemonic (ERC-8517), in the new keystore format (ERC-8519).',
@@ -393,7 +391,7 @@ const stakersView: PqaiView = {
     },
   ],
   callTypes: ['pqcl', 'acdc', 'acdt'],
-  callNote: 'PQ-CL Breakout #8 is on 2026-12-08. Consensus-side Hegotá scope is due at ACDC #193 on 2026-12-10.',
+  callNote: 'Consensus-side Hegotá scope is due at ACDC #193 on 2026-12-10. The next PQ-CL Breakout is on 2026-12-15.',
   reviews: [
     {
       label: 'EIP-8483, material registration (forum thread)',
@@ -408,9 +406,9 @@ const stakersView: PqaiView = {
 };
 
 
-const BOGOTA_DEVNET_3_SPEC: PqaiLink = {
+const HEGOTA_DEVNET_0_SPEC: PqaiLink = {
   label: 'Devnet spec',
-  href: 'https://notes.ethereum.org/@ethpandaops/bogota-devnet-3',
+  href: 'https://notes.ethereum.org/@ethpandaops/hegota-devnet-0',
 };
 
 const toolingView: PqaiView = {
@@ -429,13 +427,13 @@ const toolingView: PqaiView = {
   ],
   steps: [
     {
-      name: 'bogota-devnet-3',
-      status: 'Rescoped to post-quantum EIPs only on 2026-12-07. Launch waits for the test release and three client images.',
+      name: 'hegota-devnet-0',
+      status: 'Targeting 2026-12-11.',
       points: [
         'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
-        'An EOA migrating to post-quantum wallet code, end to end (EIP-8298 with EIP-8151).',
+        'An EOA migrating to post-quantum wallet code, end to end (EIP-7851 with EIP-8151).',
       ],
-      links: [BOGOTA_DEVNET_3_SPEC],
+      links: [HEGOTA_DEVNET_0_SPEC],
     },
   ],
   callTypes: ['pqts', 'pqel', 'rpc', 'acdt'],
@@ -472,13 +470,13 @@ const appView: PqaiView = {
   ],
   steps: [
     {
-      name: 'bogota-devnet-3',
-      status: 'Rescoped to post-quantum EIPs only on 2026-12-07. Launch waits for the test release and three client images.',
+      name: 'hegota-devnet-0',
+      status: 'Targeting 2026-12-11.',
       points: [
-        'An EOA migrating to post-quantum wallet code, end to end (EIP-8298 with EIP-8151).',
+        'An EOA migrating to post-quantum wallet code, end to end (EIP-7851 with EIP-8151).',
         'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
       ],
-      links: [BOGOTA_DEVNET_3_SPEC],
+      links: [HEGOTA_DEVNET_0_SPEC],
     },
   ],
   callTypes: ['acde', 'pqel', 'acdt'],
@@ -492,7 +490,7 @@ const appView: PqaiView = {
   eips: [
     { id: 8141, role: 'Validation in account code' },
     { id: 8151, role: 'Restrict ecrecover for accounts that adopted code' },
-    { id: 8298, role: 'How an account adopts code' },
+    { id: 7851, role: 'How an account moves to wallet code' },
   ],
 };
 
@@ -527,13 +525,13 @@ const layer2View: PqaiView = {
   ],
   steps: [
     {
-      name: 'bogota-devnet-3',
-      status: 'Rescoped to post-quantum EIPs only on 2026-12-07. Launch waits for the test release and three client images.',
+      name: 'hegota-devnet-0',
+      status: 'Targeting 2026-12-11.',
       points: [
         'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
         'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
       ],
-      links: [BOGOTA_DEVNET_3_SPEC],
+      links: [HEGOTA_DEVNET_0_SPEC],
     },
   ],
   callTypes: ['acde', 'pqel', 'acdt'],

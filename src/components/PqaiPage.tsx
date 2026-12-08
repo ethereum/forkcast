@@ -12,11 +12,13 @@ import { getInclusionStage, getLaymanTitle, getSpecificationUrl, isHeadliner } f
 import { getStageAbbreviation } from '../utils';
 import { getInclusionStageColor } from '../utils/colors';
 import { getTodayDateString } from '../utils/localDate';
+import { formatDate, parseDate } from '../utils/date';
 import { useAnalytics } from '../hooks/useAnalytics';
 import {
   PQAI_DEFAULT_VIEW,
   PQAI_FORK,
   PQAI_FORK_LABEL,
+  PQAI_LAST_UPDATED,
   PqaiDecisionStatus,
   PqaiHorizon,
   PqaiStakeholderKey,
@@ -182,6 +184,9 @@ const PqaiPageInner: React.FC = () => {
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Ethereum is moving to cryptography that holds against quantum computers and AI-assisted breaks. This view
             covers where it is heading, what is still open, the closest step, and what you can do about it.
+          </p>
+          <p className="mt-1 text-xs text-slate-400 dark:text-slate-400">
+            Last updated <time dateTime={PQAI_LAST_UPDATED}>{formatDate(parseDate(PQAI_LAST_UPDATED))}</time>
           </p>
         </div>
 

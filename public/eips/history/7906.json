@@ -2,6 +2,16 @@
   "eipId": 7906,
   "commits": [
     {
+      "sha": "7188434ff8a816c192663fb8b150ae344ad52fa3",
+      "date": "2026-12-05T14:18:42Z",
+      "message": "Update EIP-7906: Add `PROOF` frame mode (#12714)",
+      "author": "lightclient",
+      "prNumber": 12714,
+      "patch": "@@ -42,11 +42,11 @@ This EIP defines the following instructions:\n \n | Name                   | Value |\n |------------------------|-------|\n-| `ASSERT`              | `3`   |\n+| `ASSERT`              | `4`   |\n \n ### The `ASSERT` Frame Mode\n \n-This EIP requires [EIP-8141](./eip-8141.md) and amends its frame transaction specification by adding a new frame `mode` value, `ASSERT`, alongside the `DEFAULT`, `VERIFY`, and `SENDER` modes already defined there.\n+This EIP extends [EIP-8141](./eip-8141.md) with the `ASSERT` frame mode.\n \n The following rules apply to EIP-8141 frame transactions wherever this EIP is active:\n \n@@ -304,7 +304,7 @@ function requireAssertFrame() internal view {\n     bool found = false;\n     for (uint256 i = tx.frames.length; i > 0; i--) {\n         Frame memory f = tx.frames[i - 1];\n-        if (f.mode != 3) {\n+        if (f.mode != ASSERT) {\n             break; // ASSERT frames are a contiguous suffix; no more left to check\n         }\n         if (f.target == this.assertEnforcer) {",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
       "sha": "9099f412d228ec80ec27b713df6da61993bf4702",
       "date": "2026-10-27T11:42:30Z",
       "message": "Update EIP-7906: say where storage-kept nonce changes appear",

@@ -2,6 +2,25 @@
   "eipId": 8483,
   "commits": [
     {
+      "sha": "430e1563bfa9825a9b0d724d15a557196815e255",
+      "date": "2026-12-07T21:31:20Z",
+      "message": "Update EIP-8483: require compounding credentials to register",
+      "author": "tcoratger",
+      "prNumber": null,
+      "patch": "@@ -456,9 +456,9 @@ The contract requires a leanXMSS proof of possession of the public key in the fi\n \n A later valid request for the same validator overwrites the earlier registration instead of being ignored. This lets owners correct mistakes, such as a wrong commitment or a lost PQ secret key, and rotate their PQ material before the migration fork. The authority to overwrite is the same as the authority to register, so allowing replacement does not weaken the authorization model.\n \n-### Validators with BLS withdrawal credentials\n+### Validators without compounding withdrawal credentials\n \n-Validators with `0x00` (BLS) withdrawal credentials have no execution address and cannot register. They must first change to execution withdrawal credentials with a `BLSToExecutionChange`. This is the same requirement as in [EIP-7002](./eip-7002.md).\n+Only validators with `0x02` (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with `0x00` (BLS) or `0x01` credentials. A `0x00` validator must first change to execution withdrawal credentials with a `BLSToExecutionChange`, and a `0x01` validator must switch to compounding credentials with an [EIP-7251](./eip-7251.md) consolidation request.\n \n ### Fee mechanism\n ",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "sha": "097e4a9c8648aab13c15b417dbddb2c68a1155f7",
+      "date": "2026-12-07T21:28:53Z",
+      "message": "Update EIP-8483: align request types and names with consensus-specs",
+      "author": "tcoratger",
+      "prNumber": null,
+      "additions": 75,
+      "deletions": 75
+    },
+    {
       "sha": "edba685d7f9a99910c0b5bb5d8c99ffd58e9f56d",
       "date": "2026-12-03T16:48:39Z",
       "message": "Update EIP-8483: split constants by role and name validator constants",
@@ -17,6 +36,16 @@
       "author": "potuz",
       "prNumber": null,
       "additions": 521,
+      "deletions": 0
+    }
+  ],
+  "openPrs": [
+    {
+      "number": 12861,
+      "title": "Update EIP-8483: note requests from validators without 0x02 credentials",
+      "author": "Mannan-Goyal",
+      "updatedAt": "2026-12-08T07:09:55Z",
+      "additions": 2,
       "deletions": 0
     }
   ]

@@ -2,6 +2,33 @@
   "eipId": 8141,
   "commits": [
     {
+      "sha": "d44d2fd4d748a6b5620529e377349d865e9fc7f0",
+      "date": "2026-12-07T18:00:13Z",
+      "message": "Update EIP-8141: reserve nonce_keys in the payload (#12852)",
+      "author": "soispoke",
+      "prNumber": 12852,
+      "additions": 14,
+      "deletions": 3
+    },
+    {
+      "sha": "6eb8de50116f976c10c943acf149802e95592834",
+      "date": "2026-12-07T17:52:37Z",
+      "message": "Update EIP-8141: Remove PROOF_COMMIT_FLAG (#12848)",
+      "author": "soispoke",
+      "prNumber": 12848,
+      "additions": 27,
+      "deletions": 29
+    },
+    {
+      "sha": "7188434ff8a816c192663fb8b150ae344ad52fa3",
+      "date": "2026-12-05T14:18:42Z",
+      "message": "Update EIP-7906: Add `PROOF` frame mode (#12714)",
+      "author": "lightclient",
+      "prNumber": 12714,
+      "additions": 414,
+      "deletions": 276
+    },
+    {
       "sha": "dc5d5fa688b7fe87b95a907fcc128b4fde2f4d2f",
       "date": "2026-11-01T11:20:25Z",
       "message": "Update EIP-8141: Transaction nonce check boundary",
@@ -757,12 +784,76 @@
   ],
   "openPrs": [
     {
-      "number": 12714,
-      "title": "Update EIP-8141: Add `PROOF` frame mode",
-      "author": "lightclient",
-      "updatedAt": "2026-12-04T05:52:04Z",
-      "additions": 414,
-      "deletions": 276
+      "number": 12864,
+      "title": "Update EIP-8141: check nonce overflow in APPROVE",
+      "author": "soispoke",
+      "updatedAt": "2026-12-08T14:17:18Z",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "number": 12858,
+      "title": "Update EIP-7851: ban DELEGATECALL/CALLCODE to SETSELFDELEGATE",
+      "author": "jochem-brouwer",
+      "updatedAt": "2026-12-08T09:31:30Z",
+      "additions": 63,
+      "deletions": 4
+    },
+    {
+      "number": 12820,
+      "title": "Update EIP-8141: fix the data efficiency tables",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-07T19:49:32Z",
+      "additions": 6,
+      "deletions": 6
+    },
+    {
+      "number": 12870,
+      "title": "Update EIP-8141: advise against detecting a frame transaction",
+      "author": "mf-pdobacz",
+      "updatedAt": "2026-12-08T16:18:35Z",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "number": 12867,
+      "title": "Update EIP-8141: verifier-defined claims, claim/witness split",
+      "author": "soispoke",
+      "updatedAt": "2026-12-08T14:20:36Z",
+      "additions": 172,
+      "deletions": 135
+    },
+    {
+      "number": 12863,
+      "title": "Update EIP-8141: cap fee fields at 2**128",
+      "author": "soispoke",
+      "updatedAt": "2026-12-08T17:07:44Z",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "number": 12865,
+      "title": "Update EIP-8141: Use ALLOWSETCODE to identify mutable code",
+      "author": "benaadams",
+      "updatedAt": "2026-12-08T13:46:20Z",
+      "additions": 4,
+      "deletions": 3
+    },
+    {
+      "number": 12821,
+      "title": "Update EIP-8141: use the defined APPROVE_NONE constant",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-07T18:00:02Z",
+      "additions": 17,
+      "deletions": 17
+    },
+    {
+      "number": 12826,
+      "title": "Update EIP-8141: specify leanSPHINCS by its leanVM crate",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-05T22:21:20Z",
+      "additions": 1,
+      "deletions": 1
     },
     {
       "number": 12616,
@@ -773,12 +864,28 @@
       "deletions": 12
     },
     {
+      "number": 12845,
+      "title": "Update EIP-8141: Use SSZ with Keccak-256 tree hashes",
+      "author": "etan-status",
+      "updatedAt": "2026-12-08T16:07:06Z",
+      "additions": 249,
+      "deletions": 124
+    },
+    {
       "number": 12803,
       "title": "Update EIP-8141: set a key for the default code",
       "author": "nerolation",
-      "updatedAt": "2026-12-04T05:39:42Z",
-      "additions": 487,
-      "deletions": 279
+      "updatedAt": "2026-12-07T20:56:16Z",
+      "additions": 150,
+      "deletions": 10
+    },
+    {
+      "number": 12505,
+      "title": "Update EIP-8141: Check signer key authority",
+      "author": "Marchhill",
+      "updatedAt": "2026-12-05T18:48:16Z",
+      "additions": 44,
+      "deletions": 13
     },
     {
       "number": 12668,
@@ -789,19 +896,51 @@
       "deletions": 1
     },
     {
-      "number": 12776,
-      "title": "Update EIP-8141: Treat exceptional halts like reverts in rollback wording",
-      "author": "Mannan-Goyal",
-      "updatedAt": "2026-12-02T05:48:13Z",
-      "additions": 8,
-      "deletions": 6
+      "number": 12839,
+      "title": "Update EIP-8141: allow approval scope on every mode but PROOF",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-06T22:02:20Z",
+      "additions": 1,
+      "deletions": 1
     },
     {
       "number": 12775,
       "title": "Update EIP-8141: Tighten static chain ID and fee-product bounds",
       "author": "Mannan-Goyal",
-      "updatedAt": "2026-11-30T12:33:51Z",
+      "updatedAt": "2026-12-08T07:10:43Z",
       "additions": 7,
+      "deletions": 1
+    },
+    {
+      "number": 12776,
+      "title": "Update EIP-8141: Treat exceptional halts like reverts in rollback wording",
+      "author": "Mannan-Goyal",
+      "updatedAt": "2026-12-05T16:01:34Z",
+      "additions": 8,
+      "deletions": 6
+    },
+    {
+      "number": 12838,
+      "title": "Update EIP-8141: add a set-code operation to the default code",
+      "author": "nerolation",
+      "updatedAt": "2026-12-07T06:47:02Z",
+      "additions": 46,
+      "deletions": 3
+    },
+    {
+      "number": 12827,
+      "title": "Update EIP-8141: halt APPROVE in a static context outside VERIFY frames",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-05T22:21:50Z",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "number": 12644,
+      "title": "Update EIP-8141: raise MAX_VERIFY_GAS to 300_000",
+      "author": "AnkushinDaniil",
+      "updatedAt": "2026-12-08T13:18:19Z",
+      "additions": 5,
       "deletions": 1
     },
     {
@@ -813,12 +952,20 @@
       "deletions": 0
     },
     {
-      "number": 12644,
-      "title": "Update EIP-8141: raise MAX_VERIFY_GAS to 300_000",
-      "author": "AnkushinDaniil",
-      "updatedAt": "2026-12-03T19:18:18Z",
-      "additions": 5,
-      "deletions": 1
+      "number": 12853,
+      "title": "Update EIP-8141, EIP-7851: add a set-delegate operation to the defaul…",
+      "author": "nerolation",
+      "updatedAt": "2026-12-08T12:26:21Z",
+      "additions": 63,
+      "deletions": 4
+    },
+    {
+      "number": 12851,
+      "title": "Update EIP-8141: Reject a msg that is zero mod the curve order",
+      "author": "soispoke",
+      "updatedAt": "2026-12-07T21:20:56Z",
+      "additions": 6,
+      "deletions": 0
     },
     {
       "number": 12670,
@@ -829,28 +976,20 @@
       "deletions": 3
     },
     {
-      "number": 12505,
-      "title": "Update EIP-8141: Check signer key authority",
-      "author": "Marchhill",
-      "updatedAt": "2026-10-20T15:58:50Z",
-      "additions": 44,
-      "deletions": 13
-    },
-    {
-      "number": 12642,
-      "title": "Update EIP-8141: note that the blob fee can lower GASPRICE",
-      "author": "AnkushinDaniil",
-      "updatedAt": "2026-11-16T13:19:55Z",
-      "additions": 2,
-      "deletions": 2
-    },
-    {
-      "number": 12617,
-      "title": "Update EIP-8141: exclude calldata cost from MAX_VERIFY_GAS",
-      "author": "nerolation",
-      "updatedAt": "2026-11-04T09:00:06Z",
+      "number": 12819,
+      "title": "Update EIP-8141: treat SETCODEFROM code as mutable in the CALL trace rule",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-05T19:13:11Z",
       "additions": 1,
       "deletions": 1
+    },
+    {
+      "number": 12834,
+      "title": "Update EIP-8141: state the announced size and eth/72 elision of blob frames",
+      "author": "tcoratger",
+      "updatedAt": "2026-12-06T15:05:47Z",
+      "additions": 2,
+      "deletions": 0
     },
     {
       "number": 12041,
@@ -861,19 +1000,43 @@
       "deletions": 8
     },
     {
-      "number": 12537,
-      "title": "Update EIP-8141: explain gas refunds and block limits",
-      "author": "soispoke",
-      "updatedAt": "2026-10-20T19:08:43Z",
+      "number": 12617,
+      "title": "Update EIP-8141: exclude calldata cost from MAX_VERIFY_GAS",
+      "author": "nerolation",
+      "updatedAt": "2026-11-04T09:00:06Z",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "number": 12642,
+      "title": "Update EIP-8141: note that the blob fee can lower GASPRICE",
+      "author": "AnkushinDaniil",
+      "updatedAt": "2026-11-16T13:19:55Z",
       "additions": 2,
       "deletions": 2
+    },
+    {
+      "number": 12559,
+      "title": "Update EIP-8141: price frame and signature entries at the floor",
+      "author": "nerolation",
+      "updatedAt": "2026-12-05T06:10:31Z",
+      "additions": 17,
+      "deletions": 11
     },
     {
       "number": 12708,
       "title": "Update EIP-8141: let only VERIFY frames read signature bytes outside the signature hash",
       "author": "soispoke",
-      "updatedAt": "2026-11-24T07:59:27Z",
+      "updatedAt": "2026-12-08T09:08:36Z",
       "additions": 4,
+      "deletions": 2
+    },
+    {
+      "number": 12537,
+      "title": "Update EIP-8141: explain gas refunds and block limits",
+      "author": "soispoke",
+      "updatedAt": "2026-10-20T19:08:43Z",
+      "additions": 2,
       "deletions": 2
     },
     {
@@ -883,14 +1046,6 @@
       "updatedAt": "2026-11-30T22:28:13Z",
       "additions": 34,
       "deletions": 3
-    },
-    {
-      "number": 12559,
-      "title": "Update EIP-8141: price frame and signature entries at the floor",
-      "author": "nerolation",
-      "updatedAt": "2026-10-23T10:05:32Z",
-      "additions": 17,
-      "deletions": 11
     },
     {
       "number": 12656,

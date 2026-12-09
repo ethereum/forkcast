@@ -1,0 +1,131 @@
+{
+  "eipId": 1930,
+  "commits": [
+    {
+      "sha": "96523ef4d76ca440f73f0403ddb5c9cb3b24dcae",
+      "date": "2024-04-12T00:00:00Z",
+      "message": "Update EIP-1011: remove repetitive words (#8373)",
+      "author": "stayweek",
+      "prNumber": 8373,
+      "patch": "@@ -127,7 +127,7 @@ This solution does not require to compute a ```E``` value and thus do not relies\n But this check still pass if the gas given was less AND the external call reverted or succeeded EARLY (so that the gas left after the call > txGas / 63).\n This can be an issue if the code executed as part of the CALL is reverting as a result of a check against the gas provided. Like a meta transaction in a meta transaction.\n \n-Similarly to the the previous solution, an EVM mechanism would be much better.\n+Similarly to the previous solution, an EVM mechanism would be much better.\n \n ## Backwards Compatibility\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "5c4dc86759b0027e9db42eeadbf4c93b0d373c92",
+      "date": "2022-07-13T13:40:50Z",
+      "message": "Migrate Travis CI to GitHub Actions (#5236)",
+      "author": "Pandapip1",
+      "prNumber": 5236,
+      "patch": "@@ -86,7 +86,7 @@ Currently the gas specified as part of these opcodes is simply a maximum value.\n \n This is an issue for contracts that require external call to only fails if they would fails with enough gas. This requirement is present in smart contract wallet and meta transaction in general, where the one executing the transaction is not the signer of the execution data. Because in such case, the contract needs to ensure the call is executed exactly as the signing user intended.\n \n-But this is also true for simple use case, like checking if a contract implement an interface via EIP-165. Indeed as specified by such EIP, the ```supporstInterface``` method is bounded to use 30,000 gas so that it is theorically possible to ensure that the throw is not a result of a lack of gas. Unfortunately due to how the different CALL opcodes behave contracts can't simply rely on the gas value specified. They have to ensure by other means that there is enough gas for the call.\n+But this is also true for simple use case, like checking if a contract implement an interface via EIP-165. Indeed as specified by such EIP, the ```supporstInterface``` method is bounded to use 30,000 gas so that it is theoretically possible to ensure that the throw is not a result of a lack of gas. Unfortunately due to how the different CALL opcodes behave contracts can't simply rely on the gas value specified. They have to ensure by other means that there is enough gas for the call.\n \n Indeed, if the caller do not ensure that 30,000 gas or more is provided to the callee, the callee might throw because of a lack of gas (and not because it does not support the interface), and the parent call will be given up to 476 gas to continue. This would result in the caller interpreting wrongly that the callee is not implementing the interface in question. \n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "9e393a79d9937f579acbdcb234a67869259d5a96",
+      "date": "2022-05-06T07:29:09Z",
+      "message": "Force usage of included LICENSE file (#5055)",
+      "author": "Pandapip1",
+      "prNumber": 5055,
+      "patch": "@@ -147,4 +147,4 @@ None fully implemented yet. But see Specifications for an example in geth.\n \n ## Copyright\n \n-Copyright and related rights waived via [CC0](https://creativecommons.org/publicdomain/zero/1.0/).\n+Copyright and related rights waived via [CC0](../LICENSE.md).",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "941f7e6ef1db2b1dc6f81e0c61f340878209a9d8",
+      "date": "2021-09-26T05:27:56Z",
+      "message": "(bot 1272989785) moving EIPS/eip-1930.md to stagnant (#3914)",
+      "author": "eth-bot",
+      "prNumber": 3914,
+      "patch": "@@ -5,7 +5,7 @@ author: Ronan Sandford (@wighawag)\n type: Standards Track\n discussions-to: https://github.com/ethereum/EIPs/issues/1930\n category: Core\n-status: Draft\n+status: Stagnant\n created: 2019-04-10\n ---\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "15f61ed0fda82ec86d8d6a872f6b874816f03d96",
+      "date": "2020-09-30T04:22:43Z",
+      "message": "Adds rule to EIP-1 that references to other EIPs must use relative path format and the first reference must be linked. (#2947)",
+      "author": "Micah Zoltu",
+      "prNumber": 2947,
+      "additions": 6,
+      "deletions": 6
+    },
+    {
+      "sha": "4caaba240bc062bc4ef58d40094dc58b9e488cc5",
+      "date": "2020-06-02T23:22:07Z",
+      "message": "Fix spelling mistakes detected by newer codespell (#2683)",
+      "author": "axic",
+      "prNumber": 2683,
+      "patch": "@@ -88,7 +88,7 @@ This is an issue for contracts that require external call to only fails if they\n \n But this is also true for simple use case, like checking if a contract implement an interface via EIP-165. Indeed as specified by such EIP, the ```supporstInterface``` method is bounded to use 30,000 gas so that it is theorically possible to ensure that the throw is not a result of a lack of gas. Unfortunately due to how the different CALL opcodes behave contracts can't simply rely on the gas value specified. They have to ensure by other means that there is enough gas for the call.\n \n-Indeed, if the caller do not ensure that 30,000 gas or more is provided to the callee, the callee might throw because of a lack of gas (and not because it does not support the interface), and the parent call will be given up to 476 gas to continue. This would result in the caller interepreting wrongly that the callee is not implementing the interface in question. \n+Indeed, if the caller do not ensure that 30,000 gas or more is provided to the callee, the callee might throw because of a lack of gas (and not because it does not support the interface), and the parent call will be given up to 476 gas to continue. This would result in the caller interpreting wrongly that the callee is not implementing the interface in question. \n \n While such requirement can be enforced by checking the gas left according to EIP-150 and the precise gas required before the call (see solution presented in that [bug report](https://web.solidified.io/contract/5b4769b1e6c0d80014f3ea4e/bug/5c83d86ac2dd6600116381f9) or after the call (see the native meta transaction implementation [here](https://github.com/pixowl/thesandbox-contracts/blob/623f4d4ca10644dcee145bcbd9296579a1543d3d/src/Sand/erc20/ERC20MetaTxExtension.sol#L176), it would be much better if the EVM allowed us to strictly specify how much gas is to be given to the CALL so contract implementations do not need to follow [EIP-150](https://eips.ethereum.org/EIPS/eip-150) behavior and the current gas pricing so closely.\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "c0a868976e7e2e79f89168eb42983790e7d2a3ee",
+      "date": "2020-05-15T22:44:18Z",
+      "message": "Use https (and not http) where possible (#2639)",
+      "author": "fulldecent",
+      "prNumber": 2639,
+      "additions": 6,
+      "deletions": 6
+    },
+    {
+      "sha": "eaa9c6a8fcd777e31db295d9948ffbc4f931ffb2",
+      "date": "2020-01-29T20:30:04Z",
+      "message": "Automatically merged updates to draft EIP(s) 1930 (#2495)",
+      "author": "wighawag",
+      "prNumber": 2495,
+      "patch": "@@ -21,16 +21,44 @@ This is for example the case for meta-transaction where the contract needs to en\n \n But this is also the case for common use cases, like checking \"on-chain\" if a smart contract support a specific interface (via [EIP-165](http://eips.ethereum.org/EIPS/eip-165) for example).\n \n-The solution presented here is to add new opcodes that enforce the amount of gas specified : the call either proceed with the exact amount of gas or do not get executed and the current call revert.\n+The solution presented here is to add new call semantic that enforce the amount of gas specified : the call either proceed with the exact amount of gas or do not get executed and the current call revert.\n \n \n ### Specification\n \n+There are 2 possibilities\n+\n+a) one is to add opcode variant that have a stricter gas semantic\n+\n+b) The other is to consider a specific gas value range (one that have never been used before) to have strict gas semantic, while leaving other values as before\n+\n+Here are the details description\n+\n+#### option a)\n+\n - add a new variant of the CALL opcode where the gas specified is enforced so that if the gas left at the point of call is not enough to give the specified gas to the destination, the current call revert\n - add a new variant of the DELEGATE_CALL opcode where the gas specified is enforced so that if the gas left at the point of call is not enough to give the specified gas to the destination, the current call revert\n - add a new variant of the STATIC_CALL opcode where the gas specified is enforced so that if the gas left at the point of call is not enough to give the specified gas to the destination, the current call revert\n \n-In other words, based on [EIP-150](http://eips.ethereum.org/EIPS/eip-150), the current call must revert unless G >= I x 64/63 where G is gas left at the point of call (after deducing the cost of the call itself) and I is the gas specified.\n+##### Rational for a)\n+This solution has the merit to avoid any possibility of old contract be affected by the change. On the other hand it introduce 3 new opcodes. With EIP-1702, we could render the old opcode obsolete though. \n+\n+#### option b)\n+\n+For all opcode that allow to pass gas to another contract, do the following:\n+- If the most significant bit is one, consider the 31 less significant bit as the amount of gas to be given to the receiving contract in the strict sense. SO like a) if the gas left at the point of call is not enough to give the specified gas to the destination, the current call revert.\n+- If the 2nd most significant bit is zero, consider the whole value to behave like before, that is, it act as a maximum value, and even if not enough gas is present, the gas that can be given is given to the receiving contract \n+\n+##### Rational for b)\n+This solution relies on the fact that no contract would have given any value bigger or equal to 0x8000000000000000000000000000000000000000000000000000000000000000\n+\n+Note that solidity for example do not use value like 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF as it is more expensive than passing the gasLeft.\n+\n+Its main benefit though is that it does not require extra opcodes.\n+\n+#### strict gas semantic\n+\n+To be precise, regarding the strict gas semantic, based on [EIP-150](http://eips.ethereum.org/EIPS/eip-150), the current call must revert unless G >= I x 64/63 where G is gas left at the point of call (after deducing the cost of the call itself) and I is the gas specified.\n \n So instead of\n ```\n@@ -103,7 +131,9 @@ Similarly to the the previous solution, an EVM mechanism would be much better.\n \n ## Backwards Compatibility\n \n-Backwards compatible as it introduce new opcodes.\n+for specification a) : Backwards compatible as it introduce new opcodes.\n+\n+for specification b) : Backwards compatible as it use value range outside of what is used by existing contract (to be verified)\n \n ## Test Cases\n ",
+      "additions": 33,
+      "deletions": 3
+    },
+    {
+      "sha": "ae0c0d8fa17b1ee84b69aa5294c550e14492c577",
+      "date": "2019-05-25T21:06:21Z",
+      "message": "Automatically merged updates to draft EIP(s) 1930 (#2086)",
+      "author": "wighawag",
+      "prNumber": 2086,
+      "patch": "@@ -52,23 +52,6 @@ if !callCost.IsUint64() || gas < callCost.Uint64() {\n }\n ```\n \n-Since checks on gas break current implementation of `eth_estimateGas`, the opcodes need to also use the mechanism described in [EIP-2075](https://github.com/ethereum/EIPs/pull/2075) to ensure `eth_estimateGas` return a value that is sufficient for the transaction to succeed. It must thus set `minimalGas` to equal the max of the current value of `minimalGas` and the sum of the gas spent so far added to the gas required.\n-\n-More precisely, as described in EIP-2075:\n-\n-Let specify `minimalGas` as a new variable that the EVM need to keep track for the purpose of `eth_estimateGas`. At the start of a tx, it is set to zero.\n-\n-At the end of an `eth_estimateGas` call, the gas spent is compared to `minimalGas`. The bigger value of the two is returned as \"estimate\". It does not have any other role in the context of a transaction call, its only purpose is to fix the current behavior of `eth_estimateGas` so that call to the opcodes describe here return a useful estimate\n-\n-If there is enough gas, the gas amount specified will be added to the gas spent up to that point. If that amount is bigger than minimalGas it replaces it. In other words:\n-\n-```minimalGas = max(minimalGas, X + <gas spent so far including the gas used for the opcode>)```\n-where X is the value passed to REQUIRE_GAS\n-\n-As mentioned the result of an `eth_estimateGas` is now\n-\n-```max(<gas used>, minimalGas)```\n-\n ### Rationale\n \n Currently the gas specified as part of these opcodes is simply a maximum value. And due to the behavior of [EIP-150](http://eips.ethereum.org/EIPS/eip-150) it is possible for an external call to be given less gas than intended (less than the gas specified as part of the CALL) while the rest of the current call is given enough to continue and succeed. Indeed since with EIP-150, the external call is given at max  ```G - Math.floor(G/64)``` where G is the gasleft() at the point of the CALL, the rest of the current call is given ```Math.floor(G/64)``` which can be plenty enough for the transaction to succeed. For example, when G = 6,400,000 the rest of the transaction will be given 100,000 gas plenty enough in many case to succeed.",
+      "additions": 0,
+      "deletions": 17
+    },
+    {
+      "sha": "e2f9acef1f9a3c3c99252d3a54199304f2df9238",
+      "date": "2019-05-24T10:32:25Z",
+      "message": "Automatically merged updates to draft EIP(s) 1930 (#2076)",
+      "author": "wighawag",
+      "prNumber": 2076,
+      "patch": "@@ -52,6 +52,23 @@ if !callCost.IsUint64() || gas < callCost.Uint64() {\n }\n ```\n \n+Since checks on gas break current implementation of `eth_estimateGas`, the opcodes need to also use the mechanism described in [EIP-2075](https://github.com/ethereum/EIPs/pull/2075) to ensure `eth_estimateGas` return a value that is sufficient for the transaction to succeed. It must thus set `minimalGas` to equal the max of the current value of `minimalGas` and the sum of the gas spent so far added to the gas required.\n+\n+More precisely, as described in EIP-2075:\n+\n+Let specify `minimalGas` as a new variable that the EVM need to keep track for the purpose of `eth_estimateGas`. At the start of a tx, it is set to zero.\n+\n+At the end of an `eth_estimateGas` call, the gas spent is compared to `minimalGas`. The bigger value of the two is returned as \"estimate\". It does not have any other role in the context of a transaction call, its only purpose is to fix the current behavior of `eth_estimateGas` so that call to the opcodes describe here return a useful estimate\n+\n+If there is enough gas, the gas amount specified will be added to the gas spent up to that point. If that amount is bigger than minimalGas it replaces it. In other words:\n+\n+```minimalGas = max(minimalGas, X + <gas spent so far including the gas used for the opcode>)```\n+where X is the value passed to REQUIRE_GAS\n+\n+As mentioned the result of an `eth_estimateGas` is now\n+\n+```max(<gas used>, minimalGas)```\n+\n ### Rationale\n \n Currently the gas specified as part of these opcodes is simply a maximum value. And due to the behavior of [EIP-150](http://eips.ethereum.org/EIPS/eip-150) it is possible for an external call to be given less gas than intended (less than the gas specified as part of the CALL) while the rest of the current call is given enough to continue and succeed. Indeed since with EIP-150, the external call is given at max  ```G - Math.floor(G/64)``` where G is the gasleft() at the point of the CALL, the rest of the current call is given ```Math.floor(G/64)``` which can be plenty enough for the transaction to succeed. For example, when G = 6,400,000 the rest of the transaction will be given 100,000 gas plenty enough in many case to succeed.",
+      "additions": 17,
+      "deletions": 0
+    },
+    {
+      "sha": "af982f1470624791da334b09d3e4f2e4de5e1265",
+      "date": "2019-05-19T06:54:10Z",
+      "message": "Run spelling checks on CI (#2040)",
+      "author": "axic",
+      "prNumber": 2040,
+      "additions": 4,
+      "deletions": 4
+    },
+    {
+      "sha": "72657123e8b59b8bab769ea450fa81434e71bce1",
+      "date": "2019-05-13T20:17:53Z",
+      "message": "Call strict gas (#1950)",
+      "author": "wighawag",
+      "prNumber": 1950,
+      "additions": 120,
+      "deletions": 0
+    }
+  ],
+  "openPrs": [
+    {
+      "number": 12791,
+      "title": "Update EIP-1930: Move to Draft",
+      "author": "wighawag",
+      "updatedAt": "2026-12-08T16:30:22Z",
+      "additions": 226,
+      "deletions": 85
+    }
+  ]
+}

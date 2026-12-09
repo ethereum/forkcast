@@ -2,6 +2,26 @@
   "eipId": 8250,
   "commits": [
     {
+      "sha": "8f98797088b5383c6ed99727c44322bf453a813d",
+      "date": "2026-12-09T10:29:50Z",
+      "message": "Update EIP-8141: revert #12867 pending review",
+      "author": "soispoke",
+      "prNumber": null,
+      "patch": "@@ -101,14 +101,14 @@ For `nonce_keys != []`, `nonce_seq == MAX_NONCE_SEQ` marks every selected key si\n \n ### Transaction hash\n \n-Compute the [EIP-8141 signature hash](./eip-8141.md#signature-hash) over the payload above, with `elided_frames` obtained by applying EIP-8141's witness elision to `frames`. The signing preimage contains `nonce_keys` as an RLP list, even when empty, followed by `nonce_seq` as an RLP integer, including in the single-use form.\n+Compute the [EIP-8141 signature hash](./eip-8141.md#signature-hash) over the payload above, with `elided_frames` obtained by applying EIP-8141's proof elision to `frames`. The signing preimage contains `nonce_keys` as an RLP list, even when empty, followed by `nonce_seq` as an RLP integer, including in the single-use form.\n \n ```text\n sig_hash = keccak256(0x06 || rlp([chain_id, nonce_keys, nonce_seq, sender, elided_frames, fees, blob_versioned_hashes]))\n-tx_hash  = sig_hash\n+tx_hash  = keccak256(0x06 || rlp([sig_hash, witness_hash]))\n ```\n \n-`0x06` is the single transaction type byte. As in [EIP-8141](./eip-8141.md#transaction-hash), the transaction hash is the signature hash. `TXPARAM(0x08)` returns `sig_hash`, which is also the identifying hash used by JSON-RPC. The transaction trie still contains the full typed payload.\n+`0x06` is the single transaction type byte. The [EIP-8141 witness hash](./eip-8141.md#transaction-hash) is unchanged: it is the Keccak-256 hash of the concatenated proof digests in frame order, or of the empty byte string when there are no proof frames. `TXPARAM(0x08)` returns `sig_hash`; `tx_hash` is the identifying hash used by JSON-RPC. The transaction trie still contains the full typed payload.\n \n ### Nonce state\n \n@@ -331,7 +331,7 @@ If activated after EIP-8141, pre-fork frame transactions become invalid at the f\n \n ## Test Cases\n \n-The [transaction hash vectors](../assets/eip-8250/transaction-hash-vectors.json) give the typed transaction, its signing preimage, its signature hash, which is its transaction hash, its payload hash, and, for each proof frame, its statement, the statement hash, and the calldata a contract verifier receives. Starting from `mixed`, `different-keys` changes only the key list and `single-use` changes only the sequence. The witness-replacement cases keep both nonce fields fixed: they have the same transaction hash as `mixed` and a different payload hash. The vectors test hashing, not proof validity.\n+The [transaction hash vectors](../assets/eip-8250/transaction-hash-vectors.json) give the typed transaction and expected signature, witness, and identifying hashes. Starting from `mixed`, `different-keys` changes only the key list and `single-use` changes only the sequence. The proof-replacement cases keep both nonce fields fixed. The vectors test hashing, not proof validity.\n \n ## Security Considerations\n ",
+      "additions": 4,
+      "deletions": 4
+    },
+    {
+      "sha": "a36836f95d4807f93a470fe46c58a8a0efbfb0be",
+      "date": "2026-12-09T10:05:21Z",
+      "message": "Update EIP-8141: verifier-defined claims, claim/witness split",
+      "author": "soispoke",
+      "prNumber": null,
+      "patch": "@@ -101,14 +101,14 @@ For `nonce_keys != []`, `nonce_seq == MAX_NONCE_SEQ` marks every selected key si\n \n ### Transaction hash\n \n-Compute the [EIP-8141 signature hash](./eip-8141.md#signature-hash) over the payload above, with `elided_frames` obtained by applying EIP-8141's proof elision to `frames`. The signing preimage contains `nonce_keys` as an RLP list, even when empty, followed by `nonce_seq` as an RLP integer, including in the single-use form.\n+Compute the [EIP-8141 signature hash](./eip-8141.md#signature-hash) over the payload above, with `elided_frames` obtained by applying EIP-8141's witness elision to `frames`. The signing preimage contains `nonce_keys` as an RLP list, even when empty, followed by `nonce_seq` as an RLP integer, including in the single-use form.\n \n ```text\n sig_hash = keccak256(0x06 || rlp([chain_id, nonce_keys, nonce_seq, sender, elided_frames, fees, blob_versioned_hashes]))\n-tx_hash  = keccak256(0x06 || rlp([sig_hash, witness_hash]))\n+tx_hash  = sig_hash\n ```\n \n-`0x06` is the single transaction type byte. The [EIP-8141 witness hash](./eip-8141.md#transaction-hash) is unchanged: it is the Keccak-256 hash of the concatenated proof digests in frame order, or of the empty byte string when there are no proof frames. `TXPARAM(0x08)` returns `sig_hash`; `tx_hash` is the identifying hash used by JSON-RPC. The transaction trie still contains the full typed payload.\n+`0x06` is the single transaction type byte. As in [EIP-8141](./eip-8141.md#transaction-hash), the transaction hash is the signature hash. `TXPARAM(0x08)` returns `sig_hash`, which is also the identifying hash used by JSON-RPC. The transaction trie still contains the full typed payload.\n \n ### Nonce state\n \n@@ -331,7 +331,7 @@ If activated after EIP-8141, pre-fork frame transactions become invalid at the f\n \n ## Test Cases\n \n-The [transaction hash vectors](../assets/eip-8250/transaction-hash-vectors.json) give the typed transaction and expected signature, witness, and identifying hashes. Starting from `mixed`, `different-keys` changes only the key list and `single-use` changes only the sequence. The proof-replacement cases keep both nonce fields fixed. The vectors test hashing, not proof validity.\n+The [transaction hash vectors](../assets/eip-8250/transaction-hash-vectors.json) give the typed transaction, its signing preimage, its signature hash, which is its transaction hash, its payload hash, and, for each proof frame, its statement, the statement hash, and the calldata a contract verifier receives. Starting from `mixed`, `different-keys` changes only the key list and `single-use` changes only the sequence. The witness-replacement cases keep both nonce fields fixed: they have the same transaction hash as `mixed` and a different payload hash. The vectors test hashing, not proof validity.\n \n ## Security Considerations\n ",
+      "additions": 4,
+      "deletions": 4
+    },
+    {
       "sha": "7188434ff8a816c192663fb8b150ae344ad52fa3",
       "date": "2026-12-05T14:18:42Z",
       "message": "Update EIP-7906: Add `PROOF` frame mode (#12714)",
@@ -195,17 +215,17 @@
       "number": 12845,
       "title": "Update EIP-8141: Use SSZ with tree hashes",
       "author": "etan-status",
-      "updatedAt": "2026-12-09T03:03:48Z",
+      "updatedAt": "2026-12-09T13:46:34Z",
       "additions": 20,
       "deletions": 32
     },
     {
-      "number": 12867,
+      "number": 12882,
       "title": "Update EIP-8141: verifier-defined claims, claim/witness split",
       "author": "soispoke",
-      "updatedAt": "2026-12-08T14:20:36Z",
-      "additions": 4,
-      "deletions": 4
+      "updatedAt": "2026-12-09T17:37:52Z",
+      "additions": 5,
+      "deletions": 5
     },
     {
       "number": 12855,

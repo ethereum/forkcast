@@ -2,6 +2,16 @@
   "eipId": 8141,
   "commits": [
     {
+      "sha": "1f9cc15999082b64570502da504f914532d673de",
+      "date": "2026-12-09T04:48:07Z",
+      "message": "Update EIP-8141: specify leanSPHINCS by its leanVM crate",
+      "author": "tcoratger",
+      "prNumber": null,
+      "patch": "@@ -289,7 +289,7 @@ def leansphincs_verifier(input) -> bool:\n     return leansphincs_verify(key, msg, signature)\n ```\n \n-A leanSPHINCS public key `pk` is its 16-byte `PK.seed` followed by its 16-byte `PK.root`, the root of its top tree. leanSPHINCS is the stateless hash-based signature scheme over Keccak-256 specified by the Cryptography/Sphincs module of the ethereum/EthLib repository at commit f0e41b61ed6349f7ae35e8a4528c7da847bf27a8, which also fixes both encodings. `leansphincs_verify(pk, msg, signature)` is that module's `verify`: it returns whether `signature` is a valid signature of the 32-byte `msg` under the public key `pk`.\n+A leanSPHINCS public key `pk` is its 16-byte `PK.seed` followed by its 16-byte `PK.root`, the root of its top tree. leanSPHINCS is the stateless hash-based signature scheme over Keccak-256 specified by the `lean_sphincs` crate, `crates/lean_sphincs`, of the leanEthereum/leanVM repository at commit f26be5b12a353776deca4bd44c5834c9bc773691, which also fixes both encodings. `leansphincs_verify(pk, msg, signature)` is that crate's `verify`: it returns whether `signature` is a valid signature of the 32-byte `msg` under the public key `pk`.\n \n Other EIPs can add protocol verifiers. Each defines a fresh claim-only address, its gas, and its verification, which stays pure and can execute a contract in the pure context. Such an EIP can also add a dependency that the block's aggregate proof must cover.\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
       "sha": "d44d2fd4d748a6b5620529e377349d865e9fc7f0",
       "date": "2026-12-07T18:00:13Z",
       "message": "Update EIP-8141: reserve nonce_keys in the payload (#12852)",
@@ -792,12 +802,12 @@
       "deletions": 0
     },
     {
-      "number": 12858,
-      "title": "Update EIP-7851: ban DELEGATECALL/CALLCODE to SETSELFDELEGATE",
-      "author": "jochem-brouwer",
-      "updatedAt": "2026-12-08T09:31:30Z",
-      "additions": 63,
-      "deletions": 4
+      "number": 12845,
+      "title": "Update EIP-8141: Use SSZ with tree hashes",
+      "author": "etan-status",
+      "updatedAt": "2026-12-09T03:03:48Z",
+      "additions": 249,
+      "deletions": 124
     },
     {
       "number": 12820,
@@ -824,20 +834,20 @@
       "deletions": 135
     },
     {
+      "number": 12865,
+      "title": "Update EIP-8141: Use ALLOWSETCODE to identify mutable code",
+      "author": "benaadams",
+      "updatedAt": "2026-12-08T18:25:35Z",
+      "additions": 4,
+      "deletions": 3
+    },
+    {
       "number": 12863,
       "title": "Update EIP-8141: cap fee fields at 2**128",
       "author": "soispoke",
       "updatedAt": "2026-12-08T17:07:44Z",
       "additions": 2,
       "deletions": 2
-    },
-    {
-      "number": 12865,
-      "title": "Update EIP-8141: Use ALLOWSETCODE to identify mutable code",
-      "author": "benaadams",
-      "updatedAt": "2026-12-08T13:46:20Z",
-      "additions": 4,
-      "deletions": 3
     },
     {
       "number": 12821,
@@ -848,14 +858,6 @@
       "deletions": 17
     },
     {
-      "number": 12826,
-      "title": "Update EIP-8141: specify leanSPHINCS by its leanVM crate",
-      "author": "tcoratger",
-      "updatedAt": "2026-12-05T22:21:20Z",
-      "additions": 1,
-      "deletions": 1
-    },
-    {
       "number": 12616,
       "title": "Update EIP-8141: add lean sphincs",
       "author": "lightclient",
@@ -864,18 +866,10 @@
       "deletions": 12
     },
     {
-      "number": 12845,
-      "title": "Update EIP-8141: Use SSZ with Keccak-256 tree hashes",
-      "author": "etan-status",
-      "updatedAt": "2026-12-08T16:07:06Z",
-      "additions": 249,
-      "deletions": 124
-    },
-    {
       "number": 12803,
       "title": "Update EIP-8141: set a key for the default code",
       "author": "nerolation",
-      "updatedAt": "2026-12-07T20:56:16Z",
+      "updatedAt": "2026-12-08T20:48:33Z",
       "additions": 150,
       "deletions": 10
     },
@@ -894,6 +888,14 @@
       "updatedAt": "2026-11-16T07:19:10Z",
       "additions": 1,
       "deletions": 1
+    },
+    {
+      "number": 12853,
+      "title": "Update EIP-7851: add a set-delegate operation to the defaul…",
+      "author": "nerolation",
+      "updatedAt": "2026-12-08T23:01:19Z",
+      "additions": 61,
+      "deletions": 4
     },
     {
       "number": 12839,
@@ -923,9 +925,17 @@
       "number": 12838,
       "title": "Update EIP-8141: add a set-code operation to the default code",
       "author": "nerolation",
-      "updatedAt": "2026-12-07T06:47:02Z",
+      "updatedAt": "2026-12-08T20:48:05Z",
       "additions": 46,
       "deletions": 3
+    },
+    {
+      "number": 12644,
+      "title": "Update EIP-8141: raise MAX_VERIFY_GAS to 300_000",
+      "author": "AnkushinDaniil",
+      "updatedAt": "2026-12-09T06:01:43Z",
+      "additions": 5,
+      "deletions": 1
     },
     {
       "number": 12827,
@@ -936,28 +946,12 @@
       "deletions": 0
     },
     {
-      "number": 12644,
-      "title": "Update EIP-8141: raise MAX_VERIFY_GAS to 300_000",
-      "author": "AnkushinDaniil",
-      "updatedAt": "2026-12-08T13:18:19Z",
-      "additions": 5,
-      "deletions": 1
-    },
-    {
       "number": 12596,
       "title": "Update EIP-8141: clarify EXTCODEHASH restrictions for precompiles",
       "author": "yperbasis",
       "updatedAt": "2026-11-08T11:41:10Z",
       "additions": 4,
       "deletions": 0
-    },
-    {
-      "number": 12853,
-      "title": "Update EIP-8141, EIP-7851: add a set-delegate operation to the defaul…",
-      "author": "nerolation",
-      "updatedAt": "2026-12-08T12:26:21Z",
-      "additions": 63,
-      "deletions": 4
     },
     {
       "number": 12851,

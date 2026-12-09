@@ -1,0 +1,85 @@
+{
+  "meeting": "ETM #013 - 2026-12-09",
+  "eips": [
+    {
+      "eip": 8491,
+      "title": "LUCID Key Publisher Priority Lists",
+      "weight": "discussed",
+      "summary": "Jannik walked through the Key Publisher Priority List proposal and how it addresses optionality in Lucid.",
+      "moments": [
+        {
+          "timestamp": "00:10:35",
+          "context": "Jannik walked through EIP-8491 (introduced as \"the Key Publisher Priority List\" and how it fits with Lucid): key publishers are split into a trusted and an untrusted set, and transactions using a trusted key publisher execute first, so untrusted publishers' optionality can't affect them."
+        },
+        {
+          "timestamp": "00:17:35",
+          "context": "Jannik described the DAO Security Fund grant work as revolving around optionality and the key publisher priority list, including developing a threat model, economic analysis, test vectors, and seeking an independent security review."
+        },
+        {
+          "timestamp": "00:19:33",
+          "context": "Jannik read out Dhanush's chat offer to keep the CL spec and \"the 8491 split\" tracked on a public page and turn the sandwich data into charts."
+        }
+      ]
+    },
+    {
+      "eip": 8184,
+      "title": "LUCID encrypted mempool",
+      "weight": "discussed",
+      "summary": "Referred to as Lucid throughout: leanSEAL raised as an alternative, no updates on its CL spec PR or Besu prototype, and its PQ readiness discussed.",
+      "moments": [
+        {
+          "timestamp": "00:13:36",
+          "context": "skas asked about leanSEAL as an alternative to Lucid; Jannik suggested raising it with the Lucid authors, who are mostly busy with PQ work."
+        },
+        {
+          "timestamp": "00:15:45",
+          "context": "Jannik opened the consensus-specs agenda item (the draft PR adding Lucid's CL spec); nobody had an update or needed help."
+        },
+        {
+          "timestamp": "00:16:27",
+          "context": "Jannik asked for an update on the Besu client implementation; nobody gave one."
+        },
+        {
+          "timestamp": "00:21:15",
+          "context": "Jannik said Lucid's general design is PQ, since key publishers are abstracted and can use any cryptography, but its sealed-ticket signatures need a small update."
+        },
+        {
+          "timestamp": "00:21:55",
+          "context": "Gottfried said ticket authentication is orthogonal to what Lucid does, so Lucid itself is essentially PQ safe; the auth mechanism is \"just the obvious thing to change\"."
+        }
+      ]
+    },
+    {
+      "eip": 7805,
+      "title": "Fork-choice enforced Inclusion Lists (FOCIL)",
+      "weight": "mentioned",
+      "summary": "Cited as Lucid's dependency (\"inclusion lists\") and, as FOCIL, as one reason Lucid's target fork may slip.",
+      "moments": [
+        {
+          "timestamp": "00:14:30",
+          "context": "skas noted that Lucid assumes \"we need inclusion lists\"; Jannik confirmed Lucid builds on top of them."
+        },
+        {
+          "timestamp": "00:17:20",
+          "context": "Jannik said the grant's earliest-EIP target \"might be pushed back\" by the PQ efforts and \"the general delay of also a FOCIL\"."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "mentioned",
+      "summary": "Referred to as \"frame transactions\", the likely way Lucid's sealed tickets would be authenticated.",
+      "moments": [
+        {
+          "timestamp": "00:21:55",
+          "context": "Gottfried said if the tickets are included via frame transactions, \"which is basically the likely thing\", their authentication is orthogonal to Lucid."
+        },
+        {
+          "timestamp": "00:22:20",
+          "context": "Jannik noted Lucid doesn't use frame transactions in its current form; Gottfried said it eventually will have to."
+        }
+      ]
+    }
+  ]
+}

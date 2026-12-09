@@ -1,0 +1,41 @@
+{
+  "meeting": "ETM #013 - 2026-12-09",
+  "sections": [
+    {
+      "heading": "EIP-8491 Key Publisher Priority Lists Walkthrough",
+      "summary": "Jannik walked through EIP-8491's trusted/untrusted key publisher split to mitigate optionality attacks in Lucid.",
+      "timestamp": "00:09:55",
+      "body": "- EIP-8491 addresses the \"optionality\" problem in Lucid (EIP-8184): key publishers who withhold decryption keys gain an information advantage over later-executed transactions\n- The proposal splits key publishers into two classes: trusted and untrusted\n  - Transactions using a trusted key publisher are executed before those using an untrusted key publisher\n  - Even if untrusted key publishers act maliciously, they cannot affect state that trusted-category transactions depend on\n- The trusted list is determined by validator-set voting, extending validators' governance role to curate which key publishers are deemed trustworthy\n  - Validators may also delegate this judgment to a third party they trust\n- Limitations acknowledged:\n  - Transactions under untrusted key publishers remain vulnerable to optionality\n  - \"Victimless\" optionality (key publishers exploiting late-reveal information without directly harming another transaction) is also not addressed\n- [EIP-8491 PR](https://github.com/ethereum/EIPs/pull/12646) was merged 2026-11-23"
+    },
+    {
+      "heading": "leanSEAL as Alternative to Lucid",
+      "summary": "skas raised leanSEAL as a potential alternative; no one present was familiar enough to respond, so follow-up deferred to Lucid authors.",
+      "timestamp": "00:13:31",
+      "body": "- skas asked whether leanSEAL could offer benefits over Lucid, noting that Lucid depends on inclusion lists\n  - Suggested keeping EIP-8184 primarily as an encryption scheme while exploring leanSEAL's design tradeoffs\n- Jannik confirmed Lucid builds on top of inclusion lists and that the question is valid, but said he is not familiar enough with leanSEAL to comment\n  - Could not locate Vitalik's presentation on leanSEAL\n- Lucid authors are currently occupied with PQ work and unavailable to respond\n- skas volunteered to investigate further independently"
+    },
+    {
+      "heading": "Consensus Specs and Besu Implementation Status",
+      "summary": "No updates were given on the CL spec PR or the Besu EL prototype; no help was requested.",
+      "timestamp": "00:15:45",
+      "body": "- [consensus-specs#5403](https://github.com/ethereum/consensus-specs/pull/5403) (EIP-8184 CL spec, draft) has had no updates since 2026-09-14; nobody present had progress to report\n- Besu is, per Jannik, the only client working on an EIP-8184 execution-layer prototype; nobody gave an update\n- No blockers or help requests were raised for either workstream"
+    },
+    {
+      "heading": "DAO Security Fund Grant for Encrypted Mempools",
+      "summary": "brainbot received a grant from the DAO Security Fund to flesh out optionality mitigations, produce test vectors, and obtain an independent security review.",
+      "timestamp": "00:16:50",
+      "body": "- Grant titled \"Preparing Encrypted Mempools for Inclusion in the Earliest EIP Possible\" awarded by the DAO Security Fund\n  - [Grant initiative page](https://initiatives.thedao.fund/initiative/preparing-encrypted-mempools-for-inclusion-in-the-earliest-e)\n- Scope centers on optionality and the key publisher priority list:\n  - Develop a public threat model\n  - Perform economic analysis of key-withholding attacks\n  - Produce test vectors for implementers\n  - Obtain an independent security review from an external party (ideally a core dev or researcher)\n- Timeline may slip because PQ efforts and FOCIL delays push back the target fork, but work remains applicable\n- Test vector work has already begun\n- Call for help: anyone interested in or qualified for the independent security review is asked to reach out; financial compensation is available\n- Future calls will include progress reports on grant deliverables"
+    },
+    {
+      "heading": "EIPsInsight Dashboard for Tracking Progress",
+      "summary": "Dhanush offered to track the CL spec and EIP-8491 on EIPsInsight; Jannik praised the existing dashboard but noted EIP-8491 isn't implemented yet.",
+      "timestamp": "00:19:21",
+      "body": "- Dhanush (EIPsInsight) offered to track the CL spec and EIP-8491 progress on a public page and turn sandwich-attack data into charts\n  - [EIPsInsight Lucid page](https://eipsinsight.com/lucid)\n- Jannik said the dashboard data is interesting but EIP-8491 is not yet implemented, so there is nothing to show at the moment\n- No specific new metrics were requested during the call"
+    },
+    {
+      "heading": "Post-Quantum Considerations for Lucid",
+      "summary": "Lucid is largely PQ-safe because key publishers use abstracted cryptography; only the transaction-type signature scheme needs a minor update.",
+      "timestamp": "00:21:06",
+      "body": "- Jannik raised the need to eventually update Lucid's sealed-ticket signatures for post-quantum compatibility\n- Jannik: the general design is already PQ, since key publishers are abstracted and can use whatever cryptography they like\n- Gottfried Herold: sealed tickets go in as a transaction type, so their authentication is orthogonal to Lucid, which is itself essentially PQ-safe\n  - The current spec uses a new transaction type with the same authentication mechanism as existing types\n  - Once frame transactions are adopted, authentication becomes fully orthogonal to Lucid itself\n  - Internal symmetric-key encryption used by Lucid is unaffected by PQ concerns\n- Jannik and Gottfried agreed the signature change is straightforward and can mirror whatever PQ scheme Ethereum proper adopts"
+    }
+  ]
+}

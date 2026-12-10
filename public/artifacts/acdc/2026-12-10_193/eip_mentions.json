@@ -1,0 +1,185 @@
+{
+  "meeting": "ACDC #193 - 2026-12-10",
+  "eips": [
+    {
+      "eip": 7716,
+      "title": "Anti-Correlation Attestation Penalties",
+      "weight": "mentioned",
+      "summary": "Oisin referenced it in chat as having been DFI'd previously when arguing correlated penalties lack cultural support.",
+      "moments": [
+        {
+          "timestamp": "00:25:41",
+          "context": "Oisin noted in chat that 7716 anti-correlation attestation penalties was DFI'd before the PQ discussion, expressing skepticism that correlated penalties are deeply ingrained."
+        }
+      ]
+    },
+    {
+      "eip": 7805,
+      "title": "Fork-choice enforced Inclusion Lists (FOCIL)",
+      "weight": "discussed",
+      "summary": "DFI'd after champions withdrew support; previously SFI and the headliner for Heze.",
+      "moments": [
+        {
+          "timestamp": "00:33:23",
+          "context": "Ben noted 7805 was currently SFI and its champions had withdrawn support. No one stepped in as new champion, and it was moved to DFI."
+        }
+      ]
+    },
+    {
+      "eip": 8015,
+      "title": "Remove `deposit` and `eth1data` fields",
+      "weight": "discussed",
+      "summary": "Kept as SFI for Heze since it is already on devnets and would be more work to remove than to keep.",
+      "moments": [
+        {
+          "timestamp": "00:34:31",
+          "context": "Ben said 8015 is already on devnets, minimally invasive, and more work to remove. No objections to keeping it SFI."
+        }
+      ]
+    },
+    {
+      "eip": 8148,
+      "title": "Custom sweep threshold for validators",
+      "weight": "discussed",
+      "summary": "Kept CFI but expected not to be included in Hegota unless 0x01 validators are deprecated before I-star.",
+      "moments": [
+        {
+          "timestamp": "00:36:34",
+          "context": "Greg from Lido argued the EIP is only needed if 0x01 validators are sunset before I-star, and requested it remain CFI as a contingency."
+        },
+        {
+          "timestamp": "00:39:56",
+          "context": "Gabe from Kiln expressed support, saying the EIP would help with skimming rewards if 0x01 validators must migrate to 0x02."
+        },
+        {
+          "timestamp": "00:45:11",
+          "context": "Potuz proposed defaulting to not include it and revisiting only if the PQ preregistration path requires deprecating 0x01 validators. Ben confirmed it stays CFI."
+        }
+      ]
+    },
+    {
+      "eip": 8205,
+      "title": "Withdrawal credentials preregistration",
+      "weight": "mentioned",
+      "summary": "Dima cited it in chat as a counterexample to Ben's remark that DFI'd EIPs are not resurrected.",
+      "moments": [
+        {
+          "timestamp": "00:47:30",
+          "context": "After Ben said DFI'd EIPs are not resurrected, so 8148 stays CFI, Dima replied in chat 'You resurrected 8205 tho'."
+        }
+      ]
+    },
+    {
+      "eip": 8334,
+      "title": "Bundled Attestation Propagation",
+      "weight": "discussed",
+      "summary": "DFI'd after champion Sukun withdrew it from consideration for Heze.",
+      "moments": [
+        {
+          "timestamp": "00:47:44",
+          "context": "Ben noted champion Sukun had withdrawn 8334. No one picked it up, and it was moved to DFI."
+        }
+      ]
+    },
+    {
+      "eip": 8365,
+      "title": "Disallow new 0x00 validators",
+      "weight": "discussed",
+      "summary": "Moved from CFI to SFI for Heze, with decision to burn future 0x00 deposits rather than pause them.",
+      "moments": [
+        {
+          "timestamp": "00:48:32",
+          "context": "Barnabas suggested going to SFI; the open question was whether to burn future 0x00 deposits or put those validators in a paused state."
+        },
+        {
+          "timestamp": "00:55:28",
+          "context": "Ben concluded that simplicity should prevail: 0x00 deposits after the fork will be burned, with clear messaging. 8365 moved to SFI without Barnabas's pause-state changes."
+        }
+      ]
+    },
+    {
+      "eip": 8383,
+      "title": "Reduce CL Block Retention Window",
+      "weight": "discussed",
+      "summary": "DFI'd as champion Kev said it does not require a hard fork and should be removed to stay nimble.",
+      "moments": [
+        {
+          "timestamp": "00:56:45",
+          "context": "Kevaundray said 8383 can just be removed since it doesn't require a hard fork. No objections; moved to DFI."
+        }
+      ]
+    },
+    {
+      "eip": 8411,
+      "title": "Fast Execution Payload Broadcast",
+      "weight": "discussed",
+      "summary": "DFI'd after champion Kamil withdrew support for Fast Execution Payload Broadcast.",
+      "moments": [
+        {
+          "timestamp": "00:57:09",
+          "context": "Kamil confirmed he is champion and said DFI. No one else wanted to keep it. Moved to DFI."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Moved from PFI straight to SFI; the contract design and its CL consumption still need technical changes.",
+      "moments": [
+        {
+          "timestamp": "00:57:47",
+          "context": "Ben introduced 8483 as cross-layer: the EL deploys the PQ key registration contract, and at the Hegota fork the CL starts ingesting the registrations."
+        },
+        {
+          "timestamp": "00:58:38",
+          "context": "Toni asked EL devs to review the EL side, since the contract would deploy early, and noted the anti-spam fee would basically stay at one wei after the fork."
+        },
+        {
+          "timestamp": "00:59:17",
+          "context": "Potuz called the EIP a shell for now: the contract and how the CL consumes pre-registrations will change, but he supported SFI."
+        },
+        {
+          "timestamp": "01:00:06",
+          "context": "Ben moved it straight from PFI to SFI, matching Justin Traglia's chat 'Straight to SFI'."
+        }
+      ]
+    },
+    {
+      "eip": 7804,
+      "title": "Withdrawal Credential Update Request",
+      "weight": "mentioned",
+      "summary": "Barnabas had it on the agenda but withdrew it before discussion.",
+      "moments": [
+        {
+          "timestamp": "01:00:55",
+          "context": "Ben noted Barnabas had wanted to discuss 7804 withdrawal credential updates but had withdrawn it from the agenda."
+        }
+      ]
+    },
+    {
+      "eip": 8433,
+      "title": "Retire 0x00 Validators",
+      "weight": "discussed",
+      "summary": "Barnabas proposed PFI to retire 0x00 validators at Heze, but Potuz and others argued it belongs in I-star instead; not advanced.",
+      "moments": [
+        {
+          "timestamp": "01:01:02",
+          "context": "Barnabas wanted to exit 0x00 validators at Heze to give them time to migrate before I-star. Potuz, Dima and Kev argued it is unnecessary because I-star will exit them anyway; it was not PFI'd."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Vitalik suggested introducing leanVM first for 8288 leanPCS to contain the blast radius before broader use.",
+      "moments": [
+        {
+          "timestamp": "01:18:07",
+          "context": "Vitalik said in chat he favors introducing leanVM first for 8288 leanPCS because a break would only affect privacy protocol users, then expanding later."
+        }
+      ]
+    }
+  ]
+}

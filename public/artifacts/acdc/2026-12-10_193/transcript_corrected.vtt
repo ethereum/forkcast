@@ -42,7 +42,7 @@ Ben Edgington: The link into the chat for the agenda.
 
 11
 00:05:47.850 --> 00:05:57.990
-Ben Edgington: Lots to talk about. The main business I want to get through today is the full re-scoping of Hegota. Assuming that goes well, we'll also take some time to look forward to Izar.
+Ben Edgington: Lots to talk about. The main business I want to get through today is the full re-scoping of Heze. Assuming that goes well, we'll also take some time to look forward to I-star.
 
 12
 00:05:58.500 --> 00:06:03.339
@@ -122,11 +122,11 @@ Dima Gusakov | Lido: Yeah, so the worst case scenario is that the update is gett
 
 31
 00:09:05.800 --> 00:09:22.939
-Dima Gusakov | Lido: which would render part of functionality which is relatively critical for Lido on operational, including the accounting oracle, so STE Freebase, and stuff around that. Nothing that cannot be
+Dima Gusakov | Lido: which would render part of functionality which is relatively critical for Lido on operational, including the accounting oracle, so stETH rebase, and stuff around that. Nothing that cannot be
 
 32
 00:09:23.190 --> 00:09:30.020
-Dima Gusakov | Lido: repaired later, but a major interruption in the protocol operation, a major interruption in STE,
+Dima Gusakov | Lido: repaired later, but a major interruption in the protocol operation, a major interruption in stETH,
 
 33
 00:09:30.320 --> 00:09:35.719
@@ -234,7 +234,7 @@ Potuz: That you can slash attester slashings. Nothing, no changes proposed for p
 
 59
 00:13:32.040 --> 00:13:41.560
-Potuz: So the proposal is very simple. Change slashers so that they don't pack attested slashings for more than 512 keys at a time.
+Potuz: So the proposal is very simple. Change slashers so that they don't pack attester slashings for more than 512 keys at a time.
 
 60
 00:13:42.010 --> 00:13:49.180
@@ -246,7 +246,7 @@ Ben Edgington: Those blocks would be considered invalid, or they would be forked
 
 62
 00:14:00.800 --> 00:14:07.279
-Potuz: They would be… so they would be reordered by for choice, but internally, what we're gonna do is just make the node
+Potuz: They would be… so they would be reorged by fork choice, but internally, what we're gonna do is just make the node
 
 63
 00:14:07.430 --> 00:14:09.990
@@ -334,7 +334,7 @@ Enrico Delfante: Sorry, you said that you're gonna prevent Prysm to import those
 
 84
 00:16:46.170 --> 00:17:02.850
-Potuz: Yeah, yeah, so… so… so the way it would work for a node that decides to use this flag, which I want to make it the fault in, those nodes will not follow a chain that includes those, but then, of course, the nodes that do not upgrade to this flag can follow our chain.
+Potuz: Yeah, yeah, so… so… so the way it would work for a node that decides to use this flag, which I want to make it default on, those nodes will not follow a chain that includes those, but then, of course, the nodes that do not upgrade to this flag can follow our chain.
 
 85
 00:17:03.910 --> 00:17:14.360
@@ -386,11 +386,11 @@ Oisin Kyne: A full, you know, fake committee of people that are gonna get slashe
 
 97
 00:18:25.700 --> 00:18:44.569
-Oisin Kyne: I can see how that could be slashable by our prior rules, but I don't necessarily see how capping the committee, or capping how many we can slash per slot protects it. But I know Potus mentioned, like, actual attackers rather than this type, so maybe there's two different threats, and I'm a little confused as to what blocks what.
+Oisin Kyne: I can see how that could be slashable by our prior rules, but I don't necessarily see how capping the committee, or capping how many we can slash per slot protects it. But I know Potuz mentioned, like, actual attackers rather than this type, so maybe there's two different threats, and I'm a little confused as to what blocks what.
 
 98
 00:18:48.340 --> 00:18:50.489
-Potuz: I'm sorry, could you repeat the question, Anishin?
+Potuz: I'm sorry, could you repeat the question, Oisin?
 
 99
 00:18:51.110 --> 00:18:59.880
@@ -414,7 +414,7 @@ Potuz: So an attacker would just have to, like, spend a lot of time to crack one
 
 104
 00:19:46.860 --> 00:20:04.189
-Potuz: can track a key in minutes, then of course we need to disable slashing, and we need to already be outside of BLS altogether. I think what this is preventing is in case there is a classical attack to BLS that makes it profitable to kill the entire Validator set with just one key.
+Potuz: can crack a key in minutes, then of course we need to disable slashing, and we need to already be outside of BLS altogether. I think what this is preventing is in case there is a classical attack to BLS that makes it profitable to kill the entire Validator set with just one key.
 
 105
 00:20:04.240 --> 00:20:08.450
@@ -426,7 +426,7 @@ Oisin Kyne: Okay, I think I follow, and Gottfried also put in something about, l
 
 107
 00:20:23.190 --> 00:20:28.790
-Oisin Kyne: arguing for turning off flashing outright and stuff, but naturally, I'm probably in favor of keeping a correlated penalty.
+Oisin Kyne: arguing for turning off slashing outright and stuff, but naturally, I'm probably in favor of keeping a correlated penalty.
 
 108
 00:20:30.290 --> 00:20:33.419
@@ -502,11 +502,11 @@ Saulius Grigaitis | Grandine: Slashing the events and all those validators, so t
 
 126
 00:23:29.600 --> 00:23:31.120
-Ben Edgington: Okay. Potus?
+Ben Edgington: Okay. Potuz?
 
 127
 00:23:32.180 --> 00:23:51.939
-Potuz: Yeah, so, I mean, I know you said that we need to defer our decision on this, but, I mean, if it's 0, 1, 512, or 10, I don't care. We need this. Can we agree, at least, that we need this, that we are going to disable slashes one way or another, and we are going to ship this in Gloas, and then people can buy chat in Discord.
+Potuz: Yeah, so, I mean, I know you said that we need to defer our decision on this, but, I mean, if it's 0, 1, 512, or 10, I don't care. We need this. Can we agree, at least, that we need this, that we are going to disable slashes one way or another, and we are going to ship this in Gloas, and then people can bikeshed in Discord.
 
 128
 00:23:52.000 --> 00:23:55.709
@@ -514,7 +514,7 @@ Potuz: For as long as they want on the number, but… but…
 
 129
 00:23:55.910 --> 00:24:00.259
-Potuz: Can we agree that we want this in Glowa, so that we actually put this on releases already?
+Potuz: Can we agree that we want this in Gloas, so that we actually put this on releases already?
 
 130
 00:24:04.840 --> 00:24:10.450
@@ -546,7 +546,7 @@ Potuz: So if the number is large enough, well, yeah, so enabling it back could b
 
 137
 00:25:23.150 --> 00:25:30.080
-Potuz: So if we have a number that is at least, say, 16, that's probably, like, the risks enabling it back later.
+Potuz: So if we have a number that is at least, say, 16, that's probably, like, de-risks enabling it back later.
 
 138
 00:25:32.180 --> 00:25:36.069
@@ -558,7 +558,7 @@ Ben Edgington: Keep it turned off forever. It should be interesting.
 
 140
 00:25:41.360 --> 00:25:48.979
-Ben Edgington: Yeah, okay, so there's an agreement in principle, it seems, Potus, Marius?
+Ben Edgington: Yeah, okay, so there's an agreement in principle, it seems, Potuz, Marius?
 
 141
 00:25:51.390 --> 00:25:58.880
@@ -702,7 +702,7 @@ danny: I think in Bitcoin, they use a signaling mechanism, and they don't actual
 
 176
 00:30:48.270 --> 00:30:57.969
-danny: And so, like, there is a failure mode where 30% mistake weight does this, and then there's a attestation above, and then you actually do have a fork. So I…
+danny: And so, like, there is a failure mode where 30% of stake weight does this, and then there's a attestation above, and then you actually do have a fork. So I…
 
 177
 00:30:58.380 --> 00:30:59.570
@@ -726,7 +726,7 @@ Ben Edgington: Question, any implications for the Hoodi fork? I think no, but we
 
 182
 00:31:38.990 --> 00:31:43.340
-Ben Edgington: Yeah, Potu says no implications. So…
+Ben Edgington: Yeah, Potuz says no implications. So…
 
 183
 00:31:45.520 --> 00:31:49.830
@@ -734,7 +734,7 @@ Ben Edgington: So, bearing that in mind, I mean, I… we… Given that…
 
 184
 00:31:50.100 --> 00:32:02.970
-Ben Edgington: all clients will have to be updated for Glamsterdam, in the sense that all node operators will have to make the update. If your Glamstam mainnet release includes this as the default, then,
+Ben Edgington: all clients will have to be updated for Glamsterdam, in the sense that all node operators will have to make the update. If your Glamsterdam mainnet release includes this as the default, then,
 
 185
 00:32:03.170 --> 00:32:11.069
@@ -762,7 +762,7 @@ Ben Edgington: Okay, can we move on?
 
 191
 00:32:44.930 --> 00:32:50.550
-Ben Edgington: Right, okay, the main business, for today, Hegota re-scoping. So.
+Ben Edgington: Right, okay, the main business, for today, Heze re-scoping. So.
 
 192
 00:32:50.800 --> 00:33:00.219
@@ -794,7 +794,7 @@ Ben Edgington: The champions of this, as you will know, have,
 
 199
 00:33:32.250 --> 00:33:46.779
-Ben Edgington: withdrawn their support for including this in Hegota, so, anyone want to step in as new champion for this, at your own peril, or are we good to DFI this? And as a reminder, this was the headliner for Hegota.
+Ben Edgington: withdrawn their support for including this in Heze, so, anyone want to step in as new champion for this, at your own peril, or are we good to DFI this? And as a reminder, this was the headliner for Heze.
 
 200
 00:33:47.000 --> 00:33:50.639
@@ -818,7 +818,7 @@ Ben Edgington: Calling that 7805 Fork Choice Inclusion List DFI.
 
 205
 00:34:14.719 --> 00:34:31.479
-Ben Edgington: 8015, also SFI, remove, deposit, and ETH1 data fields. This, I think, is already on DevNets, and, I'm told would be more work to remove than to keep at the moment. It's also minimally invasive.
+Ben Edgington: 8015, also SFI, remove, deposit, and ETH1 data fields. This, I think, is already on devnets, and, I'm told would be more work to remove than to keep at the moment. It's also minimally invasive.
 
 206
 00:34:31.639 --> 00:34:39.840
@@ -838,7 +838,7 @@ Ben Edgington: Right, more juicy ones. 8148, custom sweep threshold for… Valid
 
 210
 00:35:03.960 --> 00:35:09.140
-Ben Edgington: Lido Gregg wished to speak to this. Greg, are you on the call?
+Ben Edgington: Lido's Greg wished to speak to this. Greg, are you on the call?
 
 211
 00:35:09.140 --> 00:35:09.700
@@ -870,7 +870,7 @@ Greg K: So, of course, we are not kind of married with EIP, and we realize that,
 
 218
 00:35:51.320 --> 00:35:56.589
-Greg K: to the fine-grained details of the Pico migration,
+Greg K: to the fine-grained details of the PQ migration,
 
 219
 00:35:56.910 --> 00:36:01.090
@@ -878,11 +878,11 @@ Greg K: Especially regarding the 0x01 or 0x02 validators.
 
 220
 00:36:01.170 --> 00:36:16.979
-Greg K: So, I know that we are in unexplored territories in terms of governance, but we're kind of discussing, not particular hard folks right now, but we'll be mainly discussing, solutions.
+Greg K: So, I know that we are in unexplored territories in terms of governance, but we're kind of discussing, not particular hard forks right now, but we'll be mainly discussing, solutions.
 
 221
 00:36:16.980 --> 00:36:25.930
-Greg K: for example, PQFAST, that will be discussed later, or PQ Caspar, or PQDC, whatever, and those, solutions
+Greg K: for example, PQFAST, that will be discussed later, or PQ Gasper, or PQDC, whatever, and those, solutions
 
 222
 00:36:25.930 --> 00:36:34.560
@@ -914,7 +914,7 @@ Greg K: that, like, in terms of governance, I think what I'm saying now, it mean
 
 229
 00:37:53.520 --> 00:38:04.499
-Greg K: Unless we know that in, Izar, 0x01 Validators will be deprecated completely. So that would be the only reason that, I think this could…
+Greg K: Unless we know that in, I-star, 0x01 Validators will be deprecated completely. So that would be the only reason that, I think this could…
 
 230
 00:38:04.500 --> 00:38:06.110
@@ -930,35 +930,35 @@ Ben Edgington: So, who… okay, Barnabas can't…
 
 233
 00:38:32.210 --> 00:38:41.099
-Barnabas: So we recently made a change to also allow 0x01 to do the post-wantum registration, so I think for, at least for Hegota.
+Barnabas: So we recently made a change to also allow 0x01 to do the post-quantum registration, so I think for, at least for Hegota.
 
 234
 00:38:41.460 --> 00:38:49.529
-Barnabas: We should just DFI this for now, and then for ISR, we could revisit, depending on whether we want to actually migrate 0.01 or…
+Barnabas: We should just DFI this for now, and then for I-star, we could revisit, depending on whether we want to actually migrate 0x01 or…
 
 235
 00:38:49.680 --> 00:38:52.229
-Barnabas: Do we want to just stick to 002?
+Barnabas: Do we want to just stick to 0x02?
 
 236
 00:38:54.850 --> 00:39:19.530
-Greg K: Yeah, that's the point. There is it here because I saw that there is this item, like, I see, on the spec, I think it's already added the 001, but there was some discussion on the agenda for today, like, might be done later. So this is why I'm saying that in case we decide to throw away, like, 0-01 validators, I think the EIP should be considered for some hard work. I don't say check with that necessarily, but
+Greg K: Yeah, that's the point. There is it here because I saw that there is this item, like, I see, on the spec, I think it's already added the 0x01, but there was some discussion on the agenda for today, like, might be done later. So this is why I'm saying that in case we decide to throw away, like, 0x01 validators, I think the EIP should be considered for some hard fork. I don't say check with that necessarily, but
 
 237
 00:39:19.530 --> 00:39:24.029
-Greg K: it might be Hekoda, depending on when this, happens.
+Greg K: it might be Hegota, depending on when this, happens.
 
 238
 00:39:24.030 --> 00:39:28.659
-Greg K: If we keep 0x0 invalidata for now, then I, like.
+Greg K: If we keep 0x01 validators for now, then I, like.
 
 239
 00:39:28.840 --> 00:39:48.589
-Greg K: for the next two hard fork, let's say, then, indeed, it's not needed for Hegota. Yeah, last comment, like, the EIP is intended to help consolidations. So, if we go to a PQ Ethereum with still 0x01 and 0x021 validators, which seems to be the case right now, then, of course.
+Greg K: for the next two hard fork, let's say, then, indeed, it's not needed for Hegota. Yeah, last comment, like, the EIP is intended to help consolidations. So, if we go to a PQ Ethereum with still 0x01 and 0x02 validators, which seems to be the case right now, then, of course.
 
 240
 00:39:48.590 --> 00:39:51.360
-Greg K: Yeah, this AP is not there, like, it's key.
+Greg K: Yeah, this EIP is not there, like, it's key.
 
 241
 00:39:53.850 --> 00:39:56.160
@@ -982,15 +982,15 @@ Ben Edgington: Thank you.
 
 246
 00:40:31.610 --> 00:40:39.210
-Ben Edgington: Any views from client teams? What's the appetite for keeping this in Hegota? I should say that
+Ben Edgington: Any views from client teams? What's the appetite for keeping this in Heze? I should say that
 
 247
 00:40:39.640 --> 00:40:47.820
-Ben Edgington: in terms of delivery of Hegota, because of the… Deployment of the…
+Ben Edgington: in terms of delivery of Heze, because of the… Deployment of the…
 
 248
 00:40:47.850 --> 00:41:05.799
-Ben Edgington: the contract to register post-quantum key material, and the handling of that, it needs to be done in conjunction with the execution layer, so it will be a joint hego to fork. We can't separate those. So the timing of when it happens will be set by the execution layer when they're ready.
+Ben Edgington: the contract to register post-quantum key material, and the handling of that, it needs to be done in conjunction with the execution layer, so it will be a joint Hegota fork. We can't separate those. So the timing of when it happens will be set by the execution layer when they're ready.
 
 249
 00:41:05.800 --> 00:41:12.680
@@ -1022,7 +1022,7 @@ Greg K: Prenu Care.
 
 256
 00:42:11.450 --> 00:42:24.830
-Ben Edgington: Yeah, got it. So, Potus, yeah, it seems, until we've decided about 0x01 validators, that seems to be a prerequisite for making a good decision about whether to include this custom suite, EIP.
+Ben Edgington: Yeah, got it. So, Potuz, yeah, it seems, until we've decided about 0x01 validators, that seems to be a prerequisite for making a good decision about whether to include this custom sweep, EIP.
 
 257
 00:42:24.830 --> 00:42:35.050
@@ -1058,7 +1058,7 @@ Kevaundray Wedderburn: If we're allowing it in the preregistration.
 
 265
 00:43:12.550 --> 00:43:16.530
-Kevaundray Wedderburn: Because if it's an Izar, then shouldn't we DFI this now?
+Kevaundray Wedderburn: Because if it's an I-star, then shouldn't we DFI this now?
 
 266
 00:43:17.840 --> 00:43:26.299
@@ -1070,15 +1070,15 @@ Dima Gusakov | Lido: Then, by that time, we already need to have
 
 268
 00:43:31.100 --> 00:43:44.679
-Dima Gusakov | Lido: a clear path for them to migrate. So, if it's a two-stage process, so for example, on one… on Izar, we close deposits to Type 1, and on the next hard fork, we exit them.
+Dima Gusakov | Lido: a clear path for them to migrate. So, if it's a two-stage process, so for example, on one… on I-star, we close deposits to Type 1, and on the next hard fork, we exit them.
 
 269
 00:43:44.680 --> 00:43:48.129
-Dima Gusakov | Lido: then Izar is a great place for it. If
+Dima Gusakov | Lido: then I-star is a great place for it. If
 
 270
 00:43:48.130 --> 00:44:12.240
-Dima Gusakov | Lido: on Izar, we exit Type 1 validators, and we implement this EIP in the same hard fork, it will leave no window for the validators to actually migrate, which, in my opinion, might create a problem. So our way of thinking here is the… the fork… at the fork where we exit Type 1 validators, or they can no longer participate in Consensus, or whatever.
+Dima Gusakov | Lido: on I-star, we exit Type 1 validators, and we implement this EIP in the same hard fork, it will leave no window for the validators to actually migrate, which, in my opinion, might create a problem. So our way of thinking here is the… the fork… at the fork where we exit Type 1 validators, or they can no longer participate in Consensus, or whatever.
 
 271
 00:44:12.270 --> 00:44:16.209
@@ -1086,15 +1086,15 @@ Dima Gusakov | Lido: one fork before, we should have this EIP.
 
 272
 00:44:16.360 --> 00:44:25.270
-Dima Gusakov | Lido: But again, if we are not talking about… right now, we are allowing them to register PQ material, meaning that after Higota, they will survive.
+Dima Gusakov | Lido: But again, if we are not talking about… right now, we are allowing them to register PQ material, meaning that after Hegota, they will survive.
 
 273
 00:44:25.400 --> 00:44:35.070
-Dima Gusakov | Lido: If they will survive after Izar, then Izar is a good place for this EIP. If they will die at the Izar hard fork, then
+Dima Gusakov | Lido: If they will survive after I-star, then I-star is a good place for this EIP. If they will die at the I-star hard fork, then
 
 274
 00:44:35.070 --> 00:44:45.790
-Dima Gusakov | Lido: it might be too late to include it into the Izar, because we will leave no window for people to actually migrate, or we will make the migration process extremely complicated for them.
+Dima Gusakov | Lido: it might be too late to include it into the I-star, because we will leave no window for people to actually migrate, or we will make the migration process extremely complicated for them.
 
 275
 00:44:46.510 --> 00:44:47.610
@@ -1118,11 +1118,11 @@ Kevaundray Wedderburn: Like, I haven't seen a good reason why it's a definite ne
 
 280
 00:45:11.400 --> 00:45:12.130
-Ben Edgington: Notice.
+Ben Edgington: Potuz.
 
 281
 00:45:13.690 --> 00:45:26.599
-Potuz: Perhaps it's… it's a fair way of putting this discussion, in the fact that, it's pretty much tied up with what we're gonna do on the next two forks, instead of on the very next one, which is HZ. It's…
+Potuz: Perhaps it's… it's a fair way of putting this discussion, in the fact that, it's pretty much tied up with what we're gonna do on the next two forks, instead of on the very next one, which is Heze. It's…
 
 282
 00:45:26.600 --> 00:45:30.500
@@ -1130,7 +1130,7 @@ Potuz: One of the options would be to have, on the pre-registration.
 
 283
 00:45:30.500 --> 00:45:50.589
-Potuz: contract itself, the… the… overload this with forcing validators to consolidate, and then, that's one path. Another path is just, allowing or not 001 or 002, and then, absorb those pre-confirmations on, pre-registrations on… on Hegota, but
+Potuz: contract itself, the… the… overload this with forcing validators to consolidate, and then, that's one path. Another path is just, allowing or not 0x01 or 0x02, and then, absorb those pre-confirmations on, pre-registrations on… on Heze, but
 
 284
 00:45:50.610 --> 00:46:01.749
@@ -1138,7 +1138,7 @@ Potuz: I think it's fair to say that we are defaulting not to include this, and 
 
 285
 00:46:01.750 --> 00:46:18.290
-Potuz: would not allow 001 validators, and then if it becomes necessary to have this in Hegota, which most designs will not have it necessary in Hegota, we might consider this again, but let's just pencil in that it's not going to be included by default.
+Potuz: would not allow 0x01 validators, and then if it becomes necessary to have this in Heze, which most designs will not have it necessary in Heze, we might consider this again, but let's just pencil in that it's not going to be included by default.
 
 286
 00:46:20.080 --> 00:46:40.849
@@ -1170,7 +1170,7 @@ Ben Edgington: Okay, so parked in CFI. Great, thanks all. We need to move on. Wh
 
 293
 00:47:44.860 --> 00:47:52.210
-Ben Edgington: So, Sukun is champion, and Sukun has, withdrawn this for consideration for Hegota.
+Ben Edgington: So, Sukun is champion, and Sukun has, withdrawn this for consideration for Heze.
 
 294
 00:47:52.290 --> 00:48:05.109
@@ -1186,7 +1186,7 @@ Ben Edgington: 8365, disallow new 0x00 validators. This is CFI, currently, Are w
 
 297
 00:48:36.070 --> 00:48:37.889
-Barnabas: We believe in a CFIt, I guess.
+Barnabas: We could leave it CFI, I guess.
 
 298
 00:48:39.030 --> 00:48:40.750
@@ -1198,7 +1198,7 @@ Barnabas: We could even SFI.
 
 300
 00:48:43.540 --> 00:48:49.440
-Ben Edgington: Yeah, I'm open to SFI. Has it been through the required steps? It's on DevNets, right?
+Ben Edgington: Yeah, I'm open to SFI. Has it been through the required steps? It's on devnets, right?
 
 301
 00:48:49.920 --> 00:48:50.860
@@ -1222,7 +1222,7 @@ Ben Edgington: Okay, you want to decide today whether we… what we do with,
 
 306
 00:49:20.910 --> 00:49:28.550
-Ben Edgington: existing, so people who deposit to the contract after we have disallowed Type 00000, is that…
+Ben Edgington: existing, so people who deposit to the contract after we have disallowed Type 0x00, is that…
 
 307
 00:49:28.670 --> 00:49:29.660
@@ -1234,11 +1234,11 @@ Ben Edgington: Yeah, do we have, anything written down about this? Do we have an
 
 309
 00:49:41.920 --> 00:49:49.059
-Barnabas: Yeah, I have two open PRs, one for the Consensus pack and one for the EIP, to basically,
+Barnabas: Yeah, I have two open PRs, one for the consensus specs and one for the EIP, to basically,
 
 310
 00:49:49.820 --> 00:49:58.870
-Barnabas: put the Validator into a pause date instead. It's a… logically, it's a bit more work, but it's not crazy lift.
+Barnabas: put the Validator into a pause state instead. It's a… logically, it's a bit more work, but it's not crazy lift.
 
 311
 00:49:59.720 --> 00:50:09.230
@@ -1250,7 +1250,7 @@ Ben Edgington: Yeah, I think that's fair. Let's just spend a couple of minutes o
 
 313
 00:50:20.130 --> 00:50:32.400
-Ben Edgington: Deposits, so… so deposits would land on the Beacon chain after… so after we've disallowed 000 deposits, they'll still land on the Beacon chain if people made one, but they would be recoverable,
+Ben Edgington: Deposits, so… so deposits would land on the Beacon chain after… so after we've disallowed 0x00 deposits, they'll still land on the Beacon chain if people made one, but they would be recoverable,
 
 314
 00:50:32.610 --> 00:50:36.220
@@ -1258,11 +1258,11 @@ Ben Edgington: By, by the usual mechanisms. Is that…
 
 315
 00:50:36.560 --> 00:50:40.290
-Ben Edgington: Is that correct, Bandava? So the ETH is not lost forever?
+Ben Edgington: Is that correct, Barnabas? So the ETH is not lost forever?
 
 316
 00:50:40.850 --> 00:50:49.009
-Barnabas: Yeah, so they could still make a 0x01 BNS change, which we could then disable in Izar, but it is still,
+Barnabas: Yeah, so they could still make a 0x01 BLS change, which we could then disable in I-star, but it is still,
 
 317
 00:50:49.820 --> 00:50:54.099
@@ -1270,19 +1270,19 @@ Barnabas: Yeah, I don't know if… I don't know if you want to do this.
 
 318
 00:50:55.070 --> 00:50:56.699
-Ben Edgington: Yep. Alright, Potus?
+Ben Edgington: Yep. Alright, Potuz?
 
 319
 00:50:57.250 --> 00:51:08.779
-Potuz: Yeah, so definitely BLS changes and 00 validators are gone on ISTA, so we can talk about, like, probably recovering that ETH later, that's a discussion that I don't want to have here.
+Potuz: Yeah, so definitely BLS changes and 0x00 validators are gone on I-star, so we can talk about, like, probably recovering that ETH later, that's a discussion that I don't want to have here.
 
 320
 00:51:08.780 --> 00:51:19.690
-Potuz: But, let's agree that we're not going to have BLS changes on Izar, and definitely anything that comes in for a 00 Validator after Izar is burnt.
+Potuz: But, let's agree that we're not going to have BLS changes on I-star, and definitely anything that comes in for a 0x00 Validator after I-star is burnt.
 
 321
 00:51:22.180 --> 00:51:30.490
-Ben Edgington: Right, so this would be a temporary measure between Hegota and Izar, for people who make the mistake, right?
+Ben Edgington: Right, so this would be a temporary measure between Heze and I-star, for people who make the mistake, right?
 
 322
 00:51:32.020 --> 00:51:33.640
@@ -1294,7 +1294,7 @@ Potuz: Concretely, the proposal is to keep the deposits for existing validators,
 
 324
 00:51:42.230 --> 00:51:48.719
-Potuz: at, after fork, or do you want to also onboard 00 Validators after Hegota?
+Potuz: at, after fork, or do you want to also onboard 0x00 Validators after Heze?
 
 325
 00:51:49.150 --> 00:51:55.250
@@ -1306,15 +1306,15 @@ Barnabas: So they could still do operations on the chain.
 
 327
 00:52:02.170 --> 00:52:09.460
-Potuz: I'm very confused. So currently, I think we agreed that we will not process deposits for 00 Validators at HESI.
+Potuz: I'm very confused. So currently, I think we agreed that we will not process deposits for 0x00 Validators at Heze.
 
 328
 00:52:09.910 --> 00:52:19.940
-Potuz: And now you're proposing that the existing 00 validators continue working during Hegota up to Izar, which I think that's, by default, what we upgrade already.
+Potuz: And now you're proposing that the existing 0x00 validators continue working during Heze up to I-star, which I think that's, by default, what we upgrade already.
 
 329
 00:52:22.080 --> 00:52:27.859
-Barnabas: Right, but you just said that you want to disable the B less change in Izar.
+Barnabas: Right, but you just said that you want to disable the BLS change in I-star.
 
 330
 00:52:28.240 --> 00:52:28.810
@@ -1330,7 +1330,7 @@ Barnabas: So how… like, if someone is running a Validator, after… has a…
 
 333
 00:52:38.450 --> 00:52:45.720
-Barnabas: like, up till I start, then they will basically have burned it, so, like… Yeah, I, I…
+Barnabas: like, up till I-star, then they will basically have burned it, so, like… Yeah, I, I…
 
 334
 00:52:45.720 --> 00:52:45.995
@@ -1342,11 +1342,11 @@ Barnabas: I think we can…
 
 336
 00:52:47.290 --> 00:52:58.269
-Potuz: do on the Beacon chain after Izar, and we've changed the signature scheme. So the best we can offer a Validator that is currently a 00 Validator is to allow them to continue being active during Hegota,
+Potuz: do on the Beacon chain after I-star, and we've changed the signature scheme. So the best we can offer a Validator that is currently a 0x00 Validator is to allow them to continue being active during Heze,
 
 337
 00:52:58.480 --> 00:53:17.040
-Potuz: And during that time, we can still take BLS changes and pre-registrations, and they can actually do the full thing to convert themselves into a PQ Validator, but at the Izar fork, that ETH is no… we can keep the record that we had that ETH, and we can try to do some social thing later off-chain, but
+Potuz: And during that time, we can still take BLS changes and pre-registrations, and they can actually do the full thing to convert themselves into a PQ Validator, but at the I-star fork, that ETH is no… we can keep the record that we had that ETH, and we can try to do some social thing later off-chain, but
 
 338
 00:53:17.370 --> 00:53:19.310
@@ -1354,7 +1354,7 @@ Potuz: The Validator is gone.
 
 339
 00:53:20.680 --> 00:53:25.140
-Kevaundray Wedderburn: Yeah, I think Barnabas is talking about something different. So, at Hegota.
+Kevaundray Wedderburn: Yeah, I think Barnabas is talking about something different. So, at Heze.
 
 340
 00:53:25.300 --> 00:53:35.220
@@ -1362,7 +1362,7 @@ Kevaundray Wedderburn: when a 0x0 Validator deposits, what happens? So we can ma
 
 341
 00:53:35.790 --> 00:53:38.869
-Kevaundray Wedderburn: Or we… or we can make them… or we can just burn their EF.
+Kevaundray Wedderburn: Or we… or we can make them… or we can just burn their ETH.
 
 342
 00:53:40.230 --> 00:53:43.360
@@ -1374,11 +1374,11 @@ Potuz: Yeah, so the easiest solution
 
 344
 00:53:45.730 --> 00:53:58.829
-Potuz: And I thought that we had agreed about this weeks ago. I mean, we can open that discussion again. Probably it's my misunderstanding, but the simplest thing is just to not process the deposit, which effectively means that it is going to be burnt at Hegota,
+Potuz: And I thought that we had agreed about this weeks ago. I mean, we can open that discussion again. Probably it's my misunderstanding, but the simplest thing is just to not process the deposit, which effectively means that it is going to be burnt at Heze,
 
 345
 00:53:59.450 --> 00:54:04.449
-Potuz: That's definitely the easiest and dearest solution from the Consensus side.
+Potuz: That's definitely the easiest and clearest solution from the Consensus side.
 
 346
 00:54:05.530 --> 00:54:18.690
@@ -1426,7 +1426,7 @@ Ben Edgington: Well, while I'm very sympathetic to Barnabas' approach, in genera
 
 357
 00:55:41.360 --> 00:55:53.349
-Ben Edgington: as long as we are very clear on the messaging, and we don't support the tooling to submit 000, I think at this point we should probably go with a simpler solution.
+Ben Edgington: as long as we are very clear on the messaging, and we don't support the tooling to submit 0x00, I think at this point we should probably go with a simpler solution.
 
 358
 00:55:54.270 --> 00:56:01.110
@@ -1514,15 +1514,15 @@ Ben Edgington: Right, last one, of the pre-existing ones. So, we previously PFI'
 
 379
 00:57:57.800 --> 00:58:16.299
-Ben Edgington: So this would need to go into Hegota. We would deploy the smart contract to take, for registering post-quantum keys, to the execution layer, and then in the Hegota fork, the Consensus layer could start ingesting those and dequeuing them from the smart contract.
+Ben Edgington: So this would need to go into Heze. We would deploy the smart contract to take, for registering post-quantum keys, to the execution layer, and then in the Heze fork, the Consensus layer could start ingesting those and dequeuing them from the smart contract.
 
 380
 00:58:16.500 --> 00:58:28.820
-Ben Edgington: It is both EL and CL, as I understand it, so it's cross-layer, so this is what would tie Hegota to, Hegota, into Hegota. So,
+Ben Edgington: It is both EL and CL, as I understand it, so it's cross-layer, so this is what would tie Heze to, Bogota, into Hegota. So,
 
 381
 00:58:29.410 --> 00:58:33.280
-Ben Edgington: I think Kev and Potus are champions for this,
+Ben Edgington: I think Kev and Potuz are champions for this,
 
 382
 00:58:33.560 --> 00:58:35.480
@@ -1550,7 +1550,7 @@ Toni Wahrstätter: And it… it would make sense to just keep a constant fee in 
 
 388
 00:59:15.380 --> 00:59:17.210
-Ben Edgington: Okay, noted, Potus?
+Ben Edgington: Okay, noted, Potuz?
 
 389
 00:59:17.700 --> 00:59:26.629
@@ -1558,11 +1558,11 @@ Potuz: Yeah, so the problem is that there's also decisions to be made on the con
 
 390
 00:59:26.820 --> 00:59:43.509
-Potuz: So… so this is… I think at this point, that EIP is just a shell, saying we are going to pre-deploy a contract before the Hegota fork. At the Hegota fork, we are going to take those pre… Pre-confirmation… Pre… I keep saying that… those pre-registrations.
+Potuz: So… so this is… I think at this point, that EIP is just a shell, saying we are going to pre-deploy a contract before the Heze fork. At the Heze fork, we are going to take those pre… Pre-confirmation… Pre… I keep saying that… those pre-registrations.
 
 391
 00:59:43.510 --> 00:59:57.509
-Potuz: But we don't really know how those pre-registrations are going to be, nor the fee- mechanism that Toni's saying, so we need to change the contract, and we need to change how those, pre-registrations are going to be consumed at the Hegota fork on the CL side.
+Potuz: But we don't really know how those pre-registrations are going to be, nor the fee- mechanism that Toni's saying, so we need to change the contract, and we need to change how those, pre-registrations are going to be consumed at the Heze fork on the CL side.
 
 392
 00:59:57.510 --> 01:00:03.629
@@ -1594,7 +1594,7 @@ Ben Edgington: Yep.
 
 399
 01:00:47.660 --> 01:00:55.610
-Ben Edgington: Great, thank you. We are through the existing Hegota scope stuff. There are a couple of other things, to look at quickly.
+Ben Edgington: Great, thank you. We are through the existing Heze scope stuff. There are a couple of other things, to look at quickly.
 
 400
 01:00:55.770 --> 01:01:02.619
@@ -1618,11 +1618,11 @@ Barnabas: So this would, basically just help us,
 
 405
 01:01:24.490 --> 01:01:29.779
-Barnabas: Making sure that, the 00 dilators are,
+Barnabas: Making sure that, the 0x00 validators are,
 
 406
 01:01:29.930 --> 01:01:33.150
-Barnabas: Exited at the Hegota fork.
+Barnabas: Exited at the H-star fork.
 
 407
 01:01:33.810 --> 01:01:35.620
@@ -1634,15 +1634,15 @@ Barnabas: And then that would still give them time to, possibly, migrate over to
 
 409
 01:01:44.630 --> 01:01:46.509
-Barnabas: Before I start.
+Barnabas: Before I-star.
 
 410
 01:01:48.010 --> 01:01:59.219
-Barnabas: I'm just a bit worried that if we try to retire everyone at Izar, and disable the BLS change also at Izar, that there will be a few accounts that will be stuck.
+Barnabas: I'm just a bit worried that if we try to retire everyone at I-star, and disable the BLS change also at I-star, that there will be a few accounts that will be stuck.
 
 411
 01:01:59.490 --> 01:02:07.920
-Barnabas: We have about 9,000 validators, so I think, exiting them at Hegota is the correct place to do.
+Barnabas: We have about 9,000 validators, so I think, exiting them at H-star is the correct place to do.
 
 412
 01:02:09.850 --> 01:02:10.470
@@ -1658,7 +1658,7 @@ Dima Gusakov | Lido: Meaning that there will be an incentive for them to exit, s
 
 415
 01:02:31.700 --> 01:02:43.810
-Potuz: No, no, no, there's no penalties. You don't need to prayer… to… to prayer register at Hegota, and if you haven't pre-registered and you're active at the iFork, you're gonna be exited at the iFork.
+Potuz: No, no, no, there's no penalties. You don't need to pre… to… to pre-register at Heze, and if you haven't pre-registered and you're active at the iFork, you're gonna be exited at the iFork.
 
 416
 01:02:44.040 --> 01:02:45.170
@@ -1670,11 +1670,11 @@ Dima Gusakov | Lido: Okay.
 
 418
 01:02:45.560 --> 01:02:56.619
-Potuz: Not doing anything. So this EIP is just saying, let's do this in Hegota, forcibly, instead of doing it on the Izar, when we're going to have to do it anyways. So I don't see any reason to include this in Hegota.
+Potuz: Not doing anything. So this EIP is just saying, let's do this in Heze, forcibly, instead of doing it on the I-star, when we're going to have to do it anyways. So I don't see any reason to include this in Heze.
 
 419
 01:02:58.160 --> 01:03:01.629
-Dima Gusakov | Lido: Yeah, then I also think that Izar is a better place. Sorry.
+Dima Gusakov | Lido: Yeah, then I also think that I-star is a better place. Sorry.
 
 420
 01:03:01.630 --> 01:03:04.270
@@ -1682,7 +1682,7 @@ Ben Edgington: Yeah. Thanks, Dima. Yeah, Kev?
 
 421
 01:03:05.390 --> 01:03:18.230
-Kevaundray Wedderburn: No, I was gonna agree with Potus. I don't think it makes sense to, exit them now, especially if we have, let's say, a thousand 0x01 validators that don't register. Then you sort of have the same problem in Izar.
+Kevaundray Wedderburn: No, I was gonna agree with Potuz. I don't think it makes sense to, exit them now, especially if we have, let's say, a thousand 0x01 validators that don't register. Then you sort of have the same problem in I-star.
 
 422
 01:03:22.500 --> 01:03:25.300
@@ -1698,11 +1698,11 @@ Ben Edgington: Okay. Alright, so we will not PFI this or take it further.
 
 425
 01:03:33.360 --> 01:03:40.930
-Ben Edgington: At this point in time, thank you. Good. Anything else on Hegota, stroke, Hegota?
+Ben Edgington: At this point in time, thank you. Good. Anything else on Heze, stroke, Hegota?
 
 426
 01:03:47.840 --> 01:03:54.550
-Ben Edgington: Fantastic. Right, Izar, and first up, deciding a name, and
+Ben Edgington: Fantastic. Right, I-star, and first up, deciding a name, and
 
 427
 01:03:54.760 --> 01:04:01.729
@@ -1722,7 +1722,7 @@ Ben Edgington: Number two, one of the original meanings, of Izar is veil, or loi
 
 431
 01:04:20.650 --> 01:04:35.239
-Ben Edgington: And the whole point of the Izar upgrade is to veil our privates from AI and quantum computers, so that kind of seems appropriate. And there's a minimal change from Izar to ISAR, and I like that. So, I am…
+Ben Edgington: And the whole point of the I-star upgrade is to veil our privates from AI and quantum computers, so that kind of seems appropriate. And there's a minimal change from I-star to Izar, and I like that. So, I am…
 
 432
 01:04:35.370 --> 01:04:44.420
@@ -1782,15 +1782,15 @@ Francesco D'Amato: generally you have to decide, what is the… what is the plan
 
 446
 01:06:07.440 --> 01:06:20.449
-Francesco D'Amato: Until now, we've had these two paths that we were comparing, which were PQ Gasper, that's what most people have been working on, pretty much just, like, slotting in PQ signatures in Caspar and leaving everything as is.
+Francesco D'Amato: Until now, we've had these two paths that we were comparing, which were PQ Gasper, that's what most people have been working on, pretty much just, like, slotting in PQ signatures in Gasper and leaving everything as is.
 
 447
 01:06:20.450 --> 01:06:28.209
-Francesco D'Amato: But this, like, slotting in also kind of involves replacing aggregation, and so it, involves LeanVM, which is maybe, like, the bigger piece of machinery there.
+Francesco D'Amato: But this, like, slotting in also kind of involves replacing aggregation, and so it, involves leanVM, which is maybe, like, the bigger piece of machinery there.
 
 448
 01:06:28.220 --> 01:06:43.610
-Francesco D'Amato: So that's this middle path here, and I don't know, we don't exactly know what the timeline of this would be, but we know that probably the bigger, kind of, timeline risk or dependencies is the one on LeanVM. Then there is PQDC, and there, yeah, this…
+Francesco D'Amato: So that's this middle path here, and I don't know, we don't exactly know what the timeline of this would be, but we know that probably the bigger, kind of, timeline risk or dependencies is the one on leanVM. Then there is PQDC, and there, yeah, this…
 
 449
 01:06:43.640 --> 01:06:49.190
@@ -1818,11 +1818,11 @@ Francesco D'Amato: we should try to think if there is a way to move even faster.
 
 455
 01:07:51.290 --> 01:08:09.009
-Francesco D'Amato: So what we came up with is… I mean, yeah, I guess the general would be basically just to figure out what is the… what can we take away from PQ Gasper, and it seems like, probably, again, LeanVM being this, kind of big piece of machinery, potentially is the thing that we could try to do without.
+Francesco D'Amato: So what we came up with is… I mean, yeah, I guess the general would be basically just to figure out what is the… what can we take away from PQ Gasper, and it seems like, probably, again, leanVM being this, kind of big piece of machinery, potentially is the thing that we could try to do without.
 
 456
 01:08:09.010 --> 01:08:19.659
-Francesco D'Amato: To remove, like, I mean, some of the timeline, but also some of the timeline risk. So in maybe, you know, maybe the best possible world of shipping LeanVM is not actually even that bad, but there's also risk around it.
+Francesco D'Amato: To remove, like, I mean, some of the timeline, but also some of the timeline risk. So in maybe, you know, maybe the best possible world of shipping leanVM is not actually even that bad, but there's also risk around it.
 
 457
 01:08:19.729 --> 01:08:22.090
@@ -1834,7 +1834,7 @@ Francesco D'Amato: actually forces the design space quite a bit. Quickly go thro
 
 459
 01:08:38.380 --> 01:08:57.249
-Francesco D'Amato: And yeah, without LeanVM, we cannot aggregate them. There's, like, quite a few, kind of, you know, resource problems, that we could have, but I think what we think is probably the worst one that would be the bottleneck is the block size. So say we had 1,000, signatures per block, so this would be 32,000 validators per epoch.
+Francesco D'Amato: And yeah, without leanVM, we cannot aggregate them. There's, like, quite a few, kind of, you know, resource problems, that we could have, but I think what we think is probably the worst one that would be the bottleneck is the block size. So say we had 1,000, signatures per block, so this would be 32,000 validators per epoch.
 
 460
 01:08:57.250 --> 01:09:21.509
@@ -1850,7 +1850,7 @@ Francesco D'Amato: Pretty massive blocks.
 
 463
 01:09:25.410 --> 01:09:40.630
-Francesco D'Amato: And then, yeah, basically, you know, even in the best case, like, okay, there's maybe consolidation, but we really cannot get it down so much that we would actually be comfortable just with consolidation, so even if we got it down to, you know, $32,000, which is, like.
+Francesco D'Amato: And then, yeah, basically, you know, even in the best case, like, okay, there's maybe consolidation, but we really cannot get it down so much that we would actually be comfortable just with consolidation, so even if we got it down to, you know, 32,000, which is, like.
 
 464
 01:09:40.670 --> 01:09:50.690
@@ -1894,7 +1894,7 @@ Francesco D'Amato: Unless you do it in, like, fancier ways, and yeah, I think we
 
 474
 01:11:51.270 --> 01:12:10.899
-Francesco D'Amato: And then, basically, what we've kind of… originally, we were thinking maybe this, like, capped top-end thing can be an option and can be made, like, reasonably permissionless in terms of entering, this set, and you could still pay rewards to people that are not in this, testing set, and they could still propose and things like that, but yeah, ultimately, we've kind of…
+Francesco D'Amato: And then, basically, what we've kind of… originally, we were thinking maybe this, like, capped top-end thing can be an option and can be made, like, reasonably permissionless in terms of entering, this set, and you could still pay rewards to people that are not in this, attesting set, and they could still propose and things like that, but yeah, ultimately, we've kind of…
 
 475
 01:12:11.270 --> 01:12:25.510
@@ -1926,7 +1926,7 @@ Francesco D'Amato: and 100K validators in total, so, 1% of the time you would be
 
 482
 01:13:43.560 --> 01:13:56.500
-Francesco D'Amato: And this basically lets us, keep rewarding people for actual work that they do, and keep the system, like, more incentive compatible. And again, this is all meant to be this more, like, temporary state, until we can actually ship LeanVM.
+Francesco D'Amato: And this basically lets us, keep rewarding people for actual work that they do, and keep the system, like, more incentive compatible. And again, this is all meant to be this more, like, temporary state, until we can actually ship leanVM.
 
 483
 01:13:56.500 --> 01:14:11.630
@@ -1938,7 +1938,7 @@ Francesco D'Amato: And then, yeah, there's this kind of consolidation of the for
 
 485
 01:14:20.320 --> 01:14:35.689
-Francesco D'Amato: it's a core part of this in the sense that it's more important for this proposal to have a lot of consolidation on the fork than if we had LeanVM, so it's a core part in this sense. But I think it's actually generally something that would be good to do at the PQ fork.
+Francesco D'Amato: it's a core part of this in the sense that it's more important for this proposal to have a lot of consolidation on the fork than if we had leanVM, so it's a core part in this sense. But I think it's actually generally something that would be good to do at the PQ fork.
 
 486
 01:14:35.690 --> 01:14:46.710
@@ -1966,11 +1966,11 @@ Francesco D'Amato: maybe… yeah, I don't need to go through everything, but, li
 
 492
 01:15:32.570 --> 01:15:45.509
-Francesco D'Amato: sense of the word that makes sense in the conditions that we're in now, then it's not really an option, and then the choice is really between, like, PQ gas per or some even more minimal thing, like what we've been trying to…
+Francesco D'Amato: sense of the word that makes sense in the conditions that we're in now, then it's not really an option, and then the choice is really between, like, PQ Gasper or some even more minimal thing, like what we've been trying to…
 
 493
 01:15:45.510 --> 01:15:55.500
-Francesco D'Amato: come up with. And, yeah, I think, I don't know, potentially it could be something that could be shipped, like, closer to Q1, whereas maybe PQ Gaspar needs a few more months.
+Francesco D'Amato: come up with. And, yeah, I think, I don't know, potentially it could be something that could be shipped, like, closer to Q1, whereas maybe PQ Gasper needs a few more months.
 
 494
 01:15:55.570 --> 01:15:58.280
@@ -1990,7 +1990,7 @@ Ben Edgington: Mark, I think I saw your hand first.
 
 498
 01:16:18.140 --> 01:16:25.710
-ethDreamer (Mark): Yep. So, yeah, so right now we're targeting H-STAR for, March.
+ethDreamer (Mark): Yep. So, yeah, so right now we're targeting H-star for, March.
 
 499
 01:16:26.130 --> 01:16:27.580
@@ -2002,7 +2002,7 @@ ethDreamer (Mark): So then, the fork after that is where this decision lies, and
 
 501
 01:16:37.430 --> 01:16:44.450
-ethDreamer (Mark): And this all depends, like, hinges entirely on LeanVM timelines, and…
+ethDreamer (Mark): And this all depends, like, hinges entirely on leanVM timelines, and…
 
 502
 01:16:45.010 --> 01:16:59.550
@@ -2010,11 +2010,11 @@ ethDreamer (Mark): like, that is the one thing that I… it's really hard, as fa
 
 503
 01:16:59.550 --> 01:17:10.030
-ethDreamer (Mark): like, LeanVM production ready by maybe July, but that is… but, I mean, that itself involves, I think, rushing LeanVM and…
+ethDreamer (Mark): like, leanVM production ready by maybe July, but that is… but, I mean, that itself involves, I think, rushing leanVM and…
 
 504
 01:17:10.090 --> 01:17:16.689
-ethDreamer (Mark): My understanding is that, like, a bug in lean VM, like, especially in the verifier circuit, could be just as catastrophic, almost, or…
+ethDreamer (Mark): My understanding is that, like, a bug in leanVM, like, especially in the verifier circuit, could be just as catastrophic, almost, or…
 
 505
 01:17:16.940 --> 01:17:22.020
@@ -2022,7 +2022,7 @@ ethDreamer (Mark): Potentially as the coin… as, like, having our signatures co
 
 506
 01:17:22.370 --> 01:17:30.050
-ethDreamer (Mark): if that's… if other people are in agreement with that, that a rushed timeline on LeanVM points us to July.
+ethDreamer (Mark): if that's… if other people are in agreement with that, that a rushed timeline on leanVM points us to July.
 
 507
 01:17:30.410 --> 01:17:39.329
@@ -2038,7 +2038,7 @@ ethDreamer (Mark): Even if we get delayed on the FastPath and can't ship till…
 
 510
 01:17:51.390 --> 01:18:02.879
-ethDreamer (Mark): June, then we don't have a rushed LeanVM, but yeah, this is basically my question, is like, what does LeanVM look like on a rushed timeline, and what does it look like on a not-rushed timeline?
+ethDreamer (Mark): June, then we don't have a rushed leanVM, but yeah, this is basically my question, is like, what does leanVM look like on a rushed timeline, and what does it look like on a not-rushed timeline?
 
 511
 01:18:04.280 --> 01:18:09.860
@@ -2046,7 +2046,7 @@ Ben Edgington: Thanks, Mark, good question. I'm sure Emil will speak to this. I 
 
 512
 01:18:09.970 --> 01:18:25.050
-Ben Edgington: The most bullish person in Ethereum, Justin Drake, is, very bullish on LeanVM being production-ready by March the 1st. So, I've heard him say this a number of times, very recently. Just as a counterweight, Kev first, and then Emil.
+Ben Edgington: The most bullish person in Ethereum, Justin Drake, is, very bullish on leanVM being production-ready by March the 1st. So, I've heard him say this a number of times, very recently. Just as a counterweight, Kev first, and then Emil.
 
 513
 01:18:26.960 --> 01:18:30.640
@@ -2054,11 +2054,11 @@ Kevaundray Wedderburn: Yeah, thanks for the presentation, Francesco. I think…
 
 514
 01:18:31.390 --> 01:18:37.189
-Kevaundray Wedderburn: in some respects, it does… we shouldn't be looking at LeanVM, and we should be thinking about when do we want to ship
+Kevaundray Wedderburn: in some respects, it does… we shouldn't be looking at leanVM, and we should be thinking about when do we want to ship
 
 515
 01:18:37.460 --> 01:18:39.520
-Kevaundray Wedderburn: Pqcl?
+Kevaundray Wedderburn: PQCL?
 
 516
 01:18:39.820 --> 01:18:41.819
@@ -2066,7 +2066,7 @@ Kevaundray Wedderburn: And then walking back from there…
 
 517
 01:18:42.540 --> 01:18:55.669
-Kevaundray Wedderburn: like, if we need to ship at Q1, then it doesn't really matter if LeanVM… I mean, LeanVM's not going to be ready for Q1, like, it just forces our handwrite, so it seems like this is what we need to agree on first, like, when do we want to ship this?
+Kevaundray Wedderburn: like, if we need to ship at Q1, then it doesn't really matter if leanVM… I mean, leanVM's not going to be ready for Q1, like, it just forces our hand, right, so it seems like this is what we need to agree on first, like, when do we want to ship this?
 
 518
 01:18:57.640 --> 01:18:59.449
@@ -2074,7 +2074,7 @@ Kevaundray Wedderburn: Like, if H1 is… I don't…
 
 519
 01:18:59.450 --> 01:19:07.460
-ethDreamer (Mark): I don't think it's quite that simple, just because, let's say, we're like, oh, okay, we can… we can ship Hagoda in March, and then we can ship,
+ethDreamer (Mark): I don't think it's quite that simple, just because, let's say, we're like, oh, okay, we can… we can ship Hegota in March, and then we can ship,
 
 520
 01:19:07.870 --> 01:19:16.019
@@ -2082,7 +2082,7 @@ ethDreamer (Mark): you know, the fast path in April, which is already kind of…
 
 521
 01:19:16.290 --> 01:19:18.359
-ethDreamer (Mark): But then LeanVM is ready for May.
+ethDreamer (Mark): But then leanVM is ready for May.
 
 522
 01:19:19.300 --> 01:19:20.420
@@ -2094,11 +2094,11 @@ ethDreamer (Mark): then we should do the normal path, I think, if that was… if
 
 524
 01:19:32.950 --> 01:19:42.580
-ethDreamer (Mark): re… like, restart the research project? Like, we're gonna lose a month, I think, if switching to the FastPath, but do we gain more than that by not waiting for LeanVM? That's the calculation.
+ethDreamer (Mark): re… like, restart the research project? Like, we're gonna lose a month, I think, if switching to the FastPath, but do we gain more than that by not waiting for leanVM? That's the calculation.
 
 525
 01:19:43.550 --> 01:19:54.810
-Kevaundray Wedderburn: Right, yeah, I guess we're under the assumption that the fast path would be at least somewhat significantly faster than doing Gasper. Because if they were the same, then I think we should look at LeanVM readiness.
+Kevaundray Wedderburn: Right, yeah, I guess we're under the assumption that the fast path would be at least somewhat significantly faster than doing Gasper. Because if they were the same, then I think we should look at leanVM readiness.
 
 526
 01:19:55.570 --> 01:19:56.430
@@ -2110,7 +2110,7 @@ ethDreamer (Mark): So, like, this whole… this decision comes down, like, on re
 
 528
 01:20:03.840 --> 01:20:12.380
-ethDreamer (Mark): what does a real fast LeanVM path look like, and what does a not-rushed de-risked LeanVM path look like?
+ethDreamer (Mark): what does a real fast leanVM path look like, and what does a not-rushed de-risked leanVM path look like?
 
 529
 01:20:14.130 --> 01:20:16.870
@@ -2122,7 +2122,7 @@ Kevaundray Wedderburn: with when do we want to ship PQCL?
 
 531
 01:20:21.380 --> 01:20:35.409
-Kevaundray Wedderburn: And if we're assuming that PQFast and PQ Gaspar are at the same time, then it makes sense to talk about the LeanVM dependency. But if we say we want to ship this thing Q1, then it forces our decision to do PQ Fast.
+Kevaundray Wedderburn: And if we're assuming that PQFast and PQ Gasper are at the same time, then it makes sense to talk about the leanVM dependency. But if we say we want to ship this thing Q1, then it forces our decision to do PQ Fast.
 
 532
 01:20:36.210 --> 01:20:38.289
@@ -2130,7 +2130,7 @@ Kevaundray Wedderburn: Because they're not the same timelines.
 
 533
 01:20:42.530 --> 01:20:51.950
-Ben Edgington: Thanks, Kev. Yeah, Emil, do you want to, speak to LeanVM, timelines? And then we'll hear from Barnabe, and then we'll… we will move to AOB.
+Ben Edgington: Thanks, Kev. Yeah, Emil, do you want to, speak to leanVM, timelines? And then we'll hear from Barnabe, and then we'll… we will move to AOB.
 
 534
 01:20:52.080 --> 01:20:53.220
@@ -2138,7 +2138,7 @@ Ben Edgington: Yeah, thank you.
 
 535
 01:20:53.520 --> 01:21:11.549
-Tom Wambsgans: Thank you very much. One that I wanted to add is that for LeanVM, there are really two different things. There is the spec, like, the spec is in Lean, and for this, we can have extreme confidence that it's correct by 31 January, because the spec is, like, it's a few thousand lines of…
+Tom Wambsgans: Thank you very much. One that I wanted to add is that for leanVM, there are really two different things. There is the spec, like, the spec is in Lean, and for this, we can have extreme confidence that it's correct by 31 January, because the spec is, like, it's a few thousand lines of…
 
 536
 01:21:11.550 --> 01:21:18.170
@@ -2166,11 +2166,11 @@ Tom Wambsgans: prover to make it fast. And here, we have a little more unknowns,
 
 542
 01:21:46.670 --> 01:22:04.490
-Tom Wambsgans: for this part, in some way, you could have multiple pro-vari implementations if you want. You could have multiple, like, multiple implementations, and you could have formally… you could formally verify them in multiple ways using extraction, using, like, formally verifying the bytecode itself. So…
+Tom Wambsgans: for this part, in some way, you could have multiple prover implementations if you want. You could have multiple, like, multiple implementations, and you could have formally… you could formally verify them in multiple ways using extraction, using, like, formally verifying the bytecode itself. So…
 
 543
 01:22:04.490 --> 01:22:09.500
-Tom Wambsgans: just to be clear, the spec of LeanVM can be
+Tom Wambsgans: just to be clear, the spec of leanVM can be
 
 544
 01:22:09.500 --> 01:22:28.539
@@ -2190,7 +2190,7 @@ Tom Wambsgans: if I may add, sorry, I apologize, I just… the message, the veri
 
 548
 01:23:06.650 --> 01:23:21.170
-Tom Wambsgans: is kind of easy to get it right, because it doesn't have a SIMD, it's single-threaded. And so, for the REST verifier, you can verify the assembly level. And, like, in one day of agent work, I was able to formally verify the REST verifier.
+Tom Wambsgans: is kind of easy to get it right, because it doesn't have a SIMD, it's single-threaded. And so, for the Rust verifier, you can verify the assembly level. And, like, in one day of agent work, I was able to formally verify the Rust verifier.
 
 549
 01:23:21.170 --> 01:23:27.740
@@ -2210,7 +2210,7 @@ Ben Edgington: Thank you. Barnabe?
 
 553
 01:23:50.660 --> 01:24:08.339
-Barnabé Monnot: Yeah, briefly, just wanted to say I'm so, so bullish on the LeanVM crew, obviously, but I think this discussion is exactly to me, why PQ Orbit is a good option. I think there's still uncertainty, there's still discussion on the timelines. I really do think the timelines will accelerate for LeanVM as well.
+Barnabé Monnot: Yeah, briefly, just wanted to say I'm so, so bullish on the leanVM crew, obviously, but I think this discussion is exactly to me, why PQ Orbit is a good option. I think there's still uncertainty, there's still discussion on the timelines. I really do think the timelines will accelerate for leanVM as well.
 
 554
 01:24:08.340 --> 01:24:20.270
@@ -2222,7 +2222,7 @@ Barnabé Monnot: fall one after the other towards shortening the transition, so 
 
 556
 01:24:29.200 --> 01:24:37.710
-Ben Edgington: Thanks, by the way. Mark, Fredrik, if you have very brief points, let's hear them. Potus, you're.
+Ben Edgington: Thanks, by the way. Mark, Fredrik, if you have very brief points, let's hear them. Potuz, you're.
 
 557
 01:24:37.710 --> 01:24:38.200
@@ -2238,7 +2238,7 @@ ethDreamer (Mark): Before this call is over, we need to decide on… like, we do
 
 560
 01:24:56.770 --> 01:25:08.960
-ethDreamer (Mark): if we can get the spec ready in time, we should move on to the same strategy of vibe-coded DevNets that we, you know, just check to see that things are possible and get measurements, and we should do that ASAP.
+ethDreamer (Mark): if we can get the spec ready in time, we should move on to the same strategy of vibe-coded devnets that we, you know, just check to see that things are possible and get measurements, and we should do that ASAP.
 
 561
 01:25:09.650 --> 01:25:10.230
@@ -2298,7 +2298,7 @@ Ben Edgington: Continue working, continue speccing it, continue testing it, what
 
 575
 01:27:06.770 --> 01:27:10.259
-Ben Edgington: Okay, just a bit of AOP,
+Ben Edgington: Okay, just a bit of AOB,
 
 576
 01:27:10.470 --> 01:27:18.170
@@ -2318,7 +2318,7 @@ Barnabas: So…
 
 580
 01:27:32.090 --> 01:27:47.950
-Barnabas: Yeah, there's a bunch of decisions we have to make. One of them was whether we're gonna go with LeanVM Beta 2 or Beta 3 for 0.23 version. We decided just before the call that we're gonna go with Beta 3.
+Barnabas: Yeah, there's a bunch of decisions we have to make. One of them was whether we're gonna go with leanVM Beta 2 or Beta 3 for 0.23 version. We decided just before the call that we're gonna go with Beta 3.
 
 581
 01:27:48.100 --> 01:27:53.379
@@ -2334,7 +2334,7 @@ Barnabas: I'm just gonna post all the PRs that I'm talking about.
 
 584
 01:28:15.780 --> 01:28:25.100
-Barnabas: Yeah, and then for the Consensus pack, I would expect to have a release out, probably by end of today. Maybe Justin can confirm that.
+Barnabas: Yeah, and then for the consensus specs, I would expect to have a release out, probably by end of today. Maybe Justin can confirm that.
 
 585
 01:28:26.000 --> 01:28:28.889
@@ -2350,7 +2350,7 @@ Justin Traglia: That's right. I think it's Beta 6.
 
 588
 01:28:46.570 --> 01:28:58.100
-Barnabas: And then, maybe we can also discuss the future of PQ DevNets. Do we want to then rebase all of that on top of, Hegota and, Beta 6?
+Barnabas: And then, maybe we can also discuss the future of PQ devnets. Do we want to then rebase all of that on top of, Heze and, Beta 6?
 
 589
 01:28:59.400 --> 01:29:02.700
@@ -2362,11 +2362,11 @@ Barnabas: Right, and then, yeah, tomorrow on the…
 
 591
 01:29:09.250 --> 01:29:15.849
-Barnabas: PQ breakout, then we can discuss extra timelines for launching the next round of the Nets on top of this spec.
+Barnabas: PQ breakout, then we can discuss extra timelines for launching the next round of devnets on top of this spec.
 
 592
 01:29:27.790 --> 01:29:34.440
-Barnabas: That is regarding the post-quantum DevNet, and I have another… Proposal?
+Barnabas: That is regarding the post-quantum devnet, and I have another… Proposal?
 
 593
 01:29:35.420 --> 01:29:41.039
@@ -2410,7 +2410,7 @@ Barnabas: Yeah, the tooling side and DVTs will also have to move faster.
 
 603
 01:30:48.790 --> 01:30:58.399
-Ben Edgington: Yeah, thanks, Barnabas, and to be clear on this, you say this would be triggered, for example, a cryptobic primitive, such as ECD,
+Ben Edgington: Yeah, thanks, Barnabas, and to be clear on this, you say this would be triggered, for example, a cryptographic primitive, such as ECD,
 
 604
 01:30:58.680 --> 01:31:15.640
@@ -2422,7 +2422,7 @@ Barnabas: Yeah, I think the urgent mode toggle to be turned on or off should be 
 
 606
 01:31:33.740 --> 01:31:42.309
-Ben Edgington: Yeah, it has downstream effects, so as, Lido has, put it, so things like, telescoping the DevNet and mainnet times,
+Ben Edgington: Yeah, it has downstream effects, so as, Lido has, put it, so things like, telescoping the devnet and mainnet times,
 
 607
 01:31:42.600 --> 01:31:56.079
@@ -2490,7 +2490,7 @@ Ansgar Dietrichs: Mmm…
 
 623
 01:33:49.180 --> 01:33:57.070
-Ansgar Dietrichs: yeah, I'm wondering, Ben and also then obviously Kodvs, like, is that something that, in principle, I think we could already decide today?
+Ansgar Dietrichs: yeah, I'm wondering, Ben and also then obviously core devs, like, is that something that, in principle, I think we could already decide today?
 
 624
 01:33:57.200 --> 01:34:06.999
@@ -2510,7 +2510,7 @@ Ben Edgington: Exclusively making decisions about each layer on the respective c
 
 628
 01:34:32.520 --> 01:34:51.290
-Ben Edgington: So, for example, as we did last time we met, ACDE had a decision to make. We gave them space at the beginning of the call, they made that decision, we moved on to ACDC business. That and the Converse, I think, is a nice pattern, because it means you, you know, we don't have to sit around listening to frame stuff for an hour and a half.
+Ben Edgington: So, for example, as we did last time we met, ACDE had a decision to make. We gave them space at the beginning of the call, they made that decision, we moved on to ACDC business. That and the converse, I think, is a nice pattern, because it means you, you know, we don't have to sit around listening to frame stuff for an hour and a half.
 
 629
 01:34:51.310 --> 01:35:09.790
@@ -2546,7 +2546,7 @@ Ben Edgington: So, I'm seeing lots of thumbs up, yep.
 
 637
 01:36:20.270 --> 01:36:27.790
-Ben Edgington: let's make it happen. I'm not sure what decisions we're gonna have to make. I don't think we'll be doing eyes-eye headlining just then, but we'll see.
+Ben Edgington: let's make it happen. I'm not sure what decisions we're gonna have to make. I don't think we'll be doing Izar headlining just then, but we'll see.
 
 638
 01:36:28.480 --> 01:36:29.340

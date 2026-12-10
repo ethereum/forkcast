@@ -50,7 +50,7 @@ export const PQAI_FORK_LABEL = 'Hegotá';
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-08';
+export const PQAI_LAST_UPDATED = '2026-12-09';
 
 /** `next` is proposed for `PQAI_FORK`; `later` is expected in a follow-on upgrade. */
 export type PqaiHorizon = 'next' | 'later';
@@ -100,7 +100,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which signature scheme',
     concerns: ['walletDevs', 'toolingInfra'],
-    detail: 'leanSPHINCS is what the devnets implement. Its parameters were expected to be final internally on 2026-12-09, with a full freeze targeted for 2026-12-11 and an audit to follow (PQ-EL #1). Signatures are roughly 5.7 KB at 144-bit security. Adding a NIST scheme (SLH-DSA or ML-DSA) to the minimal fork was raised and met pushback; no change was made.',
+    detail: 'leanSPHINCS is what the devnets implement. Its parameters were set on 2026-12-09, published with a Lean 4 specification in ethereum/lean-sphincs, and its first audit began the same day; the scheme may still change if the audit finds a security issue. Signatures are 5,646 bytes at 143-bit security. Adding a NIST scheme (SLH-DSA or ML-DSA) to the minimal fork was raised and met pushback; no change was made.',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
@@ -209,10 +209,10 @@ export const pqaiDecisions: PqaiDecision[] = [
     call: { label: 'PQTS #14', path: 'pqts/014' },
   },
   {
-    status: 'open',
+    status: 'decided',
     title: 'leanSPHINCS key lifetime',
     concerns: ['toolingInfra'],
-    detail: 'How many signatures one key can produce: 2^24 and 2^30 were both under consideration. A larger lifetime costs performance on constrained hardware and in MPC signing. The leanSPHINCS parameters are to freeze on 2026-12-11 (PQ-EL #1).',
+    detail: 'How many signatures one key can produce. The parameters set on 2026-12-09 allow 340,000 signatures per key for standard users and 32,610,000 for automated users. A larger lifetime costs performance on constrained hardware and in MPC signing. The parameters are under audit and may still change for security reasons.',
     call: { label: 'PQTS #18', path: 'pqts/018' },
   },
   {
@@ -295,7 +295,7 @@ const walletView: PqaiView = {
     {
       horizon: 'next',
       title: 'Validation in account code, with a post-quantum signature',
-      text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is the main candidate; its parameters are being finalised. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: roughly 5.7 KB, against 65 bytes for ECDSA.',
+      text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is the main candidate; its parameters are set and under audit. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: about 5.6 KB, against 65 bytes for ECDSA.',
       eips: [8141],
     },
     {
@@ -423,7 +423,7 @@ const toolingView: PqaiView = {
     {
       horizon: 'next',
       title: 'A new transaction format, with larger signatures',
-      text: 'Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both. Each transaction would carry its full leanSPHINCS signature: roughly 5.7 KB, against 65 bytes for ECDSA. The parameters are being finalised.',
+      text: 'Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both. Each transaction would carry its full leanSPHINCS signature: about 5.6 KB, against 65 bytes for ECDSA. The parameters are set and under audit.',
       eips: [8141],
       note: 'PQTS #19 noted a transaction service whose signature limit is under 5 KB.',
     },

@@ -2,16 +2,16 @@
   "id": "hegota-devnet-0",
   "title": "hegota-devnet-0",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0",
-  "scrapedAt": "2026-12-08T20:58:05.141Z",
+  "scrapedAt": "2026-12-10T18:32:04.978Z",
   "announcements": [
     "**Launch target: Friday 2026-12-11** ([ACDT #106](https://forkcast.org/calls/acdt/106/?summary=notes), reaffirmed [PQ-CL #8](https://forkcast.org/calls/pqcl/008/?summary=notes); `bogota-devnet-3` skipped). First joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet; scope tracks [PQ-EL #1](https://forkcast.org/calls/pqel/001/?summary=notes) ([pm#2334](https://github.com/ethereum/pm/issues/2334)), pending [ACDC #193](https://github.com/ethereum/pm/issues/2322) (Dec 10) and [ACDE #251](https://github.com/ethereum/pm/issues/2336) (Dec 17).",
     "**Scope.** Combines the rescoped **Heze** CL fork (EIP-8483, EIP-8015, EIP-8365; FOCIL removed from Heze specs) with the PQ-only **Bogota** EL subset: EIP-8141 Frame Transactions with unaggregated `leanSPHINCS` (`PROOF` frames, empty `nonce_keys` reserved in payload, `PROOF_COMMIT_FLAG` removed), **EIP-7851 (`SETSELFDELEGATE`)** for ECDSA-disabled EOA delegation (replacing EIP-8298), EIP-8151 (`ecRecover` restriction), and the EL system contracts and execution requests for EIP-8483. Non-PQ EL companion EIPs from `bogota-devnet-2` are excluded.",
-    "**Blocking dependencies:** **EIP-8483** ([sys-asm#60](https://github.com/ethereum/sys-asm/pull/60), [EELS#4084](https://github.com/ethereum/execution-specs/pull/4084)) tracks the 144-bit `leanXMSS` / `leanSPHINCS` parameter freeze (`leanVM` release targeted Dec 8; check-in **Wed 2026-12-09**), alongside Wednesday's async EL decisions on [PR-12862](https://github.com/ethereum/EIPs/pull/12862) and [PR-12845](https://github.com/ethereum/EIPs/pull/12845)."
+    "**Blocking dependencies:** **EIP-8483** is on 144-bit single-tree `leanXMSS` from [leanVM `bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk / 1,894B sig, wire-identical to `beta.2`) on the EL side: the EIP ([PR-12888](https://github.com/ethereum/EIPs/pull/12888) merged 2026-12-10), [sys-asm#60](https://github.com/ethereum/sys-asm/pull/60) (`a38d73b`) and [EELS#4084](https://github.com/ethereum/execution-specs/pull/4084) (`167dd23`) carry byte-identical contract bytecode. **`consensus-specs` `specs/heze` still has the 32B key** (`pq_data` `Bytes64` / `Bytes32`) until [PR-5980](https://github.com/ethereum/consensus-specs/pull/5980) (`Bytes68` / `Bytes36`) merges. `leanSPHINCS` 5,646B in `beta.3` is pending EIP-8141 alignment, alongside the pending async EL decision on [PR-12845](https://github.com/ethereum/EIPs/pull/12845) (SSZ)."
   ],
   "eips": [
     {
       "number": 8483,
-      "title": "Post-Quantum Material Registration (validator `0x02` compounding-credential and builder `leanXMSS` pre-registration via EL system contracts and execution requests)",
+      "title": "Post-Quantum Material Registration (validator `0x02` compounding-credential and builder `leanXMSS` pre-registration via EL system contracts and execution requests; 36B `leanXMSS` pk, 1,894B proof of possession, validator `pq_data` 68B in a 2,010B request, builder `pq_data` 36B in a 1,978B request, predeploy addresses `TBD`)",
       "status": null,
       "url": "https://eips.ethereum.org/EIPS/eip-8483"
     },
@@ -29,7 +29,7 @@
     },
     {
       "number": 8141,
-      "title": "Frame Transaction: unaggregated `leanSPHINCS` (`7740`-byte sigs in `d44d2fd4`; pending 144-bit parameter update) via `PROOF` frames (`mode=3`, `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload; [PR-12714](https://github.com/ethereum/EIPs/pull/12714), [PR-12848](https://github.com/ethereum/EIPs/pull/12848), [PR-12852](https://github.com/ethereum/EIPs/pull/12852) merged)",
+      "title": "Frame Transaction: unaggregated `leanSPHINCS` (`7740`-byte sigs in `d44d2fd4`; pending 144-bit parameter update to [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) `5646`-byte sigs) via `PROOF` frames (`mode=3`, `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload; [PR-12714](https://github.com/ethereum/EIPs/pull/12714), [PR-12848](https://github.com/ethereum/EIPs/pull/12848), [PR-12852](https://github.com/ethereum/EIPs/pull/12852) merged)",
       "status": null,
       "url": "https://eips.ethereum.org/EIPS/eip-8141"
     },
@@ -41,7 +41,7 @@
     },
     {
       "number": 8151,
-      "title": "Account Code Restricted `ecRecover`: pure-context `STATICCALL` halt ([EELS#4140](https://github.com/ethereum/execution-specs/pull/4140) merged); transient-storage vouching ([PR-12862](https://github.com/ethereum/EIPs/pull/12862)) tentatively included pending 24h Discord review; impact analysis in [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis/tree/main/findings)",
+      "title": "Account Code Restricted `ecRecover`: pure-context `STATICCALL` halt ([EELS#4140](https://github.com/ethereum/execution-specs/pull/4140) merged) + transient-storage vouching ([PR-12862](https://github.com/ethereum/EIPs/pull/12862) merged); impact analysis in [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis/tree/main/findings)",
       "status": null,
       "url": "https://eips.ethereum.org/EIPS/eip-8151"
     }

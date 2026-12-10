@@ -276,6 +276,7 @@ describe('build output', () => {
       { file: 'api/calls.json', collection: 'calls' },
       { file: 'api/upgrades.json', collection: 'upgrades' },
       { file: 'api/eip-stage-changes.json', collection: 'eips' },
+      { file: 'api/pqai.json', collection: 'decisions' },
     ];
 
     for (const { file, collection } of indexes) {
@@ -341,6 +342,17 @@ describe('build output', () => {
       expect(payload.upgrades.some((u: { id: string }) => u.id === 'previous-upgrades')).toBe(
         false,
       );
+    });
+
+    it('api/pqai.json carries a written view for every stakeholder', () => {
+      // /pqai renders client-side only, so this is the one place its curation
+      // is readable without running the page.
+      const payload = JSON.parse(fs.readFileSync(path.join(DIST, 'api/pqai.json'), 'utf-8'));
+      expect(payload.lastUpdated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(payload.stakeholders.length).toBeGreaterThan(0);
+      for (const s of payload.stakeholders) {
+        expect(s.view?.goals?.length, `${s.key} has no view`).toBeGreaterThan(0);
+      }
     });
 
     it('llms.txt only points at paths that exist', () => {

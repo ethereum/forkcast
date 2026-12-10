@@ -50,7 +50,7 @@ export const PQAI_FORK_LABEL = 'Hegotá';
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-09';
+export const PQAI_LAST_UPDATED = '2026-12-10';
 
 /** `next` is proposed for `PQAI_FORK`; `later` is expected in a follow-on upgrade. */
 export type PqaiHorizon = 'next' | 'later';
@@ -114,7 +114,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which migration mechanism ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'toolingInfra'],
-    detail: 'At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) as the candidate, with no veto. Ratification for Hegotá is expected at ACDC #193 on 2026-12-10; EIP-7851 was declined for Hegotá in September, and that has to be reverted. A ban on reaching SETSELFDELEGATE through DELEGATECALL (EIPs PR 12858) is not in hegota-devnet-0 and is open for ecosystem input before the next devnet.',
+    detail: 'At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) as the candidate, with no veto. Its inclusion in Hegotá still has to be ratified at an All Core Devs call. A ban on reaching SETSELFDELEGATE through DELEGATECALL (EIPs PR 12858) is not in hegota-devnet-0 and is open for ecosystem input before the next devnet.',
     call: { label: 'PQ-EL #1', path: 'pqel/001' },
   },
   {
@@ -128,7 +128,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Hegotá scope',
     concerns: ['walletDevs', 'appDevs', 'layer2s', 'toolingInfra'],
-    detail: 'Still open. At ACDT #106 there was broad support for limiting the next devnets to what the post-quantum transition needs: on the execution side frames (EIP-8141), a migration mechanism (EIP-7851, which replaced EIP-8298 at PQ-EL Breakout #1) and the ecrecover change (EIP-8151); on the consensus side pre-registration (EIP-8483). The first joint devnet, hegota-devnet-0, has that scope and targets 2026-12-11; bogota-devnet-3 is cancelled. FOCIL is not formally removed until ACDC #193 on 2026-12-10. Fork timing was debated without agreement, from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17 (PQ-EL #1).',
+    detail: 'Still open. At ACDT #106 there was broad support for limiting the next devnets to what the post-quantum transition needs: on the execution side frames (EIP-8141), a migration mechanism (EIP-7851, which replaced EIP-8298 at PQ-EL Breakout #1) and the ecrecover change (EIP-8151); on the consensus side pre-registration (EIP-8483). The first joint devnet, hegota-devnet-0, has that scope and targets 2026-12-11; bogota-devnet-3 is cancelled. FOCIL (EIP-7805) was declined for Hegotá at ACDC #193. Fork timing was debated without agreement, from the end of Q1 2027 to May or June. Final scope is due at ACDE on 2026-12-17 (PQ-EL #1).',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
@@ -160,18 +160,18 @@ export const pqaiDecisions: PqaiDecision[] = [
     call: { label: 'PQ-CL #8', path: 'pqcl/008' },
   },
   {
-    status: 'open',
+    status: 'decided',
     title: 'Consensus-side Hegotá scope',
     concerns: ['stakersNodes'],
-    detail: 'A minimal consensus scope was proposed at ACDT #106: pre-registration (EIP-8483), no new 0x00 withdrawal credentials, and removal of eth1 data (EIP-8015). Teams were asked to review every Hegotá EIP before ACDC #193 on 2026-12-10, where scope is to be settled.',
-    call: { label: 'ACDT #106', path: 'acdt/106' },
+    detail: 'ACDC #193 went through the consensus-side EIPs. Scheduled for Hegotá: post-quantum material registration (EIP-8483, moved straight from proposed to scheduled), no new 0x00 validators (EIP-8365; deposits to 0x00 credentials after the fork are burnt) and removal of the deposit and eth1 data fields (EIP-8015, which stays scheduled). Declined: FOCIL (EIP-7805), bundled attestation propagation (EIP-8334), the reduced block retention window (EIP-8383) and fast execution payload broadcast (EIP-8411). The custom sweep threshold (EIP-8148) stays considered, pending a decision on the fate of 0x01 validators.',
+    call: { label: 'ACDC #193', path: 'acdc/193' },
   },
   {
     status: 'open',
     title: 'Which consensus design, and when it ships',
     concerns: ['stakersNodes'],
-    detail: 'At PQ-CL #8 a FastPath was proposed as an alternative to post-quantum Gasper: no leanVM aggregation, with only the top validators by stake attesting until leanVM ships. Keeping post-quantum Gasper as the default while FastPath gets its own spec branch was proposed. No decision was made; options may go to the community at the PQ-CL Breakout on 2026-12-15, and an irregular ACDC on 2026-12-22 was floated.',
-    call: { label: 'PQ-CL #8', path: 'pqcl/008' },
+    detail: 'At ACDC #193 the fast path first proposed at PQ-CL #8 was presented as PQ-Orbit, an alternative to post-quantum Gasper that removes the leanVM dependency: no aggregation, a core of about 4,000 to 8,000 largest-stake validators attesting, and an orbit of other validators rotated in every epoch. All validators would still propose blocks. The presentation ruled out post-quantum decoupled consensus for the near term. No decision was made: post-quantum Gasper and PQ-Orbit both remain open, with spec and devnet work continuing. The next ACDC is on 2026-12-22.',
+    call: { label: 'ACDC #193', path: 'acdc/193' },
   },
   {
     status: 'open',
@@ -184,15 +184,15 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Whether Glamsterdam keeps its consolidation limits',
     concerns: ['stakersNodes'],
-    detail: 'The CL session agreed not to raise the consolidation churn in Glamsterdam, a way to move stake to 0x02 validators faster; it is deferred to Hegotá or to the pre-registration path. The joint session left the formal decision to ACDC #193 on 2026-12-10.',
+    detail: 'The CL session agreed not to raise the consolidation churn in Glamsterdam, a way to move stake to 0x02 validators faster; it is deferred to Hegotá or to the pre-registration path. The joint session deferred the formal decision.',
     call: { label: 'ACDT #106', path: 'acdt/106' },
   },
   {
     status: 'open',
     title: 'Whether to disable slashings',
     concerns: ['stakersNodes'],
-    detail: 'A soft fork disabling attester slashings was proposed, on the concern that one broken BLS key could be used to slash the whole validator set; proposer slashings would stay (PQ-CL #8). Deferred to ACDC #193; one client has an opt-in flag in review.',
-    call: { label: 'ACDT #106', path: 'acdt/106' },
+    detail: 'ACDC #193 agreed in principle to limit or disable attester slashings by soft fork, shipped as a default-on flag in Glamsterdam releases, on the concern that one broken BLS key could be used to forge a slashing of the whole validator set. Proposer slashings are unaffected. The cap (0, 512 or another number) is to be decided before the end of the year, and an EIP is to be written.',
+    call: { label: 'ACDC #193', path: 'acdc/193' },
   },
   {
     status: 'decided',
@@ -394,7 +394,7 @@ const stakersView: PqaiView = {
     },
   ],
   callTypes: ['pqcl', 'acdc', 'acdt'],
-  callNote: 'Consensus-side Hegotá scope is due at ACDC #193 on 2026-12-10. The next PQ-CL Breakout is on 2026-12-11.',
+  callNote: 'The next PQ-CL Breakout is on 2026-12-11. The next ACDC is on 2026-12-22.',
   reviews: [
     {
       label: 'EIP-8483, material registration (forum thread)',

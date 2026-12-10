@@ -2,6 +2,16 @@
   "eipId": 7979,
   "commits": [
     {
+      "sha": "2156d4315b432cbef0d4fd80f800e831220d8651",
+      "date": "2026-12-10T01:54:20Z",
+      "message": "Update EIP-7979: immediates under EIP-8024, the end of code…",
+      "author": "gcolvin",
+      "prNumber": null,
+      "patch": "@@ -62,6 +62,16 @@ Marks a *subroutine* entry.  Like `JUMPDEST`, it is otherwise a no-op:\n execution falls through.  The *destination* of every `CALLSUB` MUST be a\n `CALLDEST`.\n \n+A position is a `CALLDEST` when JUMPDEST analysis — the sequential scan\n+of the code that skips immediate data — finds the opcode there, just as\n+a position is a `JUMPDEST`.  [EIP-8024](./eip-8024.md) keeps `JUMPDEST`\n+and the `PUSH` opcodes out of its immediates so that the scan need not\n+know them; `0xBB` is an allowed immediate byte there, so where EIP-8024\n+is deployed the scan MUST skip a valid immediate of `DUPN`, `SWAPN` or\n+`EXCHANGE` as it skips `PUSH` data.  A forbidden immediate is not\n+skipped: the instruction halts, and the byte keeps the meaning EIP-8024\n+gave it.\n+\n A `CALLDEST` is also a valid `JUMP` and `JUMPI` *destination*.  Jumping to\n one enters the *subroutine* without pushing a *return address*, so its\n `RETURNSUB` returns to the *return address* already on top of the *return stack*.\n@@ -363,7 +373,8 @@ class GasCosts:\n \n def get_valid_destinations(code: Bytes) -> Tuple[Set[Uint], Set[Uint]]:\n     \"\"\"One pass, extending get_valid_jump_destinations: JUMPDEST and\n-    CALLDEST positions, skipping PUSH immediate data and undefined\n+    CALLDEST positions, skipping PUSH immediate data, the valid\n+    immediates of EIP-8024's DUPN, SWAPN and EXCHANGE, and undefined\n     opcodes.  A CALLDEST is also a valid jump destination, so it lands\n     in both sets.\"\"\"\n     valid_jump_destinations = set()\n@@ -383,6 +394,20 @@ def get_valid_destinations(code: Bytes) -> Tuple[Set[Uint], Set[Uint]]:\n             valid_jump_destinations.add(pc)\n         elif Ops.PUSH1.value <= current_opcode.value <= Ops.PUSH32.value:\n             pc += Uint(current_opcode.value - Ops.PUSH1.value + 1)\n+        elif current_opcode in (Ops.DUPN, Ops.SWAPN, Ops.EXCHANGE):\n+            # EIP-8024: a valid immediate is data, like PUSH data, and is\n+            # skipped; the decoders say which bytes are valid immediates.\n+            if pc + Uint(1) < ulen(code):\n+                immediate = U8(code[pc + Uint(1)])\n+                try:\n+                    if current_opcode == Ops.EXCHANGE:\n+                        decode_pair(immediate)\n+                    else:\n+                        decode_single(immediate)\n+                except InvalidParameter:\n+                    pass\n+                else:\n+                    pc += Uint(1)\n         pc += Uint(1)\n     return valid_jump_destinations, valid_call_destinations\n ```",
+      "additions": 26,
+      "deletions": 1
+    },
+    {
       "sha": "4ac82a77852173b097bffda13645e7a58d8be3a6",
       "date": "2026-12-09T16:45:03Z",
       "message": "Update EIP-7979: name the compiled rows just in time and ah…",

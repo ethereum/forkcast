@@ -160,7 +160,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     call: { label: 'PQ-CL #8', path: 'pqcl/008' },
   },
   {
-    status: 'decided',
+    status: 'open',
     title: 'Consensus-side Hegotá scope',
     concerns: ['stakersNodes'],
     detail: 'ACDC #193 went through the consensus-side EIPs. Scheduled for Hegotá: post-quantum material registration (EIP-8483, moved straight from proposed to scheduled), no new 0x00 validators (EIP-8365; deposits to 0x00 credentials after the fork are burnt) and removal of the deposit and eth1 data fields (EIP-8015, which stays scheduled). Declined: FOCIL (EIP-7805), bundled attestation propagation (EIP-8334), the reduced block retention window (EIP-8383) and fast execution payload broadcast (EIP-8411). The custom sweep threshold (EIP-8148) stays considered, pending a decision on the fate of 0x01 validators.',

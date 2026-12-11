@@ -112,7 +112,10 @@ const CallsIndexPage: React.FC<CallsIndexPageProps> = ({ scope }) => {
     ...upcomingCalls.filter(call => !ACD_TYPES.includes(call.type) && !isOneOffCall(call.type)).map(call => call.type),
   ])).sort((a, b) => (callTypeNames[a as CallType] || a).localeCompare(callTypeNames[b as CallType] || b)), [upcomingCalls]);
 
-  const hasOneOffCalls = useMemo(() => protocolCalls.some(call => isOneOffCall(call.type)), []);
+  const hasOneOffCalls = useMemo(
+    () => protocolCalls.some(call => isOneOffCall(call.type)) || upcomingCalls.some(call => isOneOffCall(call.type)),
+    [upcomingCalls],
+  );
 
   const filteredCalls = useMemo(() => selectedFilter === 'all'
     ? protocolCalls

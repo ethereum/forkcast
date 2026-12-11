@@ -44,7 +44,6 @@ const UNTRACKED_PROPOSALS = new Set([
   8403, // Not in the compiled EIP corpus
   8499, // ERC-8499: Hash-Based Key Derivation from BIP-39 (ACDE 250)
   8517, // ERC-8517: PQ validator keystore (PQCL 5)
-  8558, // EIP-8558: Post-Quantum Consensus Without Aggregation, PQ Orbit (PQCL 9; EIPs PR 12904)
 ]);
 
 /**

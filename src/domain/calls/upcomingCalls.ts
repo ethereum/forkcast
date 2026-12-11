@@ -1,4 +1,4 @@
-import { protocolCalls, isListingOnlyCallType, type CallType } from '../../data/calls';
+import { protocolCalls, isListingOnlyCallType, isOneOffCall } from '../../data/calls';
 import { formatDateInTimeZone, getTodayDateString } from '../../utils/localDate';
 import upcomingCallsSnapshot from '../../data/generated/upcoming-calls.json';
 import {
@@ -6,11 +6,16 @@ import {
   extractYouTubeUrl,
   type ParsedUpcomingCall,
   type UpcomingCallIssue,
+  type UpcomingCallType,
 } from './upcomingCallParsing';
 
+export type { UpcomingCallType } from './upcomingCallParsing';
+
 export interface UpcomingCall {
-  type: CallType;
+  type: UpcomingCallType;
   title: string;
+  /** A one-off's own name: its issue title without the date. Series calls have none. */
+  name?: string;
   date: string;
   startTimeUtc?: string;
   number: string;
@@ -27,6 +32,22 @@ export interface UpcomingCall {
  * keeps live data from linking to pages the build did not emit.
  */
 export const upcomingCalls: UpcomingCall[] = upcomingCallsSnapshot as UpcomingCall[];
+
+/** Label for a one-off call with no name of its own, in place of its `one-off-{issue}` slug. */
+export const UNNAMED_ONE_OFF_LABEL = 'One-off call';
+
+/** How an upcoming call is labelled: a one-off by its own name, a series call by series and number. */
+export const getUpcomingCallDisplayName = (
+  call: Pick<UpcomingCall, 'type' | 'number' | 'name'>,
+  seriesName: string,
+): string => {
+  if (isOneOffCall(call.type)) return call.name || UNNAMED_ONE_OFF_LABEL;
+  return `${seriesName} #${call.number}`;
+};
+
+/** A one-off PQAI Community Call, titled "PQAI Community Call: <topic>". */
+export const isPqaiCommunityCall = (call: Pick<UpcomingCall, 'type' | 'name'>): boolean =>
+  isOneOffCall(call.type) && /^PQAI Community Call\b/i.test(call.name ?? '');
 
 const upcomingCallId = (call: Pick<UpcomingCall, 'type' | 'number'>): string =>
   `${call.type}-${call.number}`;

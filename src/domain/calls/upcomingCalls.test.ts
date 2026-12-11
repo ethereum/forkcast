@@ -4,6 +4,8 @@ import {
   isUpcomingCallStillRelevant,
   createUpcomingWatchPagePredicate,
   hasUpcomingVideo,
+  getUpcomingCallDisplayName,
+  isPqaiCommunityCall,
   type UpcomingCall,
 } from './upcomingCalls';
 import {
@@ -409,5 +411,74 @@ November 24, 2026, 16:00 UTC
 [October 2, 2025, 14:00 UTC](https://example.com)`,
       })
     ).toBeNull();
+  });
+});
+
+describe('parseUpcomingCallFromIssue, one-time calls', () => {
+  const oneTimeBody = `### UTC Date & Time
+
+[December 15, 2026, 14:00 UTC](https://savvytime.com/converter/utc/dec-15-2026/2pm)
+
+### Call Series
+
+One-time call`;
+  const parse = (title: string, number = 2343) =>
+    parseUpcomingCallFromIssue({
+      title,
+      html_url: `https://github.com/ethereum/pm/issues/${number}`,
+      number,
+      body: oneTimeBody,
+    });
+
+  it('files a one-time call under one-off-{issue}, named by its title without the date', () => {
+    expect(parse('PQAI Community Call: App and Wallet Impact, December 15, 2026')).toEqual({
+      type: 'one-off-2343',
+      title: 'PQAI Community Call: App and Wallet Impact, December 15, 2026',
+      name: 'PQAI Community Call: App and Wallet Impact',
+      date: '2026-12-15',
+      startTimeUtc: '2026-12-15T14:00:00Z',
+      number: '001',
+      githubUrl: 'https://github.com/ethereum/pm/issues/2343',
+      issueNumber: 2343,
+    });
+  });
+
+  // The names and numbers the asset sync gave the past one-offs, from these issue titles.
+  it.each([
+    ['Headliner Breakout: EIP-8141 Frame Transaction, March 5, 2026', 'Headliner Breakout: EIP-8141 Frame Transaction', '001'],
+    ['ERC-8004 Launch Day, #1, March 15, 2026', 'ERC-8004 Launch Day, #1', '001'],
+    ['Headliner Breakout: EIP-8141 Frame Transaction (#2), March 25, 2026', 'Headliner Breakout: EIP-8141 Frame Transaction (#2)', '002'],
+    ['Subroutines for the EVM #1,  June 30, 2026', 'Subroutines for the EVM #1', '001'],
+  ])('matches the synced name and number for %s', (title, name, number) => {
+    expect(parse(title)).toMatchObject({ name, number });
+  });
+
+  it.each([
+    ['PQAI Community Call: Wallets December 15, 2026', 'PQAI Community Call: Wallets'],
+    ['PQAI Community Call: Wallets - Dec 15, 2026', 'PQAI Community Call: Wallets'],
+    ['PQAI Community Call: Wallets, Dec 15th, 2026', 'PQAI Community Call: Wallets'],
+    ['December 15, 2026', 'December 15, 2026'],
+    ['EIP-7702 Breakout, Session 2, 2026', 'EIP-7702 Breakout, Session 2, 2026'],
+    ['EIP-7702 Breakout, Session 2, Sept 3, 2026', 'EIP-7702 Breakout, Session 2'],
+  ])('strips the date from %s', (title, name) => {
+    expect(parse(title)?.name).toBe(name);
+  });
+});
+
+describe('getUpcomingCallDisplayName', () => {
+  it('labels a one-off by its name and a series call by series and number', () => {
+    expect(getUpcomingCallDisplayName({ type: 'one-off-2343', number: '001', name: 'PQAI Community Call: Wallets' }, 'one-off-2343')).toBe(
+      'PQAI Community Call: Wallets'
+    );
+    expect(getUpcomingCallDisplayName({ type: 'acdc', number: '194' }, 'AllCoreDevs - Consensus')).toBe('AllCoreDevs - Consensus #194');
+    expect(getUpcomingCallDisplayName({ type: 'one-off-2400', number: '001' }, 'one-off-2400')).toBe('One-off call');
+  });
+});
+
+describe('isPqaiCommunityCall', () => {
+  it('matches one-offs named "PQAI Community Call…" only', () => {
+    expect(isPqaiCommunityCall({ type: 'one-off-2343', name: 'PQAI Community Call: App and Wallet Impact' })).toBe(true);
+    expect(isPqaiCommunityCall({ type: 'one-off-2135', name: 'Subroutines for the EVM #1' })).toBe(false);
+    expect(isPqaiCommunityCall({ type: 'pqel' })).toBe(false);
   });
 });

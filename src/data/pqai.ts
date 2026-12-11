@@ -1,8 +1,8 @@
 // PQAI, by stakeholder view.
 //
 // Job to be done: "As an Ethereum stakeholder I want to know the plan for the
-// PQAI transition, where it is heading and its trade-offs; then the closest step
-// and what I can do about it: join a call, comment on a spec, test on a
+// PQAI transition, where it is heading and its trade-offs; then what I can do
+// about it: join a call, comment on a spec, test on a
 // devnet." Each stakeholder group gets its own view of that answer.
 //
 // PQAI = making all the cryptography the Ethereum protocol relies on resilient
@@ -14,7 +14,7 @@
 //
 // Shape: one list of decisions shared by every view, each tagged with the
 // stakeholders it concerns; and one PqaiView per stakeholder, holding what
-// differs between them (goals, direction, closest step, actions, EIP list).
+// differs between them (goals, direction, devnets, actions, EIP list).
 // Every stakeholder listed has a view. End users are left out on purpose:
 // they have nothing to follow or do here, their wallet carries the migration. Adding a view is adding an entry to
 // `pqaiViews`; the page needs no change.
@@ -114,7 +114,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which migration mechanism ships in Hegotá',
     concerns: ['walletDevs', 'appDevs', 'toolingInfra'],
-    detail: 'At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) as the candidate, with no veto. Its inclusion in Hegotá still has to be ratified at an All Core Devs call. A ban on reaching SETSELFDELEGATE through DELEGATECALL (EIPs PR 12858) is not in hegota-devnet-0 and is open for ecosystem input before the next devnet.',
+    detail: 'At PQ-EL Breakout #1, SETSELFDELEGATE (EIP-7851) replaced SETCODEFROM (EIP-8298) as the candidate, with no veto. EIP-7851 was declined for Hegotá in September, so including it means reverting that decision at an All Core Devs call. A ban on reaching SETSELFDELEGATE through DELEGATECALL (EIPs PR 12858) is not in hegota-devnet-0 and is open for ecosystem input before the next devnet.',
     call: { label: 'PQ-EL #1', path: 'pqel/001' },
   },
   {
@@ -170,7 +170,7 @@ export const pqaiDecisions: PqaiDecision[] = [
     status: 'open',
     title: 'Which consensus design, and when it ships',
     concerns: ['stakersNodes'],
-    detail: 'At ACDC #193 the fast path first proposed at PQ-CL #8 was presented as PQ-Orbit, an alternative to post-quantum Gasper that removes the leanVM dependency: no aggregation, a core of about 4,000 to 8,000 largest-stake validators attesting, and an orbit of other validators rotated in every epoch. All validators would still propose blocks. The presentation ruled out post-quantum decoupled consensus for the near term. No decision was made: post-quantum Gasper and PQ-Orbit both remain open, with spec and devnet work continuing. The next ACDC is on 2026-12-22.',
+    detail: 'At ACDC #193 PQ-Orbit, which grew out of the fast path proposed at PQ-CL #8, was presented as an alternative to post-quantum Gasper that removes the leanVM dependency. Without aggregation, block size caps the attesting set at a few thousand validators (4,000 to 16,000 were floated). That set would be a stable core of the largest-stake validators plus a smaller orbit of other validators rotated in every epoch. All validators would still propose blocks. The presentation ruled out post-quantum decoupled consensus for the near term. No decision was made: post-quantum Gasper and PQ-Orbit both remain open, with spec and devnet work continuing. The next ACDC is on 2026-12-22.',
     call: { label: 'ACDC #193', path: 'acdc/193' },
   },
   {
@@ -270,7 +270,7 @@ export interface PqaiView {
 
 const SIGNING_HASH_REVIEW: PqaiReview = {
   label: 'SSZ tree hashes for the EIP-8141 signing hash (EIPs PR 12845)',
-  why: 'Whether the next devnet adopts it, as standard SHA-256 SSZ, goes to an async decision on Discord on 2026-12-09 (PQ-EL #1).',
+  why: 'Standard SHA-256 SSZ for the signing hash. Decided on Discord after PQ-EL #1: it goes into hegota-devnet-1, not hegota-devnet-0.',
   href: 'https://github.com/ethereum/EIPs/pull/12845',
 };
 
@@ -311,7 +311,7 @@ const walletView: PqaiView = {
   ],
   steps: ['hegota-devnet-0'],
   callTypes: ['acde', 'acdt', 'pqel', 'pqts', 'awd'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
+  callNote: 'Final Hegotá scope is due at ACDE on Thursday, December 17.',
   reviews: [
     SIGNING_HASH_REVIEW,
     {
@@ -349,9 +349,8 @@ const stakersView: PqaiView = {
       note: 'When this ships was discussed without a decision (PQ-CL #6).',
     },
   ],
-  steps: ['pq-devnet-2', 'pq-devnet-3'],
+  steps: ['pq-devnet-3'],
   callTypes: ['pqcl', 'acdc', 'acdt'],
-  callNote: 'The next PQ-CL Breakout is on 2026-12-11. The next ACDC is on 2026-12-22.',
   reviews: [
     {
       label: 'EIP-8483, material registration (forum thread)',
@@ -381,7 +380,7 @@ const toolingView: PqaiView = {
   ],
   steps: ['hegota-devnet-0'],
   callTypes: ['pqts', 'pqel', 'rpc', 'acdt'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
+  callNote: 'Final Hegotá scope is due at ACDE on Thursday, December 17.',
   reviews: [
     SIGNING_HASH_REVIEW,
   ],
@@ -414,7 +413,7 @@ const appView: PqaiView = {
   ],
   steps: ['hegota-devnet-0'],
   callTypes: ['acde', 'pqel', 'acdt'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
+  callNote: 'Final Hegotá scope is due at ACDE on Thursday, December 17.',
   reviews: [
     {
       label: 'EIP-8151, ecrecover restriction (forum thread)',
@@ -459,7 +458,7 @@ const layer2View: PqaiView = {
   ],
   steps: ['hegota-devnet-0'],
   callTypes: ['acde', 'pqel', 'acdt'],
-  callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
+  callNote: 'Final Hegotá scope is due at ACDE on Thursday, December 17.',
   reviews: [
     {
       label: 'EIP-8151, ecrecover restriction (forum thread)',

@@ -50,6 +50,30 @@ const UPCOMING_CALL_SERIES_TO_TYPE: Record<string, CallType> = {
   'eip editing office hour': 'eipoh',
 };
 
+/** The Call Series an ethereum/pm issue names for a call that belongs to no series. */
+const ONE_TIME_CALL_SERIES = 'one-time call';
+
+/**
+ * A one-off call's type, `one-off-{issue number}`: the same key the eth/pm asset
+ * manifest files it under once it has happened, so its route survives the sync.
+ */
+export type OneOffCallType = `one-off-${number}`;
+export type UpcomingCallType = CallType | OneOffCallType;
+
+const MONTH = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+const TRAILING_TITLE_DATE_RE = new RegExp(
+  `\\s*(?:[,-]\\s*)?\\b${MONTH}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s*\\d{4}\\s*$`,
+  'i',
+);
+
+/**
+ * An issue title without its trailing date, e.g. "ERC-8004 Launch Day, #1, March 15, 2026"
+ * → "ERC-8004 Launch Day, #1". The date may follow a comma, a dash or nothing, and may
+ * carry an ordinal ("Dec 16th, 2026"). A title that is only a date is kept whole.
+ */
+export const stripTitleDate = (title: string): string =>
+  title.replace(TRAILING_TITLE_DATE_RE, '').trim() || title.trim();
+
 const normalizeCallSeries = (series: string): string =>
   series.trim().toLowerCase().replace(/\s+/g, ' ');
 
@@ -169,8 +193,10 @@ export function extractYouTubeUrl(comments: ReadonlyArray<{ body?: string }>): s
 
 /** The shape produced by parsing alone, before the YouTube URL is attached. */
 export interface ParsedUpcomingCall {
-  type: CallType;
+  type: UpcomingCallType;
   title: string;
+  /** A one-off's own name: its issue title without the date. Series calls have none. */
+  name?: string;
   date: string;
   startTimeUtc: string;
   number: string;
@@ -185,10 +211,28 @@ export interface ParsedUpcomingCall {
  *   "All Core Devs - Consensus (ACDC) #166, October 2, 2025"
  *   "EIP-7732 Breakout Room Call #27, November 7, 2025"
  *   "FOCIL Breakout #22, October 21, 2025"
+ *
+ * An issue whose Call Series is "One-time call" parses as a one-off: type
+ * `one-off-{issue}`, number from a `#N` in the title or else 001, and its title
+ * without the date as its name. That matches how the asset sync files the call
+ * once it has happened.
  */
 export function parseUpcomingCallFromIssue(issue: UpcomingCallIssue): ParsedUpcomingCall | null {
   const schedule = resolveUpcomingCallSchedule(issue.body);
   if (!schedule) return null;
+
+  if (resolveUpcomingCallSeries(issue.body) === ONE_TIME_CALL_SERIES) {
+    return {
+      type: `one-off-${issue.number}`,
+      title: issue.title.trim(),
+      name: stripTitleDate(issue.title),
+      date: schedule.date,
+      startTimeUtc: schedule.startTimeUtc,
+      number: resolveUpcomingCallNumber(issue.title) ?? '001',
+      githubUrl: issue.html_url,
+      issueNumber: issue.number,
+    };
+  }
 
   const type = resolveUpcomingCallType(issue.title, issue.body);
   const number = resolveUpcomingCallNumber(issue.title);

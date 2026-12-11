@@ -11,7 +11,7 @@ import { TextWithLinks } from './TextWithLinks';
 import { EipDrawerProvider, useOpenEipOnClick } from '../eip/EipDrawerProvider';
 import { protocolCalls, callTypeNames, isOneOffCall, type CallType } from '../../data/calls';
 import { breakouts, breakoutLabels, type Breakout, type BreakoutKind } from '../../data/breakouts';
-import { upcomingCalls } from '../../domain/calls/upcomingCalls';
+import { upcomingCalls, UNNAMED_ONE_OFF_LABEL } from '../../domain/calls/upcomingCalls';
 import { onOpenCallSearch } from '../../domain/calls/callSearch';
 import { eipsData, eipById } from '../../data/eips';
 import { EIP, ForkRelationship, KeyDecision } from '../../types/eip';
@@ -79,6 +79,8 @@ interface UpcomingCallMeta {
   youtubeUrl?: string;
   githubUrl: string;
   issueNumber: number;
+  /** A one-off's own name. */
+  name?: string;
 }
 
 type LoadResult = { callData: CallData; callConfig: CallConfig | null; isUpcoming: boolean };
@@ -1270,6 +1272,12 @@ const CallPageInner: React.FC<CallPageProps> = ({ callPath, upcoming }) => {
 
   const getCallTypeLabel = () => {
     if (matchingCall?.name) return matchingCall.name;
+    if (!matchingCall) {
+      const upcomingName =
+        upcoming?.name ?? upcomingCalls.find((c) => c.type === parentType && c.number === parentNumber)?.name;
+      if (upcomingName) return upcomingName;
+    }
+    if (oneOff) return UNNAMED_ONE_OFF_LABEL;
     const type = callData.type.toLowerCase() as CallType;
     return callTypeNames[type] || callData.type;
   };

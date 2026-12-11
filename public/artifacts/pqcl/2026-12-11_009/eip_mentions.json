@@ -1,0 +1,148 @@
+{
+  "meeting": "PQCL #009 - 2026-12-11",
+  "eips": [
+    {
+      "eip": 8529,
+      "title": "Fast leanVM Proof Broadcast (WOOF)",
+      "weight": "discussed",
+      "summary": "Woof, running on pq-devnet-3: Kamil proposed restricting announcements to a few peers so slow nodes stop exhausting their uplink, to be rolled out on the running devnet.",
+      "moments": [
+        {
+          "timestamp": "00:08:26",
+          "context": "Kamil asked to change the Woof protocol before the announce-and-pull devnet: Woof announces to too many peers, and his commit restricts announcing to a subset of peers."
+        },
+        {
+          "timestamp": "00:12:15",
+          "context": "Kamil linked his \"proposed change for wap devnet\" in chat, a commit on EIPs PR 12792 (eip-8529.md)."
+        },
+        {
+          "timestamp": "00:44:57",
+          "context": "Csaba separated Woof from Waggle (\"Waggle is just a low-level\" transport) and said he has PRs lined up to make Woof perform."
+        },
+        {
+          "timestamp": "00:49:40",
+          "context": "Kamil: instead of announcing to every peer, announce to some 4 or 6 each round, every round being 50 milliseconds."
+        },
+        {
+          "timestamp": "00:55:38",
+          "context": "Kamil asked whether everyone was aligned on changing images on the running devnet; Mark agreed for Woof changes only, not wap or announce and pull."
+        }
+      ]
+    },
+    {
+      "eip": 8558,
+      "weight": "discussed",
+      "summary": "The PQ Orbit EIP, still an open PR: danny found its diffs against the PQ Gasper EIP hard to follow, and its core and orbit sizes were checked against the spec.",
+      "moments": [
+        {
+          "timestamp": "00:19:01",
+          "context": "danny said the EIP he read yesterday depends on another EIP (PQ Gasper) and is written as layers of diffs on top of it; Justin and Francesco agreed that reference would go."
+        },
+        {
+          "timestamp": "01:02:12",
+          "context": "Justin: \"I'm pretty sure the EIP says 6 and 2\", i.e. 6,000 in the core and 2,048 in the orbit; Potuz has the same numbers."
+        },
+        {
+          "timestamp": "01:04:00",
+          "context": "Justin linked the EIP in chat: EIPs PR 12904, \"Post-Quantum Consensus Without Aggregation\" (eip-8558.md)."
+        }
+      ]
+    },
+    {
+      "eip": 8530,
+      "title": "Post-Quantum Consensus Signatures",
+      "weight": "discussed",
+      "summary": "The PQ Gasper EIP: Justin plans to cut it down to just the BLS-to-XMSS signature change so PQ Orbit can layer on top.",
+      "moments": [
+        {
+          "timestamp": "00:19:19",
+          "context": "Justin named it in chat; Potuz: \"That's the EIP that just changes the signature scheme\"."
+        },
+        {
+          "timestamp": "00:19:30",
+          "context": "Francesco: the PQ Orbit spec says \"modified in PQ EIP8530, which is PQ Gasper\" throughout, for convenience; that would need to go."
+        },
+        {
+          "timestamp": "00:19:49",
+          "context": "Justin plans to remove networking and aggregation changes from the PQ Gasper EIP and have it be just the BLS to XMSS change, if the call goes with PQ Orbit."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "The PQ registration contract: whether to add target pubkey and sweep threshold fields for mass consolidation at the fork, and whether to drop its leaf-0 check. Left to a decision on Tuesday.",
+      "moments": [
+        {
+          "timestamp": "00:24:28",
+          "context": "Potuz opened a PR adding the custom sweep and the target pubkey to the PQ registration request, assuming the contract is frozen this week."
+        },
+        {
+          "timestamp": "00:36:06",
+          "context": "Ignacio in chat: \"Let's add the fields in 8483, we already have a pr for it.\""
+        },
+        {
+          "timestamp": "00:43:13",
+          "context": "Potuz: the contract was checking that the leaf index was 0 for the PQ registration, which would prevent signing twice."
+        },
+        {
+          "timestamp": "01:10:31",
+          "context": "Ignacio proposed adding all the fields to the pre-registration contract and removing the leaf zero constraint, unless anyone pushed back; Potuz said the CL semantics also need freezing."
+        },
+        {
+          "timestamp": "01:27:35",
+          "context": "Ignacio in chat: \"So for 8483, only change now is remove leaf0 constraint then? (no new fields)\"."
+        }
+      ]
+    },
+    {
+      "eip": 8148,
+      "title": "Custom sweep threshold for validators",
+      "weight": "discussed",
+      "summary": "The alternative to new contract fields: put the custom sweep threshold in Heze and keep the PQ registration contract simple. Potuz opposed adding CL complexity to Heze.",
+      "moments": [
+        {
+          "timestamp": "00:28:30",
+          "context": "Barnabas: with 8148, set everyone's validator to 2048, raise MaxEB to 8,000, and let validators raise theirs after H-star."
+        },
+        {
+          "timestamp": "00:30:51",
+          "context": "Greg K, an author, agreed with Potuz that the whole of 8148 is much more work for Hegota than the two contract fields."
+        },
+        {
+          "timestamp": "00:33:38",
+          "context": "Nico in chat: 8148 is simple in Heze since it touches the same functions as 8483."
+        },
+        {
+          "timestamp": "01:13:16",
+          "context": "Dima asked whether to add the custom sweep threshold in Heze and make the contract \"extremely stupid\", with no consolidations."
+        },
+        {
+          "timestamp": "01:27:32",
+          "context": "Barnabas asked Potuz if he had looked at 8148; Potuz said Manu's Prysm implementation exists, and Barnabas called it about a thousand lines of code."
+        },
+        {
+          "timestamp": "01:28:29",
+          "context": "Iván (ethrex) said they would have it finished in the next hour or so."
+        },
+        {
+          "timestamp": "01:29:24",
+          "context": "Nico linked consensus-specs PR 5988, moving EIP-8148 to Heze, \"in case we want it\"."
+        }
+      ]
+    },
+    {
+      "eip": 8411,
+      "title": "Fast Execution Payload Broadcast",
+      "weight": "mentioned",
+      "summary": "Cited by Satyajit as the experiments where erasure coding helped.",
+      "moments": [
+        {
+          "timestamp": "00:48:14",
+          "context": "Satyajit in chat: \"Erasure coding really helps from my experiments in 8411 before.\""
+        }
+      ]
+    }
+  ]
+}

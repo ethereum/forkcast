@@ -238,11 +238,6 @@ export const pqaiDecisions: PqaiDecision[] = [
   },
 ];
 
-export interface PqaiLink {
-  label: string;
-  href: string;
-}
-
 export interface PqaiReview {
   label: string;
   why?: string;
@@ -254,23 +249,17 @@ export interface PqaiEip {
   role: string;
 }
 
-export interface PqaiStep {
-  /** A Forkcast network id, linked to its /networks page. */
-  name: string;
-  status: string;
-  points: string[];
-  links: PqaiLink[];
-  /** What to do with it, shown under its links in the Test box. */
-  testNote?: string;
-}
-
 export interface PqaiView {
   goals: string[];
   /** What the EIPs under discussion would change, for this stakeholder. */
   direction: PqaiDirectionItem[];
   directionSub: string;
-  /** The milestones this stakeholder can act on, nearest first. */
-  steps: PqaiStep[];
+  /**
+   * The devnets this stakeholder can act on, nearest first, as Forkcast network
+   * ids. Nothing about a devnet is written here: the page links to its /networks
+   * page and to the spec URL in `src/data/devnets`.
+   */
+  steps: string[];
   /** Call types this stakeholder would join. */
   callTypes: string[];
   callNote?: string;
@@ -320,19 +309,7 @@ const walletView: PqaiView = {
       note: 'Not expected for Hegotá (ACDT #105).',
     },
   ],
-  steps: [
-    {
-      name: 'hegota-devnet-0',
-      status: 'Targeting 2026-12-11.',
-      points: [
-        'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
-        'An EOA migrating to post-quantum wallet code with SETSELFDELEGATE (EIP-7851).',
-        'The ecrecover change (EIP-8151).',
-      ],
-      links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/hegota-devnet-0' }],
-      testNote: 'Build and sign a PROOF frame transaction against it once it launches.',
-    },
-  ],
+  steps: ['hegota-devnet-0'],
   callTypes: ['acde', 'acdt', 'pqel', 'pqts', 'awd'],
   callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [
@@ -372,27 +349,7 @@ const stakersView: PqaiView = {
       note: 'When this ships was discussed without a decision (PQ-CL #6).',
     },
   ],
-  steps: [
-    {
-      name: 'pq-devnet-2',
-      status: 'Launched 2026-12-08.',
-      points: [
-        'Post-quantum from genesis: 65,536 validators on 182 nodes.',
-        'Keys derived from the mnemonic (ERC-8517), in the new keystore format (ERC-8519).',
-        'Committee counts rotate, to measure how proofs propagate.',
-      ],
-      links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/pq-devnet-2' }],
-    },
-    {
-      name: 'pq-devnet-3',
-      status: 'Draft scope. Launch date to be set.',
-      points: [
-        'Single-layer XMSS.',
-        'Post-quantum consensus built on top of Heze.',
-      ],
-      links: [{ label: 'Devnet spec', href: 'https://notes.ethereum.org/@ethpandaops/pq-devnet-3' }],
-    },
-  ],
+  steps: ['pq-devnet-2', 'pq-devnet-3'],
   callTypes: ['pqcl', 'acdc', 'acdt'],
   callNote: 'The next PQ-CL Breakout is on 2026-12-11. The next ACDC is on 2026-12-22.',
   reviews: [
@@ -406,12 +363,6 @@ const stakersView: PqaiView = {
     { id: 8530, role: 'Switch consensus signatures to XMSS' },
     { id: 8450, role: 'Alternative registry design, in the beacon state' },
   ],
-};
-
-
-const HEGOTA_DEVNET_0_SPEC: PqaiLink = {
-  label: 'Devnet spec',
-  href: 'https://notes.ethereum.org/@ethpandaops/hegota-devnet-0',
 };
 
 const toolingView: PqaiView = {
@@ -428,17 +379,7 @@ const toolingView: PqaiView = {
       note: 'PQTS #19 noted a transaction service whose signature limit is under 5 KB.',
     },
   ],
-  steps: [
-    {
-      name: 'hegota-devnet-0',
-      status: 'Targeting 2026-12-11.',
-      points: [
-        'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
-        'An EOA migrating to post-quantum wallet code, end to end (EIP-7851 with EIP-8151).',
-      ],
-      links: [HEGOTA_DEVNET_0_SPEC],
-    },
-  ],
+  steps: ['hegota-devnet-0'],
   callTypes: ['pqts', 'pqel', 'rpc', 'acdt'],
   callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [
@@ -471,17 +412,7 @@ const appView: PqaiView = {
       note: 'Contested at ACDE #250, with no decision. An opt-in variant was raised at the same call.',
     },
   ],
-  steps: [
-    {
-      name: 'hegota-devnet-0',
-      status: 'Targeting 2026-12-11.',
-      points: [
-        'An EOA migrating to post-quantum wallet code, end to end (EIP-7851 with EIP-8151).',
-        'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
-      ],
-      links: [HEGOTA_DEVNET_0_SPEC],
-    },
-  ],
+  steps: ['hegota-devnet-0'],
   callTypes: ['acde', 'pqel', 'acdt'],
   callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [
@@ -526,17 +457,7 @@ const layer2View: PqaiView = {
       note: 'Not expected for Hegotá (ACDT #105).',
     },
   ],
-  steps: [
-    {
-      name: 'hegota-devnet-0',
-      status: 'Targeting 2026-12-11.',
-      points: [
-        'Frame transactions that carry a leanSPHINCS signature in a PROOF frame.',
-        'EIP-8151 is on this devnet to be tried. That is not a decision for the fork.',
-      ],
-      links: [HEGOTA_DEVNET_0_SPEC],
-    },
-  ],
+  steps: ['hegota-devnet-0'],
   callTypes: ['acde', 'pqel', 'acdt'],
   callNote: 'Final Hegotá scope is due at ACDE on 2026-12-17. The next PQ-EL Breakout is on 2026-12-15.',
   reviews: [

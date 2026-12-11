@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { EIP } from '../types/eip';
 import { eipById } from '../data/eips';
+import { getDevnetSpec } from '../data/devnet-specs';
 import { getCallTypeName } from '../data/calls';
 import { mentionCallKey, mentionCallsForEip, MentionCall } from '../data/eipMentions';
 import {
@@ -298,9 +299,9 @@ const PqaiPageInner: React.FC = () => {
           <>
             <SectionHeading sub="The nearest milestones to act on.">Closest step</SectionHeading>
             <div className="space-y-3">
-              {view.steps.map((step, index) => (
+              {view.steps.map((name, index) => (
                 <div
-                  key={step.name}
+                  key={name}
                   className={`rounded-lg border p-4 ${
                     index === 0
                       ? 'border-purple-200 bg-purple-50/50 dark:border-purple-900/50 dark:bg-purple-950/20'
@@ -309,17 +310,10 @@ const PqaiPageInner: React.FC = () => {
                 >
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     {index > 0 && <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Next</span>}
-                    <Link to={`/networks/${step.name}`} className={`text-sm font-semibold ${linkClass}`}>
-                      {step.name}
+                    <Link to={`/networks/${name}`} className={`text-sm font-semibold ${linkClass}`}>
+                      {name}
                     </Link>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{step.status}</span>
                   </div>
-                  <p className="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">What it tests</p>
-                  <ul className="ml-4 mt-1 list-disc space-y-1 text-sm text-slate-700 dark:text-slate-300">
-                    {step.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
                 </div>
               ))}
             </div>
@@ -365,18 +359,22 @@ const PqaiPageInner: React.FC = () => {
           {view.steps.length > 0 && (
             <ActionGroup verb="Test">
               <ul className="ml-0 list-none space-y-2">
-                {view.steps.map((step) => (
-                  <li key={step.name} className="text-sm">
-                    {step.links.map((l) => (
-                      <ExternalLink key={l.href} href={l.href} linkType="devnet" className={`block ${linkClass}`}>
-                        {step.name}: {l.label.toLowerCase()}
-                      </ExternalLink>
-                    ))}
-                    {step.testNote && (
-                      <span className="block text-xs text-slate-500 dark:text-slate-400">{step.testNote}</span>
-                    )}
-                  </li>
-                ))}
+                {view.steps.map((name) => {
+                  const spec = getDevnetSpec(name);
+                  return (
+                    <li key={name} className="text-sm">
+                      {spec ? (
+                        <ExternalLink href={spec.sourceUrl} linkType="devnet" className={`block ${linkClass}`}>
+                          {name}: devnet spec
+                        </ExternalLink>
+                      ) : (
+                        <Link to={`/networks/${name}`} className={`block ${linkClass}`}>
+                          {name}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </ActionGroup>
           )}

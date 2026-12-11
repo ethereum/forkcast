@@ -80,12 +80,13 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             <div>
               <h4 className="font-medium text-purple-900 dark:text-purple-100 text-sm mb-1">Rescoping Underway</h4>
               <p className="text-purple-800 dark:text-purple-200 text-xs leading-relaxed">
-                Both headliners,{' '}
                 <a href="#eip-7805" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">FOCIL (EIP-7805)</a>
-                {' '}and{' '}
+                {' '}was DFI'd on{' '}
+                <Link to="/calls/acdc/193" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">ACDC 193</Link>
+                {' '}after its champions withdrew support, leaving{' '}
                 <a href="#eip-8141" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">Frame Transaction (EIP-8141)</a>
-                , are SFI'd, but scope is being revisited to make room for post-quantum work, so the
-                final EIP set is still open. Follow updates on the{' '}
+                {' '}as the sole headliner. Scope is being revisited to make room for post-quantum work, with
+                final scope due at ACDE on December 17. Follow updates on the{' '}
                 <a
                   href="https://ethereum-magicians.org/t/eip-8081-hegota-network-upgrade-meta-thread/26876"
                   target="_blank"

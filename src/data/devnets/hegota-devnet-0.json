@@ -2,16 +2,16 @@
   "id": "hegota-devnet-0",
   "title": "hegota-devnet-0",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0",
-  "scrapedAt": "2026-12-10T18:32:04.978Z",
+  "scrapedAt": "2026-12-11T06:41:42.461Z",
   "announcements": [
     "**Launch target: Friday 2026-12-11** ([ACDT #106](https://forkcast.org/calls/acdt/106/?summary=notes), reaffirmed [PQ-CL #8](https://forkcast.org/calls/pqcl/008/?summary=notes); `bogota-devnet-3` skipped). First joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet; scope tracks [PQ-EL #1](https://forkcast.org/calls/pqel/001/?summary=notes) ([pm#2334](https://github.com/ethereum/pm/issues/2334)), pending [ACDC #193](https://github.com/ethereum/pm/issues/2322) (Dec 10) and [ACDE #251](https://github.com/ethereum/pm/issues/2336) (Dec 17).",
-    "**Scope.** Combines the rescoped **Heze** CL fork (EIP-8483, EIP-8015, EIP-8365; FOCIL removed from Heze specs) with the PQ-only **Bogota** EL subset: EIP-8141 Frame Transactions with unaggregated `leanSPHINCS` (`PROOF` frames, empty `nonce_keys` reserved in payload, `PROOF_COMMIT_FLAG` removed), **EIP-7851 (`SETSELFDELEGATE`)** for ECDSA-disabled EOA delegation (replacing EIP-8298), EIP-8151 (`ecRecover` restriction), and the EL system contracts and execution requests for EIP-8483. Non-PQ EL companion EIPs from `bogota-devnet-2` are excluded.",
-    "**Blocking dependencies:** **EIP-8483** is on 144-bit single-tree `leanXMSS` from [leanVM `bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk / 1,894B sig, wire-identical to `beta.2`) on the EL side: the EIP ([PR-12888](https://github.com/ethereum/EIPs/pull/12888) merged 2026-12-10), [sys-asm#60](https://github.com/ethereum/sys-asm/pull/60) (`a38d73b`) and [EELS#4084](https://github.com/ethereum/execution-specs/pull/4084) (`167dd23`) carry byte-identical contract bytecode. **`consensus-specs` `specs/heze` still has the 32B key** (`pq_data` `Bytes64` / `Bytes32`) until [PR-5980](https://github.com/ethereum/consensus-specs/pull/5980) (`Bytes68` / `Bytes36`) merges. `leanSPHINCS` 5,646B in `beta.3` is pending EIP-8141 alignment, alongside the pending async EL decision on [PR-12845](https://github.com/ethereum/EIPs/pull/12845) (SSZ)."
+    "**Scope.** Combines the rescoped **Heze** CL fork (EIP-8483, EIP-8015, EIP-8365; FOCIL removed from Heze specs) with the PQ-only **Bogota** EL subset: EIP-8141 Frame Transactions with unaggregated `leanSPHINCS` (`PROOF` frames, empty `nonce_keys` reserved in payload, `PROOF_COMMIT_FLAG` removed, set-delegate operation in the default code), **EIP-7851 (`SETSELFDELEGATE`)** for ECDSA-disabled EOA delegation (replacing EIP-8298), EIP-8151 (`ecRecover` restriction), and the EL system contracts and execution requests for EIP-8483. Non-PQ EL companion EIPs from `bogota-devnet-2` are excluded.",
+    "**Blocking dependencies:** **EIP-8483** is aligned across both layers on 144-bit single-tree `leanXMSS` from [leanVM `bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk / 1,894B sig) with validator `pq_data` `Bytes72` and builder `pq_data` `Bytes36`: `consensus-specs` [`v1.7.0-beta.6`](https://github.com/ethereum/consensus-specs/tree/v1.7.0-beta.6) ([PR-5980](https://github.com/ethereum/consensus-specs/pull/5980) merged), the EIP ([PR-12896](https://github.com/ethereum/EIPs/pull/12896) merged 2026-12-10, `03b1c726`), [sys-asm#60](https://github.com/ethereum/sys-asm/pull/60) (`fa4dbd6`) and [EELS#4084](https://github.com/ethereum/execution-specs/pull/4084) (`4463bdd`), the last three with byte-identical contract bytecode. **Still open:** `sys-asm#60` and `EELS#4084` are not merged. `leanSPHINCS` 5,646B in `beta.3` is pending EIP-8141 alignment."
   ],
   "eips": [
     {
       "number": 8483,
-      "title": "Post-Quantum Material Registration (validator `0x02` compounding-credential and builder `leanXMSS` pre-registration via EL system contracts and execution requests; 36B `leanXMSS` pk, 1,894B proof of possession, validator `pq_data` 68B in a 2,010B request, builder `pq_data` 36B in a 1,978B request, predeploy addresses `TBD`)",
+      "title": "Post-Quantum Material Registration (validator `0x02` compounding-credential and builder `leanXMSS` pre-registration via EL system contracts and execution requests; 36B `leanXMSS` pk, 1,894B proof of possession, validator `pq_data` 72B in a 2,014B request, builder `pq_data` 36B in a 1,978B request, predeploy addresses `TBD`)",
       "status": null,
       "url": "https://eips.ethereum.org/EIPS/eip-8483"
     },
@@ -29,13 +29,13 @@
     },
     {
       "number": 8141,
-      "title": "Frame Transaction: unaggregated `leanSPHINCS` (`7740`-byte sigs in `d44d2fd4`; pending 144-bit parameter update to [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) `5646`-byte sigs) via `PROOF` frames (`mode=3`, `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload; [PR-12714](https://github.com/ethereum/EIPs/pull/12714), [PR-12848](https://github.com/ethereum/EIPs/pull/12848), [PR-12852](https://github.com/ethereum/EIPs/pull/12852) merged)",
+      "title": "Frame Transaction: unaggregated `leanSPHINCS` (`7740`-byte sigs in `d44d2fd4`; pending 144-bit parameter update to [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) `5646`-byte sigs) via `PROOF` frames (`mode=3`, `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload), set-delegate operation in the default code for accounts without code, all frame bytes and blob hashes priced at the floor ([PR-12714](https://github.com/ethereum/EIPs/pull/12714), [PR-12848](https://github.com/ethereum/EIPs/pull/12848), [PR-12852](https://github.com/ethereum/EIPs/pull/12852), [PR-12853](https://github.com/ethereum/EIPs/pull/12853) merged)",
       "status": null,
       "url": "https://eips.ethereum.org/EIPS/eip-8141"
     },
     {
       "number": 7851,
-      "title": "Code-Controlled EOA Delegation (`SETSELFDELEGATE`, provisional `0xA7`, `9,500` gas): ECDSA-disabled delegation prefix `0xef0101`, deferred update, halt non-delegated accounts, mempool rules ([PR-12810](https://github.com/ethereum/EIPs/pull/12810) merged; replaces EIP-8298)",
+      "title": "Code-Controlled EOA Delegation (`SETSELFDELEGATE`, provisional `0xA7`, `100` gas plus `9,000` when the indicator changes): ECDSA-disabled delegation prefix `0xef0101`, deferred write when the top-level frame ends, ends its call frame like `RETURN`, halts for non-delegated accounts and the zero delegate, no delegate checks, mempool rules ([PR-12810](https://github.com/ethereum/EIPs/pull/12810), [PR-12853](https://github.com/ethereum/EIPs/pull/12853) merged; replaces EIP-8298)",
       "status": null,
       "url": "https://eips.ethereum.org/EIPS/eip-7851"
     },
@@ -59,8 +59,8 @@
     "items": [
       "**EIP-8483 (CL + EL end-to-end):** Validator and builder PQ material registration via the EL system contracts (`sys-asm#60`), execution-layer request extraction and CL state processing, `leanXMSS` proof-of-possession verification, per-block request limits, and registration cleanup on exit or consolidation.",
       "**EIP-8015 & EIP-8365 (CL):** Block processing without legacy `deposit` and `eth1data` fields (deposits via EIP-6110 only); rejection of new `0x00` validator deposits whilst existing `0x00` validators continue operating.",
-      "**EIP-8141 `PROOF` frames + `leanSPHINCS` (`d44d2fd4`, EL):** Unaggregated `leanSPHINCS` verification in Type `0x06` frame transactions (`mode=3`, claim-only protocol verifiers `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` `[]` reserved in payload) without non-PQ companion EIPs (`7906`, `8250`, `8272`).",
-      "**EIP-7851 + EIP-8151 (EL):** Full EOA-to-PQ migration from EIP-7702 (`0xef0100`) to ECDSA-disabled delegation (`0xef0101 || delegate_address`) via deferred `SETSELFDELEGATE` (`0xA7` provisional), permanent ECDSA retirement with code-controlled delegate rotation, and `ecRecover` restriction for accounts with code (including public mempool validation rules).",
+      "**EIP-8141 `PROOF` frames + `leanSPHINCS` (`4ac9c0fd`, EL):** Unaggregated `leanSPHINCS` verification in Type `0x06` frame transactions (`mode=3`, claim-only protocol verifiers `0x81a1` to `0x81a3`, `HASCLAIM` `0xb4`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` `[]` reserved in payload) without non-PQ companion EIPs (`7906`, `8250`, `8272`).",
+      "**EIP-7851 + EIP-8151 (EL):** Full EOA-to-PQ migration from EIP-7702 (`0xef0100`) to ECDSA-disabled delegation (`0xef0101 || delegate_address`) via deferred `SETSELFDELEGATE` (`0xA7` provisional) or, for accounts without code, the EIP-8141 default code's set-delegate operation, permanent ECDSA retirement with code-controlled delegate rotation, and `ecRecover` restriction for accounts with code (including public mempool validation rules).",
       "**Joint CL + EL fork transition:** Clean Gloas/Amsterdam to Heze/Bogota activation across multi-client pairings."
     ]
   },

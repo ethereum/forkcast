@@ -37,7 +37,7 @@ Every EIP with a dated inclusion-stage change, newest first, one row each: `last
 ### `/api/pqai.json`
 The curated content of the `/pqai` page: the plan for Ethereum's post-quantum transition (PQAI — making the protocol's cryptography resilient to quantum computers and math breakthroughs). `fork`/`forkLabel` name the upgrade the near-term proposals target.
 - `decisions[]` — what is `decided` and what is still `open`, each with the `call` it comes from and the `concerns[]` stakeholder keys it affects.
-- `stakeholders[]` — one per group (wallet devs, app devs, L2s, stakers & node operators, tooling & infra), each with its `view`: `goals`, `direction[]` (what the proposals would change, `horizon` `next` = proposed for `fork`, `later` = a follow-on upgrade), `steps[]` (nearest devnets/testnets to act on), `callTypes` to join, `reviews[]` (open specs worth commenting on), and the relevant `eips[]` with each one's role.
+- `stakeholders[]` — one per group (wallet devs, app devs, L2s, stakers & node operators, tooling & infra), each with its `view`: `goals`, `direction[]` (what the proposals would change, `horizon` `next` = proposed for `fork`, `later` = a follow-on upgrade), `steps[]` (ids of the nearest devnets to act on, as on `/networks`), `callTypes` to join, `reviews[]` (open specs worth commenting on), and the relevant `eips[]` with each one's role.
 - `lastUpdated` is when the curation was last synced with the calls. The transition moves call by call, so quote that date alongside anything you take from it. EIPs are ids only; resolve titles and stages via `/api/eips/{id}.json`.
 
 ### `/search-light.json`

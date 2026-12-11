@@ -91,12 +91,13 @@ export const whetherReport: WhetherReport = {
     {
       title: 'Rescoping Hegotá',
       fork: 'hegota',
-      body: "FOCIL is out, pending a sign-off from CL teams on [ACDC #193](https://github.com/ethereum/pm/issues/2322), December 10. Its champions withdrew their support as headliner on [ACDE #250](/calls/acde/250) and all six EL clients agreed. Hegotá's remaining scope and timeline are TBD. Final scope is due at ACDE on December 17.",
+      body: "FOCIL is officially out. [ACDC #193](/calls/acdc/193) declined it along with three other CL EIPs, and scheduled the consensus side's post-quantum groundwork: [registering PQ keys](/eips/8483), [no new 0x00 validators](/eips/8365) and [dropping eth1 data](/eips/8015). The execution side settles at ACDE on December 17: [frames](/eips/8141), [SETSELFDELEGATE](/eips/7851) as the migration path, and [the ecrecover change](/eips/8151). [hegota-devnet-0](/networks/hegota-devnet-0), the first devnet with both layers, targets December 11.",
     },
     {
       title: 'PQAI',
       href: '/pqai',
-      body: "There are now two weekly post-quantum breakout calls to align on implementation details. [PQ-EL](/calls/pqel) first meets December 8, aiming to bring a concrete Hegotá plan to ACDE on December 17. [PQ-CL](/calls/pqcl) launches [pq-devnet-2](/networks/pq-devnet-2) on December 8 too, with 65,000 validators, and needs the signature scheme final within about a week so the PQ deposit contract can be audited. The new [PQAI page](/pqai) tracks where the transition is heading, what is still open, and where you can wiegh in.",
+      body: 'Post-quantum work now has two weekly breakout calls: [PQ-EL](/calls/pqel) for the execution layer and [PQ-CL](/calls/pqcl) for consensus. On the consensus side, [PQ-Orbit](/calls/acdc/193) is a new proposal being considered alongside the original design, PQ Gasper: quicker to ship, with fewer validators voting at a time. Ethereum also has a new home for the transition at [pq.ethereum.org](https://pq.ethereum.org), while Forkcast\'s [PQAI page](/pqai) tracks the details by role. If you build in the app layer, the first PQAI Community Call on December 15 covers what the migration means for you.',
+      actions: [{ label: 'Join the community call', href: 'https://github.com/ethereum/pm/issues/2343' }],
     },
   ],
 };

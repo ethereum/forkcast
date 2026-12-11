@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { EIP } from '../types/eip';
 import { eipById } from '../data/eips';
 import { getDevnetSpec } from '../data/devnet-specs';
+import { getDevnetDate } from '../domain/networks/devnetDates';
 import { getCallTypeName } from '../data/calls';
 import { mentionCallKey, mentionCallsForEip, MentionCall } from '../data/eipMentions';
 import {
   fetchUpcomingCallsIfAvailable,
+  isPqaiCommunityCall,
   upcomingCalls as upcomingCallsSnapshot,
   type UpcomingCall,
 } from '../domain/calls/upcomingCalls';
@@ -53,6 +55,17 @@ const ForkBadges: React.FC<{ eip: EIP }> = ({ eip }) => {
     </>
   );
 };
+
+/** A YYYY-MM-DD date as the day it falls on, e.g. "Friday, December 11". */
+const formatDay = (isoDate: string): string =>
+  parseDate(isoDate).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+/** How a devnet's EIPs are grouped in the Test box. An EIP with no `layer` set lands in Other. */
+const DEVNET_EIP_LAYERS: { label: string; matches: (layer: EIP['layer']) => boolean }[] = [
+  { label: 'EL', matches: (layer) => layer === 'EL' },
+  { label: 'CL', matches: (layer) => layer === 'CL' },
+  { label: 'Other', matches: (layer) => layer !== 'EL' && layer !== 'CL' },
+];
 
 /** An EIP link with its stage for `PQAI_FORK`, when it has one. */
 const EipStageChip: React.FC<{ id: number }> = ({ id }) => {
@@ -175,7 +188,10 @@ const PqaiPageInner: React.FC = () => {
     .filter((e): e is typeof e & { eip: EIP } => Boolean(e.eip));
   const calls = relevantCalls(eips.map((e) => e.id));
   const today = getTodayDateString();
-  const nextCalls = upcomingCalls.filter((c) => view.callTypes.includes(c.type) && c.date >= today);
+  // PQAI Community Calls are one-offs for every stakeholder, so they list in every view.
+  const nextCalls = upcomingCalls
+    .filter((c) => (view.callTypes.includes(c.type) || isPqaiCommunityCall(c)) && c.date >= today)
+    .map((c) => ({ href: c.githubUrl, label: c.name ?? getCallTypeName(c.type), date: c.date }));
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-6">
@@ -184,7 +200,12 @@ const PqaiPageInner: React.FC = () => {
           <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-100">PQAI Transition</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Ethereum is moving to cryptography that holds against quantum computers and AI-assisted breaks. This view
-            covers where it is heading, what is still open, the closest step, and what you can do about it.
+            covers where it is heading, what is still open, and what you can do about it. More on the
+            transition at{' '}
+            <ExternalLink href="https://pq.ethereum.org" linkType="pq_ethereum_org" className={linkClass}>
+              pq.ethereum.org
+            </ExternalLink>
+            .
           </p>
           <p className="mt-1 text-xs text-slate-400 dark:text-slate-400">
             Last updated <time dateTime={PQAI_LAST_UPDATED}>{formatDate(parseDate(PQAI_LAST_UPDATED))}</time>
@@ -294,32 +315,6 @@ const PqaiPageInner: React.FC = () => {
           ))}
         </ul>
 
-        {/* Closest step */}
-        {view.steps.length > 0 && (
-          <>
-            <SectionHeading sub="The nearest milestones to act on.">Closest step</SectionHeading>
-            <div className="space-y-3">
-              {view.steps.map((name, index) => (
-                <div
-                  key={name}
-                  className={`rounded-lg border p-4 ${
-                    index === 0
-                      ? 'border-purple-200 bg-purple-50/50 dark:border-purple-900/50 dark:bg-purple-950/20'
-                      : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800'
-                  }`}
-                >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    {index > 0 && <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Next</span>}
-                    <Link to={`/networks/${name}`} className={`text-sm font-semibold ${linkClass}`}>
-                      {name}
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-
         {/* Actions */}
         <SectionHeading>What you can do now</SectionHeading>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -329,11 +324,13 @@ const PqaiPageInner: React.FC = () => {
             ) : (
               <ul className="ml-0 list-none space-y-2">
                 {nextCalls.map((c) => (
-                  <li key={c.githubUrl} className="text-sm">
-                    <ExternalLink href={c.githubUrl} linkType="call_agenda" className={linkClass}>
-                      {getCallTypeName(c.type)}
+                  <li key={c.href} className="text-sm">
+                    <ExternalLink href={c.href} linkType="call_agenda" className={linkClass}>
+                      {c.label}
                     </ExternalLink>
-                    <span className="block text-xs text-slate-500 dark:text-slate-400">{c.date}, agenda open</span>
+                    <time dateTime={c.date} className="block text-xs text-slate-500 dark:text-slate-400">
+                      {formatDay(c.date)}
+                    </time>
                   </li>
                 ))}
               </ul>
@@ -342,7 +339,7 @@ const PqaiPageInner: React.FC = () => {
           </ActionGroup>
 
           {view.reviews.length > 0 && (
-            <ActionGroup verb="Comment on a spec">
+            <ActionGroup verb="Comment on the spec">
               <ul className="ml-0 list-none space-y-2">
                 {view.reviews.map((r) => (
                   <li key={r.href} className="text-sm">
@@ -357,21 +354,45 @@ const PqaiPageInner: React.FC = () => {
           )}
 
           {view.steps.length > 0 && (
-            <ActionGroup verb="Test">
+            <ActionGroup verb="Test on a devnet">
               <ul className="ml-0 list-none space-y-2">
                 {view.steps.map((name) => {
                   const spec = getDevnetSpec(name);
+                  const devnetDate = getDevnetDate(name, spec);
                   return (
                     <li key={name} className="text-sm">
-                      {spec ? (
-                        <ExternalLink href={spec.sourceUrl} linkType="devnet" className={`block ${linkClass}`}>
-                          {name}: devnet spec
-                        </ExternalLink>
-                      ) : (
-                        <Link to={`/networks/${name}`} className={`block ${linkClass}`}>
-                          {name}
-                        </Link>
+                      <Link to={`/networks/${name}`} className={`block ${linkClass}`}>
+                        {name}
+                      </Link>
+                      {(devnetDate || spec) && (
+                        <span className="block text-xs text-slate-500 dark:text-slate-400">
+                          {devnetDate && (
+                            <>
+                              {devnetDate.kind === 'active' ? 'Active since' : 'Target'}{' '}
+                              <time dateTime={devnetDate.date}>{formatDay(devnetDate.date)}</time>
+                            </>
+                          )}
+                          {devnetDate && spec && ' · '}
+                          {spec && (
+                            <ExternalLink href={spec.sourceUrl} linkType="devnet" className={mutedLinkClass}>
+                              Devnet spec
+                            </ExternalLink>
+                          )}
+                        </span>
                       )}
+                      {spec &&
+                        DEVNET_EIP_LAYERS.map(({ label, matches }) => {
+                          const ids = spec.eips.map((e) => e.number).filter((n) => matches(eipById.get(n)?.layer));
+                          if (ids.length === 0) return null;
+                          return (
+                            <span key={label} className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs">
+                              <span className="font-medium text-slate-500 dark:text-slate-400">{label}</span>
+                              {ids.map((n) => (
+                                <EipLinkWithTooltip key={n} eipId={n} eipMap={eipById} />
+                              ))}
+                            </span>
+                          );
+                        })}
                     </li>
                   );
                 })}

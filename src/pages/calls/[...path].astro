@@ -4,7 +4,7 @@ import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import CallPage from '../../components/call/CallPage';
 import { protocolCalls, getCallTypeName } from '../../data/calls';
-import { upcomingCalls, hasUpcomingWatchPage } from '../../domain/calls/upcomingCalls';
+import { upcomingCalls, hasUpcomingWatchPage, getUpcomingCallDisplayName } from '../../domain/calls/upcomingCalls';
 import { breadcrumbList, callVideo } from '../../domain/seo/structuredData';
 
 // Canonical call pages (/calls/{series}/{number}) for completed calls, plus
@@ -14,7 +14,7 @@ interface CallPageRouteProps {
   title: string;
   description: string;
   jsonLd?: ReadonlyArray<object | undefined>;
-  upcoming?: { date: string; youtubeUrl?: string; githubUrl: string; issueNumber: number };
+  upcoming?: { date: string; youtubeUrl?: string; githubUrl: string; issueNumber: number; name?: string };
 }
 
 export function getStaticPaths() {
@@ -77,17 +77,18 @@ export function getStaticPaths() {
   for (const call of upcomingCalls) {
     if (!hasUpcomingWatchPage(call)) continue;
     if (protocolCalls.some((c) => c.type === call.type && c.number === call.number)) continue;
-    const name = getCallTypeName(call.type);
+    const displayName = getUpcomingCallDisplayName(call, getCallTypeName(call.type));
     paths.push({
       params: { path: `${call.type}/${call.number}` },
       props: {
-        title: `${name} #${call.number} - Forkcast`,
-        description: `Watch ${name} call #${call.number} from ${call.date}.`,
+        title: `${displayName} - Forkcast`,
+        description: `Watch ${displayName} from ${call.date}.`,
         upcoming: {
           date: call.date,
           youtubeUrl: call.youtubeUrl,
           githubUrl: call.githubUrl,
           issueNumber: call.issueNumber,
+          name: call.name,
         },
       },
     });

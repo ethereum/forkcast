@@ -1,6 +1,6 @@
 import { Link } from '../navigation';
 import { callTypeNames, getCallTypeBadgeLabel, isOneOffCall, type Call, type CallType } from '../../data/calls';
-import { hasUpcomingWatchPage } from '../../domain/calls/upcomingCalls';
+import { hasUpcomingWatchPage, UNNAMED_ONE_OFF_LABEL } from '../../domain/calls/upcomingCalls';
 import { type TimelineEvent } from '../../data/events';
 import {
   getItemCalendarDate,
@@ -150,15 +150,22 @@ const TimelineItemCard = ({ item, sectionId }: { item: TimelineItem; sectionId: 
 
   if (isUpcomingCallItem(item)) {
     const upcomingCallDisplayDate = getItemCalendarDate(item);
+    const upcomingOneOff = isOneOffCall(item.type);
     const cardContent = (
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className={`inline-block min-w-[3.5rem] flex-shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-medium ${CALL_TYPE_BADGE_COLORS[item.type]}`}>
-            {getCallTypeBadgeLabel(item.type)}
+          <span className={`inline-block min-w-[3.5rem] flex-shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-medium ${CALL_TYPE_BADGE_COLORS[item.type as CallType] || FALLBACK_BADGE_COLOR}`}>
+            {upcomingOneOff ? '1-OFF' : getCallTypeBadgeLabel(item.type)}
           </span>
           <div className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
-            <span className="sm:hidden">Call #{item.number}</span>
-            <span className="hidden sm:inline">{callTypeNames[item.type] || item.type} #{item.number}</span>
+            {upcomingOneOff ? (
+              item.name || UNNAMED_ONE_OFF_LABEL
+            ) : (
+              <>
+                <span className="sm:hidden">Call #{item.number}</span>
+                <span className="hidden sm:inline">{callTypeNames[item.type as CallType] || item.type} #{item.number}</span>
+              </>
+            )}
           </div>
         </div>
         <div className="flex flex-shrink-0 items-center gap-3">
@@ -170,7 +177,7 @@ const TimelineItemCard = ({ item, sectionId }: { item: TimelineItem; sectionId: 
       </div>
     );
 
-    const cardClasses = `block rounded-lg border border-slate-200 border-l-3 bg-white p-3 transition-all hover:border-slate-300 hover:shadow-md group dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600 dark:hover:shadow-slate-700/20 ${CALL_TYPE_BORDER_COLORS[item.type]}`;
+    const cardClasses = `block rounded-lg border border-slate-200 border-l-3 bg-white p-3 transition-all hover:border-slate-300 hover:shadow-md group dark:border-slate-700 dark:bg-slate-800 dark:hover:border-slate-600 dark:hover:shadow-slate-700/20 ${CALL_TYPE_BORDER_COLORS[item.type as CallType] || FALLBACK_BORDER_COLOR}`;
     // Link internally only to calls whose watch page the static build emitted;
     // others link out to GitHub.
     if (hasUpcomingWatchPage(item)) {

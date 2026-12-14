@@ -2,6 +2,34 @@
   "eipId": 8483,
   "commits": [
     {
+      "sha": "b65a019600003b4dd7e8a4b39bc7961f7edecd95",
+      "date": "2026-12-14T17:10:40Z",
+      "message": "Update EIP-8483: add consolidation target and sweep threshold fields",
+      "author": "nerolation",
+      "prNumber": null,
+      "additions": 52,
+      "deletions": 31
+    },
+    {
+      "sha": "43e55e93efa6f3be2a1bc7a95f35ecf3306c4391",
+      "date": "2026-12-14T15:05:51Z",
+      "message": "Update EIP-8483: allow 0x01 validators to register",
+      "author": "Mannan-Goyal",
+      "prNumber": null,
+      "patch": "@@ -407,9 +407,9 @@ The contract accepts a proof of possession at any leaf of the leanXMSS key. Fixi\n \n A later valid request for the same validator overwrites the earlier registration instead of being ignored. This lets owners correct mistakes, such as a wrong commitment or a lost PQ secret key, and rotate their PQ material before the migration fork. The authority to overwrite is the same as the authority to register, so allowing replacement does not weaken the authorization model.\n \n-### Validators without compounding withdrawal credentials\n+### Validators without execution withdrawal credentials\n \n-Only validators with `0x02` (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with `0x00` (BLS) or `0x01` credentials. A `0x00` validator must first change to execution withdrawal credentials with a `BLSToExecutionChange`, and a `0x01` validator must switch to compounding credentials with an [EIP-7251](./eip-7251.md) consolidation request.\n+Validators with `0x01` or `0x02` (compounding) withdrawal credentials can register. The consensus layer ignores requests for validators with `0x00` (BLS) credentials. A `0x00` validator must first change to execution withdrawal credentials with a `BLSToExecutionChange`. A `0x01` validator's registration is kept when the validator later switches to compounding credentials with an [EIP-7251](./eip-7251.md) consolidation request. Whether the migration fork carries over the registrations of validators that still have `0x01` credentials is left to that fork.\n \n ### Fee mechanism\n \n@@ -453,6 +453,8 @@ The contract records `msg.sender` as `source_address` and checks a leanXMSS proo\n \n The fee is not refunded when the consensus layer does not apply a request. The consensus-specs repository defines which requests are ignored.\n \n+The contract cannot check withdrawal credentials, so it accepts, and charges the fee for, a request for a validator with `0x00` withdrawal credentials. The consensus layer ignores the request if the validator still has `0x00` credentials when the request is processed.\n+\n ### Public PQ material\n \n The `pq_data` and the proof of possession are public: they appear in calldata, and `pq_data` appears in the contract log. `pq_data` MUST therefore be a public value, such as a public key and a commitment to related public data, and never secret key material. A third party can resubmit calldata it observed. The resubmission carries the third party's own address as `source_address` and is ignored by the consensus layer.",
+      "additions": 4,
+      "deletions": 2
+    },
+    {
+      "sha": "318e714a2bf2812d8e43e7ee42eb748304aff057",
+      "date": "2026-12-14T12:37:09Z",
+      "message": "Update EIP-8483: drop the leaf-0 check from the bytecode",
+      "author": "Mannan-Goyal",
+      "prNumber": null,
+      "additions": 4,
+      "deletions": 4
+    },
+    {
       "sha": "c0a4ab4c1b25230ed5325e41b2d664dbd8296d38",
       "date": "2026-12-13T13:37:15Z",
       "message": "Update EIP-8483: accept proofs of possession at any leaf",
@@ -93,32 +121,6 @@
       "prNumber": null,
       "additions": 521,
       "deletions": 0
-    }
-  ],
-  "openPrs": [
-    {
-      "number": 12861,
-      "title": "Update EIP-8483: allow 0x01 validators to register",
-      "author": "Mannan-Goyal",
-      "updatedAt": "2026-12-10T21:38:00Z",
-      "additions": 4,
-      "deletions": 2
-    },
-    {
-      "number": 12911,
-      "title": "Update EIP-8483: add consolidation target and sweep threshold fields",
-      "author": "nerolation",
-      "updatedAt": "2026-12-12T19:44:41Z",
-      "additions": 46,
-      "deletions": 25
-    },
-    {
-      "number": 12925,
-      "title": "Update EIP-8483: drop the leaf-0 check from the bytecode",
-      "author": "Mannan-Goyal",
-      "updatedAt": "2026-12-14T05:48:50Z",
-      "additions": 4,
-      "deletions": 4
     }
   ]
 }

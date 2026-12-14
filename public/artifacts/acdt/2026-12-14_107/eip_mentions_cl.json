@@ -1,0 +1,108 @@
+{
+  "meeting": "ACDT #107 - 2026-12-14 (CL Breakout)",
+  "eips": [
+    {
+      "eip": 8148,
+      "title": "Custom sweep threshold for validators",
+      "weight": "discussed",
+      "summary": "Debated whether to add the custom sweep threshold to Hegota or to I* alongside mass consolidations; the leaning was I*, with the DFI from Hegota left to ACDE 251.",
+      "moments": [
+        {
+          "timestamp": "00:01:58",
+          "context": "Justin raised 8148 as an alternative to modifying the PQ registration contract for consolidation support."
+        },
+        {
+          "timestamp": "00:02:37",
+          "context": "Barnabé argued 8148 should complement mass consolidations, not replace them, as it helps decentralized pools like Lido and Rocketpool."
+        },
+        {
+          "timestamp": "00:04:07",
+          "context": "Nico Flaig said 8148 implementation in Lodestar was trivial since PQ registrations already touch the same code paths."
+        },
+        {
+          "timestamp": "00:05:03",
+          "context": "Barnabas said one team has an EL+CL branch, reportedly about 600 lines of CL change and 100 lines of EL change."
+        },
+        {
+          "timestamp": "00:14:35",
+          "context": "Potuz argued against 8148 in Hegota without raising max EB, saying its purpose is enabling smaller fish to consolidate, which provides low gain given the short gap between H-star and I-star."
+        },
+        {
+          "timestamp": "00:15:19",
+          "context": "Dima (chat): without raising MAX_EB in Hegota, 8148 does not make much sense there."
+        },
+        {
+          "timestamp": "00:16:06",
+          "context": "Dima warned that if only mass consolidation is done without 8148, operators who exit large validators later cannot recreate them at the same max EB."
+        },
+        {
+          "timestamp": "00:21:35",
+          "context": "Francesco argued against putting 8148 in Hegota to avoid adding any risk to the EL migration fork, but supported it for I-star as marginal complexity."
+        },
+        {
+          "timestamp": "00:26:04",
+          "context": "Justin proposed keeping H-star simple, doing mass consolidations plus 8148 and higher max EB in I-star; asked if anyone strongly objects."
+        },
+        {
+          "timestamp": "00:29:39",
+          "context": "Barnabas (chat) asked to DFI 8148 today."
+        },
+        {
+          "timestamp": "00:35:57",
+          "context": "Ben checked his understanding (an 8148-like mechanism in Izar, anything to do with the sweep threshold out of Heze), then asked to put off the DFI decision to Thursday's ACDE, citing low participation and Lighthouse's absence; he added it to the ACDE 251 agenda."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Cited as the dependency for possible PQ blobs in I*; Francesco D'Amato said the pq-orbit path shouldn't block on it.",
+      "moments": [
+        {
+          "timestamp": "00:26:38",
+          "context": "Francesco Risitano noted blobs in I-star depend on the status of 8288 tx pool recursion; Francesco D'Amato said the PQ-orbit path should not block on 8288."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "PQ material registration discussed regarding finalizing its spec and its interaction with mass consolidations in Izar.",
+      "moments": [
+        {
+          "timestamp": "00:28:06",
+          "context": "Justin asked whether Dima had reviewed Potuz's PR (consensus-specs#5987) defining the PQ registration request structure, including consolidations."
+        },
+        {
+          "timestamp": "00:30:06",
+          "context": "Barnabas urged finalizing 8483 as soon as possible."
+        },
+        {
+          "timestamp": "00:38:21",
+          "context": "Barnabé asked if there is more to discuss about 8483 now that mass consolidations are pencilled in for Izar."
+        },
+        {
+          "timestamp": "00:46:06",
+          "context": "Justin asked if there is anything else regarding 8483 to talk about before moving to other PQ topics."
+        },
+        {
+          "timestamp": "00:53:50",
+          "context": "Justin agreed Ignacio should work out the contract changes, saying there is enough support for it."
+        }
+      ]
+    },
+    {
+      "eip": 8519,
+      "weight": "mentioned",
+      "summary": "Ladislaus asked for more reviewers on the keystore standards ERC-8519.",
+      "moments": [
+        {
+          "timestamp": "00:52:32",
+          "context": "Ladislaus posted a link in chat asking for more eyes on keystore standards ERC-8519."
+        }
+      ]
+    }
+  ]
+}

@@ -3,68 +3,68 @@
   "highlights": {
     "hegota_scope": [
       {
-        "timestamp": "00:14:27",
-        "highlight": "Consensus: keep Hegota minimal \u2014 no 8148, no maxEB increase"
+        "timestamp": "00:26:04",
+        "highlight": "Leaning position, no strong objection: keep Hegota minimal \u2014 no EIP-8148, no maxEB increase; formal DFI of 8148 left to ACDE 251 on Thursday"
       },
       {
-        "timestamp": "00:26:10",
-        "highlight": "Hegota CL spec nearly complete; EL PQ transition remains the critical path"
+        "timestamp": "00:26:42",
+        "highlight": "Greg K: Hegota CL spec almost done; Francesco D'Amato: CL changes shouldn't risk the EL PQ migration, Hegota's critical path"
       }
     ],
     "istar_scope": [
       {
-        "timestamp": "00:14:17",
-        "highlight": "Mass consolidations, EIP-8148 (custom sweep threshold), and maxEB increase all deferred to I*"
+        "timestamp": "00:26:10",
+        "highlight": "Mass consolidations, EIP-8148 (custom sweep threshold), and a maxEB increase penciled in for I* (Izar); Greg K asks to freeze the I* spec early"
       },
       {
-        "timestamp": "00:16:50",
-        "highlight": "I* cannot be CL-only: new deposit contract, exit requests, and consolidation contract all require EL changes (XMSS)"
+        "timestamp": "00:22:59",
+        "highlight": "Potuz: I* cannot be CL-only \u2014 new deposit contract, exit and consolidation requests all change on the EL for PQ keys"
       },
       {
-        "timestamp": "00:17:01",
-        "highlight": "Potuz: deposit contract in I* should handle PQ registration, sweep threshold, and mass consolidation in one place"
+        "timestamp": "00:16:52",
+        "highlight": "Potuz: the I* deposit contract should take the PQ registration data and the custom sweep threshold, fixing pools' deposit-flow problems"
       },
       {
-        "timestamp": "00:53:10",
-        "highlight": "Mass consolidation at the I* fork benchmarked as negligible overhead (milliseconds vs. hashing cost)"
+        "timestamp": "00:52:11",
+        "highlight": "Mark (ethDreamer) and Terence benchmarked mass consolidation at the fork: milliseconds, negligible next to hashing"
       }
     ],
     "pq_contract_design": [
       {
         "timestamp": "00:29:02",
-        "highlight": "Potuz: spec invariant required \u2014 prevent consolidation chains (A\u2192B + B\u2192C); needs a source/target map in CL state"
+        "highlight": "Potuz: invariant to prevent consolidation chains (A\u2192B + B\u2192C) needs a source/target map; Prysm would change its state storage"
       },
       {
-        "timestamp": "00:56:24",
-        "highlight": "Max 200 PQ registration requests per block at current gas limits (Tony's benchmark)"
+        "timestamp": "00:55:14",
+        "highlight": "~200 PQ registration requests per block at 200M gas (Toni's benchmark); Potuz expects the same with consolidation data"
       },
       {
-        "timestamp": "00:57:19",
-        "highlight": "Proposal: encode consolidation target inside PQ data field (using zero-prefix sentinel) to avoid extra contract fields"
+        "timestamp": "00:56:21",
+        "highlight": "Encode consolidation target inside the PQ data (zero-prefix sentinel) to avoid extra fields: Justin's preference; Potuz: the sweep threshold still needs its own field"
       }
     ],
     "pq_orbit_devnets": [
       {
-        "timestamp": "00:46:37",
-        "highlight": "Barnabas: can launch orb-devnet-X from genesis this week with 3 clients ready"
+        "timestamp": "00:48:20",
+        "highlight": "Barnabas: can launch orb-devnet-x themed devnets this week if 3 clients are ready"
       },
       {
-        "timestamp": "00:49:52",
-        "highlight": "Target: orb-devnet genesis this week; full H*\u2192I* fork transition devnet targeting early January"
+        "timestamp": "00:49:56",
+        "highlight": "Barnabas: orb-devnet from genesis this week; full H*\u2192I* fork transition devnet aimed for early January"
       },
       {
-        "timestamp": "00:50:05",
-        "highlight": "Decision on PQ Gasper vs. PQ Orbit needed before committing to a shared testing strategy"
+        "timestamp": "00:50:16",
+        "highlight": "Justin: ideally decide PQ Gasper vs. PQ Orbit before either, so teams share one testing strategy"
       }
     ],
     "pq_gasper_networking_devnet": [
       {
-        "timestamp": "00:58:42",
-        "highlight": "PQ Gasper networking devnet (~200 nodes) to be shut down end of day; WAP/WEP showed best bandwidth performance"
+        "timestamp": "00:58:32",
+        "highlight": "PQ networking devnets (~200 nodes) to be shut down end of day; Mark: Woof showed best bandwidth performance"
       },
       {
-        "timestamp": "01:00:53",
-        "highlight": "If PQ Orbit chosen, large networking changes (WAP) are unnecessary; gossip-sub retained"
+        "timestamp": "01:01:27",
+        "highlight": "Justin: likely keep gossipsub; Barnabas: Woof worth more study only if PQ Gasper is chosen, probably not needed for PQ Orbit"
       }
     ],
     "unified_networking_specs": [
@@ -73,52 +73,45 @@
         "highlight": "Felix (Geth): PR submitted to consensus-specs removing P2P wire protocol content moved to unified networking specs repo"
       },
       {
-        "timestamp": "00:38:30",
+        "timestamp": "00:40:45",
         "highlight": "New format: Beacon.md = latest stable spec (Gloas); archived versions in subdirectory as Beacon.1.md, Beacon.2.md, etc."
       },
       {
-        "timestamp": "00:43:15",
+        "timestamp": "00:43:02",
         "highlight": "EIPs touching both wire protocol and gossip validation now require parallel PRs in both repos"
       }
     ]
   },
   "action_items": [
     {
-      "timestamp": "00:36:55",
-      "action": "Formally DFI EIP-8148 at Thursday ACDE (Ben added to agenda)",
-      "owner": "Ben Edgington / all client teams"
+      "timestamp": "00:36:53",
+      "action": "Decide DFI of EIP-8148 from Hegota at ACDE 251 on Thursday (Ben added it to the agenda)",
+      "owner": "Ben Edgington"
     },
     {
-      "timestamp": "00:53:27",
-      "action": "Send Ignacio to update mass consolidation contract interface once fork decision confirmed",
-      "owner": "Potuz / Prysm"
+      "timestamp": "00:53:50",
+      "action": "Ignacio to work out the EIP-8483 contract changes for consolidations",
+      "owner": "Ignacio"
+    },
+    {
+      "timestamp": "00:55:07",
+      "action": "Remove the PQ-data requirement for consolidations from consensus-specs#5987",
+      "owner": "Potuz"
     },
     {
       "timestamp": "00:48:06",
-      "action": "Coordinate orb-devnet-X client branches; Barnabas targeting Wednesday launch",
+      "action": "Coordinate orb-devnet-x client branches; Barnabas targeting Wednesday launch",
       "owner": "Barnabas / client teams"
     }
   ],
   "decisions": [
     {
-      "timestamp": "00:26:10",
-      "decision": "Hegota remains minimal: no EIP-8148, no maxEB increase, no mass consolidation"
+      "timestamp": "00:26:04",
+      "decision": "Penciled in, formal DFI of EIP-8148 deferred to ACDE 251: keep Hegota minimal (no EIP-8148, no maxEB increase); mass consolidations, EIP-8148, and maxEB increase planned for I*"
     },
     {
-      "timestamp": "00:14:17",
-      "decision": "Mass consolidations + EIP-8148 + maxEB increase all SFI for I*"
-    },
-    {
-      "timestamp": "00:24:08",
-      "decision": "I* will not be a CL-only fork; new deposit and operation contracts required on EL"
-    },
-    {
-      "timestamp": "00:37:05",
-      "decision": "DFI decision for EIP-8148 deferred to Thursday ACDE for full client team attendance"
-    },
-    {
-      "timestamp": "01:01:09",
-      "decision": "PQ Gasper networking devnet shut down end of day"
+      "timestamp": "01:01:05",
+      "decision": "PQ networking devnets (~200 nodes) to be shut down end of day"
     }
   ],
   "targets": [
@@ -127,7 +120,7 @@
       "target": "orb-devnet-X genesis launch \u2014 this week (Wednesday)"
     },
     {
-      "timestamp": "00:50:03",
+      "timestamp": "00:49:56",
       "target": "H*\u2192I* fork transition devnet \u2014 early January"
     }
   ]

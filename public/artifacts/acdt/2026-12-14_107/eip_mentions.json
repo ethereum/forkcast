@@ -1,0 +1,93 @@
+{
+  "meeting": "ACDT #107 - 2026-12-14",
+  "eips": [
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Its pre-registration contract needs 40-byte keys after the 160-bit bump; whether to extend it or use EIP-8148 for PQ registration was handed to the CL breakout.",
+      "moments": [
+        {
+          "timestamp": "00:31:25",
+          "context": "Barnabas asked whether the PQ contract needs changes; Kev: the pre-registration contract goes from 36 to 40 bytes."
+        },
+        {
+          "timestamp": "00:35:19",
+          "context": "Dan raised Paul's agenda question: extend EIP-8483 or use EIP-8148 for the PQ validator registration contract. Barnabas wanted no merges before a decision, and Justin took it to the CL breakout."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Frames came up throughout: the frames message hash under 40-byte hashes, the EL breakout on SSZ frame transactions (EIPs PR 12845 updates EIP-8141), and gas benchmarks for frames.",
+      "moments": [
+        {
+          "timestamp": "00:32:17",
+          "context": "Vitalik: the one place a hash-size decision is urgent is the message hash in frames; the plan is an opcode pushing the upper and lower hash, by flag or together, or pushing it into calldata."
+        },
+        {
+          "timestamp": "00:33:28",
+          "context": "Etan (chat): the \"msg\" in the proof-frame is 32 bytes in 8141 today, though that is frame-specific."
+        },
+        {
+          "timestamp": "00:38:39",
+          "context": "Etan opened the EL breakout on SSZ frame transactions: the PR moves frames to tree hashes, and a Discord vote on doing it conceptually was so far neutral-to-positive."
+        },
+        {
+          "timestamp": "00:52:06",
+          "context": "Vitalik listed three options for frame tx sighash and tx hash: RLP as is, SSZ tree hashing with SHA-256, or SSZ hashing with SHAKE and 40-byte words; Etan said it can't be decided on the call."
+        },
+        {
+          "timestamp": "00:58:09",
+          "context": "Maria: frames introduce new opcodes and transaction costs, and benchmarks for them are being designed, after the 8151 work."
+        }
+      ]
+    },
+    {
+      "eip": 8148,
+      "title": "Custom sweep threshold for validators",
+      "weight": "discussed",
+      "summary": "The alternative to extending EIP-8483 for PQ registration; handed to the CL breakout.",
+      "moments": [
+        {
+          "timestamp": "00:35:19",
+          "context": "Raised as the other option for PQ validator registration. In chat, Barnabas said 8148 would be a minor execution request on the EL; Toni replied it would be the same request, with no new fields needed."
+        }
+      ]
+    },
+    {
+      "eip": 8037,
+      "title": "State Creation Gas Cost Increase",
+      "weight": "mentioned",
+      "summary": "Will Corcoran made a joking reference to it in chat with no substantive discussion.",
+      "moments": [
+        {
+          "timestamp": "00:37:17",
+          "context": "Will Corcoran posted '8037-a-looza' in the chat as a joke; no technical discussion followed."
+        }
+      ]
+    },
+    {
+      "eip": 8151,
+      "title": "Account Code Restricted ecRecover",
+      "weight": "discussed",
+      "summary": "Benchmarking update presented by Maria; ecRecover gas cost changes being analyzed to determine if the base cost can remain unchanged.",
+      "moments": [
+        {
+          "timestamp": "00:55:30",
+          "context": "Maria explained that EIP-8151 changes ecRecover behavior and needs additional state reads, so the EIP made the opcode more expensive. Jochem's proposal to lower the base cost from 3,000 to 2,800 is being benchmarked, with no cost change at all as a further option."
+        },
+        {
+          "timestamp": "00:59:16",
+          "context": "Toni asked whether the vouching mechanism in EIP-8151 is included in the benchmarks; Maria confirmed it is."
+        },
+        {
+          "timestamp": "00:59:42",
+          "context": "Dan asked for reviews of Louis's 8151 benchmark PR (execution-specs#4163), which Carlos had already reviewed."
+        }
+      ]
+    }
+  ]
+}

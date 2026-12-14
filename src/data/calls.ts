@@ -1,6 +1,7 @@
 import generatedCalls from './protocol-calls.generated.json';
 import { getTodayDateString } from '../utils/localDate';
 import { getCallTypeName, type CallType } from './callSeries';
+import { breakouts } from './breakouts';
 
 export { callTypeNames, getCallTypeName, isListingOnlyCallType } from './callSeries';
 export type { CallType } from './callSeries';
@@ -14,6 +15,8 @@ export interface Call {
   /** This call's subject, for series that give each call its own theme. */
   topic?: string;
   issue?: number;
+  /** Breakout sessions bundled with this call (ACDT 087+), viewed at `?breakout={kind}`. */
+  breakouts?: string[];
 }
 
 // Badge text for series whose slug is too long for the badge pill.
@@ -25,6 +28,14 @@ export const getCallTypeBadgeLabel = (type: string): string =>
   callTypeBadgeLabels[type as CallType] ?? type.toUpperCase();
 
 export const protocolCalls: Call[] = generatedCalls as Call[];
+
+/** Every breakout a call has: legacy chat-only registry entries first, then bundled ones. */
+export const getCallBreakoutKinds = (call: Call): string[] => [
+  ...new Set([
+    ...breakouts.filter(b => b.parentPath === call.path).map(b => b.kind),
+    ...(call.breakouts ?? []),
+  ]),
+];
 
 export const isOneOffCall = (type: string): boolean => type.startsWith('one-off-');
 

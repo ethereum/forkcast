@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { generateConfig, normalizeManifest, updateConfig } from './sync-call-config.mjs';
+import { breakoutKinds, generateConfig, normalizeManifest, updateConfig } from './sync-call-config.mjs';
 
 const ZERO_SYNC = { transcriptStartTime: '00:00:00', videoStartTime: '00:00:00' };
 
@@ -142,5 +142,24 @@ describe('bundled breakouts', () => {
     const existingConfig = generateConfig(callData, 'acdt');
 
     expect(updateConfig(existingConfig, callData).changed).toBe(false);
+  });
+});
+
+describe('breakoutKinds', () => {
+  const config = { breakouts: { cl: { videoUrl: 'x' }, el: { videoUrl: 'y' } } };
+
+  it('lists the kinds a config.json bundles whose artifacts exist', () => {
+    expect(breakoutKinds(config, () => true)).toEqual(['cl', 'el']);
+    expect(breakoutKinds(config, kind => kind === 'cl')).toEqual(['cl']);
+  });
+
+  it('is null when no listed breakout has artifacts yet', () => {
+    expect(breakoutKinds(config, () => false)).toBeNull();
+  });
+
+  it('is null for a config without breakouts, or no config at all', () => {
+    expect(breakoutKinds({ issue: 1 }, () => true)).toBeNull();
+    expect(breakoutKinds({ breakouts: {} }, () => true)).toBeNull();
+    expect(breakoutKinds(null, () => true)).toBeNull();
   });
 });

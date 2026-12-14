@@ -7,7 +7,7 @@
 import { writeFileSync, readFileSync, appendFileSync, existsSync, mkdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
-import { generateConfig, normalizeManifest, updateConfig } from './sync-call-config.mjs';
+import { breakoutKinds, generateConfig, normalizeManifest, updateConfig } from './sync-call-config.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -149,6 +149,29 @@ async function syncCall(remoteSeries, localType, callId, callData, force = false
   return changesMade;
 }
 
+/**
+ * Every config.json for a call, in both directory spellings (padded and unpadded call number).
+ * An unparseable one is returned with `config: null, error: true` so callers can tell it apart
+ * from a config that is merely missing a field.
+ */
+function readLocalConfigs(entry) {
+  const unpadded = entry.number.replace(/^0+/, '') || '0';
+  const dirs = [...new Set([entry.number, unpadded])].map(n => join(LOCAL_ASSETS_DIR, entry.type, `${entry.date}_${n}`));
+  return dirs.flatMap(dir => {
+    const configPath = join(dir, 'config.json');
+    if (!existsSync(configPath)) return [];
+    try {
+      return [{ dir, config: JSON.parse(readFileSync(configPath, 'utf-8')), error: false }];
+    } catch (e) {
+      console.log(`Warning: Could not parse ${configPath}: ${e.message}`);
+      return [{ dir, config: null, error: true }];
+    }
+  });
+}
+
+const hasBreakoutArtifacts = dir => kind =>
+  existsSync(join(dir, `tldr_${kind}.json`)) || existsSync(join(dir, `transcript_${kind}.vtt`));
+
 function generateProtocolCallsJson(callsBySeries) {
   // Load existing generated calls to preserve history
   let existing = [];
@@ -229,26 +252,19 @@ function generateProtocolCallsJson(callsBySeries) {
     }
   }
   for (const entry of existing) {
-    if (entry.issue) continue;
-    const issue = manifestByPath.get(entry.path);
-    if (issue) {
-      entry.issue = issue;
-    } else {
-      // Fall back to local config.json — try both padded and unpadded number forms
-      const unpadded = entry.number.replace(/^0+/, '') || '0';
-      const candidates = [
-        join(LOCAL_ASSETS_DIR, entry.type, `${entry.date}_${entry.number}`, 'config.json'),
-        join(LOCAL_ASSETS_DIR, entry.type, `${entry.date}_${unpadded}`, 'config.json'),
-      ];
-      for (const configPath of candidates) {
-        if (existsSync(configPath)) {
-          try {
-            const config = JSON.parse(readFileSync(configPath, 'utf-8'));
-            if (config.issue) { entry.issue = config.issue; break; }
-          } catch (_) {}
-        }
-      }
+    const configs = readLocalConfigs(entry);
+
+    if (!entry.issue) {
+      const issue = manifestByPath.get(entry.path) ?? configs.find(c => c.config?.issue)?.config.issue;
+      if (issue) entry.issue = issue;
     }
+
+    // Recomputed every run so the index tracks config.json and the artifacts beside it. An
+    // unreadable config leaves the previous value alone rather than dropping the breakouts.
+    if (configs.some(c => c.error)) continue;
+    const breakouts = [...new Set(configs.flatMap(({ dir, config }) => breakoutKinds(config, hasBreakoutArtifacts(dir)) ?? []))];
+    if (breakouts.length > 0) entry.breakouts = breakouts;
+    else delete entry.breakouts;
   }
 
   // Sort by type (alpha) then date (ascending)

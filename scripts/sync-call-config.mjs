@@ -79,6 +79,16 @@ function generatedBreakouts(callData) {
   return breakouts;
 }
 
+/**
+ * Breakout kinds to list in the call index: those a call's config.json names whose artifacts are
+ * on disk. config.json gains a breakout as soon as its video URL is published, which can be
+ * before its transcript or tldr. Null when none qualify.
+ */
+export function breakoutKinds(config, hasArtifacts) {
+  const kinds = Object.keys(config?.breakouts ?? {}).filter(hasArtifacts);
+  return kinds.length > 0 ? kinds : null;
+}
+
 export function generateConfig(callData, localType) {
   const config = {
     issue: callData.issue,

@@ -24,7 +24,7 @@ The full EIP dataset — every EIP Forkcast tracks, unfiltered. Each record carr
 One EIP's full record — the same object as in `/api/eips.json`, but a single record (0.2–12 KB) instead of the whole dataset (~580 KB). Use this for single-EIP questions; use the bulk index only when you need many EIPs in one pass. Unknown ids 404.
 
 ### `/api/calls.json`
-Every protocol call, with `type`, `date`, `number`, and `path`. Append `path` to `/artifacts/` to reach that call's files. Includes a `series` map decoding the type slugs (`acde` → "AllCoreDevs - Execution").
+Every protocol call, with `type`, `date`, `number`, and `path`. Append `path` to `/artifacts/` to reach that call's files. Includes a `series` map decoding the type slugs (`acde` → "AllCoreDevs - Execution"). ACDT calls from #087 on that had a separately recorded breakout session list it in `breakouts` (e.g. `["cl"]`); its files sit beside the main call's with the kind as a suffix (`tldr_cl.json`, `transcript_cl.vtt`, `chat_cl.txt`).
 
 ### `/api/upgrades.json`
 Network upgrades with `status`, activation details (block/epoch/slot, once shipped), meta-EIP links, and client team perspectives. Two things to note:

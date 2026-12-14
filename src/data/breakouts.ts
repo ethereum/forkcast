@@ -21,6 +21,13 @@ export const breakoutLabels: Record<BreakoutKind, string> = {
   cl: 'CL',
 };
 
+/**
+ * Bundled breakouts (ACDT 087+) split the CL room off into its own recording; the EL breakout
+ * continues on the main stream. Calls that list a separate EL breakout don't fold it in.
+ */
+export const mainSessionIncludesElBreakout = (bundledKinds: readonly string[], allKinds: readonly string[]): boolean =>
+  bundledKinds.length > 0 && !allKinds.includes('el');
+
 export const breakouts: Breakout[] = [
   { parentPath: 'acdt/074', kind: 'bal',  artifactDir: 'acdt-breakouts/2026-03-16_074/bal',  videoUrl: 'https://youtu.be/dh2TXRCLAUs' },
   { parentPath: 'acdt/074', kind: 'epbs', artifactDir: 'acdt-breakouts/2026-03-16_074/epbs', videoUrl: 'https://youtu.be/1s4dm-zzEmM' },

@@ -10,7 +10,7 @@ import CallSearch from './CallSearch';
 import { TextWithLinks } from './TextWithLinks';
 import { EipDrawerProvider, useOpenEipOnClick } from '../eip/EipDrawerProvider';
 import { protocolCalls, callTypeNames, isOneOffCall, type CallType } from '../../data/calls';
-import { breakouts, breakoutLabels, type Breakout, type BreakoutKind } from '../../data/breakouts';
+import { breakouts, breakoutLabels, mainSessionIncludesElBreakout, type Breakout, type BreakoutKind } from '../../data/breakouts';
 import { upcomingCalls, UNNAMED_ONE_OFF_LABEL } from '../../domain/calls/upcomingCalls';
 import { onOpenCallSearch } from '../../domain/calls/callSearch';
 import { eipsData, eipById } from '../../data/eips';
@@ -769,7 +769,12 @@ const CallPageInner: React.FC<CallPageProps> = ({ callPath, upcoming }) => {
       const parentConfig = artifactPath
         ? await readJsonArtifact<CallConfig>(`${artifactPath}/config.json`, 'config.json') ?? null
         : null;
-      const bundledConfigs = parentConfig?.breakouts ?? {};
+      // Only breakouts the call index lists: config.json names a breakout as soon as its video is
+      // published, possibly before its transcript or tldr has synced.
+      const publishedKinds = protocolCalls.find(c => c.path === normalizedPath)?.breakouts ?? [];
+      const bundledConfigs = Object.fromEntries(
+        Object.entries(parentConfig?.breakouts ?? {}).filter(([kind]) => publishedKinds.includes(kind)),
+      );
       const bundledKinds = Object.keys(bundledConfigs);
 
       if (breakoutParam && bundledConfigs[breakoutParam]) {
@@ -1450,38 +1455,43 @@ const CallPageInner: React.FC<CallPageProps> = ({ callPath, upcoming }) => {
     });
   };
 
+  const mainCallLabel = mainSessionIncludesElBreakout(bundledBreakoutKinds, breakoutKindsForCall)
+    ? 'Main call + EL breakout'
+    : 'Main call';
+
   const renderBreakoutTabs = () => {
     if (breakoutKindsForCall.length === 0) return null;
-    const pillBase = 'px-3 py-1 rounded-full text-xs font-medium transition-colors';
-    const pillActive = 'bg-blue-600 text-white hover:bg-blue-700';
-    const pillInactive = 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600';
+    const tabBase = 'flex-1 min-w-0 px-3 py-2 text-sm leading-tight font-medium border-b-2 -mb-px transition-colors';
+    const tabActive = 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400';
+    const tabInactive = 'border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:border-slate-300 dark:hover:text-slate-100 dark:hover:border-slate-500';
     return (
-      <div className="flex items-center gap-2 flex-wrap pb-3 mb-3 border-b border-slate-200 dark:border-slate-700 flex-shrink-0">
+      <nav
+        aria-label="Call sessions"
+        className="flex mb-3 border-b border-slate-200 dark:border-slate-700 flex-shrink-0"
+      >
         <button
           type="button"
+          aria-current={!activeBreakout ? 'page' : undefined}
           onClick={() => setActiveBreakoutKind(null)}
-          className={`${pillBase} ${!activeBreakout ? pillActive : pillInactive}`}
+          className={`${tabBase} ${!activeBreakout ? tabActive : tabInactive}`}
         >
-          Main Call
+          {mainCallLabel}
         </button>
-        <span className="text-slate-300 dark:text-slate-600 mx-1">|</span>
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">
-          Breakouts:
-        </span>
         {breakoutKindsForCall.map(kind => {
           const isActive = activeBreakout?.kind === kind;
           return (
             <button
               key={kind}
               type="button"
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => setActiveBreakoutKind(kind)}
-              className={`${pillBase} ${isActive ? pillActive : pillInactive}`}
+              className={`${tabBase} ${isActive ? tabActive : tabInactive}`}
             >
-              {getBreakoutLabel(kind)}
+              {getBreakoutLabel(kind)} breakout
             </button>
           );
         })}
-      </div>
+      </nav>
     );
   };
 

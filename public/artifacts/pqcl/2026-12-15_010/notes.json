@@ -1,0 +1,107 @@
+{
+  "meeting": "PQCL #010 - 2026-12-15",
+  "sections": [
+    {
+      "heading": "orb-devnet-0 Status",
+      "summary": "PQ devnet 4 was shut down; orb-devnet-0 targets Wednesday with at least three CL clients, reusing the PR 60 registration contract.",
+      "timestamp": "00:05:47",
+      "body": "- PQ devnet 4 was shut down the day before; orb-devnet-0 is aimed at Wednesday (December 16). Spec: [orb-devnet-0 notes](https://notes.ethereum.org/@ethpandaops/orb-devnet-0).\n- Barnabas is regenerating all keys again for 160-bit security, with the consensus spec updated, and setting up a Kurtosis environment for end-to-end testing. Prysm should have a working branch early.\n- Launch threshold: three CL clients; Barnabas would not start with only two.\n- Registration contract: Ignacio expects changes to consolidations in 8483 shortly, so the devnet reuses the PR 60 commit already in use, needing no EL changes; everything gets bumped for devnet 1. Justin: \"Let's do that.\"\n- Nico Flaig reported Prysm computes the wrong genesis block root and state root against the spec; chat later said Terence found the genesis-root issue.\n- Client branches in chat: [Lodestar PR 11176](https://github.com/ChainSafe/lodestar/pull/11176), [Teku orb-devnet-0 branch](https://github.com/Consensys-Incorporated/teku/tree/orb-devnet-0)."
+    },
+    {
+      "heading": "A Front-Run-Proof Deposit Contract",
+      "summary": "Lido proposed populating an EL key-to-credentials registry through PQ registration; Francesco (Tau) suggested an optional pre-registration step instead, which Lido found promising.",
+      "timestamp": "00:11:18",
+      "body": "- Dima (Lido): to fix deposit front-running (8205 assumed the old contract), build the new deposit contract around a reliable EL mapping of validator keys to withdrawal credentials, with separate create-validator and top-up operations that reject mismatched credentials.\n- The mapping would be filled during PQ registration: the registrant supplies a beacon proof via EIP-4788 that the sender is the withdrawal address of the BLS key, so by the I-star fork every PQ-registered key is mapped.\n- Francesco Risitano (Tau) offered an alternative: an optional pre-registration in the deposit contract that caches the hash of the expected deposit message, with proof of possession by the XMSS key, checked when the deposit completes. Solo validators could deposit directly.\n- Dima called it promising; George (Lido) agreed it may work. Lido will iterate internally and continue in the Discord thread.\n- Chat: danny asked whether a new deposit contract is planned; Justin: it is the current plan, with Kev leading it. Greg noted two earlier EIPs from Kev with different designs, predating the PQ push."
+    },
+    {
+      "heading": "Light Clients Without the Sync Committee",
+      "summary": "Coinbase uses sync-committee light clients as an extra verification layer; Francesco (Tau) floated off-chain leanVM aggregation as a replacement, and Potuz questioned its guarantees.",
+      "timestamp": "00:19:54",
+      "body": "- Mikhail asked the group to reach out now to light-client users who rely on the sync committee, so a blocker doesn't surface late. Barnabé (chat): Julian Ma is doing that outreach; SP1 Helios (used by Across) is built on it.\n- Jordan (Coinbase): Coinbase uses light clients to verify transaction sends and receives on top of its nodes. Removing them wouldn't break anything but would lower certainty; he is checking internally.\n- Francesco (Tau): consumers could run the leanVM prover themselves to aggregate the block's attestation signatures off-chain. Mikhail found it interesting, with a similar idea for decoupled consensus.\n- Potuz: the sync committee changes slowly, which is what gives light clients their guarantee; a committee changing every epoch would not. Light clients also need no infrastructure, unlike the fast confirmation rule (FCR).\n- Francesco D'Amato: FCR suits off-chain infrastructure but not bridging; it should keep working in PQ, with the hit mostly on liveness rather than safety.\n- Jordan: with the sync committee you can verify a third-party node with a very light local client."
+    },
+    {
+      "heading": "Proposal: Skip PQ Gasper After PQ Orbit",
+      "summary": "Mikhail suggested dropping PQ Gasper and going from PQ Orbit straight to PQDC; Barnabé said that is too early to decide.",
+      "timestamp": "00:31:28",
+      "body": "- Mikhail: once PQ orbit is on mainnet, PQDC looks more natural than PQ Gasper; he asked people to consider removing PQ Gasper, as an early idea, not a decision.\n- Barnabé: too early to commit; PQ Gasper could ship quickly after PQ orbit while PQDC \"still needs a bit of time\". In chat he later wrote he is happy with PQ orbit → PQ Gasper → PQDC, with PQ Gasper shortly after PQ orbit.\n- Chat: cayman argued PQ Gasper was always a patch fork for urgency and isn't needed after PQ orbit; Potuz wanted to keep it in case it can ship alongside orbit, to avoid the validator cap.\n- Asked whether PQ orbit eases the move to PQDC, Mikhail said not really, though mass consolidation helps both.\n- Justin: no decision today."
+    },
+    {
+      "heading": "Operator Appetite for 8K ETH Validators",
+      "summary": "Lido expects most of its curated set could consolidate to 8K ETH; Coinbase would consolidate to 8K too if the rules and timing allow.",
+      "timestamp": "00:34:33",
+      "body": "- Barnabas doubted many operators will consolidate to 8,000 ETH validators.\n- Dima (Lido): most of the curated set could consolidate to 8K, about 6–7 million ETH, if the timeline leaves Lido time. Asked by Oisin about going higher, he said 16K might be reasonable, beyond that concentration and slashing risk become too high.\n- Jordan (Coinbase): behind Lido on consolidation but working through it; would consolidate to 8K, \"assuming that the rules and such make it possible for us to do so in time\"."
+    },
+    {
+      "heading": "Mass Consolidation and the Registration Request Format",
+      "summary": "Potuz updated the contract and Heze changes; the group settled on one 80-byte field for PQ data or the target pubkey.",
+      "timestamp": "00:37:51",
+      "body": "- Contract: Potuz's draft PR separates the fields after pushback on reusing the 80-byte PQ data field for the target pubkey; Ignacio proposed another gas saving. Potuz suggested merging what works and changing it after the devnet.\n- Heze consumption: checks guaranteeing no transitive consolidations were removed (they could be expensive at the fork), and a check added that the target validator is active, after Francesco found consolidations to inactive validators were possible. PR open.\n- Request format: Potuz preferred separate fields for the EL→CL message; Justin wanted the same structure on both paths. Dima agreed it's easier to support. Potuz will change his PR to a single 80-byte field carrying either the PQ data or the target pubkey."
+    },
+    {
+      "heading": "Validator Structure Cleanup in Izar",
+      "summary": "Potuz proposed using the validator-structure change to remove withdrawal-credential tech debt; Justin, Greg and Jordan preferred keeping the PQ fork minimal.",
+      "timestamp": "00:40:21",
+      "body": "- Potuz: if Izar already changes the validator structure, do it properly: drop withdrawal prefixes and credentials (a BLS-era artifact), use an execution address, a version, a sweep threshold and the VRF as separate fields. He will open a PR.\n- Justin: a nice-to-have, not required; he wants the PQ fork to carry only what's needed for PQ safety.\n- Greg K: agrees in principle, but would do such cleanup in a later fork, after PQ orbit and leanVM.\n- Jordan (Coinbase): supports minimal, but operators need things like custom sweep limits; he needs to read the actual proposal."
+    },
+    {
+      "heading": "Referencing Validators by BLS Key After the Fork",
+      "summary": "Lido asked that EL contracts like 7002 and 7251 keep accepting the old BLS key, or a derivative, after the PQ fork.",
+      "timestamp": "00:49:42",
+      "body": "- Dima (Lido): EIP-7002 and EIP-7251 reference validators by BLS pubkey. Switching to leanXMSS keys at the fork would force all protocol tooling to switch at an exact slot, then prove the new keys from the CL, which takes time.\n- Ask: let validators that had a BLS key still be referenced by it (or a transformation of it) alongside the new key. Dima agreed to write a note.\n- Barnabas asked why not reference by validator index; Dima: possible, but every extra change before the fork adds work for Lido. Potuz (chat) asked why not prove against historical state roots."
+    },
+    {
+      "heading": "0x00 Validators and a Migration Blog Post",
+      "summary": "0x00 validators lose the BLS change mechanism at I-star; Potuz suggested keeping them in state, and an EF blog post will urge migration.",
+      "timestamp": "00:54:53",
+      "body": "- Barnabé asked whether stranded 0x00 validators will ever be recoverable; some operators' custodians may not migrate in time.\n- NC (chat): no 0x00 deposits in Heze, they will be exited at PQ orbit, and BLS-to-execution change won't exist in PQ, so a rescue mechanism would be needed.\n- Potuz: keep at least minimal information for them in state and let the community deal with it later. Justin agreed.\n- Barnabas: an Ethereum Foundation blog post is coming, saying 0x00 is being disabled at Hegota and the BLS key change mechanism goes away at I-star, urging migration away from 0x00."
+    },
+    {
+      "heading": "Validator Types and 0x01 to 0x02",
+      "summary": "Dropping validator types via the sweep threshold appealed to Lido, but Coinbase and Ignacio flagged custody and proof-consumer risks; nothing was decided.",
+      "timestamp": "00:57:14",
+      "body": "- Dima: with a sweep threshold that can start at 32 ETH and everyone moved to type 2, validator types could go away entirely.\n- Jordan (Coinbase): Coinbase built different custody solutions per validator type; it can't even self-consolidate today because it can't change 0x01 to 0x02. He'll investigate and report back.\n- Ignacio: automatically switching type 1 to type 2 could break EL contracts that rely on beacon-root proofs. Potuz asked how such contracts aren't already broken by the container changes.\n- Barnabé (chat): checks so far found only Lido and Rocket Pool affected, and both said it would be OK, but he wouldn't commit yet. Barnabas (chat): no automatic migration; he'd rather they be exited.\n- Jordan: moving all of Coinbase's 0x01 validators to 0x02 could take up to 3 months, before PQ registration; Coinbase needs clarity soon.\n- Barnabas asked operators: a minimal fork now plus a later cleanup fork, or one fork with everything? Dima preferred spreading the load: ship I-star fast, clean up in a later fork."
+    },
+    {
+      "heading": "Withdrawal Address Size: 20 or 40 Bytes",
+      "summary": "Potuz asked whether to reserve 40 bytes for future PQ execution addresses; Tom showed 40 bytes wouldn't give 160-bit collision resistance, and nothing was decided.",
+      "timestamp": "01:04:57",
+      "body": "- Potuz: changing the validator structure is very hard, so should the execution address get 40 bytes in case EL addresses grow? Mikhail pointed to a 40-byte address in [Vitalik's 160-bit security post](https://ethereum-magicians.org/t/why-160-bits-should-be-ethereums-long-term-security-level/30775).\n- Francesco (Tau): he hasn't seen any proposal to change the EL address format. Jordan (chat): the near-term EL plan is still 20-byte addresses, with smart wallets using SPHINCS through frame transactions; Barnabé: account abstraction avoids enshrining any one signature scheme.\n- Tom Wambsgans: a SPHINCS pubkey is a Merkle root plus a public parameter (40 bytes); even hashed to 40 bytes it gives only 80-bit collision resistance, as today, because the parameter can be reused. He could agree with Potuz that 20 bytes is fine.\n- Barnabas still favors reserved bytes. Justin: too many unknowns; deal with it later."
+    },
+    {
+      "heading": "orb-devnet-0 Parameters and Stress Tests",
+      "summary": "orb-devnet-0 runs 7,000 core and 1,000 orbit validators; Potuz asked for runs with proposers offline, and Mark pushed the orbit metrics spec.",
+      "timestamp": "01:24:40",
+      "body": "- Potuz thinks the proposed numbers are large and asked for tests with many missing proposals, e.g., 2 of 3 blocks or 3 of 4 blobs missing. Prysm and Lodestar have flags to turn off proposals.\n- Francesco D'Amato (chat): 7k/1k is fine for the devnet.\n- Mark (chat): the measurement spec is pushed; every client should implement the `orbit,cl` metrics, version 0.6.\n- Kamil (chat) asked whether gossipsub is fine for ~512KB PQ orbit blocks; Potuz said blocks could reach 1.5MB with current numbers, and Kamil pointed to an EIP from Csaba for fast block broadcast, or cell deltas."
+    },
+    {
+      "heading": "Izar Spec and the Orbit-vs-Gasper Decision",
+      "summary": "Justin will wait for the orbit-vs-Gasper call before writing the Izar spec; Ben wants a public Q&A on December 22 before any formal decision.",
+      "timestamp": "01:27:39",
+      "body": "- Justin won't move PQ Gasper/PQ orbit into the Izar spec until the choice is made; he hopes for a call by the December 22 ACDC, sooner if there's majority support.\n- Greg K asked whether the decision could come at this week's ACD on the 17th, since either call can now take such decisions; key details like the registration API depend on it.\n- Ben Edgington: this belongs on ACDC. He wants a thorough public Q&A on December 22 (sync committees, validator-set restrictions, rewards), then a formal decision on the first call of the new year; if participation is good and there are no holdouts, CFI/SFI could happen on the 22nd.\n- Barnabé: champions have been doing the outreach; he'd like a decision before the holidays and the registration API locked this week. Caspar (chat): his understanding was a decision by December 22.\n- No one volunteered to champion PQ Gasper. Mark: it depends on when leanVM will be ready, which is hard to see. Justin's concerns: P2P work and proving time for low-resource proposers.\n- Jordan asked to commit to the shared pieces (maxEB increase, sweeps) regardless of the consensus choice. Barnabé agreed the registration outcomes don't depend on it; Greg thought they might."
+    },
+    {
+      "heading": "Fork Transition Devnets",
+      "summary": "Barnabas wants the PQ fork transition prototyped for both PQ orbit and PQ Gasper, from Gloas through Hegota, before choosing.",
+      "timestamp": "01:38:16",
+      "body": "- Potuz asked about a devnet testing the full fork transition; Barnabas first said the transition should wait for the orbit-vs-Gasper decision, to implement it once.\n- Later Barnabas reversed: run both tracks in parallel and not decide next week unless both transitions are prototyped, since PQ Gasper's transition may be simpler. Potuz expects shuffling to dominate either way.\n- Proposal: two devnets, orb-devnet-1 and a PQ Gasper one, each starting at Gloas, going through Hegota (with XMSS keys submitted there) and into the PQ fork. He asked clients for transition logic by early next week; Mark said it's doable for benchmarking.\n- Not settled; Justin moved it to Discord."
+    },
+    {
+      "heading": "Ship Timelines",
+      "summary": "Asked for target months, views ranged from March to May for the PQ fork; Lido and Greg warned against an unrealistic public target.",
+      "timestamp": "01:42:00",
+      "body": "- Will Corcoran (chat) asked what month is acceptable, having heard July–August for PQ Gasper with leanVM, and when PQ orbit could ship.\n- Justin: PQ Gasper could likely ship before July–August, since leanVM is expected around end of March; he'd say May.\n- Barnabé: aim PQ orbit for March, with interop and testnets in early February.\n- Barnabas: not reasonable. Hegota could go to Sepolia end of January, Hoodi mid-February, mainnet early-to-mid March; a first I-star testnet by mid-March is \"close to impossible\", so I-star is more like late April to early May, when PQ Gasper might also be ready.\n- Dima (Lido): March is \"barely doable\" for operators, especially Lido's permissionless validators; Barnabas's schedule seems realistic. Greg (chat): publicly targeting Q1 for Izar and missing it could hurt Ethereum's credibility.\n- Potuz: no need to argue deadlines; ship as fast as safely possible. In chat: \"My deadline is April\", hoping for live in May."
+    },
+    {
+      "heading": "leanVM Prover Readiness",
+      "summary": "Mark flagged that the slower leanVM prover, first in line for formal verification, was never benchmarked; Tom expects the work to carry over.",
+      "timestamp": "01:48:52",
+      "body": "- Mark: there is a fast prover (~20,000 lines, used on devnets) and a slower one (~10,000 lines) that is first in line for formal verification but was never benchmarked; CPU instruction targets aren't settled either (Barnabas's PR got pushback).\n- Tom Wambsgans: verifying the VM's soundness is easier than prover liveness; they start with the slower prover and may formally verify even the most optimized one around end of January, without wanting to overpromise.\n- Kev thought both paths were being pursued in parallel; Justin said the Izar spec can't be written without a decision. Mark: parallel work is fine at the devnet and measurement stage.\n- Mark: projections suggest PQ Gasper may work with gossipsub, but full-node upload is near its cap; with Woof it is below, so Woof is the safe bet for PQ Gasper.\n- Francesco (Tau) asked about appetite for multiple leanVM prover implementations, since the verifier provides safety; left for offline discussion."
+    },
+    {
+      "heading": "What Operators Can Plan On",
+      "summary": "Potuz said the registration contract ABI should be treated as final and asked to pencil in maxEB at 8K ETH; validator versions remain open.",
+      "timestamp": "01:56:51",
+      "body": "- Potuz: the 80-byte message carrying either the PQ data or the target pubkey should be considered final, and consolidations happen at the fork whichever path is chosen.\n- Still open: removing validator versions (pending Coinbase's feedback) and maxEB, which he would pencil in at 8K ETH now so operators can plan."
+    }
+  ]
+}

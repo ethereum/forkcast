@@ -1,0 +1,141 @@
+{
+  "meeting": "PQCL #010 - 2026-12-15",
+  "eips": [
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Discussed consolidation changes within PQ registration and whether the EL registry should track XMSS pub key usage.",
+      "moments": [
+        {
+          "timestamp": "00:09:12",
+          "context": "Ignacio mentioned upcoming changes regarding consolidations in 8483 that might affect which system contract PR to use for orb-devnet-0."
+        },
+        {
+          "timestamp": "01:33:00",
+          "context": "Francesco Risitano asked whether there is appetite to add support to 8483 to populate an EL registry indicating if an XMSS pub key has been used; Potuz questioned the need."
+        }
+      ]
+    },
+    {
+      "eip": 8205,
+      "title": "Withdrawal credentials preregistration",
+      "weight": "discussed",
+      "summary": "Dima noted 8205 was designed around the old deposit contract and is being reconsidered now that a new contract is planned.",
+      "moments": [
+        {
+          "timestamp": "00:11:27",
+          "context": "Dima explained that 8205 was the proposed deposit front-run prevention option assuming the old contract, but a new deposit contract design with an EL key-to-credential mapping could replace it."
+        }
+      ]
+    },
+    {
+      "eip": 4788,
+      "title": "Beacon block root in the EVM",
+      "weight": "discussed",
+      "summary": "Referenced as the mechanism for bringing beacon state proofs to the EL to populate the validator key-to-credential registry.",
+      "moments": [
+        {
+          "timestamp": "00:13:30",
+          "context": "Dima described using a beacon proof against 4788 during PQ registration to verify that a BLS key's withdrawal credentials match the message sender, enabling a front-run-proof deposit contract."
+        },
+        {
+          "timestamp": "00:14:51",
+          "context": "Dima noted that the mechanism of bringing proofs from the consensus layer via 4788 is already widely used in the application layer."
+        }
+      ]
+    },
+    {
+      "eip": 8025,
+      "title": "Optional Execution Proofs",
+      "weight": "mentioned",
+      "summary": "Justin asked about EIP-8025 optional proofs as a possible light client workaround; Barnabé clarified it covers execution validity, not canonical chain membership.",
+      "moments": [
+        {
+          "timestamp": "00:30:37",
+          "context": "Justin raised EIP-8025 optional proofs in chat as a potential substitute for sync committee light clients; Barnabé replied that they prove execution validity but not inclusion in the canonical chain."
+        }
+      ]
+    },
+    {
+      "eip": 8148,
+      "title": "Custom sweep threshold for validators",
+      "weight": "discussed",
+      "summary": "The custom sweep threshold came up as a field for the Izar validator structure and as what would let validator types go; Greg noted it was on this week's ACD agenda.",
+      "moments": [
+        {
+          "timestamp": "00:40:55",
+          "context": "Potuz proposed adding the sweep threshold to the Validator in Izar, as part of cleaning up withdrawal credentials."
+        },
+        {
+          "timestamp": "00:57:37",
+          "context": "Justin: 0x01 validators could be closed at Izar if the sweep threshold can be set; Dima: with a sweep threshold from 32 ETH and everyone on type 2, validator types could go entirely."
+        },
+        {
+          "timestamp": "01:03:54",
+          "context": "Dima: PQ orbit needs the sweep threshold, and with it there's no need for validator types."
+        },
+        {
+          "timestamp": "01:29:54",
+          "context": "Greg K noted Ben had added EIP-8148 to this week's ACD agenda, as an example of ACDE taking CL decisions."
+        }
+      ]
+    },
+    {
+      "eip": 7002,
+      "title": "Execution layer triggerable withdrawals",
+      "weight": "discussed",
+      "summary": "Dima asked that old BLS keys remain usable for referencing validators in 7002 after the PQ fork to avoid breaking protocol tooling.",
+      "moments": [
+        {
+          "timestamp": "00:50:00",
+          "context": "Dima requested keeping the ability to reference validators by BLS keys in EL contracts like 7002 for triggered withdrawals, because switching to leanXMSS keys immediately at the fork would require costly proof-based migrations."
+        },
+        {
+          "timestamp": "01:10:10",
+          "context": "Asked by Barnabas why not reference validators by index, Dima said 7002 and 7251 use the BLS pubkey today and any switch adds work for Lido before the fork."
+        }
+      ]
+    },
+    {
+      "eip": 7251,
+      "title": "Increase the MAX_EFFECTIVE_BALANCE",
+      "weight": "discussed",
+      "summary": "Dima cited 7251 alongside 7002 as an EL contract that references validators by BLS key and would be affected by key format changes at the PQ fork.",
+      "moments": [
+        {
+          "timestamp": "00:50:00",
+          "context": "Dima listed 7251 for consolidations as one of the contracts where validators are referenced by BLS public key, asking that this reference mechanism be preserved through the fork."
+        },
+        {
+          "timestamp": "01:10:10",
+          "context": "Dima repeated that 7002 and 7251 reference validators by BLS pubkey, so changing that before the fork adds to Lido's workload."
+        }
+      ]
+    },
+    {
+      "eip": 7851,
+      "title": "Code-Controlled EOA Delegation",
+      "weight": "mentioned",
+      "summary": "Linked in chat during the withdrawal-address discussion.",
+      "moments": [
+        {
+          "timestamp": "01:13:41",
+          "context": "Barnabas posted a link to EIP-7851 in chat while Potuz asked whether the EL is committed to letting 20-byte addresses register a PQ key."
+        }
+      ]
+    },
+    {
+      "eip": 7804,
+      "title": "Withdrawal Credential Update Request",
+      "weight": "mentioned",
+      "summary": "Barnabas shared a link to EIP-7804 in the chat, suggesting something like a withdrawal credential update request will still be needed.",
+      "moments": [
+        {
+          "timestamp": "01:14:43",
+          "context": "Barnabas posted a link to EIP-7804 in chat, saying he thinks the protocol will still need a mechanism like a withdrawal credential update request."
+        }
+      ]
+    }
+  ]
+}

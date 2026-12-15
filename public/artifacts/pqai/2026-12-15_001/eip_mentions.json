@@ -1,0 +1,390 @@
+{
+  "meeting": "PQAI #001 - 2026-12-15",
+  "eips": [
+    {
+      "eip": 8151,
+      "title": "Account Code Restricted ecRecover",
+      "weight": "discussed",
+      "summary": "Presented by Carlos with an analysis of funds at risk: vouching plus a cheaper ecRecover fixes most lockouts. Inclusion not yet decided.",
+      "moments": [
+        {
+          "timestamp": "00:10:40",
+          "context": "Julian introduced Carlos's EIP-8151 talk as possibly implying breaking changes for applications, and asked for feedback."
+        },
+        {
+          "timestamp": "00:12:07",
+          "context": "Toni listed 8151, \"disabling ecRecover\", as one of Hegota's three EL EIPs."
+        },
+        {
+          "timestamp": "00:21:33",
+          "context": "Toni explained 8151's vouching: the ecRecover precompile also checks transient storage (set with TSTORE) for the signed hash, so ecRecover can sit behind PQ authorization."
+        },
+        {
+          "timestamp": "00:47:15",
+          "context": "Carlos: hard-coded ecRecover gas costs would lock funds, so ecRecover's gas cost will be lowered; with vouching, \"90% of the issues or 95% of the issues are just gone\"."
+        },
+        {
+          "timestamp": "00:50:15",
+          "context": "Carlos: vouching doesn't fix OP Labs' fault-proof contract ($679M) or accounts reached through user ops or relayers."
+        },
+        {
+          "timestamp": "00:55:42",
+          "context": "Julian relayed a chat question on whether 8151 is decided for Q1; Carlos said not yet, hopefully the next day."
+        },
+        {
+          "timestamp": "01:16:09",
+          "context": "Derek listed EIP-8151 among the three core PQ EIPs he expects in Hegota."
+        },
+        {
+          "timestamp": "01:40:51",
+          "context": "Toni (chat): ecRecover won't return an address if the account has code, so deactivating the EOA also deactivates it for the precompile."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Presented as the core frame transaction EIP for Hegota, enabling PQ account migration and signature separation.",
+      "moments": [
+        {
+          "timestamp": "00:11:59",
+          "context": "Toni named EIP-8141, frame transactions, the headliner and first of Hegota's three EL EIPs."
+        },
+        {
+          "timestamp": "00:14:58",
+          "context": "Toni: frame transactions separate the cryptography (proof frame) from validation (verify frame)."
+        },
+        {
+          "timestamp": "00:17:51",
+          "context": "Toni walked through the migration: one frame transaction with five frames that signs with the old ECDSA key and writes a delegation turning ECDSA off."
+        },
+        {
+          "timestamp": "01:04:41",
+          "context": "Ryan McPeck (MetaMask) said 8141 needs changes for a keystore or external keys, since frames don't work outside the sender, and asked for a higher verify gas limit."
+        },
+        {
+          "timestamp": "01:07:50",
+          "context": "Derek said the 100K verify gas limit is \"just a placeholder\" that hasn't been benchmarked."
+        },
+        {
+          "timestamp": "01:18:02",
+          "context": "Derek: of the many AA proposals, only frame transactions, EIP-8141, were selected."
+        },
+        {
+          "timestamp": "01:41:55",
+          "context": "lightclient pointed to EIP-8141's rationale section: the prefix can deploy a smart account that then verifies the transaction, so a new account never needs ECDSA."
+        }
+      ]
+    },
+    {
+      "eip": 7851,
+      "title": "Code-Controlled EOA Delegation",
+      "weight": "discussed",
+      "summary": "Presented as set self-delegate, one of Hegota's three EL EIPs, letting a migrated account turn ECDSA off and upgrade its code in place.",
+      "moments": [
+        {
+          "timestamp": "00:12:07",
+          "context": "Toni listed 7851, \"set self-delegate\", as one of Hegota's three EL EIPs."
+        },
+        {
+          "timestamp": "00:17:10",
+          "context": "Toni: since 7702 delegations can be overridden, a new delegation type marks an account that has turned ECDSA off."
+        },
+        {
+          "timestamp": "00:20:57",
+          "context": "Toni: the set self-delegate opcode shipped in Hegota lets wallets upgrade to new code."
+        },
+        {
+          "timestamp": "01:16:09",
+          "context": "Derek listed EIP-7851 among the three core PQ EIPs he expects in Hegota."
+        }
+      ]
+    },
+    {
+      "eip": 8355,
+      "title": "Precompiles for ML-DSA Verification",
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as ML-DSA precompile EIP that was pushed out of Hegota but desired for integration.",
+      "moments": [
+        {
+          "timestamp": "00:13:08",
+          "context": "Joachim asked in chat about EIP-8355 for ML-DSA precompiles, noting it was previously pushed out of Hegota."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "mentioned",
+      "summary": "Discussed as the existing EOA delegation mechanism whose delegations can be overridden with ECDSA, necessitating the new 7851 prefix.",
+      "moments": [
+        {
+          "timestamp": "00:14:14",
+          "context": "Toni: 7702 delegations can still be updated with the ECDSA key, so EOAs and 7702 accounts both need a way to stop accepting ECDSA."
+        },
+        {
+          "timestamp": "00:17:10",
+          "context": "Toni contrasted the existing 7702 delegation, which can be overridden, with the new delegation type."
+        }
+      ]
+    },
+    {
+      "eip": 3607,
+      "title": "Reject transactions from senders with deployed code",
+      "weight": "mentioned",
+      "summary": "Referenced as the existing mechanism that prevents accounts with code from accepting ECDSA signatures.",
+      "moments": [
+        {
+          "timestamp": "00:16:46",
+          "context": "Toni: an account with code can never accept ECDSA signatures, \"an old mechanism, I think EIP-3607 or something\"; joshua linked EIP-3607 in chat."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "discussed",
+      "summary": "Presented as the PQ signature aggregation EIP; not planned for Hegota, so signatures stay expensive until it ships.",
+      "moments": [
+        {
+          "timestamp": "00:22:51",
+          "context": "Toni introduced EIP-8288 as the aggregation EIP that will compress all block signatures into one STARK proof, dramatically cutting gas costs."
+        },
+        {
+          "timestamp": "00:25:13",
+          "context": "Toni gave gas cost estimates: leanSPHINCS data costs ~200-300K gas pre-aggregation, dropping to ~20-30K gas with 8288 aggregation."
+        },
+        {
+          "timestamp": "01:16:51",
+          "context": "Derek: EIP-8288 comes after Hegota and would mostly feel like an optimization, making PQ transactions cheaper through aggregation."
+        }
+      ]
+    },
+    {
+      "eip": 8175,
+      "title": "Composable Transaction",
+      "weight": "discussed",
+      "summary": "Raised by a participant asking if composable transactions would be included; clarified that only EIP-8141 was selected.",
+      "moments": [
+        {
+          "timestamp": "00:24:08",
+          "context": "Vadim asked in chat how EIP-8175 (transaction type 5) will work with new signatures."
+        },
+        {
+          "timestamp": "01:15:07",
+          "context": "Vadim asked again on the call about EIP-8175, transaction type 5."
+        },
+        {
+          "timestamp": "01:18:02",
+          "context": "Derek: EIP-8175 is one of many proposals; only frame transactions (EIP-8141) were selected."
+        }
+      ]
+    },
+    {
+      "eip": 8130,
+      "title": "Keystore Accounts",
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as a standard keystore accounts proposal for smart contract accounts.",
+      "moments": [
+        {
+          "timestamp": "00:25:31",
+          "context": "Matthew Walsh referenced EIP-8130 in chat as a standard keystore used by all SCAs for key management."
+        }
+      ]
+    },
+    {
+      "eip": 1559,
+      "title": "Fee market change for ETH 1.0 chain",
+      "weight": "mentioned",
+      "summary": "Referenced as the current standard transaction type that EOAs use today.",
+      "moments": [
+        {
+          "timestamp": "00:34:05",
+          "context": "Derek: EOAs today send transactions with EIP-1559, the standard transaction type."
+        }
+      ]
+    },
+    {
+      "eip": 20,
+      "weight": "mentioned",
+      "summary": "Cited in chat as an example of how PQ signature calldata raises transaction costs.",
+      "moments": [
+        {
+          "timestamp": "00:34:08",
+          "context": "Dmitrii (1inch) posted in chat that PQ signatures make an ERC-20 transfer cost ~8.5x more (~55k → ~465k gas)."
+        }
+      ]
+    },
+    {
+      "eip": 4337,
+      "weight": "discussed",
+      "summary": "Discussed as a secondary transport for canonical PQ accounts on chains that do not support frame transactions.",
+      "moments": [
+        {
+          "timestamp": "00:34:27",
+          "context": "Derek: the canonical PQ account supports two transports, frame transactions and ERC-4337, which works on any EVM chain without special support."
+        },
+        {
+          "timestamp": "00:35:28",
+          "context": "Derek: on chains with their own native AA, ERC-4337 still works, but a wallet may load a chain-specific implementation via the bootloader."
+        }
+      ]
+    },
+    {
+      "eip": 1271,
+      "weight": "mentioned",
+      "summary": "Referenced in chat discussions about how PQ accounts will handle off-chain signature verification.",
+      "moments": [
+        {
+          "timestamp": "00:36:56",
+          "context": "Daniel Gretzke (chat): for Permit2 the smart contract wallet is called via 1271, which calls the hasClaim opcode."
+        },
+        {
+          "timestamp": "01:38:53",
+          "context": "Hunt Club asked in chat whether signed messages from a PQ account are still ERC-1271 through the delegate's code; Toni replied \"yeah it can be\"."
+        }
+      ]
+    },
+    {
+      "eip": 5564,
+      "weight": "mentioned",
+      "summary": "Raised in chat for stealth addresses: first-spend cost and whether the bootloader can serve counterfactual one-time addresses.",
+      "moments": [
+        {
+          "timestamp": "00:37:16",
+          "context": "Sirius asked in chat how ERC-5564 stealth addresses, where the first transaction is also the first signature, fare; Vitalik said 8288 aggregation covers accounts not yet onchain."
+        },
+        {
+          "timestamp": "00:40:44",
+          "context": "Sirius asked Derek in chat whether the bootloader address could be derived for ERC-5564 counterfactual stealth addresses."
+        }
+      ]
+    },
+    {
+      "eip": 2612,
+      "weight": "mentioned",
+      "summary": "Referenced in chat as a permit standard that breaks for migrated accounts due to ecRecover changes.",
+      "moments": [
+        {
+          "timestamp": "00:50:31",
+          "context": "Sirius reported in chat testing a legacy EIP-2612 permit against a 7851-migrated account with 8151 semantics, confirming it reverts."
+        }
+      ]
+    },
+    {
+      "eip": 3009,
+      "weight": "mentioned",
+      "summary": "Referenced in chat as a transfer authorization standard that reverts for migrated accounts under EIP-8151.",
+      "moments": [
+        {
+          "timestamp": "00:50:31",
+          "context": "Sirius reported in chat that EIP-3009 transferWithAuthorization also reverts for accounts migrated with 7851 and 8151 semantics."
+        }
+      ]
+    },
+    {
+      "eip": 8499,
+      "weight": "discussed",
+      "summary": "The only published leanSPHINCS key derivation standard; wallets asked for one standard, and Nico expected an EF BIP32 alternative the same day.",
+      "moments": [
+        {
+          "timestamp": "01:05:41",
+          "context": "Ryan McPeck (MetaMask): \"the only standard we see is 8499 for key derivation for leanSPHINCS\", and he'd heard the EF doesn't like it; any one standard will do."
+        },
+        {
+          "timestamp": "01:08:00",
+          "context": "Daniel Rocha (chat): 8499 is \"moving in a good direction\" and he has started discussing support with other wallets."
+        },
+        {
+          "timestamp": "01:08:39",
+          "context": "Derek: 8499 is the public, spec'd-out standard; EF cryptographers are working on a possible alternative."
+        },
+        {
+          "timestamp": "01:10:46",
+          "context": "Richard Carback (chat): the Quantum Alliance derivation draft is \"quite similar to 8499, but with different constants\"; he'll propose making them the same."
+        }
+      ]
+    },
+    {
+      "eip": 8441,
+      "weight": "mentioned",
+      "summary": "Cited in chat as the PQ stealth address scheme Sirius builds on, as a case for a shared key derivation standard.",
+      "moments": [
+        {
+          "timestamp": "01:08:46",
+          "context": "Sirius (chat): every ERC-8441 wallet derives stealth keys differently, so a restored seed phrase can lose incoming payments; they ship ERC-8441 receive in a MetaMask Snap."
+        }
+      ]
+    },
+    {
+      "eip": 7913,
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as a verifier interface standard that could enable plug-and-play PQ verifiers on existing smart accounts.",
+      "moments": [
+        {
+          "timestamp": "01:09:26",
+          "context": "Joachim suggested in chat that all verifiers implementing the ERC-7913 interface would enable plug-and-play new verifiers on existing smart accounts."
+        }
+      ]
+    },
+    {
+      "eip": 8182,
+      "title": "Private ETH and ERC-20 Transfers",
+      "weight": "mentioned",
+      "summary": "Tom Lehman identified himself as the author of EIP-8182 while asking about migration goals and user outcomes.",
+      "moments": [
+        {
+          "timestamp": "01:09:45",
+          "context": "Tom Lehman introduced himself as author of EIP-8182 and raised concerns about defining success metrics for the PQ migration beyond technical delivery."
+        }
+      ]
+    },
+    {
+      "eip": 8517,
+      "weight": "mentioned",
+      "summary": "Cited in chat as the reference for cross-checking a PQ key derivation draft's test vectors.",
+      "moments": [
+        {
+          "timestamp": "01:22:53",
+          "context": "Sirius said in chat he has a stealth key derivation draft with test vectors cross-checked against ERC-8517."
+        }
+      ]
+    },
+    {
+      "eip": 8164,
+      "title": "Native Key Delegation for EOAs",
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as an ML-DSA related EIP, with a question about merging it into frames.",
+      "moments": [
+        {
+          "timestamp": "01:29:34",
+          "context": "Tracelon asked in chat whether EIP-8164 (Native Key Delegation for EOAs) related to ML-DSA could be merged into EIP-8141 frames."
+        }
+      ]
+    },
+    {
+      "eip": 8426,
+      "weight": "mentioned",
+      "summary": "Named in chat by an app team building on ERC-8426 while asking how ecRecover and signed messages behave for PQ accounts.",
+      "moments": [
+        {
+          "timestamp": "01:38:53",
+          "context": "Hunt Club (chat): \"Building 8426 and pocket\", followed by questions on ecRecover, permits and ERC-1271 for PQ accounts."
+        }
+      ]
+    },
+    {
+      "eip": 8479,
+      "title": "Post-Quantum PeerDAS",
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as the post-quantum PeerDAS EIP for data availability, planned for a later fork.",
+      "moments": [
+        {
+          "timestamp": "01:44:33",
+          "context": "Julian cited EIP-8479 (Post-Quantum PeerDAS and Variable-Size Blobs) in chat as the proposed DA upgrade for a fork after Hegota."
+        }
+      ]
+    }
+  ]
+}

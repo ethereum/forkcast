@@ -1,0 +1,137 @@
+{
+  "meeting": "PQAI #001 - 2026-12-15",
+  "sections": [
+    {
+      "heading": "Purpose of the Call",
+      "summary": "First PQAI community call: an informational walkthrough of Ethereum's PQ transition plans for the ecosystem, held to gather feedback rather than make decisions.",
+      "timestamp": "00:08:37",
+      "body": "- Julian Ma (host) opened the first of a planned series of calls with the broader ecosystem: a technical walkthrough of how the transition will look, and a way to surface community feedback. He said not all details are settled yet.\n- Stated plan (Julian): make user-facing accounts post-quantum secure \"somewhere in Q1 of 2027\", with the consensus-layer backend following \"in Q1, Q2\".\n- Agenda: Toni Wahrstätter (EIP overview), Derek Chiang (PQ accounts), Carlos Perez (EIP-8151 impact), Pari (what can be tested today), then open Q&A.\n- The Zoom room hit its 300-person capacity, so a [livestream on X](https://x.com/i/broadcasts/2ongAQOEPLYdBN) was added mid-call; Julian put it at over 4,000 viewers by the end."
+    },
+    {
+      "heading": "Hegota EL Scope and In-Place EOA Migration",
+      "summary": "Toni outlined Hegota's three EL EIPs and how an EOA migrates in place to a PQ account through a single frame transaction.",
+      "timestamp": "00:11:41",
+      "body": "- Toni: Glamsterdam ships in January and Hegota is planned for Q1 next year, so the fork was cut down to the PQ transition. On the EL that leaves three EIPs: EIP-8141 (frame transactions, the headliner), EIP-7851 (set self-delegate) and EIP-8151 (restricting ecRecover).\n- The problem: an EOA's address is the hash of its public key, and a quantum computer can get from the public key to the private key. Users need to upgrade in place rather than move (NFTs, ENS, approvals, DeFi positions), and 7702 delegations can still be changed with the ECDSA key.\n- Frame transactions separate the cryptography from validation: a proof frame checks the signature and never enters the EVM; a verify frame checks whether that proof authenticates the account.\n- An account with code can no longer sign with ECDSA (chat linked [EIP-3607](https://eips.ethereum.org/EIPS/eip-3607)). A new delegation prefix, distinct from 7702's, marks an account that has turned ECDSA off.\n  - Maria Silva (chat): turning off an EOA does not affect ecRecover without EIP-8151.\n- The example migration is one transaction with five frames: two proof frames (the old ECDSA key, then the new leanSPHINCS key), a verify frame and two sender frames. The default code writes the new delegation; the leanSPHINCS proof allows an optional proof-of-possession check, which Toni recommended so a user can't lock themselves out with a key they don't hold.\n- Afterwards a normal transaction has one proof frame (leanSPHINCS), one verify frame and one sender frame.\n- Wallet functions (names not final): initialize, validate a transaction or user op, upgrade via set self-delegate, and vouch-and-call.\n- EIP-8151 vouching: the ecRecover precompile also checks transient storage (set with TSTORE) for the signed hash, so an upgraded signer on a multisig can keep authorizing behind PQ authentication instead of locking, e.g., a 2-of-2 multisig."
+    },
+    {
+      "heading": "leanSPHINCS Signature Size and Aggregation",
+      "summary": "leanSPHINCS signatures are large and costly until EIP-8288 aggregation, which is not planned for Hegota; Vitalik's chat put it in I*.",
+      "timestamp": "00:22:36",
+      "body": "- Toni: PQ signatures will be very big. EIP-8288 (Vitalik and Thomas) aggregates them at block level with a STARK, but it is not planned for Hegota, so Hegota will live with large signatures.\n- Toni: the signature data alone costs roughly 200–300K gas; with aggregation he expected about 20–30K. Vitalik (chat): \"before aggregation, ~300k / post aggregation, ~20k\".\n- Keeping signatures out of the EVM, as frames do, is what makes later aggregation possible.\n- Vitalik (chat): \"tentative internal plan is to do 8288 in I* and make I* also a really quick single-issue fork that can happen very soon after H*\"; meanwhile Glamsterdam's 200M gas limit \"means it matters less\".\n- Vitalik (chat), on ERC-5564 stealth addresses: post-Glamsterdam account creation already costs ~200K under the new state-cost rules, and 8288 aggregation will also cover accounts not yet onchain.\n- Maria Silva shared a [gas estimate for a minimal leanSPHINCS frame transaction](https://github.com/misilva73/hegota-gas-analysis/blob/main/reports/frames-pricing-overview.md#minimal-leansphincs-transaction)."
+    },
+    {
+      "heading": "Other Signature Schemes and Precompiles",
+      "summary": "leanSPHINCS is locked in; Toni welcomed input on precompiles for other schemes but would not bet on them for Hegota.",
+      "timestamp": "00:25:52",
+      "body": "- Toni: leanSPHINCS is \"100% locked in\". He would welcome alternatives and thinks more cryptography should be considered for precompiles, but \"wouldn't bet on Hegota\" for it.\n- soispoke (chat): leanPCS will allow any scheme people want, \"but I*\" ([leanPCS draft EIP](https://github.com/leanEthereum/leanPCS/blob/main/eip-draft_leanPCS.md)). Vitalik: it uses a polynomial commitment scheme rather than a STARK, so no single canonical proof system has to be specified.\n- Sirius (chat) measured SLH-DSA-SHA2-128s as an EIP-8141 contract verifier at 767K–894K gas; a local hegota-geth txpool rejected all their cases at 100K and 300K verify caps."
+    },
+    {
+      "heading": "Canonical PQ Account",
+      "summary": "Derek presented a canonical leanSPHINCS verifier and a canonical, multi-transport PQ account, built by EF and Ethlabs with MetaMask, Offchain Labs and others.",
+      "timestamp": "00:27:57",
+      "body": "- Two building blocks: a canonical leanSPHINCS verifier contract any smart account can call, and a canonical account (audited, and hopefully formally verified) that any wallet can integrate.\n- The goal is to keep what users like about EOAs: the same address on every chain, and portability between wallets.\n- Two transports: frame transactions where a chain supports them, and ERC-4337 everywhere else, since it is out-of-protocol.\n- Bootloader (still an early prototype): a factory deploys the account from its initial keys, so the CREATE2 address is the same on every chain; on first use it loads that chain's implementation, either the canonical account (Ethereum and frame-supporting L2s) or one built for a chain's own native AA (Base, Monad, Tempo). Taek Lee shared a [bootloader PoC](https://github.com/leekt/Bootloader).\n- Wallet portability: an accounts interoperability standard (key storage, upgrade interface) so a wallet can migrate an imported account to its own implementation. Led by Mislav (Ethlabs), with Toni and others.\n- To get involved, message Derek on Telegram. Kassandra shared an early [canonical account repo](https://github.com/kassandraoftroy/lean-account), \"still extremely early\"; Derek later posted the [slides](https://claude.ai/artifact/BbidRMKRRg4MTn5ReWL8wi#slide-3dd33bdac6c2)."
+    },
+    {
+      "heading": "Q&A: Migration Deadline and Status",
+      "summary": "There is no migration deadline; Derek expects migration to make sense once the canonical accounts and the PQ EIPs ship.",
+      "timestamp": "00:42:48",
+      "body": "- Derek: there is no practical attack on ECDSA today. For most users the risk of a migration currently outweighs the risk of an attack; once the canonical accounts and the PQ migration EIPs ship, the cost of migrating drops.\n- Ansgar (chat): the only deadline will be Ethereum eventually freezing ECDSA, once quantum computers or advanced AI maths practically threaten non-migrated accounts, \"likely far out still\". He linked [Vitalik's post on a quantum-emergency hard fork](https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901).\n- frangio (chat): no proposal is being discussed to turn off ECDSA globally; EIP-8151 turns it off only for accounts that opt in.\n- Status: Ethlabs, EF, MetaMask, Offchain Labs, Alchemy and others are contributing; teams can join to contribute code or test the accounts."
+    },
+    {
+      "heading": "EIP-8151 Impact Analysis",
+      "summary": "Carlos reported that vouching plus a cheaper ecRecover would remove 90–95% of lockout issues; a few cases still need funds moved before the fork.",
+      "timestamp": "00:46:19",
+      "body": "- [EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) stops ECDSA keys from being used by accounts with code, which a full PQ migration needs.\n- Contracts with hard-coded ecRecover gas costs, some not upgradable, would lock funds; the plan is to lower ecRecover's gas cost. Carlos: \"please don't hard-code the gas costs anymore\". Marius (chat): hard-coding gas in 2027 should be expected to break.\n- Multisigs whose signers have migrated would lock without Toni's vouching scheme, which Carlos expected to be merged \"today, tomorrow, or something like that\".\n- A scan of Ethereum state around block 26 million found two categories vouching doesn't fix: OP Labs' fault-proof contract ($679M; reportedly moving to ZK proofs, which is fine if it happens before Hegota), and accounts reached through user ops or a relayer.\n- With vouching and a lower ecRecover gas cost, \"90% of the issues or 95% of the issues are just gone\". The analysis is best effort from decompiled bytecode, not a guarantee.\n- Ask for wallets: warn affected users in the UI. Most value sits in 10–20 contract accounts, and the rest with holders only wallets can reach.\n- Findings: [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis), with a page for checking a contract. Sirius shared an [ecRecover lockout harness](https://github.com/siriusthemaster/ecrecover-lockout-harness).\n- Asked whether 8151 is decided for Q1: Carlos said not yet, hopefully the next day, and that ECDSA should be disabled as soon as possible. Julian: no decision has been made."
+    },
+    {
+      "heading": "Testing on hegota-devnet-0",
+      "summary": "hegota-devnet-0 launched the day before with frame transactions and the pre-registration contract; devnets are turning over 2–3 times a week.",
+      "timestamp": "00:58:38",
+      "body": "- Pari: hegota-devnet-0 launched the previous day and is the one for the community to start on. The EIPs are still changing, with about 2–3 devnets a week until the specs freeze.\n- The CL pre-registration contract lets validators pre-register for the PQ transition; frame transactions are live.\n- Links: [devnet page](https://hegota-devnet-0.ethpandaops.io/), [faucet](https://faucet.hegota-devnet-0.ethpandaops.io/), [explorer](https://dora.hegota-devnet-0.ethpandaops.io/), [spec sheet](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) (which spec versions and commits each devnet targets).\n- Ansgar (chat): the wallet and account parts of the migration are still being finalized, so these devnets fit stakers and infrastructure providers, not end users.\n- More experimental: PQ devnets prototyping the CL and networking changes. Day-to-day updates are in the Post Quantum section of the ETH R&D Discord.\n- Funds beyond the faucet's 500 ETH (validator deposits, large contract tests) are available on request.\n- Rahul (chat): official solc support for Hegota is TBD; meanwhile an [unofficial Solidity build](https://github.com/chiranjeev13/solidity/releases/tag/v0.8.38-eip8141.1) supports the frame opcodes."
+    },
+    {
+      "heading": "Institutional Testing",
+      "summary": "Redwan (EEA) asked how institutions can test and engage; Julian pointed to the devnets, the specs, and an institutional webinar the next day.",
+      "timestamp": "01:02:17",
+      "body": "- Redwan: institutions such as JP Morgan (tokenized deposits) and DTCC (a suite of 700+ contracts on Besu) are \"pretty scared\". How should they test and engage?\n- Julian: start with the devnets and the specifications, which are not yet set in stone. An [institutional webinar](https://ethereuminstitutional.org/insights/the-institutional-path-to-pqai-readiness-a-live-webinar-on-december-16) was scheduled for the next day."
+    },
+    {
+      "heading": "MetaMask: Keystore, Verify Gas, Key Derivation",
+      "summary": "MetaMask asked for keystore support in 8141, a higher verify gas cap, and one key derivation standard; Nico expected a derivation standard by day's end.",
+      "timestamp": "01:04:21",
+      "body": "- Ryan McPeck (MetaMask): (1) EIP-8141 changes for a keystore or external keys, since frames don't work outside the sender, standardized across wallets; (2) a higher verify gas limit, as SLH-DSA testing hit it (he suggested +50K or 100K, noting the public-mempool risk); (3) one key derivation standard: EIP-8499 is the only one, and the EF reportedly doesn't like it.\n- Derek: keystore and account interoperability are a top priority; wallets can join the working group via Derek, Mislav or Ryan. The 100K verify limit is \"just a placeholder\" (lightclient said the same in chat) and hasn't been benchmarked; he expects it to rise if popular uses need it.\n  - Stefano De Angelis (chat): Nethermind's benchmarks suggest 300K should be fine ([ethresear.ch](https://ethresear.ch/t/how-large-can-eip-8141s-validation-budget-be-a-mempool-dos-benchmark/26224)).\n- Nico (EF cryptography, speaking on Pari's laptop): the group agrees, and should be able to give a BIP32 derivation standard \"by end of the day, something like this\", probably in the [leanSPHINCS repo](https://github.com/ethereum/lean-sphincs).\n- Chat: lightclient \"I support the keystore\"; ZKNOX shared [PQBIP39](https://github.com/ZKNoxHQ/PQBIP39) (SLIP10-based); Richard Carback linked a [Quantum Alliance HD derivation draft](https://forum.quantumalliance.foundation/t/dp-hardened-hd-derivation-for-post-quantum-keys/18)."
+    },
+    {
+      "heading": "Defining Success for the Migration",
+      "summary": "Tom Lehman urged goals for user migration, not only shipped tech; Ansgar said protocol changes come first, with user-focused planning early next year.",
+      "timestamp": "01:09:45",
+      "body": "- Tom Lehman (EIP-8182 author): define the goal as \"by X date, Y percent\" of users migrated. After Tornado Cash, >80% of TVL stayed despite strong advice to withdraw: asking people is not enough.\n- Ansgar: the first goal is a technical platform ready for a full transition, since protocol changes have the longest lead times. Reach, timelines and what success looks like will come up early in the new year. In chat he agreed this needs a lot of attention in the coming weeks.\n- Phillip Kemper (chat): deadlines create urgency, panic and phishing risk."
+    },
+    {
+      "heading": "Transaction Types and Later PQ Forks",
+      "summary": "8141 is the only selected AA transaction type; Derek said disruptive PQ changes should land together in Hegota, later forks mostly optimizing.",
+      "timestamp": "01:13:25",
+      "body": "- Vadim Fadeev (1inch) asked about EIP-8175 (transaction type 5) and what further PQ forks would change.\n- Derek: the aim is to make the most disruptive changes in one fork, Hegota, with a goal of shipping it towards the end of Q1 or the beginning of Q2 2027, including frame transactions, EIP-8151 and EIP-7851.\n- Later PQ changes are mostly optimizations: EIP-8288 makes PQ transactions cheaper through aggregation, and leanDA mainly affects L2 DA users.\n- EIP-8175 is one of many AA proposals; only frame transactions (EIP-8141) were selected, for Ethereum and most L2s."
+    },
+    {
+      "heading": "Why AA Rather Than PQ EOAs",
+      "summary": "Asked about an EOA-centric PQ path, Ansgar said Ethereum keeps native AA to avoid a split stack, and is aligning keystores with other EVM chains.",
+      "timestamp": "01:18:34",
+      "body": "- Michael Lewellen (Turnkey): the PQ roadmap is AA-centric while other chains go EOA-centric; was that revisited given the urgency?\n- Ansgar: it was considered, but native AA was already close for the next fork. Ethereum doesn't want a split EOA/AA stack for the next ten years. Work with other EVM chains aims for a shared keystore layer and the same address everywhere, with AA-like transports where chains differ.\n- Chat: lightclient \"We have wanted to move away from EOA to smart accounts for a very long time\"; soispoke: adding transaction types would mean governance for every new signature scheme."
+    },
+    {
+      "heading": "libp2p PQ Work",
+      "summary": "libp2p maintainers are working on PQ support at the networking layer and will share their specs with the team working on PQAI.",
+      "timestamp": "01:21:58",
+      "body": "- Manusheel Gupta (libp2p): work covers PKIX, TLS, QUIC, and PQ signatures and aggregation at the peer layer. He shared [the specs](https://github.com/seetadev/PQ-FIL#2-libp2p-specifications-and-implementations) in chat.\n- Julian asked him to send them over by email (posted in chat)."
+    },
+    {
+      "heading": "SHA Support for Hardware Wallets",
+      "summary": "There are no plans for SHA in leanSPHINCS, which uses Keccak; Nico said pruning should bring hardware signing to around 10 seconds.",
+      "timestamp": "01:23:07",
+      "body": "- Nicola Ceornea (Freedom Factory, building a PQ hardware wallet): hardware wallets lack Keccak acceleration, so keygen and signing approach a minute. Will leanSPHINCS support SHA? He also noted EIP-8288 aggregates only leanSPHINCS.\n- lightclient (chat): \"No plans for leanSPHINCS to support SHA\". Relaying the cryptography team: the EVM can't change its hash functions, so Ethereum is moving everything, the CL included, to Keccak.\n- Nico: the variants being tested use SHA without pruning; leanSPHINCS allows pruning, which should bring signing to around 10 seconds.\n- Ansgar (chat) suggested a smaller Q&A session with the cryptographers as leanSPHINCS is finalized."
+    },
+    {
+      "heading": "Circle: NIST Schemes, Vouching, User Focus",
+      "summary": "Circle asked for NIST schemes in frames, proposed vouching via claims, and asked for a user-focused rollout plan; the vouching design stays open.",
+      "timestamp": "01:25:37",
+      "body": "- Mira Belenkiy (Circle): regulated providers need hardware-backed ML-DSA or SLH-DSA with standard hashes for the next 3–5 years. She preferred EIP-8141's verified claims over TSTORE vouching: it keeps ecRecover pure and works better with relayed flows (x402, EIP-3009, permits). She asked for a user-focused rollout plan.\n- Toni: hard-coded 3,000-gas ecRecover calls mean the less work behind ecRecover the better; he agreed to work out the best vouching mechanism async.\n- Nico: NIST-compliant verifiers (ML-DSA, SLH-DSA) can be used as smart contract verifiers with frames, at higher cost (ML-DSA around 600K gas, ballpark). ZKNOX linked [ETHDILITHIUM](https://github.com/ZKNoxHQ/ETHDILITHIUM).\n- Julian: agreed that the plan should be user-focused."
+    },
+    {
+      "heading": "Independent PQ Wallet Teams",
+      "summary": "Ansgar urged wallet teams to join the standardization process and not ship PQ accounts before it concludes, with offerings possible in January.",
+      "timestamp": "01:31:00",
+      "body": "- Nick Bailo (QuantumSmart Wallet, preparing a mainnet launch) asked about the role of independent PQ wallet teams.\n- Ansgar: users can use PQ wallets before the fork, but wallets are agreeing a standardization layer over the coming weeks and leanSPHINCS isn't final. Shipping first risks being the one non-standard wallet; an offering going live before the fork, \"in January at some point\", makes sense.\n- Ansgar (chat): his understanding is the EF will announce a frozen leanSPHINCS spec this week; audits continue, but the risk is low given how close it is to SLH-DSA."
+    },
+    {
+      "heading": "ML-DSA Support",
+      "summary": "Ethereum will not ship ML-DSA acceleration on L1 over lattice-safety concerns; Ansgar recommended SLH-DSA for NIST compliance.",
+      "timestamp": "01:34:04",
+      "body": "- Matthias Geihs (MetaMask) asked for first-layer ML-DSA support, since contract verifiers are prohibitively expensive.\n- Ansgar, relaying the cryptographers: there are continued concerns about the long-term safety of ML-DSA's lattice cryptography given AI and mathematical attacks, so Ethereum will intentionally not ship ML-DSA acceleration on L1. EVM implementations remain possible, and crypto agility is the goal. For NIST compliance he recommended SLH-DSA.\n- lightclient (chat): \"I would love to get some NIST crypto supported\". Mira asked in chat whether SLH-DSA will be accelerated; it went unanswered."
+    },
+    {
+      "heading": "Uniswap Labs: Frame Receipts, hasClaim, Fragmentation",
+      "summary": "Uniswap Labs asked for per-frame receipt outcomes and hasClaim bound to an account, and warned of wallet fragmentation; lightclient will review.",
+      "timestamp": "01:36:40",
+      "body": "- Daniel Gretzke (Uniswap Labs): (1) frame receipts need a per-frame outcome field, since a successful transaction shows only status 1; details in comments on [execution-apis PR 907](https://github.com/ethereum/execution-apis/pull/907). (2) Bind hasClaim to an account: protocols such as Permit2 don't include the signer's address, and since hasClaim returns only a boolean, wallets need nested or rehashed signatures. (3) The move to smart accounts risks fragmentation and vendor lock-in.\n- He pointed wallet teams to the PQ wallets channel in the ETH R&D Discord.\n- lightclient: saw the outcome proposal and will think more on it; asked Daniel to send the hasClaim proposal so he can review it. The fragmentation concern is one to keep in mind."
+    },
+    {
+      "heading": "Bootstrapping a New PQ Account",
+      "summary": "Coinbase asked whether a new account can skip secp256k1 entirely; lightclient pointed to deploying a smart account in the prefix.",
+      "timestamp": "01:40:53",
+      "body": "- Alex Shoykhet (Coinbase Wallet): can a brand-new account add a leanSPHINCS signer without ever using secp256k1? He asked for an example frames chart like the migration one.\n- lightclient: the prefix may contain one default frame that deploys a contract, if that contract is the transaction's sender, so you can deploy a smart account and use it to verify. Examples are in EIP-8141's rationale section; using the default account this way isn't fully sketched yet.\n- Derek asked Alex to connect on Telegram about the migration flow."
+    },
+    {
+      "heading": "Default-Code Flag for Other EVM Chains",
+      "summary": "Category Labs proposed a frame-transaction flag for the default code; lightclient wants to support it, likely through delegation instead.",
+      "timestamp": "01:42:53",
+      "body": "- Kushal Babel (Category Labs): a flag bit in frame transactions saying \"use default code\" would let other EVM chains adapt their native AA and spread frame transactions.\n- lightclient: under discussion lately. Options are a sentinel value in code (a proposal from Toni) or an address representing the protocol's default account that accounts delegate to with setSelfDelegate. He wants to support it, \"more likely via a delegation in their code\".\n- Kushal prefers the transport layer, so wallets don't track one more mechanism; they will continue offline."
+    },
+    {
+      "heading": "Where to Follow Up",
+      "summary": "Questions left over go to the ETH R&D Discord, the working groups, and Julian; this was the first call in a planned series.",
+      "timestamp": "01:45:46",
+      "body": "- marc (chat): most async discussion happens in the ETH R&D Discord; synchronous protocol decisions happen on ACDT (Mondays) and ACDE/ACDC (alternating Thursdays).\n- Wallet and account standards: the working groups via Derek Chiang (Telegram) or Mislav (Ethlabs); the PQ wallets channel on ETH R&D.\n- EIP-8151 exposure: [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis).\n- YQ's question on rollups was answered in chat. Julian: rollup users with ECDSA accounts need to migrate too. Ansgar: DA will be fully PQ safe later next year (leanDA, [EIP-8479](https://pq.ethereum.org/briefs/eip8479/)); most L2s have limited exposure, and Glamsterdam's larger calldata is a safe fallback meanwhile.\n- Unanswered questions can go to Julian by email (posted in chat)."
+    }
+  ]
+}

@@ -34,14 +34,20 @@ const UNTRACKED_PROPOSALS = new Set([
   2333, // EIP-2333: BLS12-381 key generation
   2334, // EIP-2334: BLS12-381 deterministic account hierarchy
   2335, // EIP-2335: BLS12-381 keystore
+  2612, // ERC-2612: Permit Extension for EIP-20 Signed Approvals (PQAI 1, chat)
+  3009, // ERC-3009: Transfer With Authorization (PQAI 1, chat)
   4337, // ERC-4337: Account Abstraction via Entry Point Contract
   5189, // ERC-5189: Account Abstraction endorsed operations
+  5564, // ERC-5564: Stealth Addresses (PQAI 1, chat)
   7562, // ERC-7562: Account Abstraction validation scope rules
   7710, // ERC-7710: Smart contract delegation
   7715, // ERC-7715: Grant permissions from wallets
   7730, // ERC-7730: Clear signing metadata
+  7913, // ERC-7913: Signature Verifiers (PQAI 1, chat)
   8047, // Not in the compiled EIP corpus
   8403, // Not in the compiled EIP corpus
+  8426, // ERC-8426: Wallet Pass Extension for NFTs (PQAI 1, chat)
+  8441, // ERC-8441: Hybrid post-quantum stealth address scheme (PQAI 1, chat)
   8499, // ERC-8499: Hash-Based Key Derivation from BIP-39 (ACDE 250)
   8517, // ERC-8517: Post-Quantum Validator Seed Derivation (PQCL 5)
   8519, // ERC-8519: Post-Quantum Validator and Builder Keystore (ACDT 107 CL, chat)

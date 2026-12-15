@@ -73,7 +73,7 @@ export interface WhetherReport {
 }
 
 export const whetherReport: WhetherReport = {
-  date: '2026-12-04',
+  date: '2026-12-11',
   tagline: 'One half-baked take on the state of protocol development.',
   items: [
     {

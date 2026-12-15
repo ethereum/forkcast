@@ -50,7 +50,7 @@ export const PQAI_FORK_LABEL = 'Hegotá';
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-10';
+export const PQAI_LAST_UPDATED = '2026-12-11';
 
 /** `next` is proposed for `PQAI_FORK`; `later` is expected in a follow-on upgrade. */
 export type PqaiHorizon = 'next' | 'later';

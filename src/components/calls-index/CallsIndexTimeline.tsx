@@ -35,6 +35,7 @@ const CALL_TYPE_BORDER_COLORS: Record<CallType, string> = {
   ethproofs: 'border-l-lime-500 dark:border-l-lime-400',
   pqcl: 'border-l-neutral-500 dark:border-l-neutral-400',
   pqel: 'border-l-neutral-500 dark:border-l-neutral-400',
+  pqai: 'border-l-neutral-500 dark:border-l-neutral-400',
   eipip: 'border-l-gray-500 dark:border-l-gray-400',
   eipoh: 'border-l-gray-500 dark:border-l-gray-400'
 };
@@ -61,6 +62,7 @@ const CALL_TYPE_BADGE_COLORS: Record<CallType, string> = {
   ethproofs: 'bg-lime-100 dark:bg-lime-900/30 text-lime-700 dark:text-lime-300',
   pqcl: 'bg-neutral-100 dark:bg-neutral-900/30 text-neutral-700 dark:text-neutral-300',
   pqel: 'bg-neutral-100 dark:bg-neutral-900/30 text-neutral-700 dark:text-neutral-300',
+  pqai: 'bg-neutral-100 dark:bg-neutral-900/30 text-neutral-700 dark:text-neutral-300',
   eipip: 'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-300',
   eipoh: 'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-300'
 };
@@ -165,6 +167,7 @@ const TimelineItemCard = ({ item, sectionId }: { item: TimelineItem; sectionId: 
               <>
                 <span className="sm:hidden">Call #{item.number}</span>
                 <span className="hidden sm:inline">{callTypeNames[item.type as CallType] || item.type} #{item.number}</span>
+                {item.topic && <span> | {item.topic}</span>}
               </>
             )}
           </div>

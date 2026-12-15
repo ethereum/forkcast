@@ -8,6 +8,8 @@ import { writeFileSync, readFileSync, appendFileSync, existsSync, mkdirSync } fr
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { breakoutKinds, generateConfig, normalizeManifest, updateConfig } from './sync-call-config.mjs';
+import { oneOffIssueSeries } from '../src/data/callSeries.ts';
+import { oneOffSeriesTopic } from '../src/domain/calls/upcomingCallParsing.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -20,7 +22,7 @@ const DENYLIST = new Set([
 ]);
 
 const GENERATED_JSON_PATH = join(ROOT, 'src/data/protocol-calls.generated.json');
-const KNOWN_TYPES = new Set(['acdc', 'acde', 'acdt', 'epbs', 'bal', 'focil', 'price', 'tli', 'pqts', 'rpc', 'zkevm', 'etm', 'awd', 'pqi', 'fcr', 'aa', 'p2p', 'ssz', 'pqcl', 'pqel']);
+const KNOWN_TYPES = new Set(['acdc', 'acde', 'acdt', 'epbs', 'bal', 'focil', 'price', 'tli', 'pqts', 'rpc', 'zkevm', 'etm', 'awd', 'pqi', 'fcr', 'aa', 'p2p', 'ssz', 'pqcl', 'pqel', 'pqai', ...Object.values(oneOffIssueSeries)]);
 
 // Map pm series names to forkcast type names (for folder paths)
 const SERIES_TO_TYPE = {
@@ -37,7 +39,8 @@ const SERIES_TO_TYPE = {
 };
 
 function getLocalType(series) {
-  return SERIES_TO_TYPE[series] || series;
+  const oneOffIssue = series.match(/^one-off-(\d+)$/)?.[1];
+  return (oneOffIssue && oneOffIssueSeries[oneOffIssue]) || SERIES_TO_TYPE[series] || series;
 }
 
 async function fetchManifest() {
@@ -192,6 +195,7 @@ function generateProtocolCallsJson(callsBySeries) {
     const localType = getLocalType(series);
 
     const isOneOff = localType.startsWith('one-off-');
+    const isMappedOneOff = series.startsWith('one-off-') && !isOneOff;
     if (!KNOWN_TYPES.has(localType) && !isOneOff) {
       console.log(`Warning: Unknown series "${series}" (resolved type: "${localType}"). Skipping.`);
       continue;
@@ -216,16 +220,19 @@ function generateProtocolCallsJson(callsBySeries) {
         const entry = { type: localType, date, number, path };
         if (callData.issue) entry.issue = callData.issue;
 
-        // For one-off calls, read local tldr.json to extract the meeting name
-        if (isOneOff) {
+        // A one-off takes its name from the local tldr.json meeting title; a one-off filed
+        // under a series (oneOffIssueSeries) takes its topic from it instead.
+        if (isOneOff || isMappedOneOff) {
           const tldrPath = join(LOCAL_ASSETS_DIR, localType, callId, 'tldr.json');
           if (existsSync(tldrPath)) {
             try {
               const tldr = JSON.parse(readFileSync(tldrPath, 'utf-8'));
-              if (tldr.meeting) {
+              if (tldr.meeting && isOneOff) {
                 // Strip trailing date suffix like " - March 5, 2026"
                 entry.name = tldr.meeting.replace(/\s*-\s*[A-Z][a-z]+\s+\d{1,2},\s*\d{4}$/, '');
               }
+              const topic = tldr.meeting && isMappedOneOff ? oneOffSeriesTopic(tldr.meeting) : undefined;
+              if (topic) entry.topic = topic;
             } catch (e) {
               console.log(`Warning: Could not read tldr.json for ${localType}/${callId}: ${e.message}`);
             }

@@ -188,10 +188,10 @@ const PqaiPageInner: React.FC = () => {
     .filter((e): e is typeof e & { eip: EIP } => Boolean(e.eip));
   const calls = relevantCalls(eips.map((e) => e.id));
   const today = getTodayDateString();
-  // PQAI Community Calls are one-offs for every stakeholder, so they list in every view.
+  // PQAI Community Calls (the `pqai` series, or a one-off so titled) are for every stakeholder, so they list in every view.
   const nextCalls = upcomingCalls
     .filter((c) => (view.callTypes.includes(c.type) || isPqaiCommunityCall(c)) && c.date >= today)
-    .map((c) => ({ href: c.githubUrl, label: c.name ?? getCallTypeName(c.type), date: c.date }));
+    .map((c) => ({ href: c.githubUrl, label: c.name ?? [getCallTypeName(c.type), c.topic].filter(Boolean).join(': '), date: c.date }));
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-6">

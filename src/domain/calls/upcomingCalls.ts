@@ -16,6 +16,8 @@ export interface UpcomingCall {
   title: string;
   /** A one-off's own name: its issue title without the date. Series calls have none. */
   name?: string;
+  /** This call's subject, for series that give each call its own theme. */
+  topic?: string;
   date: string;
   startTimeUtc?: string;
   number: string;
@@ -36,18 +38,22 @@ export const upcomingCalls: UpcomingCall[] = upcomingCallsSnapshot as UpcomingCa
 /** Label for a one-off call with no name of its own, in place of its `one-off-{issue}` slug. */
 export const UNNAMED_ONE_OFF_LABEL = 'One-off call';
 
-/** How an upcoming call is labelled: a one-off by its own name, a series call by series and number. */
+/**
+ * How an upcoming call is labelled: a one-off by its own name, a series call by series
+ * and number, followed by its topic if it has one (the published call page's rule).
+ */
 export const getUpcomingCallDisplayName = (
-  call: Pick<UpcomingCall, 'type' | 'number' | 'name'>,
+  call: Pick<UpcomingCall, 'type' | 'number' | 'name' | 'topic'>,
   seriesName: string,
 ): string => {
   if (isOneOffCall(call.type)) return call.name || UNNAMED_ONE_OFF_LABEL;
-  return `${seriesName} #${call.number}`;
+  const numbered = `${seriesName} #${call.number}`;
+  return call.topic ? `${numbered} | ${call.topic}` : numbered;
 };
 
-/** A one-off PQAI Community Call, titled "PQAI Community Call: <topic>". */
+/** A PQAI Community Call: the `pqai` series, or a one-off titled "PQAI Community Call: <topic>". */
 export const isPqaiCommunityCall = (call: Pick<UpcomingCall, 'type' | 'name'>): boolean =>
-  isOneOffCall(call.type) && /^PQAI Community Call\b/i.test(call.name ?? '');
+  call.type === 'pqai' || (isOneOffCall(call.type) && /^PQAI Community Call\b/i.test(call.name ?? ''));
 
 const upcomingCallId = (call: Pick<UpcomingCall, 'type' | 'number'>): string =>
   `${call.type}-${call.number}`;

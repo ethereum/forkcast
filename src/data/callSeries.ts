@@ -5,7 +5,7 @@
  * `EipMentions`, say — doesn't pull the 300-entry call list into its bundle.
  * `calls.ts` re-exports both, so existing imports are unaffected.
  */
-export type CallType = 'acdc' | 'acde' | 'acdt' | 'epbs' | 'bal' | 'focil' | 'price' | 'tli' | 'pqts' | 'rpc' | 'zkevm' | 'etm' | 'awd' | 'pqi' | 'fcr' | 'aa' | 'p2p' | 'ssz' | 'ethproofs' | 'pqcl' | 'pqel' | 'eipip' | 'eipoh';
+export type CallType = 'acdc' | 'acde' | 'acdt' | 'epbs' | 'bal' | 'focil' | 'price' | 'tli' | 'pqts' | 'rpc' | 'zkevm' | 'etm' | 'awd' | 'pqi' | 'fcr' | 'aa' | 'p2p' | 'ssz' | 'ethproofs' | 'pqcl' | 'pqel' | 'eipip' | 'eipoh' | 'pqai';
 
 // Full names for call types (used in tooltips)
 export const callTypeNames: Record<CallType, string> = {
@@ -32,6 +32,17 @@ export const callTypeNames: Record<CallType, string> = {
   pqel: 'PQ-EL Breakout',
   eipip: 'EIPIP Meeting',
   eipoh: 'EIP Editing Office Hour',
+  pqai: 'PQAI Community Call',
+};
+
+/**
+ * One-time calls (ethereum/pm "Call Series: One-time call") filed under a series
+ * instead of the default `one-off-{issue}` pseudo-series, keyed by issue number.
+ * The asset sync and the upcoming-call parser both read this, so the upcoming
+ * watch page and the published call land on the same `/calls/{type}/{number}`.
+ */
+export const oneOffIssueSeries: Readonly<Record<number, CallType>> = {
+  2343: 'pqai',
 };
 
 /** Falls back to the raw slug for a one-off, which carries its own `name`. */

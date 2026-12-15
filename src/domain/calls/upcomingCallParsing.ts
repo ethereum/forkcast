@@ -1,4 +1,5 @@
 import type { CallType } from '../../data/calls';
+import { oneOffIssueSeries } from '../../data/callSeries.ts';
 
 /**
  * Pure parsing of an `ethereum/pm` GitHub issue into an upcoming protocol call.
@@ -12,9 +13,9 @@ import type { CallType } from '../../data/calls';
  *   2. The runtime `fetchUpcomingCalls` path in upcomingCalls.ts.
  *
  * The unit tests in upcomingCalls.test.ts cover this module through the re-exports
- * in upcomingCalls.ts. Keep this module pure: no I/O, no data imports beyond the
- * `CallType` type (which is erased at build, so the snapshot script never loads
- * the calls data module).
+ * in upcomingCalls.ts. Keep this module pure: no I/O, and no data imports beyond
+ * the `CallType` type (erased at build) and `callSeries.ts`, which holds no call
+ * data. The explicit `.ts` extension is what lets Node resolve it on import.
  */
 
 const UTC_DATE_TIME_SECTION_RE =
@@ -54,7 +55,8 @@ const UPCOMING_CALL_SERIES_TO_TYPE: Record<string, CallType> = {
 const ONE_TIME_CALL_SERIES = 'one-time call';
 
 /**
- * A one-off call's type, `one-off-{issue number}`: the same key the eth/pm asset
+ * A one-off call's type, `one-off-{issue number}` (unless `oneOffIssueSeries` files
+ * that issue under a series): the same key the eth/pm asset
  * manifest files it under once it has happened, so its route survives the sync.
  */
 export type OneOffCallType = `one-off-${number}`;
@@ -73,6 +75,16 @@ const TRAILING_TITLE_DATE_RE = new RegExp(
  */
 export const stripTitleDate = (title: string): string =>
   title.replace(TRAILING_TITLE_DATE_RE, '').trim() || title.trim();
+
+/**
+ * The subject of a call filed under a series via `oneOffIssueSeries`: whatever follows
+ * the first colon of its dateless title ("PQAI Community Call: App and Wallet Impact"
+ * → "App and Wallet Impact"), or undefined when the title has no colon.
+ */
+export const oneOffSeriesTopic = (title: string): string | undefined => {
+  const colon = title.indexOf(':');
+  return colon === -1 ? undefined : stripTitleDate(title.slice(colon + 1)) || undefined;
+};
 
 const normalizeCallSeries = (series: string): string =>
   series.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -197,6 +209,8 @@ export interface ParsedUpcomingCall {
   title: string;
   /** A one-off's own name: its issue title without the date. Series calls have none. */
   name?: string;
+  /** This call's subject, for series that give each call its own theme. */
+  topic?: string;
   date: string;
   startTimeUtc: string;
   number: string;
@@ -214,21 +228,37 @@ export interface ParsedUpcomingCall {
  *
  * An issue whose Call Series is "One-time call" parses as a one-off: type
  * `one-off-{issue}`, number from a `#N` in the title or else 001, and its title
- * without the date as its name. That matches how the asset sync files the call
- * once it has happened.
+ * without the date as its name — unless `oneOffIssueSeries` maps its issue to a
+ * series, in which case it parses as a nameless call of that series. Either way
+ * this matches how the asset sync files the call once it has happened.
  */
 export function parseUpcomingCallFromIssue(issue: UpcomingCallIssue): ParsedUpcomingCall | null {
   const schedule = resolveUpcomingCallSchedule(issue.body);
   if (!schedule) return null;
 
   if (resolveUpcomingCallSeries(issue.body) === ONE_TIME_CALL_SERIES) {
+    const number = resolveUpcomingCallNumber(issue.title) ?? '001';
+    const seriesType = oneOffIssueSeries[issue.number];
+    if (seriesType) {
+      const topic = oneOffSeriesTopic(issue.title);
+      return {
+        type: seriesType,
+        title: issue.title.trim(),
+        ...(topic && { topic }),
+        date: schedule.date,
+        startTimeUtc: schedule.startTimeUtc,
+        number,
+        githubUrl: issue.html_url,
+        issueNumber: issue.number,
+      };
+    }
     return {
       type: `one-off-${issue.number}`,
       title: issue.title.trim(),
       name: stripTitleDate(issue.title),
       date: schedule.date,
       startTimeUtc: schedule.startTimeUtc,
-      number: resolveUpcomingCallNumber(issue.title) ?? '001',
+      number,
       githubUrl: issue.html_url,
       issueNumber: issue.number,
     };

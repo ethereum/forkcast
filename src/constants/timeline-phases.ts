@@ -32,14 +32,14 @@ export const GLAMSTERDAM_TIMELINE_PHASES: TimelinePhase[] = [
     id: 'hoodi',
     title: 'Hoodi Testnet Deployment',
     dateRange: 'Dec 15',
-    description: 'Deploy Glamsterdam to the permissionless validator testnet for final testing. Scheduled for Dec 15 at 19:12 UTC.',
-    status: 'upcoming'
+    description: 'Deploy Glamsterdam to the permissionless validator testnet for final testing. The fork activated on schedule Dec 15.',
+    status: 'completed'
   },
   {
     id: 'mainnet',
     title: 'Mainnet Deployment',
     dateRange: 'Jan 26, 2027',
-    description: 'Final deployment of Glamsterdam to Ethereum mainnet after successful testnet validation. Penciled in for Jan 26, 2027 (epoch 505600), to be confirmed once Hoodi forks without issue.',
+    description: 'Final deployment of Glamsterdam to Ethereum mainnet after successful testnet validation. Penciled in for Jan 26, 2027 (epoch 505600), to be confirmed once Hoodi has run without issue.',
     status: 'upcoming'
   }
 ];
@@ -275,10 +275,10 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
     },
     {
       phaseId: 'public-testnets',
-      status: 'in-progress',
+      status: 'completed',
       actualStartDate: 'Aug 13, 2026',
-      projectedDate: 'Q3 2026',
-      progressNotes: 'Platåberget and Sepolia are forked; Hoodi scheduled for Dec 15',
+      actualEndDate: 'Dec 15, 2026',
+      progressNotes: 'Platåberget, Sepolia and Hoodi are forked',
       // Holešky is deprecated, so Glamsterdam gets a purpose-built public testnet
       // (glamsterdam-devnet-8) in its place.
       testnets: [
@@ -291,9 +291,9 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
           dateSource: 'https://forkcast.org/calls/acdc/187#00:30:33'
         },
         {
-          // Agreed on ACDC #192: Dec 15, 2026 at 19:12 UTC.
+          // Agreed on ACDC #192 for Dec 15, 2026 at 19:12 UTC, and forked on that slot.
           name: 'Hoodi',
-          status: 'upcoming',
+          status: 'completed',
           date: 'Dec 15, 2026',
           dateSource: 'https://forkcast.org/calls/acdc/192#00:43:08'
         }
@@ -304,7 +304,7 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
       status: 'upcoming',
       // Penciled in on ACDE #250, pending a clean Hoodi fork.
       projectedDate: 'Jan 26, 2027',
-      progressNotes: 'Penciled in for Jan 26, 2027, pending Hoodi'
+      progressNotes: 'Penciled in for Jan 26, 2027, pending a clean run on Hoodi'
     }
   ]
 };

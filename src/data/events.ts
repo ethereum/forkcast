@@ -179,6 +179,14 @@ export const timelineEvents: TimelineEvent[] = [
     networkId: 'sepolia',
     streamUrl: 'https://www.youtube.com/live/T9sXJYIEDFQ'
   },
+  {
+    type: 'event',
+    date: '2026-12-15',
+    datetime: '2026-12-15 19:12:24',
+    title: 'Glamsterdam Live on Hoodi Testnet',
+    category: 'testnet',
+    networkId: 'hoodi'
+  },
   ...generatedDevnetEvents,
 ];
 

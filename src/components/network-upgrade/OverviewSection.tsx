@@ -116,11 +116,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               >
                 Hoodi
               </Link>
-              {' '}forks December 15 at 19:12 UTC, after{' '}
+              {' '}forked December 15, after{' '}
               <Link to="/calls/acdc/192" className="underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100">
                 ACDC 192
               </Link>
-              {' '}agreed to ship the repricing EIPs as-is. Mainnet is penciled in for January 26, pending Hoodi. Contract authors: check
+              {' '}agreed to ship the repricing EIPs as-is. Mainnet is penciled in for January 26, pending a clean run on Hoodi. Contract authors: check
               whether{' '}
               <a
                 href="https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038"

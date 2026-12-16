@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { breakoutKinds, generateConfig, normalizeManifest, updateConfig } from './sync-call-config.mjs';
+import { pmAssetsBaseUrl, resolvePmSha } from './sync-call-assets.mjs';
 
 const ZERO_SYNC = { transcriptStartTime: '00:00:00', videoStartTime: '00:00:00' };
 
@@ -161,5 +162,52 @@ describe('breakoutKinds', () => {
     expect(breakoutKinds({ issue: 1 }, () => true)).toBeNull();
     expect(breakoutKinds({ breakouts: {} }, () => true)).toBeNull();
     expect(breakoutKinds(null, () => true)).toBeNull();
+  });
+});
+
+describe('pm commit pinning', () => {
+  const SHA = 'd146af320e508e3004dffb6ebaad255cb9f09b9e';
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  function stubFetch(response) {
+    const fetch = vi.fn().mockResolvedValue(response);
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  }
+
+  it('resolves the pm branch head to a SHA, authenticating when a token is set', async () => {
+    vi.stubEnv('GITHUB_TOKEN', 'tok');
+    const fetch = stubFetch(new Response(`${SHA}\n`));
+
+    await expect(resolvePmSha()).resolves.toBe(SHA);
+    const [url, { headers }] = fetch.mock.calls[0];
+    expect(url).toBe('https://api.github.com/repos/ethereum/pm/commits/master');
+    expect(headers).toEqual({ Accept: 'application/vnd.github.sha', Authorization: 'Bearer tok' });
+  });
+
+  it('sends no Authorization header without a token', async () => {
+    vi.stubEnv('GITHUB_TOKEN', '');
+    const fetch = stubFetch(new Response(SHA));
+
+    await resolvePmSha();
+    expect(fetch.mock.calls[0][1].headers).toEqual({ Accept: 'application/vnd.github.sha' });
+  });
+
+  it('rejects a body that is not a commit SHA', async () => {
+    stubFetch(new Response('{"sha":"abc"}'));
+    await expect(resolvePmSha()).rejects.toThrow(/Unexpected commit SHA/);
+  });
+
+  it('rejects a failed lookup', async () => {
+    stubFetch(new Response('rate limited', { status: 403 }));
+    await expect(resolvePmSha()).rejects.toThrow(/403/);
+  });
+
+  it('reads assets at the commit, never the branch', () => {
+    expect(pmAssetsBaseUrl(SHA)).toBe(`https://raw.githubusercontent.com/ethereum/pm/${SHA}/.github/ACDbot/artifacts`);
   });
 });

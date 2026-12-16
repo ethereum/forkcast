@@ -30,6 +30,8 @@ jobs:
 
       - name: Sync assets from eth/pm
         id: sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           node scripts/sync-call-assets.mjs
 

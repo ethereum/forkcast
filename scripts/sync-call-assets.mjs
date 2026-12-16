@@ -6,7 +6,7 @@
 
 import { writeFileSync, readFileSync, appendFileSync, existsSync, mkdirSync } from 'fs';
 import { dirname, join } from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { breakoutKinds, generateConfig, normalizeManifest, updateConfig } from './sync-call-config.mjs';
 import { oneOffIssueSeries } from '../src/data/callSeries.ts';
 import { oneOffSeriesTopic } from '../src/domain/calls/upcomingCallParsing.ts';
@@ -14,8 +14,9 @@ import { oneOffSeriesTopic } from '../src/domain/calls/upcomingCallParsing.ts';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 
-const MANIFEST_URL = 'https://raw.githubusercontent.com/ethereum/pm/master/.github/ACDbot/artifacts/manifest.json';
-const ASSETS_BASE_URL = 'https://raw.githubusercontent.com/ethereum/pm/master/.github/ACDbot/artifacts';
+const PM_REPO = 'ethereum/pm';
+const PM_BRANCH = 'master';
+const ARTIFACTS_PATH = '.github/ACDbot/artifacts';
 const LOCAL_ASSETS_DIR = join(ROOT, 'public/artifacts');
 const DENYLIST = new Set([
   // Placeholder: 'series'
@@ -43,9 +44,30 @@ function getLocalType(series) {
   return (oneOffIssue && oneOffIssueSeries[oneOffIssue]) || SERIES_TO_TYPE[series] || series;
 }
 
-async function fetchManifest() {
-  console.log(`Fetching manifest from ${MANIFEST_URL}`);
-  const response = await fetch(MANIFEST_URL);
+/**
+ * Resolve the pm branch head to a commit SHA. raw.githubusercontent.com caches
+ * branch-ref URLs for ~5 minutes, so reading by branch name right after pm pushes
+ * (exactly when `pm-assets-updated` fires) returns the previous manifest. A SHA URL
+ * is immutable, and it pins the manifest and every asset to the same commit.
+ */
+export async function resolvePmSha() {
+  const headers = { Accept: 'application/vnd.github.sha' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const response = await fetch(`https://api.github.com/repos/${PM_REPO}/commits/${PM_BRANCH}`, { headers });
+  if (!response.ok) throw new Error(`Failed to resolve ${PM_REPO}@${PM_BRANCH}: ${response.status}`);
+  const sha = (await response.text()).trim();
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`Unexpected commit SHA for ${PM_REPO}@${PM_BRANCH}: ${sha.slice(0, 80)}`);
+  return sha;
+}
+
+export function pmAssetsBaseUrl(sha) {
+  return `https://raw.githubusercontent.com/${PM_REPO}/${sha}/${ARTIFACTS_PATH}`;
+}
+
+async function fetchManifest(assetsBaseUrl) {
+  const manifestUrl = `${assetsBaseUrl}/manifest.json`;
+  console.log(`Fetching manifest from ${manifestUrl}`);
+  const response = await fetch(manifestUrl);
   if (!response.ok) throw new Error(`Failed to fetch manifest: ${response.status}`);
   return response.json();
 }
@@ -60,7 +82,7 @@ async function downloadFile(url, destPath) {
   writeFileSync(destPath, buffer);
 }
 
-async function syncCall(remoteSeries, localType, callId, callData, force = false) {
+async function syncCall(assetsBaseUrl, remoteSeries, localType, callId, callData, force = false) {
   const localDir = join(LOCAL_ASSETS_DIR, localType, callId);
   const filesToSync = [];
 
@@ -135,7 +157,7 @@ async function syncCall(remoteSeries, localType, callId, callData, force = false
 
   // Download remote files
   for (const { remote, local } of filesToSync) {
-    const remoteUrl = `${ASSETS_BASE_URL}/${remoteSeries}/${callId}/${remote}`;
+    const remoteUrl = `${assetsBaseUrl}/${remoteSeries}/${callId}/${remote}`;
     const localPath = join(localDir, local);
 
     // Skip if file exists and not forcing
@@ -296,7 +318,10 @@ function parseForceCall(args) {
 async function main() {
   const forceCall = parseForceCall(process.argv);
 
-  const manifest = await fetchManifest();
+  const sha = await resolvePmSha();
+  console.log(`Using ${PM_REPO}@${PM_BRANCH} = ${sha}`);
+  const assetsBaseUrl = pmAssetsBaseUrl(sha);
+  const manifest = await fetchManifest(assetsBaseUrl);
   const callsBySeries = normalizeManifest(manifest);
 
   const syncedPaths = [];
@@ -321,7 +346,7 @@ async function main() {
       const callNumber = callId.substring(callId.lastIndexOf('_') + 1);
       const force = forceCall && forceCall.type === localType && forceCall.number === callNumber;
 
-      if (await syncCall(series, localType, callId, callData, force)) {
+      if (await syncCall(assetsBaseUrl, series, localType, callId, callData, force)) {
         syncedPaths.push(`${localType}/${callNumber}`);
         console.log(`  Synced ${callId}`);
       }
@@ -338,7 +363,9 @@ async function main() {
   console.log(`\nSync complete. ${syncedPaths.length} calls updated.`);
 }
 
-main().catch(e => {
-  console.error(e);
-  process.exit(1);
-});
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(e => {
+    console.error(e);
+    process.exit(1);
+  });
+}

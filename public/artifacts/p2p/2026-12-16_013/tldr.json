@@ -4,111 +4,110 @@
     "pq_devnet_results": [
       {
         "timestamp": "00:04:39",
-        "highlight": "PQ devnets ran Dec 8+: compared gossip-sub vs WOOF vs WOOF+announcement-pool; 65K validators, ~180 nodes (supernodes/large/small)"
-      },
-      {
-        "timestamp": "00:11:22",
-        "highlight": "Gossip-sub P95 propagation ~15s for small nodes; WOOF+announcement-pool reduced this to ~2.6s, with better uplink/downlink efficiency"
+        "highlight": "PQ devnets ran Dec 8+: compared gossip-sub vs Woof vs WAP (Woof with announce-and-pull only); 65K validators, ~180 nodes (supernodes/large/small)"
       },
       {
         "timestamp": "00:11:50",
-        "highlight": "WOOF (push-only) was worst performer overall; Lodestar, Nimbus, Prysm outliers skewed numbers \u2014 protocol implementation differences suspected"
+        "highlight": "Woof was the worst performer across the devnet runs; removing Lodestar, Nimbus and Prysm from the statistics changes the numbers a lot — implementation differences suspected"
+      },
+      {
+        "timestamp": "00:12:03",
+        "highlight": "Without those three clients: small-node P95 ~15s on gossip-sub vs ~2.6s on WAP, with lower uplink/downlink congestion; supernodes got noticeably slower on WAP"
       },
       {
         "timestamp": "00:17:26",
-        "highlight": "PQ devnet-5 targeting WOOF; next explorations: erasure coding (Leopard library candidate) and tuning per-peer request count, possibly higher for supernodes"
+        "highlight": "PQ devnet 5 running soon, likely sticking with Woof (Barnabas: \"maybe just do Woof\"); not the final protocol. Next explorations: erasure coding and a higher per-peer request count, possibly only for supernodes"
+      },
+      {
+        "timestamp": "00:17:51",
+        "highlight": "Erasure coding: c-kzg can't be reused (hard-coded for blobs); Csaba recommends Leopard (fastest, not limited to powers of 2, efficient Rust and Go implementations). Francesco raised unifying with the blob erasure code to avoid duplicate dependencies"
       }
     ],
     "pollinate_and_protocol_convergence": [
       {
         "timestamp": "00:31:00",
-        "highlight": "Pollinate: announce-and-pull attestation sync (10 peers/50ms metadata sharing, ~5% uplink budget); structurally equivalent to WOOF+announcement-pool and zkast core"
+        "highlight": "Pollinate: announce-and-pull attestation sync (bitmaps shared with 10 peers/50ms, sized to ~5% of uplink); Sukun sees it as much the same as WAP, and as seacast minus mesh formation and sampling"
       },
       {
-        "timestamp": "00:35:05",
-        "highlight": "zkast mesh formation and sampling are the main divergence points; mesh adds push-side performance and peer accountability but introduces stateful control-message attack surface"
+        "timestamp": "00:36:55",
+        "highlight": "Mesh formation and sampling are seacast's divergence points; Csaba: mesh aids scoring, peer accountability and push, but isn't mandatory. Daniel: stateful mesh relations open control-message attack vectors"
       },
       {
-        "timestamp": "00:44:00",
-        "highlight": "No consensus to force convergence now; agreement to keep protocols separate while exploring commonalities, revisit as they mature"
+        "timestamp": "00:51:41",
+        "highlight": "No convergence forced: Lucas and Daniel think it's too early and want room to fine-tune; Csaba frames seacast as an experiment in codifying the shared building blocks"
       },
       {
         "timestamp": "01:01:20",
-        "highlight": "Chat: Pollinate deferred from pq-orbit devnets; gossip-sub sufficient for ~256 sigs/slot; Pollinate targeted for pq-gasper devnets"
+        "highlight": "Chat: Pollinate for orb-devnets left open. Sukun expects pq-orbit to work on gossip-sub (Pollinate if orb-devnet-1 shows issues; wants it for pq-gasper devnets); Daniel argues better networking allows a larger validator set"
+      },
+      {
+        "timestamp": "01:18:51",
+        "highlight": "Chat: Kamil floated specing beacon block broadcast without full attestations and proposing it to ACD; Daniel says that needs Pollinate to fetch missing attestations"
       }
     ],
     "quic_transport_node_to_node": [
       {
         "timestamp": "01:01:18",
-        "highlight": "First draft published: QUIC node-to-node transport spec (network-specs PR #340); replaces libp2p handshake, integrates ENR exchange into TLS ALPN"
+        "highlight": "First draft published by Felix and Bosul: QUIC node-to-node transport (network-specs PR #340) for EL and CL; replaces libp2p handshake, carries ENR exchange in the TLS handshake via ALPN"
       },
       {
         "timestamp": "01:06:51",
-        "highlight": "PQ motivation: libp2p handshake has 3 signatures (~12KB with MLDSA vs ~8KB with QUIC TLS); removing redundant signature saves bandwidth"
+        "highlight": "PQ motivation: libp2p handshake has 3 signatures (~12KB with ML-DSA vs ~8KB without the extra signature)"
       },
       {
-        "timestamp": "01:12:54",
-        "highlight": "QUIC anti-amplification limits server certificate send to 3\u00d7 client data (~3600B); workaround options: client padding or early certificate send (not currently spec'd)"
+        "timestamp": "01:08:21",
+        "highlight": "Appetite for keeping libp2p: Daniel undecided (João is optimizing Multistream Select), Sukun neutral but wants the new handshake, Kamil fine if backwards compatible"
       },
       {
-        "timestamp": "01:11:28",
-        "highlight": "Signed ENRs impossible with PQ keys (hash only, no Diffie-Hellman); ENR validation must be baked into TLS handshake going forward"
+        "timestamp": "01:12:01",
+        "highlight": "PQ discovery can't have signed ENRs, so ENR updates must be validated against the node; discovery is meant to run over the same QUIC transport later"
       },
       {
-        "timestamp": "01:24:16",
-        "highlight": "Chat consensus: QUIC mandatory, TCP optional; PQ forces reimplementation anyway \u2014 opportunity to standardize on one transport"
+        "timestamp": "01:30:20",
+        "highlight": "QUIC anti-amplification limits server certificate send to 3× client data (~3600B); workaround options: client padding or early client-certificate send (not allowed by TLS today)"
       }
     ],
     "tcp_noise_deprecation": [
       {
-        "timestamp": "01:20:27",
-        "highlight": "Prior decision: QUIC support mandatory at Glamsterdam; TCP+Noise/MPLEX deprecation planned for fork after Glamsterdam"
+        "timestamp": "01:20:46",
+        "highlight": "Recap of earlier plan (~6 months ago, pre-PQ): QUIC support mandatory at Glamsterdam, so mplex and eventually TCP can be deprecated in the following fork"
       },
       {
-        "timestamp": "01:22:47",
-        "highlight": "Lighthouse pushing to deprecate MPLEX; wants to retain TCP+Yamux. Teku lacks Yamux \u2014 TCP retention path unclear"
+        "timestamp": "01:22:43",
+        "highlight": "Lighthouse pushing to deprecate mplex; wants to retain TCP+Yamux. Teku lacks Yamux — would keep mplex if TCP stays"
       },
       {
-        "timestamp": "01:25:59",
-        "highlight": "No PQ noise standard exists; redesigning noise for PQ is equivalent work to adopting TLS \u2014 preference leans toward TLS unification"
+        "timestamp": "01:24:16",
+        "highlight": "Chat: Csaba proposes QUIC mandatory, TCP optional; Lucas: choose QUIC as main transport with a fallback (TCP+TLS or whatever), since PQ forces a reimplementation anyway"
+      },
+      {
+        "timestamp": "01:28:18",
+        "highlight": "PQ Noise is only a proposal and would need a new handshake pattern (PQ ENRs carry only a key hash); Felix and Sukun lean toward TLS on TCP too, reusing the QUIC setup"
       }
     ]
   },
   "action_items": [
     {
-      "timestamp": "00:19:00",
-      "action": "Evaluate erasure coding libraries (Leopard) for WOOF; assess complexity vs. benefit before adding dependency",
-      "owner": "Kamil Salakhiev / networking teams"
-    },
-    {
-      "timestamp": "01:05:46",
-      "action": "Review PQ devnet report (notes.ethereum.org/@kamilsa/rJc7jEKxQg) and network-specs PR #340 (QUIC transport draft)",
-      "owner": "All P2P/networking client teams"
-    },
-    {
-      "timestamp": "01:22:54",
-      "action": "Develop spec for beacon block broadcast with fewer signatures, benchmark benefits, propose to ACD",
+      "timestamp": "00:13:30",
+      "action": "Recheck uplink congestion numbers over the second half of the slot only, when proofs are broadcast",
       "owner": "Kamil Salakhiev"
+    },
+    {
+      "timestamp": "00:22:49",
+      "action": "Explore whether erasure coding helps Woof under different scenarios, weighing gain against complexity (others welcome to join)",
+      "owner": "Kamil Salakhiev"
+    },
+    {
+      "timestamp": "01:16:06",
+      "action": "Read the QUIC node-to-node draft (network-specs PR #340) fully and give feedback",
+      "owner": "Daniel Knopik"
     }
   ],
   "decisions": [
     {
-      "timestamp": "01:20:27",
-      "decision": "QUIC support mandatory at Glamsterdam; TCP+Noise/MPLEX deprecation deferred to the following fork"
-    },
-    {
-      "timestamp": "01:02:25",
-      "decision": "Pollinate deferred from pq-orbit devnets; gossip-sub used unless issues arise; Pollinate targeted for pq-gasper devnets"
-    },
-    {
-      "timestamp": "01:36:42",
+      "timestamp": "01:37:06",
       "decision": "December 30th P2P call canceled; next call in 4 weeks"
     }
   ],
-  "targets": [
-    {
-      "timestamp": "00:17:26",
-      "target": "PQ devnet-5 \u2014 launching soon (post Dec 16, 2026); WOOF transport"
-    }
-  ]
+  "targets": []
 }

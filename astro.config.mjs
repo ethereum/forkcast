@@ -27,12 +27,18 @@ function readGenerated(relPath) {
   }
 }
 
-/** Ids of the scraped devnet specs, which are also their `/networks/{id}` routes. */
+/**
+ * Ids of the scraped devnet specs, which are also their `/networks/{id}` routes.
+ * A spec flagged `canceled` has no page (see src/data/devnet-specs.ts), so it is
+ * left out here too and nothing redirects to it.
+ */
 function devnetSpecIds() {
+  const dir = path.join(__dirname, 'src/data/devnets');
   try {
     return fs
-      .readdirSync(path.join(__dirname, 'src/data/devnets'))
+      .readdirSync(dir)
       .filter((file) => file.endsWith('.json'))
+      .filter((file) => !JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8')).canceled)
       .map((file) => file.replace(/\.json$/, ''));
   } catch (err) {
     if (/** @type {NodeJS.ErrnoException} */ (err).code !== 'ENOENT') throw err;

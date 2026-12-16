@@ -25,9 +25,12 @@ export interface NetworkServiceUrls {
   jsonRpc?: string;
   beaconRpc?: string;
   forkmon?: string;
+  /** Fork-choice visualiser. */
+  forky?: string;
   assertoor?: string;
   dora?: string;
   checkpointSync?: string;
+  /** The network's config folder on GitHub: genesis, client configs, node inventory. */
   devnetSpec?: string;
   tracoor?: string;
   syncoor?: string;

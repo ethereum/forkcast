@@ -1,0 +1,105 @@
+name: Update Devnet Ledgers
+
+on:
+  schedule:
+    # Daily at 07:10 UTC, after the 06:00 data bots and the 06:20 spec scrape
+    # have landed, so a run reads the specs and call artifacts they brought in.
+    - cron: '10 7 * * *'
+  workflow_dispatch:
+    inputs:
+      devnet:
+        description: 'One devnet id to refresh (default: every upcoming or tracked devnet)'
+        required: false
+        type: string
+
+concurrency:
+  group: sync-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+
+    steps:
+      - name: Checkout forkcast
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      # Only the day files of the last four months: the attachments are in Git
+      # LFS and the ledger reads none of them, and a devnet's discussion starts
+      # a few weeks before it launches.
+      - name: Check out the Eth R&D Discord archive
+        env:
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          git clone --filter=blob:none --no-checkout --depth 1 \
+            https://github.com/ethereum/eth-rnd-archive.git "$RUNNER_TEMP/eth-rnd-archive"
+          patterns=()
+          for back in 0 1 2 3; do
+            month=$(date -u -d "$(date -u +%Y-%m-15) -$back month" +%Y-%m)
+            patterns+=("/*/$month-*.json" "/*/_threads/*/$month-*.json")
+          done
+          git -C "$RUNNER_TEMP/eth-rnd-archive" sparse-checkout set --no-cone "${patterns[@]}"
+          git -C "$RUNNER_TEMP/eth-rnd-archive" checkout
+
+      - name: Update ledgers
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY_DEVNET: ${{ github.event.inputs.devnet }}
+        run: |
+          if [ -n "$ONLY_DEVNET" ]; then
+            devnets="$ONLY_DEVNET"
+          else
+            devnets=$(node scripts/list-ledger-devnets.mjs)
+          fi
+          # One devnet failing (a rate limit, a refused request) must not cost
+          # the others their update; the job still ends red so it gets looked at.
+          failed=0
+          for devnet in $devnets; do
+            node scripts/extract-devnet-ledger.mjs \
+              --devnet "$devnet" --archive "$RUNNER_TEMP/eth-rnd-archive" || failed=1
+          done
+          echo "failed=$failed" >> "$GITHUB_ENV"
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if [ -z "$(git status --porcelain -- src/data/devnet-ledgers)" ]; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Commit and push
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/devnet-ledgers
+          git commit -m "sync: update devnet ledgers"
+          git push
+
+      - name: Trigger deploy
+        if: steps.changes.outputs.has_changes == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'deploy.yml',
+              ref: 'main'
+            });
+
+      - name: Report failed devnets
+        if: env.failed == '1'
+        run: |
+          echo "At least one devnet's ledger failed to update; see the Update ledgers step."
+          exit 1

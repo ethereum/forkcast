@@ -11,6 +11,10 @@ export interface DevnetSpecEip {
   title: string;
   status: EipDevnetStatus;
   url: string;
+  /** The spec's Layer column as written ("EL", "CL", "CL + EL"), when its table has one. */
+  layer?: string;
+  /** The EIP commit the devnet is pinned to, when the spec links one. */
+  pin?: { commit: string; url: string };
 }
 
 export interface ClientSupportRow {

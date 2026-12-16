@@ -1,6 +1,13 @@
-import { useEffect, useCallback, type ReactNode } from 'react';
+import { useEffect, useCallback, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from './navigation';
 import { getDevnetSpec, getDevnetSeriesSiblings } from '../data/devnet-specs';
+import { getDevnetLedger } from '../data/devnet-ledgers';
+import DevnetLedger from './network/DevnetLedger';
+import { devnetPhase } from '../domain/networks/devnetLedger';
+import { loadSpecSections } from '../data/devnet-spec-sections';
+import { droppedEips, hasClientSupport, previousSpecIds } from '../domain/networks/specSections';
+import { SpecNotes, SpecSections } from './network/DevnetSpecView';
+import type { SpecSection } from '../types/devnet-spec-sections';
 import { getNetworkEntry, getNetworkMetadata, isPublicNetworkKey } from '../domain/networks/networks';
 import { getPromotedDevnet } from '../domain/networks/promotedDevnets';
 import { buildForkRows, getExecutionGenesisTimestamp, type ForkRow } from '../domain/networks/forkSchedule';
@@ -152,16 +159,17 @@ function ClientMatrix({
   title,
   data,
 }: {
-  title: string;
+  /** Omit where the matrix sits under a heading of its own already. */
+  title?: string;
   data: ClientSupportMatrix;
 }) {
   if (data.clients.length === 0) return null;
 
   return (
-    <section className="mt-8">
-      <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
-        {title}
-      </h2>
+    <section className={title ? 'mt-8' : undefined}>
+      {title && (
+        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">{title}</h2>
+      )}
       <div className="overflow-x-auto -mx-4 px-4">
         <table className="w-full text-sm">
           <thead>
@@ -230,6 +238,9 @@ const ICON_PATHS: Record<string, string | string[]> = {
   sync: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
   document: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
   link: 'M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14',
+  branch: 'M6 3v12m0 0a3 3 0 103 3 3 3 0 00-3-3zm12-6a3 3 0 10-3-3 3 3 0 003 3zm0 0a9 9 0 01-9 9',
+  archive: 'M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4',
+  folder: 'M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z',
 };
 
 function ResourceIcon({ name }: { name: string }) {
@@ -244,41 +255,46 @@ function ResourceIcon({ name }: { name: string }) {
   );
 }
 
-function ResourceLinks({ networkEntry, metadataLinks }: { networkEntry: NetworkEntry | null; metadataLinks: NetworkMetadataLink[] | null }) {
+// A series' metadata links open with its headline EIPs ("EIP-8141: Frame
+// Transaction"). On a page that lists the devnet's EIPs they repeat the list.
+const isEipLink = (link: NetworkMetadataLink) => /^EIP-\d+\b/.test(link.title);
+
+function ResourceLinks({ networkEntry, metadataLinks, omitEipLinks = false }: { networkEntry: NetworkEntry | null; metadataLinks: NetworkMetadataLink[] | null; omitEipLinks?: boolean }) {
   const serviceUrls = networkEntry?.serviceUrls;
   const genesisConfig = networkEntry?.genesisConfig;
 
-  const links: Array<{ label: string; url: string; icon: string }> = [];
-  if (serviceUrls?.explorer) links.push({ label: 'Block Explorer', url: serviceUrls.explorer, icon: 'explorer' });
-  if (serviceUrls?.beaconExplorer) links.push({ label: 'Beacon Explorer', url: serviceUrls.beaconExplorer, icon: 'explorer' });
-  if (serviceUrls?.dora) links.push({ label: 'Explorer (Dora)', url: serviceUrls.dora, icon: 'explorer' });
+  // `short` is what a phone shows, where the grid is three narrow columns.
+  const links: Array<{ label: string; short?: string; url: string; icon: string }> = [];
+  if (serviceUrls?.explorer) links.push({ label: 'Block Explorer', short: 'Explorer', url: serviceUrls.explorer, icon: 'explorer' });
+  if (serviceUrls?.beaconExplorer) links.push({ label: 'Beacon Explorer', short: 'Beacon', url: serviceUrls.beaconExplorer, icon: 'explorer' });
+  if (serviceUrls?.dora) links.push({ label: 'Explorer (Dora)', short: 'Dora', url: serviceUrls.dora, icon: 'explorer' });
   if (serviceUrls?.faucet) links.push({ label: 'Faucet', url: serviceUrls.faucet, icon: 'faucet' });
   if (serviceUrls?.jsonRpc) links.push({ label: 'JSON-RPC', url: serviceUrls.jsonRpc, icon: 'code' });
   if (serviceUrls?.beaconRpc) links.push({ label: 'Beacon API', url: serviceUrls.beaconRpc, icon: 'signal' });
   if (serviceUrls?.forkmon) links.push({ label: 'Forkmon', url: serviceUrls.forkmon, icon: 'monitor' });
+  if (serviceUrls?.forky) links.push({ label: 'Forky', url: serviceUrls.forky, icon: 'branch' });
+  if (serviceUrls?.tracoor) links.push({ label: 'Tracoor', url: serviceUrls.tracoor, icon: 'archive' });
   if (serviceUrls?.assertoor) links.push({ label: 'Assertoor', url: serviceUrls.assertoor, icon: 'check' });
-  if (serviceUrls?.checkpointSync) links.push({ label: 'Checkpoint Sync', url: serviceUrls.checkpointSync, icon: 'sync' });
+  if (serviceUrls?.checkpointSync) links.push({ label: 'Checkpoint Sync', short: 'Checkpoint', url: serviceUrls.checkpointSync, icon: 'sync' });
   const clConfig =
     genesisConfig?.consensusLayer?.find(f => f.path.endsWith('/config.yaml')) ??
     genesisConfig?.metadata?.find(f => f.path.endsWith('/config.yaml'));
   const elGenesis = genesisConfig?.executionLayer?.find(f => f.path.endsWith('/genesis.json'));
   if (clConfig) links.push({ label: 'CL Config', url: clConfig.url, icon: 'document' });
   if (elGenesis) links.push({ label: 'EL Genesis', url: elGenesis.url, icon: 'document' });
+  if (serviceUrls?.devnetSpec) links.push({ label: 'Network Config', short: 'Configs', url: serviceUrls.devnetSpec, icon: 'folder' });
   if (metadataLinks) {
     for (const link of metadataLinks) {
+      if (omitEipLinks && isEipLink(link)) continue;
       links.push({ label: link.title, url: link.url, icon: 'link' });
     }
   }
 
   if (links.length === 0) return null;
 
-  return (
-    <div className="mb-8">
-      <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
-        Resources
-      </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-1">
-        {links.map(({ label, url, icon }) => (
+  const grid = (
+      <div className="grid grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-1">
+        {links.map(({ label, short, url, icon }) => (
           <a
             key={url}
             href={url}
@@ -287,10 +303,19 @@ function ResourceLinks({ networkEntry, metadataLinks }: { networkEntry: NetworkE
             className="flex items-center gap-2 py-1.5 text-sm text-slate-500 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
           >
             <ResourceIcon name={icon} />
-            <span>{label}</span>
+            <span className="sm:hidden">{short ?? label}</span>
+            <span className="hidden sm:inline">{label}</span>
           </a>
         ))}
       </div>
+  );
+
+  return (
+    <div className="mb-8">
+      <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
+        Resources
+      </h2>
+      {grid}
     </div>
   );
 }
@@ -385,10 +410,75 @@ function SpecHeaderLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec; networkEntry: NetworkEntry | null; metadata: { links: NetworkMetadataLink[] | null; description: string } | null }) {
+const specEipNumbers = (spec: DevnetSpec) => spec.eips.map((eip) => eip.number);
+
+/** The predecessor devnets a spec names, with the EIPs each ran. One with no scraped spec is skipped. */
+function previousSpecs(sections: SpecSection[]) {
+  return previousSpecIds(sections).flatMap((id) => {
+    const previous = getDevnetSpec(id);
+    return previous ? [{ id, eips: specEipNumbers(previous) }] : [];
+  });
+}
+
+/**
+ * The spec page as typed blocks: `undefined` while loading, `null` for a spec
+ * that has only its summary, which then renders the summary's own sections.
+ */
+function useSpecSections(id: string): SpecSection[] | null | undefined {
+  const [state, setState] = useState<{ id: string; sections: SpecSection[] | null }>();
+  useEffect(() => {
+    let current = true;
+    loadSpecSections(id)
+      // A file that fails to load (a chunk gone after a deploy) leaves the
+      // summary view, which needs nothing more than the spec already in hand.
+      .catch(() => null)
+      .then((sections) => {
+        if (current) setState({ id, sections });
+      });
+    return () => {
+      current = false;
+    };
+  }, [id]);
+  return state?.id === id ? state.sections : undefined;
+}
+
+function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: DevnetSpec; networkEntry: NetworkEntry | null; metadata: { links: NetworkMetadataLink[] | null; description: string } | null; eipTitles: Record<string, string> }) {
   // The scraped title is regenerated on every re-scrape, so a promoted devnet's
   // public name is curated instead.
   const promoted = getPromotedDevnet(spec.id);
+  const ledger = getDevnetLedger(spec.id);
+  // Before launch the ledger leads the page; afterwards the spec does, and the
+  // ledger follows the EIP list as the record of how that scope was reached.
+  const ledgerPhase = devnetPhase({
+    networkStatus: networkEntry?.status,
+    genesisTime: spec.genesisTime,
+    now: Date.now(),
+  });
+  // A status marks how an EIP changed since the series' previous devnet, so a
+  // first devnet has none and the column would be blank.
+  const showEipStatus = spec.eips.some((eip) => eip.status);
+  const sections = useSpecSections(spec.id);
+  // A spec page that was a stub when scraped leaves nothing to show but the title.
+  const specIsEmpty =
+    sections === null &&
+    !ledger &&
+    spec.announcements.length === 0 &&
+    spec.eips.length === 0 &&
+    !spec.goals;
+
+  // A matrix is drawn where the spec puts it, under the heading it has there;
+  // one the section view finds no place for goes at the foot of the page, titled.
+  const placed = (kind: 'elClients' | 'clClients') =>
+    sections ? hasClientSupport(sections, kind) : false;
+  const hasEl = spec.elClientSupport.matrix.length > 0;
+  const hasCl = spec.clClientSupport.matrix.length > 0;
+  const dropped = sections ? droppedEips(specEipNumbers(spec), sections, previousSpecs(sections)) : [];
+  const inlineMatrices = {
+    elClients:
+      hasEl && placed('elClients') ? <ClientMatrix data={spec.elClientSupport} /> : undefined,
+    clClients:
+      hasCl && placed('clClients') ? <ClientMatrix data={spec.clClientSupport} /> : undefined,
+  };
   return (
     <NetworkPageLayout id={spec.id}>
         {/* Title */}
@@ -411,6 +501,16 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
                 )}
               </>
             )}
+            {spec.genesisTime && (
+              <span className="font-medium text-slate-700 dark:text-slate-300">
+                Launched{' '}
+                {new Date(spec.genesisTime * 1000).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </span>
+            )}
             {networkEntry && (
               <SpecHeaderLink
                 href={`https://ethpandaops.io/networks/${spec.id}/`}
@@ -418,21 +518,10 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
               />
             )}
             <SpecHeaderLink href={spec.sourceUrl} label="View Specification" />
-            {spec.genesisTime && (
-              <>
-                <span>
-                  Launched{' '}
-                  {new Date(spec.genesisTime * 1000).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
-                </span>
-                <span>&middot;</span>
-              </>
-            )}
+            {/* The date the spec page last changed, kept beside the link to it so it
+                can't be read as the network's or this page's. */}
             <span>
-              Updated{' '}
+              Spec updated{' '}
               {new Date(spec.scrapedAt).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'short',
@@ -456,8 +545,33 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
           </div>
         )}
 
+        {specIsEmpty && (
+          <p className="mb-8 text-sm text-slate-600 dark:text-slate-400">
+            Forkcast has not picked up any content from this devnet&apos;s spec yet.{' '}
+            <a
+              href={spec.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-1 underline-offset-2 hover:text-slate-900 dark:hover:text-slate-200"
+            >
+              Read the spec on ethPandaOps
+            </a>
+            .
+          </p>
+        )}
+
+        {/* People come to a devnet page for these links, so they sit above the spec. */}
+        {sections && (
+          <ResourceLinks
+            networkEntry={networkEntry}
+            metadataLinks={metadata?.links ?? null}
+            omitEipLinks
+          />
+        )}
+        {sections && ledgerPhase === 'upcoming' && <SpecNotes sections={sections} collapsed={false} />}
+
         {/* Announcements */}
-        {spec.announcements.length > 0 && (
+        {sections === null && spec.announcements.length > 0 && (
           <section className="mb-8 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-sm text-blue-900 dark:text-blue-200 overflow-hidden divide-y divide-blue-200 dark:divide-blue-800">
             {spec.announcements.map((text, i) => (
               <div key={i} className="flex gap-3 px-4 py-3">
@@ -477,6 +591,8 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
             ))}
           </section>
         )}
+
+        {ledger && ledgerPhase === 'upcoming' && <DevnetLedger ledger={ledger} phase={ledgerPhase} />}
 
         {/* Spec References */}
         {(spec.specReferences.consensusSpecs ||
@@ -511,11 +627,13 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
           </div>
         )}
 
-        {/* Resources (service URLs + metadata links from networks.json) */}
-        <ResourceLinks
-          networkEntry={networkEntry}
-          metadataLinks={metadata?.links ?? null}
-        />
+        {sections === null && (
+          <ResourceLinks
+            networkEntry={networkEntry}
+            metadataLinks={metadata?.links ?? null}
+            omitEipLinks
+          />
+        )}
 
         {/* A promoted devnet is run as a public testnet, so it gets the same
             schedules a public network page shows. Ordinary devnets activate
@@ -527,7 +645,18 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
           </>
         )}
 
-        {spec.goals && (
+        {sections && (
+          <SpecSections
+            spec={spec}
+            sections={sections}
+            clientSupport={inlineMatrices}
+            dropped={dropped}
+            eipTitles={eipTitles}
+          />
+        )}
+        {sections && ledgerPhase !== 'upcoming' && <SpecNotes sections={sections} collapsed />}
+
+        {sections === null && spec.goals && (
           <section className="mt-8">
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
               {spec.goals.heading}
@@ -543,7 +672,7 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
         )}
 
         {/* EIP List */}
-        {spec.eips.length > 0 && (
+        {sections === null && spec.eips.length > 0 && (
           <section className="mt-8">
             <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">
               EIP List
@@ -558,9 +687,11 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
                     <th className="text-left py-2 pr-4 font-medium text-slate-600 dark:text-slate-400">
                       Title
                     </th>
-                    <th className="text-left py-2 font-medium text-slate-600 dark:text-slate-400">
-                      Status
-                    </th>
+                    {showEipStatus && (
+                      <th className="text-left py-2 font-medium text-slate-600 dark:text-slate-400">
+                        Status
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
@@ -580,9 +711,11 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
                       <td className="py-2 pr-4 text-slate-700 dark:text-slate-300">
                         {parseMarkdownCode(parseMarkdownLinks(eip.title))}
                       </td>
-                      <td className="py-2">
-                        <StatusBadge status={eip.status} />
-                      </td>
+                      {showEipStatus && (
+                        <td className="py-2">
+                          <StatusBadge status={eip.status} />
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -591,17 +724,18 @@ function DevnetSpecContent({ spec, networkEntry, metadata }: { spec: DevnetSpec;
           </section>
         )}
 
-        {/* EL Client Support */}
-        <ClientMatrix
-          title="Execution Layer Client Support"
-          data={spec.elClientSupport}
-        />
+        {/* With the whole spec on the page, what it defers and leaves open is already
+            listed, so a running devnet's ledger is shown as its history alone. */}
+        {ledger && ledgerPhase !== 'upcoming' && (
+          <DevnetLedger ledger={ledger} phase={sections ? 'ended' : ledgerPhase} />
+        )}
 
-        {/* CL Client Support */}
-        <ClientMatrix
-          title="Consensus Layer Client Support"
-          data={spec.clClientSupport}
-        />
+        {hasEl && !inlineMatrices.elClients && (
+          <ClientMatrix title="Execution Layer Client Support" data={spec.elClientSupport} />
+        )}
+        {hasCl && !inlineMatrices.clClients && (
+          <ClientMatrix title="Consensus Layer Client Support" data={spec.clClientSupport} />
+        )}
 
     </NetworkPageLayout>
   );
@@ -821,7 +955,14 @@ function PublicNetworkContent({ id, networkEntry }: { id: string; networkEntry: 
   );
 }
 
-export default function NetworkDetailPage({ id }: { id: string }) {
+export default function NetworkDetailPage({
+  id,
+  eipTitles = {},
+}: {
+  id: string;
+  /** Titles the page's spec view needs, resolved at build time. See `specEipTitles`. */
+  eipTitles?: Record<string, string>;
+}) {
   const spec = id ? getDevnetSpec(id) : undefined;
   const networkEntry = id ? getNetworkEntry(id) : null;
   const categoryKey = id ? parseCategoryKey(id) : '';
@@ -829,7 +970,14 @@ export default function NetworkDetailPage({ id }: { id: string }) {
 
   // Has a scraped spec — render the full detail page
   if (spec) {
-    return <DevnetSpecContent spec={spec} networkEntry={networkEntry} metadata={metadata} />;
+    return (
+      <DevnetSpecContent
+        spec={spec}
+        networkEntry={networkEntry}
+        metadata={metadata}
+        eipTitles={eipTitles}
+      />
+    );
   }
 
   // A public network (mainnet/sepolia/hoodi) — fork + blob schedule instead of a spec

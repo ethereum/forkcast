@@ -14,10 +14,13 @@ import {
 } from './lib/devnet-renames.mjs';
 import { keepTimestampIfUnchanged } from './lib/stable-timestamp.mjs';
 import { parseGoals } from './lib/devnet-goals.mjs';
+import { eipTableDetails, parseSpecSections } from './lib/devnet-spec-sections.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const OUTPUT_DIR = join(ROOT, 'src/data/devnets');
+// The whole page as typed blocks, one file per devnet so a page loads only its own.
+const SECTIONS_DIR = join(ROOT, 'src/data/devnet-spec-sections');
 
 const rawId = process.argv[2];
 if (!rawId) {
@@ -99,6 +102,14 @@ function parseStatusCell(text) {
   return null;
 }
 
+const cleanEipTitle = (title) =>
+  title
+    .trim()
+    .replace(/\s*:[a-z_]+:\s*/gi, ' ')
+    .replace(/\*\*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 function parseEipTable(md) {
   // Find the EIP list table - look for rows with [EIP-NNNN](url)
   // Supports two layouts:
@@ -115,17 +126,36 @@ function parseEipTable(md) {
 
     eips.push({
       number: parseInt(numberStr, 10),
-      title: title
-        .trim()
-        .replace(/\s*:[a-z_]+:\s*/gi, ' ')
-        .replace(/\*\*/g, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
+      title: cleanEipTitle(title),
       status,
       url: url.trim(),
     });
   }
   return eips;
+}
+
+/**
+ * Fill in what the row regex above cannot see, from the table read by column
+ * heading: a Layer column, a Status column that is not the one right after the
+ * title, the EIP commit the devnet pins, and the rest of a title the regex cut
+ * at an escaped bar. A table without those headings leaves the row as it was.
+ */
+function withTableDetails(eips, sections) {
+  const details = eipTableDetails(sections);
+  return eips.map((eip) => {
+    const extra = details.get(eip.number);
+    if (!extra) return eip;
+    const fullTitle = extra.title ? cleanEipTitle(extra.title) : eip.title;
+    return {
+      ...eip,
+      // The regex stops at the backslash of an escaped bar, so compare without it.
+      title: fullTitle.startsWith(eip.title.replace(/\\$/, '').trimEnd()) ? fullTitle : eip.title,
+      status:
+        (extra.statusCell !== undefined ? parseStatusCell(extra.statusCell) : null) ?? eip.status,
+      ...(extra.layer ? { layer: extra.layer } : {}),
+      ...(extra.pin ? { pin: extra.pin } : {}),
+    };
+  });
 }
 
 const STATUS_MAP = {
@@ -263,6 +293,19 @@ async function main() {
   ]);
 
   const sameSpecAs = parseSameSpecAs(md);
+  const sections = sameSpecAs ? [] : parseSpecSections(md);
+
+  // A page someone reserved but has not written is not a spec. Failing here
+  // keeps it out of the data, and stops the series probe in
+  // scrape-all-devnet-specs.mjs from counting it as a discovered devnet.
+  const isWritten =
+    sameSpecAs ||
+    sections.some(
+      (section) => section.heading !== '' || section.blocks.some((block) => block.type !== 'prose'),
+    );
+  if (!isWritten) {
+    throw new Error(`${id}: the spec page has no content yet`);
+  }
 
   let spec;
   if (sameSpecAs) {
@@ -294,7 +337,7 @@ async function main() {
       sourceUrl: SOURCE_URL,
       scrapedAt: new Date().toISOString(),
       announcements: parseAnnouncements(md),
-      eips: parseEipTable(md),
+      eips: withTableDetails(parseEipTable(md), sections),
       elClientSupport: parseClientMatrix(
         md,
         /## Execution Layer Client Support|### Implementation tracker EL/,
@@ -342,6 +385,17 @@ async function main() {
   if (!existsSync(OUTPUT_DIR)) mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(outPath, JSON.stringify(spec, null, 2) + '\n');
   console.log(`Wrote ${outPath}`);
+
+  // A cancelled devnet has no page, so nothing would read its sections.
+  if (sections.length > 0 && !spec.canceled) {
+    const sectionsPath = join(SECTIONS_DIR, `${id}.json`);
+    if (!existsSync(SECTIONS_DIR)) mkdirSync(SECTIONS_DIR, { recursive: true });
+    writeFileSync(
+      sectionsPath,
+      JSON.stringify({ id, sections: renameDevnetSeriesDeep(sections) }, null, 2) + '\n',
+    );
+    console.log(`Wrote ${sectionsPath}`);
+  }
 }
 
 main().catch((e) => {

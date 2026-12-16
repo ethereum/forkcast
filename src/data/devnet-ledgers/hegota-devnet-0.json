@@ -1,0 +1,1253 @@
+{
+  "devnet": "hegota-devnet-0",
+  "cursors": {
+    "calls": {
+      "since": "2026-10-06",
+      "done": [
+        "aa/2026-10-06_006",
+        "aa/2026-10-20_007",
+        "acdc/2026-10-29_190",
+        "acdc/2026-12-10_193",
+        "acde/2026-10-22_248",
+        "acdt/2026-10-12_100",
+        "acdt/2026-10-19_101",
+        "acdt/2026-11-23_104",
+        "acdt/2026-12-07_106",
+        "acdt/2026-12-14_107",
+        "acdt/2026-12-14_107#cl",
+        "focil/2026-10-27_045",
+        "pqai/2026-12-15_001",
+        "pqcl/2026-12-11_009",
+        "pqel/2026-12-08_001"
+      ]
+    },
+    "spec": "2026-12-15T18:32:37.144Z",
+    "discord": "2026-12-16T11:43:55.273000+00:00"
+  },
+  "verdict": {
+    "generated": "2026-12-16",
+    "standing": [
+      "2026-12-07-03",
+      "2026-12-08-01",
+      "2026-12-08-03",
+      "2026-12-08-05",
+      "2026-12-08-06",
+      "2026-12-08-07",
+      "2026-12-08-08",
+      "2026-12-08-09",
+      "2026-12-08-11",
+      "2026-12-09-01",
+      "2026-12-09-02",
+      "2026-12-10-04",
+      "2026-12-10-05",
+      "2026-12-11-04",
+      "2026-12-11-05",
+      "2026-12-14-01",
+      "2026-12-15-01",
+      "2026-12-15-02",
+      "2026-12-15-03",
+      "2026-12-15-04",
+      "2026-12-15-05",
+      "2026-12-15-06"
+    ],
+    "lines": [
+      {
+        "label": "timeline",
+        "text": "hegota-devnet-0 launched 2026-12-14, Barnabas said on ACDT #107, running consensus-specs 1.7.0 Beta 6 with leanVM 0.23.0-beta3 and Hegota devnet 0.1.0 execution specs.",
+        "entries": [
+          "2026-12-14-01"
+        ]
+      },
+      {
+        "label": "timeline",
+        "text": "Spec freeze: qu0b said on Discord on 2026-12-11 that devnet-0 is frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6, with no more spec changes.",
+        "entries": [
+          "2026-12-11-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "Composition: a cross-layer devnet replacing bogota-devnet-3, combining the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365) with the PQ-only Bogota EL subset.",
+        "entries": [
+          "2026-12-15-02",
+          "2026-12-08-01"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "FOCIL is removed from the Heze specs, per the spec page and jtraglia on Discord.",
+        "entries": [
+          "2026-12-15-02",
+          "2026-12-07-03"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8141 Frame Transactions is frozen at 2a8d5a46 with unaggregated leanSPHINCS (5,646B signature, 36B public key, 21,200 gas) and P256_VERIFIER removed.",
+        "entries": [
+          "2026-12-15-01",
+          "2026-12-15-02"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8141 max_verify_gas stays at 100k for devnet-0 pending more testing, per wolovim's Discord notes of the breakout.",
+        "entries": [
+          "2026-12-08-09"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298 SETCODEFROM, with no delegatecall restriction; EIPs PR 12858 restricting it was rejected, per Ansgar Dietrichs.",
+        "entries": [
+          "2026-12-08-03",
+          "2026-12-08-05",
+          "2026-12-15-03"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-7851 is specified at provisional opcode 0xA7, costing 100 gas plus 9,000 when the indicator changes, with prefix 0xef0101 and a deferred write.",
+        "entries": [
+          "2026-12-15-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8151 ecRecover restriction is included, with the TSTORE-based exception (EIPs PR 12862) accepted unless major Discord protest arose within 24 hours of 2026-12-08.",
+        "entries": [
+          "2026-12-15-03",
+          "2026-12-08-07"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8483 uses 144-bit single-tree leanXMSS (36B pk, 1,894B sig) on both layers, with EL system contracts, execution requests and provisional predeploy addresses.",
+        "entries": [
+          "2026-12-15-05",
+          "2026-12-15-03",
+          "2026-12-15-06"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "leanVM Beta 3 was chosen for version 0.23 just before ACDC #193, Barnabas said, so the devnet could be based on it.",
+        "entries": [
+          "2026-12-10-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "Excluded: the non-PQ EL companion EIPs from bogota-devnet-2 (EIP-7906, EIP-8250, EIP-8272), per the spec page.",
+        "entries": [
+          "2026-12-15-03"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "SELFDESTRUCT removal (EIP-4758) stays out of scope, with no same-transaction SELFDESTRUCT refund, per Ansgar Dietrichs' Discord summary.",
+        "entries": [
+          "2026-12-09-01"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "Frames SSZ changes are deferred to hegota-devnet-1, with devnet 0 keeping the old format, per barnabasbusa and m0_ox on Discord.",
+        "entries": [
+          "2026-12-10-05"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "SETSELFDELEGATE delegatecall restriction: Ansgar Dietrichs said a final decision should come between devnet 0 and devnet 1, topping the ecosystem's questions.",
+        "entries": [
+          "2026-12-08-06"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "EIP-8151 ecRecover gas changes stay as currently specified and are to be revisited for a later devnet, per Ansgar Dietrichs.",
+        "entries": [
+          "2026-12-08-08"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "36B pubkey / keccak(pk) design follow-ups go to the week-of-2026-12-14 call and devnet-1, qu0b said on Discord.",
+        "entries": [
+          "2026-12-11-05"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "SELFDESTRUCT: an app-layer ask to add a same-transaction refund, or restore removal plus TCREATE (EIP-8360), is left for a future devnet.",
+        "entries": [
+          "2026-12-09-02"
+        ]
+      },
+      {
+        "label": "open",
+        "text": "Closed consensus-specs PRs 5941 and 5945: tersec asked on Discord whether to remove them from the hegota-devnet-0 spec list.",
+        "entries": [
+          "2026-12-08-11"
+        ]
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "2026-10-06-01",
+      "date": "2026-10-06",
+      "kind": "timeline",
+      "status": "stated",
+      "claim": "barnabasbusa said that after focil-devnet-2 they would be merging with frames devnet 1, with the aim of having hegota-devnet-0 by the end of the month (October 2026).",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "barnabasbusa",
+          "createdAt": "2026-10-06T15:08:27.100000+00:00",
+          "where": "#inclusion-lists",
+          "quote": "After focil devnet 2 we would be merging with frames devnet 1. We aim to have hegota devnet 0 by end of the month.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/inclusion-lists/2026-10-06.json#L154-L161"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-12-01",
+      "date": "2026-10-12",
+      "kind": "open_question",
+      "status": "proposed",
+      "claim": "Mario Vega suggested using Spencer's issue, which lists tentative EIPs for Hegota devnet 0 through 3, as a starting point and deciding on the next ACDTs.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Mario Vega",
+          "createdAt": "2026-10-12",
+          "where": "ACDT #100 at 00:54:35",
+          "quote": "Hegota devnet 0 through 3, and just tentative EIPs to add to each one of them. Of course, I don't think there's much opinion at the moment, but I feel like we could use this as a starting point, perhaps, and then decide on the next ACDTs.",
+          "url": "/calls/acdt/100/#t=3275"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-19-01",
+      "date": "2026-10-19",
+      "kind": "scope",
+      "status": "proposed",
+      "claim": "spencer asked whether it is still the plan to launch hegota-devnet-0 before Mumbai, saying his assumption is that it merges bogota-devnet-1 and heze-devnet-2.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "spencer",
+          "createdAt": "2026-10-19",
+          "where": "ACDT #101 at 00:55:27",
+          "quote": "Is that… is it still the plan to launch a hegota-devnet-0 before Mumbai? The assumption on my side is that we merge bogota-devnet-1 and heze to devnet 2.",
+          "url": "/calls/acdt/101/#t=3307"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-20-01",
+      "date": "2026-10-20",
+      "kind": "open_question",
+      "status": "stated",
+      "claim": "Stefan Starflinger said the next-devnet scoping discussion, including Spencer's point on whether the next network should be combined, is scheduled for the next ACDT.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Stefan Starflinger",
+          "createdAt": "2026-10-20",
+          "where": "AA #7 at 00:15:15",
+          "quote": "I think that's, scheduled for next ACDT. I think Spencer raised a point on if we should have, combined, Network next, for the next one.",
+          "url": "/calls/aa/007/#t=915"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-22-01",
+      "date": "2026-10-22",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said the understanding would be that interactions are discussed at Devcon and the first devnet after Devcon will be the merged devnet (Hegota devnet 0, the first EL-CL cross-layer devnet).",
+      "eips": [],
+      "supersedes": [
+        "2026-10-06-01",
+        "2026-10-19-01",
+        "2026-10-20-01"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-10-22",
+          "where": "ACDE #248 at 01:27:50",
+          "quote": "Or, the other approach would be to immediately now go to Hegota devnet 0, so the first ELCL cross-layer. devnet.",
+          "url": "/calls/acde/248/#t=4723"
+        },
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-10-22",
+          "where": "ACDE #248 at 01:36:59",
+          "quote": "the understanding would be At Devcon, for anyone in person, we would already discuss interactions, and then the first devnet after Devcon will be a merged devnet.",
+          "url": "/calls/acde/248/#t=5272"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-27-01",
+      "date": "2026-10-27",
+      "kind": "timeline",
+      "status": "proposed",
+      "claim": "Jihoon said that once the FOCIL-frame interaction design is figured out and specs are ready, they would try to launch hegota-devnet-0 probably after Devcon, with no clear timeline.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Jihoon",
+          "createdAt": "2026-10-27",
+          "where": "FOCIL #45 at 00:38:18",
+          "quote": "once we figure out what kind of design we want to have for this FOCIL frame interaction. I think we can… Have the specs ready, and then… Yeah. carve the reliefs, and then try to launch hegota-devnet-0, probably… after Devcon. Don't have a clear timeline",
+          "url": "/calls/focil/045/#t=2298"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-29-01",
+      "date": "2026-10-29",
+      "kind": "scope",
+      "status": "proposed",
+      "claim": "stokes suggested starting with the headliners by having a Hegota devnet with FOCIL and frames.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "stokes",
+          "createdAt": "2026-10-29",
+          "where": "ACDC #190 at 00:20:11",
+          "quote": "Which is essentially, like, again, start with the headliners, so have a Hegota devnet with FOCIL and frames.",
+          "url": "/calls/acdc/190/#t=1069"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-30-01",
+      "date": "2026-10-30",
+      "kind": "scope",
+      "status": "proposed",
+      "claim": "Jihoon proposed hegota-devnet-0 as the next devnet, focusing on FOCIL and Frames interaction and including some PRs that make FOCIL more robust and stable.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "jih2nn",
+          "createdAt": "2026-10-30T09:40:05.617000+00:00",
+          "where": "#interop-_ › @hegota-cl",
+          "quote": "I'd propose to work on hegota-devnet-0 as the next devnet. It will be focusing on FOCIL and Frames interaction and including some PRs that make FOCIL more robust and stable.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/%40hegota-cl/2026-10-30.json#L114-L121"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-23-01",
+      "date": "2026-11-23",
+      "kind": "timeline",
+      "status": "stated",
+      "claim": "Mario Vega said the ACDE call last Thursday (2026-11-19) decided that the combined Hegota devnet 0 was not going to happen because the status of FOCIL had not been decided.",
+      "eips": [],
+      "supersedes": [
+        "2026-10-22-01",
+        "2026-10-27-01",
+        "2026-10-29-01",
+        "2026-10-30-01"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Mario Vega",
+          "createdAt": "2026-11-23",
+          "where": "ACDT #104 at 00:47:56",
+          "quote": "And also, just to remind people that we decided on ACDE call last Thursday that the combined Hegota devnet Zero, devnet was not gonna happen, because we have not decided what is the, status of FOCIL.",
+          "url": "/calls/acdt/104/#t=2876"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-01",
+      "date": "2026-12-07",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "qu0b's devnet spec update lists hegota-devnet-0 with EIP-8483 (PQ registration), EIP-8015 and EIP-8365 on the CL, and EIP-8141 (PROOF frames), EIP-8298, EIP-8151 plus the EL side of EIP-8483 on the EL.",
+      "eips": [
+        8015,
+        8141,
+        8151,
+        8298,
+        8365,
+        8483
+      ],
+      "supersedes": [
+        "2026-10-12-01",
+        "2026-11-23-01"
+      ],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "qu0b",
+          "createdAt": "2026-12-07T15:40:33.325000+00:00",
+          "where": "#allcoredevs",
+          "quote": "CL: EIP-8483 (PQ registration), EIP-8015, EIP-8365\n   - EL: EIP-8141 (`PROOF` frames), EIP-8298, EIP-8151, plus the EL side of EIP-8483 (system contracts and requests)",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/allcoredevs/2026-12-07.json#L10-L17"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-02",
+      "date": "2026-12-07",
+      "kind": "timeline",
+      "status": "stated",
+      "claim": "qu0b said hegota-devnet-0, a joint CL + EL PQ-only devnet, is targeting Friday (2026-12-11).",
+      "eips": [],
+      "supersedes": [
+        "2026-11-23-01"
+      ],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "qu0b",
+          "createdAt": "2026-12-07T15:40:33.325000+00:00",
+          "where": "#allcoredevs",
+          "quote": "**`hegota-devnet-0`** (joint CL + EL, PQ-only, targeting Friday)",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/allcoredevs/2026-12-07.json#L10-L17"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-03",
+      "date": "2026-12-07",
+      "kind": "scope",
+      "status": "happened",
+      "claim": "jtraglia said FOCIL had already been removed from Heze.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "jtraglia",
+          "createdAt": "2026-12-07T22:37:15.236000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "We've also already removed FOCIL from Heze.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-07.json#L120-L127"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-04",
+      "date": "2026-12-07",
+      "kind": "open_question",
+      "status": "stated",
+      "claim": "nero_eth said EIP-8298 might be swapped with EIP-7851, with a decision tomorrow (2026-12-08).",
+      "eips": [
+        7851,
+        8298
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "nero_eth",
+          "createdAt": "2026-12-07T17:52:25.980000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "8298 might be swapped with 7851\ndecision tomorrow",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-07.json#L58-L65"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-05",
+      "date": "2026-12-07",
+      "kind": "scope",
+      "status": "proposed",
+      "claim": "jsign said that he and Kev/Emile think it might be better to withdraw EIP-8483 from being included in hegota-devnet-0.",
+      "eips": [
+        8483
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "jsign",
+          "createdAt": "2026-12-07T19:40:02.493000+00:00",
+          "where": "#pq-el",
+          "quote": "Reg 8483 being included in [hegota-devnet-0](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0#EIP-List-for-hegota-devnet-0). I talked with Kev/Emile, and we think might be better to withdrawal the EIP from being included in the devnet.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-07.json#L144-L151"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-07-06",
+      "date": "2026-12-07",
+      "kind": "open_question",
+      "status": "stated",
+      "claim": "jtraglia said consensus-specs PR 5933 (EIP-8483) had not been locked in yet and that this will happen on Thursday (2026-12-10).",
+      "eips": [
+        8483
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "tersec",
+          "createdAt": "2026-12-07T22:12:34.764000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "https://github.com/ethereum/consensus-specs/pull/5933 (8483) doesn't seem like what was discussed today?",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-07.json#L66-L73"
+        },
+        {
+          "source": "discord",
+          "author": "jtraglia",
+          "createdAt": "2026-12-07T22:34:13.630000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "But to your point, this has not been locked in yet. That will happen on Thursday.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-07.json#L104-L111"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-01",
+      "date": "2026-12-08",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said on the PQEL breakout that all Bogota devnet 3 plans are abandoned and the next devnet will be cross-layer, asking to lock that in; his written summary states there is no bogota-devnet-3, instead immediately hegota-devnet-0.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 02:10:26",
+          "quote": "So then, is it okay if we actually say, like, let's abandon all Bogota devnet 3 plans, and the next devnet is just going to be cross-layer? It sounds like we are just ready to make that commitment right now. Okay, let's lock that in. Next devnet will be cross-layer.",
+          "url": "/calls/pqel/001/#t=7826"
+        },
+        {
+          "source": "discord",
+          "author": "ansgar.eth",
+          "createdAt": "2026-12-09T13:27:27.835000+00:00",
+          "where": "#pq-el",
+          "quote": "no `bogota-devnet-3`, instead immediately `hegota-devnet-0`. All decisions below apply to that devnet scope.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-09.json#L98-L105"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-02",
+      "date": "2026-12-08",
+      "kind": "timeline",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said the first cross-layer Hegota devnet is planned for the end of the week (the week of 2026-12-08) and, as he remembered it, will primarily have the validator preregistrations EIP from the EL side's perspective.",
+      "eips": [],
+      "supersedes": [
+        "2026-12-07-02"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 00:17:40",
+          "quote": "for the end of the week, planned the first cross-layer Hegota devnet. Which, if I remember correctly, will primarily, at least from what is relevant for our side, will have this EIP that, that is the… Validator preregistrations",
+          "url": "/calls/pqel/001/#t=1060"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-03",
+      "date": "2026-12-08",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said the new scope is SETSELFDELEGATE because it had just been decided, and his summary for hegota-devnet-0 lists SETSELFDELEGATE (EIP-7851) instead of SETCODEFROM (EIP-8298).",
+      "eips": [
+        7851,
+        8298
+      ],
+      "supersedes": [
+        "2026-12-07-04"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 01:28:41",
+          "quote": "Yes, but I mean, the new, the new scope now is set self-delegate, right? Because we just decided it.",
+          "url": "/calls/pqel/001/#t=5321"
+        },
+        {
+          "source": "discord",
+          "author": "ansgar.eth",
+          "createdAt": "2026-12-09T13:27:27.835000+00:00",
+          "where": "#pq-el",
+          "quote": "`SETSELFDELEGATE` (EIP-7851) instead of`SETCODEFROM` (EIP-8298)",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-09.json#L98-L105"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-04",
+      "date": "2026-12-08",
+      "kind": "blocker",
+      "status": "stated",
+      "claim": "Mario Vega said the change to self-delegate is the main blocker, regardless of whether Bogota devnet 3 or Hegota devnet 0 is run.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Mario Vega",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 01:24:53",
+          "quote": "So the only problem I see is now the change of self-delegate. I think that's the main blocker, regardless of whether we do Bogota devnet 3 or a Hegota devnet 0",
+          "url": "/calls/pqel/001/#t=5093"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-05",
+      "date": "2026-12-08",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said there will be no changes to the EIP and delegatecall behavior will not be restricted for Hegota devnet 0, and his summary says EIPs PR 12858 restricting SETSELFDELEGATE (EIP-7851) within delegatecall is rejected.",
+      "eips": [
+        7851
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 02:23:41",
+          "quote": "So no changes to the EIP, we will not restrict delegate call behavior, in… for Hegota devnet Zero. Is this okay with people? Just in the interest of making a decision.",
+          "url": "/calls/pqel/001/#t=8621"
+        },
+        {
+          "source": "discord",
+          "author": "ansgar.eth",
+          "createdAt": "2026-12-09T13:27:27.835000+00:00",
+          "where": "#pq-el",
+          "quote": "`SETSELFDELEGATE` (EIP-7851) instead of`SETCODEFROM` (EIP-8298)\n  - no restriction within delegatecall, so reject this PR: https://github.com/ethereum/EIPs/pull/12858",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-09.json#L98-L105"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-06",
+      "date": "2026-12-08",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said the delegatecall restriction question is at the very top of the list of questions for the ecosystem to clarify and make a final decision on between devnet 0 and devnet 1.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 02:23:41",
+          "quote": "so no restrictions on delegate call, but it is the very top of the list of, like. questions for the ecosystem that we would have to clarify and make a final decision on between devnet 0 and devnet 1",
+          "url": "/calls/pqel/001/#t=8621"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-07",
+      "date": "2026-12-08",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said the TSTORE-based ecRecover exception is for now accepted into the devnet unless there is major protest on Discord within the next 24 hours, and his summary lists it (EIPs PR 12862, for the EIP-8151 ecRecover behavior change) as included in hegota-devnet-0.",
+      "eips": [
+        8151
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 02:45:04",
+          "quote": "please take it to Discord within the next 24 hours, unless there's major protest, it's in the devnet. Is that… is that so… it is… it is, for now, accepted into the devnet.",
+          "url": "/calls/pqel/001/#t=9904"
+        },
+        {
+          "source": "discord",
+          "author": "ansgar.eth",
+          "createdAt": "2026-12-09T13:27:27.835000+00:00",
+          "where": "#pq-el",
+          "quote": "for the `ecRecover` behavior change (EIP-8151):\n  - include a narrow exception mechanism via `TSTORE` as per this PR: https://github.com/ethereum/EIPs/pull/12862",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-09.json#L98-L105"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-08",
+      "date": "2026-12-08",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said that for the devnet the ecRecover gas follows the EIP as it is, and his summary says the gas changes currently in EIP-8151 are kept and revisited for a later devnet.",
+      "eips": [
+        8151
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 02:28:31",
+          "quote": "I think, at least for the devnet, we need to just follow the EIP as it is.",
+          "url": "/calls/pqel/001/#t=8911"
+        },
+        {
+          "source": "discord",
+          "author": "ansgar.eth",
+          "createdAt": "2026-12-09T13:27:27.835000+00:00",
+          "where": "#pq-el",
+          "quote": "for the `ecRecover` behavior change (EIP-8151):\n  - include a narrow exception mechanism via `TSTORE` as per this PR: https://github.com/ethereum/EIPs/pull/12862\n  - keep the gas changes that are currently in the EIP, revisit for later devnet",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-09.json#L98-L105"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-09",
+      "date": "2026-12-08",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "wolovim's notes of the breakout conclusions say max_verify_gas for EIP-8141 remains at its current 100k value for devnet-0 by default, needing more testing before increasing.",
+      "eips": [
+        8141
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "wolovim",
+          "createdAt": "2026-12-08T17:19:41.898000+00:00",
+          "where": "#pq-el › _ PQ-EL Breakout #1 (in 18 hours)",
+          "quote": "max_verify_gas remains at current 100k value for devnet-0 by default, needs more testing before increasing",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/_threads/_%20PQ-EL%20Breakout%20%231%20(in%2018%20hours)/2026-12-08.json#L10-L17"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-10",
+      "date": "2026-12-08",
+      "kind": "open_question",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs said whether the next devnet includes the SSZ change will be decided tomorrow (2026-12-09) asynchronously on Discord, with no breakout call.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 02:08:23",
+          "quote": "is it single-layer or cross-layer, will that include SSZ or not? This decision will be made tomorrow.",
+          "url": "/calls/pqel/001/#t=7703"
+        },
+        {
+          "source": "call",
+          "author": "Ansgar Dietrichs",
+          "createdAt": "2026-12-08",
+          "where": "PQEL #1 at 02:07:18",
+          "quote": "Let's actually make the decision tomorrow asynchronously on Discord, I think it's a good exercise, so no breakout call tomorrow, just the decision asynchronously.",
+          "url": "/calls/pqel/001/#t=7638"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-11",
+      "date": "2026-12-08",
+      "kind": "scope",
+      "status": "proposed",
+      "claim": "tersec noted that consensus-specs PRs 5941 and 5945 were both closed and asked whether to remove them from the hegota-devnet-0 spec list.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "tersec",
+          "createdAt": "2026-12-08T01:59:11.539000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "https://github.com/ethereum/consensus-specs/pull/5941 and https://github.com/ethereum/consensus-specs/pull/5945 were both closed a couple hours ago; remove from the spec list?",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-08.json#L2-L9"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-01",
+      "date": "2026-12-09",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs' summary of the breakout decisions for hegota-devnet-0 says the SELFDESTRUCT removal (EIP-4758) stays out of devnet scope, with no same-transaction SELFDESTRUCT refund.",
+      "eips": [
+        4758
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "ansgar.eth",
+          "createdAt": "2026-12-09T13:27:27.835000+00:00",
+          "where": "#pq-el",
+          "quote": "the `SELFDESTRUCT` removal (EIP-4758) stays out of devnet scope\n  - no same-transaction `SELFDESTRUCT` refund",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-09.json#L98-L105"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-02",
+      "date": "2026-12-09",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "Ansgar Dietrichs' summary says that for a future devnet there is an app-layer ask to consider either adding a same-transaction SELFDESTRUCT refund or adding back the removal plus TCREATE (EIP-8360).",
+      "eips": [
+        8360
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "ansgar.eth",
+          "createdAt": "2026-12-09T13:27:27.835000+00:00",
+          "where": "#pq-el",
+          "quote": "for future devnet, ask by app layer to consider either adding such a refund or adding back the removal + `TCREATE` (EIP-8360)",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/2026-12-09.json#L98-L105"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-01",
+      "date": "2026-12-10",
+      "kind": "blocker",
+      "status": "stated",
+      "claim": "gurukamath said SSZ frames (Etan's proposal) is one of the main blockers to hegota-devnet-0.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "gurukamath",
+          "createdAt": "2026-12-10T15:56:01.106000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "The main blockers to hegota-devnet-0 are 1. SSZ frames (Etan's proposal) and 2. new leanSPHINCS parameters",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-10.json#L26-L33"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-02",
+      "date": "2026-12-10",
+      "kind": "blocker",
+      "status": "stated",
+      "claim": "gurukamath said the new leanSPHINCS parameters are one of the main blockers to hegota-devnet-0.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "gurukamath",
+          "createdAt": "2026-12-10T15:56:01.106000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "The main blockers to hegota-devnet-0 are 1. SSZ frames (Etan's proposal) and 2. new leanSPHINCS parameters",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-10.json#L26-L33"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-03",
+      "date": "2026-12-10",
+      "kind": "scope",
+      "status": "proposed",
+      "claim": "gurukamath said the CL had just decided to go with the new leanSPHINCS parameters and proposed that the EL should as well.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "gurukamath",
+          "createdAt": "2026-12-10T15:56:01.106000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "On 2. since CL just decided to go with the new parameters, I think the EL should as well. WDYT?",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-10.json#L26-L33"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-04",
+      "date": "2026-12-10",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "Barnabas said it was decided just before ACDC #193 to go with leanVM Beta 3 for the 0.23 version, so that tomorrow (2026-12-11) \"Hegota devnet 3\" (as transcribed) can be based on Beta 3.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Barnabas",
+          "createdAt": "2026-12-10",
+          "where": "ACDC #193 at 01:27:25",
+          "quote": "One of them was whether we're gonna go with leanVM Beta 2 or Beta 3 for 0.23 version. We decided just before the call that we're gonna go with Beta 3. So, it would be nice to get all those PRs merged in, and then, for tomorrow, Hegota devnet 3 can be based on, Beta 3.",
+          "url": "/calls/acdc/193/#t=5046"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-05",
+      "date": "2026-12-10",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "barnabasbusa said to stick to the old format for devnet 0 and make a decision on the Frames SSZ changes at Monday's ACDT (2026-12-14), and m0_ox's edited summary says the decision is to have SSZ for hegota-devnet-1 (not 0).",
+      "eips": [],
+      "supersedes": [
+        "2026-12-08-10",
+        "2026-12-10-01"
+      ],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "gurukamath",
+          "createdAt": "2026-12-10T08:40:02.075000+00:00",
+          "where": "#pq-el › So we're supposed to make a decision on",
+          "quote": "Should the votes be seen as a decision to go with SSZ? Should we have this for hegota-devnet-0?",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/_threads/So%20we're%20supposed%20to%20make%20a%20decision%20on/2026-12-10.json#L10-L17"
+        },
+        {
+          "source": "discord",
+          "author": "tersec",
+          "createdAt": "2026-12-10T17:34:04.812000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "tomorrow is still feasible with the Frames SSZ changes?",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-10.json#L82-L89"
+        },
+        {
+          "source": "discord",
+          "author": "barnabasbusa",
+          "createdAt": "2026-12-10T18:10:34.545000+00:00",
+          "where": "#interop-_ › hegota-devnet-0",
+          "quote": "let’s make a decision on it on monday acdt. Let’s stick to the old format for devnet 0.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/_threads/hegota-devnet-0/2026-12-10.json#L98-L105"
+        },
+        {
+          "source": "discord",
+          "author": "m0_ox",
+          "createdAt": "2026-12-10T18:15:12.719000+00:00",
+          "where": "#pq-el › So we're supposed to make a decision on",
+          "quote": "decision is to have this for `hegota-devnet-1` (not 0)",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/pq-el/_threads/So%20we're%20supposed%20to%20make%20a%20decision%20on/2026-12-10.json#L42-L49"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-01",
+      "date": "2026-12-11",
+      "kind": "timeline",
+      "status": "stated",
+      "claim": "Asked on PQCL #9 for an update on Hegota devnet zero, Barnabas said they were still planning to get something up and running today (2026-12-11) and were trying to launch it in an hour or two.",
+      "eips": [],
+      "supersedes": [
+        "2026-12-08-02"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Justin Traglia",
+          "createdAt": "2026-12-11",
+          "where": "PQCL #9 at 00:11:51",
+          "quote": "Barnabas, do you want to give us a quick update on Hegota devnet zero, or is that out of scope here?",
+          "url": "/calls/pqcl/009/#t=711"
+        },
+        {
+          "source": "call",
+          "author": "Barnabas",
+          "createdAt": "2026-12-11",
+          "where": "PQCL #9 at 00:12:08",
+          "quote": "We are still planning to, get something up and running today, so… If you know that you're still missing latest Beta 6 specs, then, Please, update your branches. I think we are trying to launch it in an hour or two.",
+          "url": "/calls/pqcl/009/#t=728"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-02",
+      "date": "2026-12-11",
+      "kind": "blocker",
+      "status": "stated",
+      "claim": "qu0b said the hegota-devnet-0 launch was being held until the EIP-8141 leanSPHINCS PR (#12912) is settled.",
+      "eips": [
+        8141
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "qu0b",
+          "createdAt": "2026-12-11T18:37:18.283000+00:00",
+          "where": "#interop-_",
+          "quote": "holding `hegota-devnet-0` launch until EIP-8141 leanSPHINCS (`#12912`) is settled.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/2026-12-11.json#L162-L169"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-03",
+      "date": "2026-12-11",
+      "kind": "timeline",
+      "status": "stated",
+      "claim": "qu0b said that once #12912 is decided and ELs converge, hegota-devnet-0 can launch with 5 CLs and most ELs on Monday (2026-12-14).",
+      "eips": [],
+      "supersedes": [
+        "2026-12-08-02",
+        "2026-12-11-01"
+      ],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "qu0b",
+          "createdAt": "2026-12-11T18:37:18.283000+00:00",
+          "where": "#interop-_",
+          "quote": "once `#12912` is decided and ELs converge we can launch cleanly with 5 CLs and most ELs on monday.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/2026-12-11.json#L162-L169"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-04",
+      "date": "2026-12-11",
+      "kind": "timeline",
+      "status": "happened",
+      "claim": "qu0b said hegota-devnet-0 is now frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6, with no more spec changes for devnet-0.",
+      "eips": [],
+      "supersedes": [
+        "2026-12-07-06"
+      ],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "qu0b",
+          "createdAt": "2026-12-11T22:35:15.318000+00:00",
+          "where": "#interop-_",
+          "quote": "`hegota-devnet-0` is now frozen on `tests-hegota-devnet@v0.1.0` and `consensus-specs v1.7.0-beta.6`, no more spec changes for devnet-0.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/2026-12-11.json#L352-L359"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-05",
+      "date": "2026-12-11",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "qu0b said any follow-ups on the 36B pubkey / keccak(pk) design go into next week's call (week of 2026-12-14) and devnet-1.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "qu0b",
+          "createdAt": "2026-12-11T22:35:15.318000+00:00",
+          "where": "#interop-_",
+          "quote": "any follow-ups on the 36B pubkey / `keccak(pk)` design go into next week's call and devnet-1.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/c092d32e53d1724e3d17ae71e6dafad2e4018da0/interop-_/2026-12-11.json#L352-L359"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-01",
+      "date": "2026-12-14",
+      "kind": "timeline",
+      "status": "happened",
+      "claim": "Barnabas said on ACDT #107 that Hegota devnet zero launched today (2026-12-14), running consensus-specs 1.7.0 Beta 6, which includes leanVM 0.23.0-beta3, and the Hegota devnet 0.1.0 execution specs.",
+      "eips": [],
+      "supersedes": [
+        "2026-12-08-02",
+        "2026-12-08-04",
+        "2026-12-11-01",
+        "2026-12-11-02",
+        "2026-12-11-03"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Barnabas",
+          "createdAt": "2026-12-14",
+          "where": "ACDT #107 at 00:21:01",
+          "quote": "Yeah, so Hegota devnet zero launched today. We are running the consensus-specs 1.7.0 Beta 6. This includes the latest leanVM changes, From 0.23.0-beta3. And, the execution specs of Hegota devnet 0.1.0.",
+          "url": "/calls/acdt/107/#t=1261"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-01",
+      "date": "2026-12-15",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec page says EIP-8141 is frozen at 2a8d5a46, with PR-12912 merged on 2026-12-11 setting leanSPHINCS per ethereum/lean-sphincs@e03316d (5,646B signature, 36B public key, 21,200 gas) and removing P256_VERIFIER 0x81a2.",
+      "eips": [
+        8141
+      ],
+      "supersedes": [
+        "2026-12-10-02",
+        "2026-12-10-03",
+        "2026-12-11-02"
+      ],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-15",
+          "where": "devnet spec, announcement",
+          "quote": "**EIP-8141** is frozen at `2a8d5a46` ([PR-12912](https://github.com/ethereum/EIPs/pull/12912) merged 2026-12-11: `leanSPHINCS` per `ethereum/lean-sphincs@e03316d` 5,646B / 36B pk / 21,200 gas, and `P256_VERIFIER` `0x81a2` removed",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-02",
+      "date": "2026-12-15",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec page says hegota-devnet-0 combines the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, with FOCIL removed from Heze specs) with the PQ-only Bogota EL subset, starting with EIP-8141 Frame Transactions with unaggregated leanSPHINCS.",
+      "eips": [
+        8015,
+        8141,
+        8365,
+        8483
+      ],
+      "supersedes": [
+        "2026-12-07-01",
+        "2026-12-07-05"
+      ],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-15",
+          "where": "devnet spec, announcement",
+          "quote": "Combines the rescoped **Heze** CL fork (EIP-8483, EIP-8015, EIP-8365; FOCIL removed from Heze specs) with the PQ-only **Bogota** EL subset: EIP-8141 Frame Transactions with unaggregated `leanSPHINCS`",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-03",
+      "date": "2026-12-15",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec page says the EL side also includes EIP-7851 (SETSELFDELEGATE, replacing EIP-8298), EIP-8151 (ecRecover restriction) and the EL system contracts and execution requests for EIP-8483, while the non-PQ EL companion EIPs from bogota-devnet-2 (7906, 8250, 8272) are excluded.",
+      "eips": [
+        7851,
+        7906,
+        8151,
+        8250,
+        8272,
+        8298,
+        8483
+      ],
+      "supersedes": [
+        "2026-12-07-01"
+      ],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-15",
+          "where": "devnet spec, announcement",
+          "quote": "**EIP-7851 (`SETSELFDELEGATE`)** for ECDSA-disabled EOA delegation (replacing EIP-8298), EIP-8151 (`ecRecover` restriction), and the EL system contracts and execution requests for EIP-8483. Non-PQ EL companion EIPs from `bogota-devnet-2` are excluded.",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        },
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-15",
+          "where": "devnet spec, Testing focus",
+          "quote": "without non-PQ companion EIPs (`7906`, `8250`, `8272`)",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-04",
+      "date": "2026-12-15",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec page lists EIP-7851 SETSELFDELEGATE at provisional opcode 0xA7 costing 100 gas plus 9,000 when the indicator changes, with prefix 0xef0101, a deferred write when the top-level frame ends, ending its call frame like RETURN, and halting for non-delegated accounts and the zero delegate.",
+      "eips": [
+        7851
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-15",
+          "where": "devnet spec, EIP list",
+          "quote": "EIP-7851: Code-Controlled EOA Delegation (`SETSELFDELEGATE`, provisional `0xA7`, `100` gas plus `9,000` when the indicator changes): ECDSA-disabled delegation prefix `0xef0101`, deferred write when the top-level frame ends, ends its call frame like `RETURN`, halts for non-delegated accounts and the zero delegate",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-05",
+      "date": "2026-12-15",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec page says EIP-8483 is aligned across both layers on 144-bit single-tree leanXMSS from leanVM bindings-v0.23.0-beta.3 (36B pk / 1,894B sig), with validator pq_data Bytes72 and builder pq_data Bytes36.",
+      "eips": [
+        8483
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-15",
+          "where": "devnet spec, announcement",
+          "quote": "**EIP-8483** is aligned across both layers on 144-bit single-tree `leanXMSS` from [leanVM `bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk / 1,894B sig) with validator `pq_data` `Bytes72` and builder `pq_data` `Bytes36`",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-06",
+      "date": "2026-12-15",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec page lists provisional EIP-8483 predeploy addresses 0x0000A087e18201ADFAb5f03b33Cb571F7E158344 (validator) and 0x00001d225e8c1148b8f9C412a514727f9808ee20 (builder).",
+      "eips": [
+        8483
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-15",
+          "where": "devnet spec, EIP list",
+          "quote": "provisional predeploys `0x0000A087e18201ADFAb5f03b33Cb571F7E158344` validator / `0x00001d225e8c1148b8f9C412a514727f9808ee20` builder",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    }
+  ]
+}

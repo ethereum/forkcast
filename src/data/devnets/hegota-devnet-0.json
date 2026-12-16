@@ -2,7 +2,7 @@
   "id": "hegota-devnet-0",
   "title": "hegota-devnet-0",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0",
-  "scrapedAt": "2026-12-15T18:32:37.144Z",
+  "scrapedAt": "2026-12-16T17:20:47.893Z",
   "announcements": [
     "**Launch target: Friday 2026-12-11** ([ACDT #106](https://forkcast.org/calls/acdt/106/?summary=notes), reaffirmed [PQ-CL #8](https://forkcast.org/calls/pqcl/008/?summary=notes); `bogota-devnet-3` skipped). First joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet; scope tracks [PQ-EL #1](https://forkcast.org/calls/pqel/001/?summary=notes) ([pm#2334](https://github.com/ethereum/pm/issues/2334)), pending [ACDC #193](https://github.com/ethereum/pm/issues/2322) (Dec 10) and [ACDE #251](https://github.com/ethereum/pm/issues/2336) (Dec 17).",
     "**Scope.** Combines the rescoped **Heze** CL fork (EIP-8483, EIP-8015, EIP-8365; FOCIL removed from Heze specs) with the PQ-only **Bogota** EL subset: EIP-8141 Frame Transactions with unaggregated `leanSPHINCS` (`PROOF` frames, empty `nonce_keys` reserved in payload, `PROOF_COMMIT_FLAG` removed, set-delegate operation in the default code), **EIP-7851 (`SETSELFDELEGATE`)** for ECDSA-disabled EOA delegation (replacing EIP-8298), EIP-8151 (`ecRecover` restriction), and the EL system contracts and execution requests for EIP-8483. Non-PQ EL companion EIPs from `bogota-devnet-2` are excluded.",
@@ -12,38 +12,68 @@
     {
       "number": 8483,
       "title": "Post-Quantum Material Registration (validator `0x02` compounding-credential and builder `leanXMSS` pre-registration via EL system contracts and execution requests; 36B `leanXMSS` pk, 1,894B proof of possession, validator `pq_data` 72B in a 2,014B request, builder `pq_data` 36B in a 1,978B request; provisional predeploys `0x0000A087e18201ADFAb5f03b33Cb571F7E158344` validator / `0x00001d225e8c1148b8f9C412a514727f9808ee20` builder, see [EIP-8483 system contracts](#EIP-8483-system-contracts))",
-      "status": null,
-      "url": "https://eips.ethereum.org/EIPS/eip-8483"
+      "status": "new",
+      "url": "https://eips.ethereum.org/EIPS/eip-8483",
+      "layer": "CL + EL",
+      "pin": {
+        "commit": "03b1c726",
+        "url": "https://github.com/ethereum/EIPs/blob/03b1c726/EIPS/eip-8483.md"
+      }
     },
     {
       "number": 8015,
       "title": "Remove `deposit` and `eth1data` fields",
-      "status": null,
-      "url": "https://eips.ethereum.org/EIPS/eip-8015"
+      "status": "new",
+      "url": "https://eips.ethereum.org/EIPS/eip-8015",
+      "layer": "CL",
+      "pin": {
+        "commit": "0ebff04b",
+        "url": "https://github.com/ethereum/EIPs/blob/0ebff04bf89b696d51ebf2ff9d029940ef3ed693/EIPS/eip-8015.md"
+      }
     },
     {
       "number": 8365,
       "title": "Disallow new `0x00` validators",
-      "status": null,
-      "url": "https://eips.ethereum.org/EIPS/eip-8365"
+      "status": "new",
+      "url": "https://eips.ethereum.org/EIPS/eip-8365",
+      "layer": "CL",
+      "pin": {
+        "commit": "718595d7",
+        "url": "https://github.com/ethereum/EIPs/blob/718595d75a86eafcf6f005c2b79e23ef941381e5/EIPS/eip-8365.md"
+      }
     },
     {
       "number": 8141,
-      "title": "Frame Transaction: unaggregated `leanSPHINCS` per [`ethereum/lean-sphincs@e03316d`](https://github.com/ethereum/lean-sphincs/blob/e03316dff00781c6e11a9ddaba15d3f6b63a87d5/formal/Scheme/Spec.lean) / [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk, claim key `keccak256(pk)`, 5,646B sig over `msg \\",
-      "status": null,
-      "url": "https://eips.ethereum.org/EIPS/eip-8141"
+      "title": "Frame Transaction: unaggregated `leanSPHINCS` per [`ethereum/lean-sphincs@e03316d`](https://github.com/ethereum/lean-sphincs/blob/e03316dff00781c6e11a9ddaba15d3f6b63a87d5/formal/Scheme/Spec.lean) / [`bindings-v0.23.0-beta.3`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.23.0-beta.3) (36B pk, claim key `keccak256(pk)`, 5,646B sig over `msg || 0x00000000`, 21,200 gas) via `PROOF` frames (`mode=3`, protocol verifiers `0x81a1` secp256k1 and `0x81a3` leanSPHINCS only; `0x81a2` `P256_VERIFIER` removed, `HASCLAIM` `0xb4`, `MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload), set-delegate operation in the default code for accounts without code, all frame bytes and blob hashes priced at the floor ([PR-12714](https://github.com/ethereum/EIPs/pull/12714), [PR-12848](https://github.com/ethereum/EIPs/pull/12848), [PR-12852](https://github.com/ethereum/EIPs/pull/12852), [PR-12853](https://github.com/ethereum/EIPs/pull/12853), [PR-12912](https://github.com/ethereum/EIPs/pull/12912) merged)",
+      "status": "updated",
+      "url": "https://eips.ethereum.org/EIPS/eip-8141",
+      "layer": "EL",
+      "pin": {
+        "commit": "2a8d5a46",
+        "url": "https://github.com/ethereum/EIPs/blob/2a8d5a46622e01fe04eb602965c33fdd1cc6d57f/EIPS/eip-8141.md"
+      }
     },
     {
       "number": 7851,
       "title": "Code-Controlled EOA Delegation (`SETSELFDELEGATE`, provisional `0xA7`, `100` gas plus `9,000` when the indicator changes): ECDSA-disabled delegation prefix `0xef0101`, deferred write when the top-level frame ends, ends its call frame like `RETURN`, halts for non-delegated accounts and the zero delegate, no delegate checks, mempool rules ([PR-12810](https://github.com/ethereum/EIPs/pull/12810), [PR-12853](https://github.com/ethereum/EIPs/pull/12853) merged; replaces EIP-8298)",
-      "status": null,
-      "url": "https://eips.ethereum.org/EIPS/eip-7851"
+      "status": "new",
+      "url": "https://eips.ethereum.org/EIPS/eip-7851",
+      "layer": "EL",
+      "pin": {
+        "commit": "3e077bf4",
+        "url": "https://github.com/ethereum/EIPs/blob/3e077bf4a72708a04cf0afeb98eabf66eeabe190/EIPS/eip-7851.md"
+      }
     },
     {
       "number": 8151,
       "title": "Account Code Restricted `ecRecover`: pure-context `STATICCALL` halt ([EELS#4140](https://github.com/ethereum/execution-specs/pull/4140) merged) + transient-storage vouching ([PR-12862](https://github.com/ethereum/EIPs/pull/12862) merged); impact analysis in [pq-chain-analysis](https://github.com/ethereum/pq-chain-analysis/tree/main/findings)",
-      "status": null,
-      "url": "https://eips.ethereum.org/EIPS/eip-8151"
+      "status": "updated",
+      "url": "https://eips.ethereum.org/EIPS/eip-8151",
+      "layer": "EL",
+      "pin": {
+        "commit": "78597b80",
+        "url": "https://github.com/ethereum/EIPs/blob/78597b809ff30dec636687e60885710b3d227972/EIPS/eip-8151.md"
+      }
     }
   ],
   "elClientSupport": {

@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import NetworkDetailPage from '../../components/NetworkDetailPage';
 import { getAllDevnetSpecIds, getDevnetSpec } from '../../data/devnet-specs';
+import { specEipTitles } from '../../data/devnet-spec-eip-titles';
 import {
   getKnownNetworkKeys,
   getPublicNetworkKeys,
@@ -51,8 +52,10 @@ export function getStaticPaths() {
 
 const id = Astro.params.id!;
 const { title, description } = Astro.props;
+// Resolved here so the page ships a handful of titles, not the EIP dataset.
+const eipTitles = specEipTitles(id);
 ---
 
 <Layout title={title} description={description}>
-  <NetworkDetailPage client:only="react" id={id} />
+  <NetworkDetailPage client:only="react" id={id} eipTitles={eipTitles} />
 </Layout>

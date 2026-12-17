@@ -1,4 +1,11 @@
-export type EipDevnetStatus = 'updated' | 'new' | 'new_optional' | 'optional' | 'required' | null;
+export type EipDevnetStatus =
+  | 'updated'
+  | 'unchanged'
+  | 'new'
+  | 'new_optional'
+  | 'optional'
+  | 'required'
+  | null;
 export type ClientSupportStatus =
   | 'supported'
   | 'not_supported'
@@ -11,6 +18,8 @@ export interface DevnetSpecEip {
   title: string;
   status: EipDevnetStatus;
   url: string;
+  /** How the EIP differs from the series' previous devnet, when the spec describes it that way. */
+  change?: string;
   /** The spec's Layer column as written ("EL", "CL", "CL + EL"), when its table has one. */
   layer?: string;
   /** The EIP commit the devnet is pinned to, when the spec links one. */
@@ -39,6 +48,8 @@ export interface DevnetSpec {
   sourceUrl: string;
   /** When the scraped content last changed (not bumped by no-op re-scrapes). */
   scrapedAt: string;
+  /** When the spec page itself was last edited, as HackMD reports it. */
+  editedAt?: string;
   /** When set, this devnet reuses the spec of another devnet (by ID). */
   sameSpecAs?: string;
   /** Unix timestamp (seconds) of the devnet genesis, from cartographoor. */

@@ -103,3 +103,27 @@ export function devnetPhase({
   if (networkStatus === 'active') return 'live';
   return genesisTime !== undefined && genesisTime * 1000 <= now ? 'live' : 'upcoming';
 }
+
+/**
+ * The verdict items that rest on something said in a call or on Discord after
+ * `after`, the spec's last edit. The spec is the reference for its devnet, so the
+ * ledger adds to it only what is newer. A Discord message is compared to the
+ * minute; a call carries only its date, so a call on the day the spec was edited
+ * counts as newer, since the edit may have come before it.
+ */
+export function freshVerdictLines(
+  lines: readonly DevnetVerdictLine[],
+  entries: readonly DevnetLedgerEntry[],
+  after: string,
+): DevnetVerdictLine[] {
+  const cutoff = Date.parse(after);
+  const cutoffDay = after.slice(0, 10);
+  const newer = (item: DevnetLedgerEntry['evidence'][number]) => {
+    if (item.source === 'spec') return false;
+    if (item.source === 'call') return item.createdAt.slice(0, 10) >= cutoffDay;
+    return Date.parse(item.createdAt) > cutoff;
+  };
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
+  const fresh = (id: string) => byId.get(id)?.evidence.some(newer) ?? false;
+  return lines.filter((line) => line.entries.some(fresh));
+}

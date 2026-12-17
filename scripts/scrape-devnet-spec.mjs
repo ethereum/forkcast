@@ -43,11 +43,16 @@ const DOWNLOAD_URL = `${SOURCE_URL}/download`;
 const NETWORKS_URL =
   'https://ethpandaops-platform-production-cartographoor.ams3.digitaloceanspaces.com/networks.json';
 
+/**
+ * The spec's markdown, and when it was last edited: HackMD sends the note's own
+ * edit time as Last-Modified, which does not move on a re-fetch.
+ */
 async function fetchMarkdown() {
   console.log(`Fetching ${DOWNLOAD_URL}`);
   const res = await fetch(DOWNLOAD_URL);
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${DOWNLOAD_URL}`);
-  return res.text();
+  const modified = Date.parse(res.headers.get('last-modified') ?? '');
+  return { md: await res.text(), editedAt: Number.isNaN(modified) ? null : new Date(modified).toISOString() };
 }
 
 /**
@@ -140,11 +145,37 @@ function parseEipTable(md) {
  * title, the EIP commit the devnet pins, and the rest of a title the regex cut
  * at an escaped bar. A table without those headings leaves the row as it was.
  */
+/** An EIP's title as Forkcast records it, without the "EIP-N:" prefix, or null for one it doesn't carry. */
+function forkcastEipTitle(number) {
+  const file = join(ROOT, 'src/data/eips', `${number}.json`);
+  if (!existsSync(file)) return null;
+  const { title } = JSON.parse(readFileSync(file, 'utf8'));
+  return typeof title === 'string' ? title.replace(/^EIP-\d+:\s*/, '') : null;
+}
+
 function withTableDetails(eips, sections) {
   const details = eipTableDetails(sections);
   return eips.map((eip) => {
     const extra = details.get(eip.number);
     if (!extra) return eip;
+    // Without a title column, a changes column fills the title's slot and the
+    // regex parser read the change as the title, so the EIP is named from the
+    // spec's own title column if it has one, else from Forkcast's data.
+    if (extra.change) {
+      const change = cleanEipTitle(extra.change);
+      return {
+        ...eip,
+        title: extra.title
+          ? cleanEipTitle(extra.title)
+          : (forkcastEipTitle(eip.number) ?? change),
+        change,
+        status:
+          (extra.statusCell !== undefined ? parseStatusCell(extra.statusCell) : null) ??
+          (/^unchanged\b/i.test(change) ? 'unchanged' : eip.status),
+        ...(extra.layer ? { layer: extra.layer } : {}),
+        ...(extra.pin ? { pin: extra.pin } : {}),
+      };
+    }
     const fullTitle = extra.title ? cleanEipTitle(extra.title) : eip.title;
     return {
       ...eip,
@@ -287,7 +318,7 @@ function parseSameSpecAs(md) {
 }
 
 async function main() {
-  const [md, genesisTime] = await Promise.all([
+  const [{ md, editedAt }, genesisTime] = await Promise.all([
     fetchMarkdown(),
     fetchGenesisTime(),
   ]);
@@ -370,6 +401,8 @@ async function main() {
     console.log(`  genesis time: ${new Date(genesisTime * 1000).toISOString()}`);
   }
 
+  if (editedAt) spec.editedAt = editedAt;
+
   // Preserve flags from the existing file if present
   const outPath = join(OUTPUT_DIR, `${id}.json`);
   if (existsSync(outPath)) {
@@ -378,6 +411,7 @@ async function main() {
     if (!spec.genesisTime && existing.genesisTime) {
       spec.genesisTime = existing.genesisTime;
     }
+    if (!editedAt && existing.editedAt) spec.editedAt = existing.editedAt;
     // Don't bump scrapedAt (and trigger a commit + deploy) when nothing changed
     spec = keepTimestampIfUnchanged(spec, existing, 'scrapedAt');
   }

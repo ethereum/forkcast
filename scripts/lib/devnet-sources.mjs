@@ -201,7 +201,7 @@ export function specItems(spec) {
   return sections.map(([section, content]) => ({
     source: 'spec',
     author: 'ethPandaOps',
-    createdAt: spec.scrapedAt.slice(0, 10),
+    createdAt: (spec.editedAt ?? spec.scrapedAt).slice(0, 10),
     where: `devnet spec, ${section}`,
     content,
     url: spec.sourceUrl,

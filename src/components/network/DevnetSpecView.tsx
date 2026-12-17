@@ -43,6 +43,7 @@ const STATE_STYLES: Record<PullRequestState, string> = {
 const EIP_STATUS: Record<string, { label: string; style: string }> = {
   new: { label: 'New', style: STATE_STYLES.merged },
   updated: { label: 'Updated', style: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' },
+  unchanged: { label: 'Unchanged', style: 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300' },
   new_optional: { label: 'New, optional', style: STATE_STYLES.merged },
   optional: { label: 'Optional', style: STATE_STYLES.draft },
   required: { label: 'Required', style: STATE_STYLES.open },
@@ -70,27 +71,18 @@ function SpecFocus({ sections }: { sections: SpecSection[] }) {
       <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">
         {inline(focus.section.heading)}
       </h2>
-      <ul className={`space-y-1.5 ${BODY}`}>
+      <ul className={`list-disc pl-5 space-y-2 marker:text-slate-400 ${BODY}`}>
         {focus.block.items.map((item) => {
           const { lead, detail } = splitLead(item.text);
-          if (!lead || !detail) {
-            return (
-              <li key={item.text} className="pl-5">
-                {inline(lead ? `**${lead}**` : detail)}
-              </li>
-            );
-          }
           return (
             <li key={item.text}>
-              <details className="group/item">
-                <summary className="flex items-center gap-1.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <Chevron of="item" className={MUTED} />
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">
-                    {inline(lead)}
-                  </span>
-                </summary>
-                <p className={`mt-1 pl-5 ${MUTED}`}>{inline(detail)}</p>
-              </details>
+              {lead && (
+                <span className="font-semibold text-slate-900 dark:text-slate-100">
+                  {inline(lead)}
+                </span>
+              )}
+              {lead && detail && <span className={`block mt-0.5 ${MUTED}`}>{inline(detail)}</span>}
+              {!lead && inline(detail)}
             </li>
           );
         })}
@@ -104,7 +96,11 @@ function SpecFocus({ sections }: { sections: SpecSection[] }) {
 const WIDE_ONLY = 'hidden sm:table-cell';
 
 function ScopeRow({ eip, columns }: { eip: DevnetSpecEip; columns: { layer: boolean; status: boolean; pin: boolean } }) {
-  const { name, detail } = splitEipTitle(eip.title);
+  // A spec that describes each EIP by its change since the last devnet gets the
+  // EIP's own name here, with the change one click away.
+  const { name, detail } = eip.change
+    ? { name: eip.title, detail: eip.change }
+    : splitEipTitle(eip.title);
   const status = eip.status ? EIP_STATUS[eip.status] : undefined;
   return (
     <tr className="border-b border-slate-100 dark:border-slate-800 align-top">
@@ -113,14 +109,14 @@ function ScopeRow({ eip, columns }: { eip: DevnetSpecEip; columns: { layer: bool
           EIP-{eip.number}
         </Link>
       </td>
-      <td className={`py-2 pr-4 sm:min-w-[14rem] ${BODY}`}>
+      <td className={`py-2 pr-4 ${BODY}`}>
         {detail ? (
           <details className="group/item">
             <summary className="flex items-start gap-1.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <Chevron of="item" className={`mt-[3px] ${MUTED}`} />
               <span>{inline(name)}</span>
             </summary>
-            <p className={`mt-1 pl-5 text-xs ${MUTED}`}>{inline(detail)}</p>
+            <p className={`mt-1 pl-5 text-xs [overflow-wrap:anywhere] ${MUTED}`}>{inline(detail)}</p>
           </details>
         ) : (
           <span className="block pl-5">{inline(name)}</span>
@@ -399,7 +395,8 @@ function ScopeSection({
     <section id={sectionAnchor(section.heading)} className="mt-8 scroll-mt-24">
       <h2 className={H2}>Scope</h2>
       <div className="overflow-x-auto -mx-4 px-4">
-        <table className="w-full text-sm">
+        {/* Fixed column widths, so opening a row's detail adds height and moves no column. */}
+        <table className="w-full table-fixed text-sm">
           {captionText && (
             <caption className={`caption-bottom pt-2 text-left text-xs ${MUTED}`}>
               {inline(captionText)}
@@ -407,16 +404,16 @@ function ScopeSection({
           )}
           <thead>
             <tr className="border-b border-slate-200 dark:border-slate-700">
-              <th className={`text-left py-2 pr-4 font-medium ${MUTED}`}>EIP</th>
+              <th className={`w-24 text-left py-2 pr-4 font-medium ${MUTED}`}>EIP</th>
               <th className={`text-left py-2 pr-4 pl-5 font-medium ${MUTED}`}>Title</th>
               {columns.layer && (
-                <th className={`${WIDE_ONLY} text-left py-2 pr-4 font-medium ${MUTED}`}>Layer</th>
+                <th className={`${WIDE_ONLY} w-24 text-left py-2 pr-4 font-medium ${MUTED}`}>Layer</th>
               )}
               {columns.status && (
-                <th className={`${WIDE_ONLY} text-left py-2 pr-4 font-medium ${MUTED}`}>Change</th>
+                <th className={`${WIDE_ONLY} w-32 text-left py-2 pr-4 font-medium ${MUTED}`}>Change</th>
               )}
               {columns.pin && (
-                <th className={`${WIDE_ONLY} text-left py-2 font-medium ${MUTED}`}>Pinned at</th>
+                <th className={`${WIDE_ONLY} w-24 whitespace-nowrap text-left py-2 font-medium ${MUTED}`}>Pinned at</th>
               )}
             </tr>
           </thead>
@@ -470,18 +467,17 @@ function CalloutBody({ callout }: { callout: Callout }) {
 }
 
 /**
- * The boxed notes a spec opens with. Before launch they are the latest word on
- * the devnet and lead the page; once it runs they are mostly launch-week
- * status, so they are kept but folded away.
+ * The boxed notes a spec opens with: what ethPandaOps most wants a reader to know
+ * (the launch target, scope changes, what blocks launch). They lead the page.
  */
-export function SpecNotes({ sections, collapsed }: { sections: SpecSection[]; collapsed: boolean }) {
+export function SpecNotes({ sections }: { sections: SpecSection[] }) {
   const callouts = sections
     .flatMap((section) => section.blocks)
     .filter((block): block is Callout => block.type === 'callout');
   if (callouts.length === 0) return null;
 
-  const notes = (
-    <div className="space-y-2">
+  return (
+    <div className="mb-8 space-y-2">
       {callouts.map((callout) => (
         <div
           key={callout.text}
@@ -491,12 +487,6 @@ export function SpecNotes({ sections, collapsed }: { sections: SpecSection[]; co
         </div>
       ))}
     </div>
-  );
-  if (!collapsed) return <div className="mb-8">{notes}</div>;
-  return (
-    <FoldedSection title="Notes at the top of the spec" hint={callouts.length}>
-      {notes}
-    </FoldedSection>
   );
 }
 
@@ -517,12 +507,15 @@ export function SpecSections({
   clientSupport,
   dropped,
   eipTitles,
+  afterScope,
 }: {
   spec: DevnetSpec;
   sections: SpecSection[];
   clientSupport: { elClients?: ReactNode; clClients?: ReactNode };
   dropped: DroppedEip[];
   eipTitles: Record<string, string>;
+  /** Drawn between the scope table and the testing focus. */
+  afterScope?: ReactNode;
 }) {
   const hasScope = hasScopeTable(spec.eips.length, sections);
   // Drawn by `SpecFocus` after the scope; the rest of its section stays where it was.
@@ -559,6 +552,7 @@ export function SpecSections({
                 dropped={dropped}
                 eipTitles={eipTitles}
               />
+              {afterScope}
               <SpecFocus sections={sections} />
             </div>
           );

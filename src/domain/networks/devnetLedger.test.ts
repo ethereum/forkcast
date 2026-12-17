@@ -3,6 +3,7 @@ import type { DevnetLedgerEntry } from '../../types/devnet-ledger';
 import {
   currentState,
   devnetPhase,
+  freshVerdictLines,
   entriesById,
   newestFirst,
   supersededBy,
@@ -148,5 +149,49 @@ describe('verdictGroups', () => {
       ['timeline', ['Friday']],
       ['scope', ['EIP-8141', 'EIP-8483']],
     ]);
+  });
+});
+
+describe('freshVerdictLines', () => {
+  const evidence = (source: 'call' | 'spec' | 'discord', createdAt: string) => ({
+    source,
+    author: 'x',
+    createdAt,
+    where: 'x',
+    quote: 'x',
+    url: 'x',
+  });
+  const entry = (id: string, ...items: ReturnType<typeof evidence>[]) => ({
+    id,
+    date: items[0].createdAt.slice(0, 10),
+    kind: 'scope' as const,
+    status: 'stated' as const,
+    claim: id,
+    eips: [],
+    supersedes: [],
+    evidence: items,
+  });
+  const entries = [
+    entry('old-discord', evidence('discord', '2026-12-16T11:00:00Z')),
+    entry('new-discord', evidence('discord', '2026-12-17T18:00:00Z')),
+    entry('same-day-call', evidence('call', '2026-12-17')),
+    entry('next-day-call', evidence('call', '2026-12-18')),
+    entry('new-spec', evidence('spec', '2026-12-18')),
+  ];
+  const line = (id: string) => ({ label: 'open' as const, text: id, entries: [id] });
+  const after = '2026-12-17T15:55:33Z';
+
+  it('keeps items resting on Discord after the edit, or a call on or after its day', () => {
+    const lines = entries.map((e) => line(e.id));
+    expect(freshVerdictLines(lines, entries, after).map((l) => l.text)).toEqual([
+      'new-discord',
+      'same-day-call',
+      'next-day-call',
+    ]);
+  });
+
+  it('keeps an item when any one of its entries is fresh', () => {
+    const mixed = { label: 'scope' as const, text: 'mixed', entries: ['old-discord', 'new-discord'] };
+    expect(freshVerdictLines([mixed], entries, after)).toEqual([mixed]);
   });
 });

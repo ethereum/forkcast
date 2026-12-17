@@ -144,6 +144,34 @@ describe('parseSpecSections', () => {
 describe('eipTableDetails', () => {
   const details = eipTableDetails(sections);
 
+  it('reads a column describing changes since the previous devnet', () => {
+    const [section] = parseSpecSections(
+      [
+        '## EIP List',
+        '| EIP | Changes vs. `hegota-devnet-0` | Layer | Status |',
+        '| --- | --- | --- | --- |',
+        '| [EIP-8015](https://eips.ethereum.org/EIPS/eip-8015) | Unchanged | CL | :heavy_check_mark: |',
+      ].join('\n'),
+    );
+    expect(eipTableDetails([section]).get(8015)).toEqual({
+      change: 'Unchanged',
+      layer: 'CL',
+      statusCell: ':heavy_check_mark:',
+    });
+  });
+
+  it('ignores a comparison table that leads with a Change column', () => {
+    const [section] = parseSpecSections(
+      [
+        '## Changes since pq-devnet-2',
+        '| Change | pq-devnet-2 | pq-devnet-3 |',
+        '| --- | --- | --- |',
+        '| Aggregate proof transport | none | [EIP-8529](https://eips.ethereum.org/EIPS/eip-8529) |',
+      ].join('\n'),
+    );
+    expect(eipTableDetails([section]).get(8529)).toEqual({});
+  });
+
   it('reads layer, status and title by column heading', () => {
     expect(details.get(8015)).toEqual({
       title: 'Remove `deposit` fields',

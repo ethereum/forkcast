@@ -4,6 +4,7 @@ import {
   currentState,
   type DevnetPhase,
   entriesById,
+  freshVerdictLines,
   newestFirst,
   supersededBy,
   verdictGroups,
@@ -257,25 +258,56 @@ function History({ ledger, label }: { ledger: Ledger; label: string }) {
  * What ACD calls, the ethPandaOps spec and the Eth R&D Discord say about a
  * devnet, for a core dev who wants the answer first.
  *
- * Before launch this is the only place the devnet's scope and dates are
+ * Until the devnet has a spec, this is the only place its scope and dates are
  * gathered, so it leads with a verdict of bullet points, each opening onto the
- * entries it rests on. Once the devnet runs, its spec states the scope and the
- * verdict would repeat it; what is left worth showing is what was deferred out
- * of it, anything still open, and the record of how the scope was reached.
+ * entries it rests on.
+ *
+ * Once the spec has content (`specUpdatedAt` is its last change), the spec is
+ * the reference. The ledger then shows only the items that rest on a call or a
+ * Discord message newer than the spec, and keeps the rest as a folded record of
+ * how the scope was reached. `part` draws one of those two on its own, so the
+ * page can put the newer items by the scope and the record at its foot.
  */
-export default function DevnetLedger({ ledger, phase }: { ledger: Ledger; phase: DevnetPhase }) {
+export default function DevnetLedger({
+  ledger,
+  phase,
+  specUpdatedAt,
+  part = 'all',
+}: {
+  ledger: Ledger;
+  phase: DevnetPhase;
+  specUpdatedAt?: string;
+  part?: 'all' | 'fresh' | 'history';
+}) {
   if (ledger.entries.length === 0) return null;
   const verdictLines = ledger.verdict?.lines ?? [];
 
-  if (phase !== 'upcoming') {
-    const remaining = phase === 'live' ? verdictLines.filter((line) => line.label === 'deferred' || line.label === 'open') : [];
+  if (specUpdatedAt !== undefined || phase !== 'upcoming') {
+    const fresh =
+      specUpdatedAt !== undefined
+        ? freshVerdictLines(verdictLines, ledger.entries, specUpdatedAt)
+        : verdictLines.filter((line) => line.label === 'deferred' || line.label === 'open');
+    const shown = phase === 'ended' ? [] : fresh;
     return (
       <>
-        {remaining.length > 0 && (
+        {part !== 'history' && shown.length > 0 && (
           <section className="mt-8">
-            <VerdictLines ledger={ledger} lines={remaining} />
+            {specUpdatedAt !== undefined && (
+              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-1">
+                Since the spec was updated
+              </h2>
+            )}
+            {specUpdatedAt !== undefined && (
+              <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">
+                From calls and the Eth R&amp;D Discord after {formatDate(specUpdatedAt.slice(0, 10))}. The spec
+                remains the reference until it reflects these.
+              </p>
+            )}
+            <VerdictLines ledger={ledger} lines={shown} />
+            <Provenance ledger={ledger} />
           </section>
         )}
+        {part !== 'fresh' && (
         <FoldedSection
           title="Scope history"
           hint={count(ledger.entries.length, 'entry', 'entries')}
@@ -286,6 +318,7 @@ export default function DevnetLedger({ ledger, phase }: { ledger: Ledger; phase:
           />
           <Provenance ledger={ledger} />
         </FoldedSection>
+        )}
       </>
     );
   }

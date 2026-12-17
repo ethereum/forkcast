@@ -5,7 +5,12 @@ import { getDevnetLedger } from '../data/devnet-ledgers';
 import DevnetLedger from './network/DevnetLedger';
 import { devnetPhase } from '../domain/networks/devnetLedger';
 import { loadSpecSections } from '../data/devnet-spec-sections';
-import { droppedEips, hasClientSupport, previousSpecIds } from '../domain/networks/specSections';
+import {
+  droppedEips,
+  hasClientSupport,
+  hasScopeTable,
+  previousSpecIds,
+} from '../domain/networks/specSections';
 import { SpecNotes, SpecSections } from './network/DevnetSpecView';
 import type { SpecSection } from '../types/devnet-spec-sections';
 import { getNetworkEntry, getNetworkMetadata, isPublicNetworkKey } from '../domain/networks/networks';
@@ -60,6 +65,7 @@ function StatusBadge({ status }: { status: EipDevnetStatus }) {
     new: 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
     new_optional:
       'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300',
+    unchanged: 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300',
   };
   const optionalStyle =
     'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400';
@@ -91,6 +97,7 @@ function StatusBadge({ status }: { status: EipDevnetStatus }) {
   }
   const labels: Record<string, string> = {
     updated: 'Updated',
+    unchanged: 'Unchanged',
     new: 'New',
   };
   return (
@@ -458,6 +465,16 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
   // first devnet has none and the column would be blank.
   const showEipStatus = spec.eips.some((eip) => eip.status);
   const sections = useSpecSections(spec.id);
+  // With a scope table on the page, the ledger's Status follows it instead of leading.
+  const scopeTable = !!sections && hasScopeTable(spec.eips.length, sections);
+  // When ethPandaOps last edited the spec; an older scrape lacks the edit time.
+  const specEditedAt = spec.editedAt ?? spec.scrapedAt;
+  // Once the spec has content it is the reference: the ledger adds only what
+  // calls and Discord said after the spec last changed, beside the scope.
+  const freshLedger =
+    ledger && sections && ledgerPhase !== 'ended' ? (
+      <DevnetLedger ledger={ledger} phase={ledgerPhase} specUpdatedAt={specEditedAt} part="fresh" />
+    ) : null;
   // A spec page that was a stub when scraped leaves nothing to show but the title.
   const specIsEmpty =
     sections === null &&
@@ -522,7 +539,7 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
                 can't be read as the network's or this page's. */}
             <span>
               Spec updated{' '}
-              {new Date(spec.scrapedAt).toLocaleDateString('en-US', {
+              {new Date(specEditedAt).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric',
@@ -560,6 +577,9 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
           </p>
         )}
 
+        {/* What ethPandaOps puts first on the spec: the target, scope changes, blockers. */}
+        {sections && <SpecNotes sections={sections} />}
+
         {/* People come to a devnet page for these links, so they sit above the spec. */}
         {sections && (
           <ResourceLinks
@@ -568,7 +588,6 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
             omitEipLinks
           />
         )}
-        {sections && ledgerPhase === 'upcoming' && <SpecNotes sections={sections} collapsed={false} />}
 
         {/* Announcements */}
         {sections === null && spec.announcements.length > 0 && (
@@ -592,7 +611,9 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
           </section>
         )}
 
-        {ledger && ledgerPhase === 'upcoming' && <DevnetLedger ledger={ledger} phase={ledgerPhase} />}
+        {ledger && ledgerPhase === 'upcoming' && !sections && (
+          <DevnetLedger ledger={ledger} phase={ledgerPhase} />
+        )}
 
         {/* Spec References */}
         {(spec.specReferences.consensusSpecs ||
@@ -652,9 +673,10 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
             clientSupport={inlineMatrices}
             dropped={dropped}
             eipTitles={eipTitles}
+            afterScope={scopeTable ? freshLedger : undefined}
           />
         )}
-        {sections && ledgerPhase !== 'upcoming' && <SpecNotes sections={sections} collapsed />}
+        {!scopeTable && freshLedger}
 
         {sections === null && spec.goals && (
           <section className="mt-8">
@@ -724,10 +746,17 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
           </section>
         )}
 
-        {/* With the whole spec on the page, what it defers and leaves open is already
-            listed, so a running devnet's ledger is shown as its history alone. */}
-        {ledger && ledgerPhase !== 'upcoming' && (
-          <DevnetLedger ledger={ledger} phase={sections ? 'ended' : ledgerPhase} />
+        {/* The record of how the scope was reached, folded at the foot. */}
+        {ledger && sections && (
+          <DevnetLedger
+            ledger={ledger}
+            phase={ledgerPhase}
+            specUpdatedAt={specEditedAt}
+            part="history"
+          />
+        )}
+        {ledger && !sections && ledgerPhase !== 'upcoming' && (
+          <DevnetLedger ledger={ledger} phase={ledgerPhase} />
         )}
 
         {hasEl && !inlineMatrices.elClients && (

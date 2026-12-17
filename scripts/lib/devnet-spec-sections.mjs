@@ -204,6 +204,11 @@ export function eipTableDetails(sections) {
         : -1;
       if (eipColumn === -1) continue;
       const titleColumn = columnOf(block.header, /^title$/i);
+      // Some specs describe each EIP by how it differs from the previous devnet
+      // ("Changes vs. `hegota-devnet-0`") and never name it. Only an EIP list
+      // does this, keyed by the EIP in its first column; a comparison table led
+      // by a "Change" column is something else.
+      const changeColumn = eipColumn === 0 ? columnOf(block.header, /^changes?\b/i) : -1;
       const layerColumn = columnOf(block.header, /^layer$/i);
       const statusColumn = columnOf(block.header, /^status$/i);
 
@@ -212,6 +217,7 @@ export function eipTableDetails(sections) {
         if (!eip) continue;
         const entry = {};
         if (titleColumn !== -1 && row[titleColumn]) entry.title = row[titleColumn];
+        if (changeColumn !== -1 && row[changeColumn]) entry.change = row[changeColumn];
         if (layerColumn !== -1 && row[layerColumn]) entry.layer = row[layerColumn];
         if (statusColumn !== -1) entry.statusCell = row[statusColumn] ?? '';
         const pin = PIN_LINK.exec(row[eipColumn]);

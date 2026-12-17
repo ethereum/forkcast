@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   formatPriorityOrder,
   getPriorityOrder,
+  publishedPriorityOrders,
   groupPairedEntries,
   priorityOrderDrift,
   sortUnrankedRows,
@@ -30,9 +31,8 @@ const order = (layer: PriorityOrderLayer): PriorityOrder => ({
 });
 
 describe('getPriorityOrder', () => {
-  it('finds a fork however its name is cased, and nothing for a fork without one', () => {
-    expect(getPriorityOrder('Hegota')?.fork).toBe('Hegota');
-    expect(getPriorityOrder('hegota')?.fork).toBe('Hegota');
+  it('finds nothing for a fork without a published order', () => {
+    expect(getPriorityOrder('hegota')).toBeNull();
     expect(getPriorityOrder('glamsterdam')).toBeNull();
   });
 });
@@ -260,51 +260,59 @@ describe('sortUnrankedRows', () => {
   });
 });
 
-describe('the published Hegotá order', () => {
-  const published = getPriorityOrder('hegota')!;
+describe('every published order', () => {
+  const orders = publishedPriorityOrders();
 
   it('does not both rank and leave unranked the same layer', () => {
-    const ranked = published.layers.map((layer) => layer.layer);
-    for (const layer of published.unrankedLayers ?? []) {
-      expect(ranked, `${layer.layer} is both ranked and unranked`).not.toContain(layer.layer);
+    for (const published of orders) {
+      const ranked = published.layers.map((layer) => layer.layer);
+      for (const layer of published.unrankedLayers ?? []) {
+        expect(ranked, `${layer.layer} is both ranked and unranked`).not.toContain(layer.layer);
+      }
     }
   });
 
   it('places each EIP once, under the layer that EIP data gives it', () => {
-    for (const layer of published.layers) {
-      const ids = layer.entries.map((entry) => entry.eipId);
-      expect(new Set(ids).size).toBe(ids.length);
+    for (const published of orders) {
+      for (const layer of published.layers) {
+        const ids = layer.entries.map((entry) => entry.eipId);
+        expect(new Set(ids).size).toBe(ids.length);
 
-      for (const id of ids) {
-        const match = eipsData.find((candidate) => candidate.id === id);
-        expect(match, `EIP-${id} is not in the tracker`).toBeDefined();
-        expect(match!.layer, `EIP-${id}`).toBe(layer.layer);
+        for (const id of ids) {
+          const match = eipsData.find((candidate) => candidate.id === id);
+          expect(match, `EIP-${id} is not in the tracker`).toBeDefined();
+          expect(match!.layer, `EIP-${id}`).toBe(layer.layer);
+        }
       }
     }
   });
 
   it('watches EIPs the tracker carries, and never one it has already placed', () => {
-    const placed = new Set(
-      published.layers.flatMap((layer) => layer.entries.map((entry) => entry.eipId))
-    );
+    for (const published of orders) {
+      const placed = new Set(
+        published.layers.flatMap((layer) => layer.entries.map((entry) => entry.eipId))
+      );
 
-    for (const entry of published.watching ?? []) {
-      const match = eipsData.find((candidate) => candidate.id === entry.eipId);
-      expect(match, `EIP-${entry.eipId} is not in the tracker`).toBeDefined();
-      // A watched EIP is one waiting for a slot, so it cannot already hold one.
-      expect(placed, `EIP-${entry.eipId} is both placed and watched`).not.toContain(entry.eipId);
+      for (const entry of published.watching ?? []) {
+        const match = eipsData.find((candidate) => candidate.id === entry.eipId);
+        expect(match, `EIP-${entry.eipId} is not in the tracker`).toBeDefined();
+        // A watched EIP is one waiting for a slot, so it cannot already hold one.
+        expect(placed, `EIP-${entry.eipId} is both placed and watched`).not.toContain(entry.eipId);
+      }
     }
   });
 
   it('pairs both ways, so neither half of a pair can be reviewed without the other', () => {
-    for (const layer of published.layers) {
-      const byId = new Map(layer.entries.map((entry) => [entry.eipId, entry]));
-      for (const entry of layer.entries) {
-        for (const partnerId of entry.pairedWith ?? []) {
-          expect(
-            byId.get(partnerId)?.pairedWith,
-            `EIP-${partnerId} does not pair back to EIP-${entry.eipId}`
-          ).toContain(entry.eipId);
+    for (const published of orders) {
+      for (const layer of published.layers) {
+        const byId = new Map(layer.entries.map((entry) => [entry.eipId, entry]));
+        for (const entry of layer.entries) {
+          for (const partnerId of entry.pairedWith ?? []) {
+            expect(
+              byId.get(partnerId)?.pairedWith,
+              `EIP-${partnerId} does not pair back to EIP-${entry.eipId}`
+            ).toContain(entry.eipId);
+          }
         }
       }
     }

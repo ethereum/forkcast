@@ -85,6 +85,7 @@ const legacyRedirects = {
   '/upgrade/glamsterdam/devnets/priority': '/upgrade/glamsterdam/client-priority/',
   '/upgrade/glamsterdam/devnets/complexity': '/upgrade/glamsterdam/test-complexity/',
   '/devnets': '/networks/',
+  '/upgrade/hegota/priority-order': '/upgrade/hegota/',
   // No trailing slash here: Astro matches a dynamic destination against the route
   // itself, and resolves the emitted stub to the canonical URL on its own.
   '/devnets/[id]': '/networks/[id]',

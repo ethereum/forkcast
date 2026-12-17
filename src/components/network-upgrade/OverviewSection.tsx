@@ -85,17 +85,10 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 <Link to="/calls/acdc/193" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">ACDC 193</Link>
                 {' '}after its champions withdrew support, leaving{' '}
                 <a href="#eip-8141" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">Frame Transaction (EIP-8141)</a>
-                {' '}as the sole headliner. Scope is being revisited to make room for post-quantum work, with
-                final scope due at ACDE on December 17. Follow updates on the{' '}
-                <a
-                  href="https://ethereum-magicians.org/t/eip-8081-hegota-network-upgrade-meta-thread/26876"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100"
-                >
-                  Ethereum Magicians meta thread
-                </a>
-                .
+                {' '}as the sole headliner. Scope has been cut back to make room for post-quantum work, and{' '}
+                <Link to="/calls/acde/251" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">ACDE 251</Link>
+                {' '}settled most of the execution-layer scope; a few items, including additional signature verifiers
+                and a Keccak-f opcode, are still under discussion.
               </p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getPriorityOrder, priorityOrderDrift } from './priorityOrder';
+import { priorityOrderDrift, publishedPriorityOrders } from './priorityOrder';
 import { eipsData } from '../../data/eips';
 
 /**
@@ -11,14 +11,14 @@ import { eipsData } from '../../data/eips';
  * out alongside whatever the source itself has changed.
  */
 describe('published priority orders', () => {
-  const orders = ['hegota'].map((fork) => [fork, getPriorityOrder(fork)!] as const);
-
-  it.each(orders)('%s still matches the board it was drawn up against', (_fork, order) => {
-    for (const layer of order.layers) {
-      expect(priorityOrderDrift(order, layer, eipsData), layer.layer).toEqual({
-        moved: [],
-        unplaced: [],
-      });
+  it('each still matches the board it was drawn up against', () => {
+    for (const order of publishedPriorityOrders()) {
+      for (const layer of order.layers) {
+        expect(priorityOrderDrift(order, layer, eipsData), `${order.fork} ${layer.layer}`).toEqual({
+          moved: [],
+          unplaced: [],
+        });
+      }
     }
   });
 });

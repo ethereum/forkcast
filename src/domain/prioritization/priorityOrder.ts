@@ -1,7 +1,6 @@
 import type { EIP } from '../../types/eip';
 import { getInclusionStage } from '../../utils/eip';
 
-import hegotaOrder from '../../data/priority-order/hegota.json';
 
 export type PriorityLayer = 'EL' | 'CL';
 
@@ -73,12 +72,13 @@ export interface PriorityOrder {
  * Orders published per fork. A fork is absent until its facilitators draw one up, which is
  * what keeps the tab off forks that have none.
  */
-const FORK_ORDERS: Record<string, PriorityOrder> = {
-  hegota: hegotaOrder as PriorityOrder,
-};
+const FORK_ORDERS: Record<string, PriorityOrder> = {};
 
 export const getPriorityOrder = (fork: string): PriorityOrder | null =>
   FORK_ORDERS[fork.toLowerCase()] ?? null;
+
+/** Every published order, for checks that must hold across all of them. */
+export const publishedPriorityOrders = (): PriorityOrder[] => Object.values(FORK_ORDERS);
 
 /**
  * The stages an order covers. EIP-7723 asks for an ordering of the CFI EIPs; the headliner

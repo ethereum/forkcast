@@ -78,9 +78,10 @@ export interface GenesisConfig {
 
 export interface NetworkEntry {
   name: string;
-  repository: string;
-  path: string;
-  url: string;
+  /** The ethPandaOps repo that runs this network. Absent for the public networks. */
+  repository?: string;
+  path?: string;
+  url?: string;
   status: 'active' | 'inactive' | 'unknown';
   lastUpdated?: string;
   chainId?: number;

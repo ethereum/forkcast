@@ -153,9 +153,13 @@ function forkSummary(entry: NetworkEntry, now: number): { latestFork: string | n
 }
 
 /**
- * The active networks no devnet series claims — mainnet, sepolia, hoodi, and any
- * public testnet that appears later. Derived rather than listed so a new testnet
- * shows up on its own and a retired one (holesky) drops out, with no code change.
+ * The active public networks — mainnet, sepolia, hoodi, and any public testnet
+ * that appears later. Derived rather than listed so a new testnet shows up on its
+ * own and a retired one (holesky) drops out, with no code change.
+ *
+ * Every network ethPandaOps runs names the repo it lives in; the public networks
+ * have none. A devnet-shaped key or a series claim also rules a network out, so a
+ * devnet still reads as one if its repo is ever missing from the snapshot.
  *
  * Devnets that are really public testnets (PROMOTED_DEVNETS) are appended after
  * those, since a series always claims their key and cartographoor carries no
@@ -169,7 +173,7 @@ export function buildPublicNetworks(
   const summaries: PublicNetworkSummary[] = [];
 
   for (const [key, entry] of Object.entries(source.networks)) {
-    if (entry.status !== 'active' || claimed.has(key)) continue;
+    if (entry.status !== 'active' || entry.repository || claimed.has(key) || parseNetworkKey(key)) continue;
 
     summaries.push({
       key,

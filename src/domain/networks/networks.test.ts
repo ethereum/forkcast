@@ -162,6 +162,22 @@ describe('buildPublicNetworks', () => {
     ]);
   });
 
+  it('leaves out networks ethPandaOps runs, even from a series with no metadata', () => {
+    const source: NetworksJsonResponse = {
+      networkMetadata: { glamsterdam: meta('Glamsterdam', 1) },
+      networks: {
+        mainnet: net('active', { chainId: 1 }),
+        // Series the snapshot carries no metadata for.
+        'orb-devnet-0': net('active', { repository: 'ethpandaops/orb-devnets' }),
+        'pilot-devnet-2': net('active'),
+        // A key shape the parser doesn't know, run from a devnet repo.
+        'glamsterdam-pbt-1': net('active', { repository: 'ethpandaops/glamsterdam-devnets' }),
+      },
+    };
+
+    expect(buildPublicNetworks(source, NOW).map((n) => n.key)).toEqual(['mainnet']);
+  });
+
   it('excludes retired networks, the same way devnet series do', () => {
     const source: NetworksJsonResponse = {
       networkMetadata: {},

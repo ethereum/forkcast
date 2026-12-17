@@ -3,136 +3,156 @@
   "highlights": {
     "fork_status_and_schedule": [
       {
-        "timestamp": "00:06:11",
+        "timestamp": "00:06:30",
         "highlight": "Glamsterdam mainnet confirmed for January 26, 2027"
       },
       {
-        "timestamp": "01:40:47",
+        "timestamp": "01:40:40",
         "highlight": "Next ACDE moved from Thursday Dec 31 to Tuesday Dec 29, 14:00 UTC"
       },
       {
-        "timestamp": "01:41:00",
-        "highlight": "Hegota spec freeze targeted for Dec 29 ACDE; treat all spec changes as urgent"
+        "timestamp": "01:40:54",
+        "highlight": "Hegota spec freeze targeted for the Dec 29 ACDE, not guaranteed; spec changes need to land before then"
       }
     ],
     "cryptography_and_security": [
       {
-        "timestamp": "00:08:04",
-        "highlight": "Justin Drake: cryptographic situation evolving rapidly; BLS curves may be more vulnerable than ECDSA; CL prioritization over EL under consideration as contingency"
+        "timestamp": "00:07:49",
+        "highlight": "Justin Drake: cryptanalysis of elliptic curves is evolving rapidly, each curve analyzed separately; prioritizing the CL over the EL under consideration as a contingency. Vitalik (chat): attackability bn128 > bls12_381 > secp256k1 > r1"
       },
       {
         "timestamp": "00:13:48",
-        "highlight": "EIP-8560 (attester slashing limit): proposal to limit to 1 validator slashed per block as soft fork in Gloas; decision deferred to PQCL breakout on Dec 18"
+        "highlight": "EIP-8560 (attester slashing limit): proposal to allow 1 validator slashed per attester slashing via a soft fork with Gloas; several in chat prefer disabling slashing entirely; decision deferred to PQCL breakout on Dec 18"
       },
       {
-        "timestamp": "00:24:19",
-        "highlight": "EIP-8148 (custom sweep threshold): DFI for Hegota; expected to be included in Isar alongside pre-registration contract"
+        "timestamp": "00:24:31",
+        "highlight": "EIP-8148 (custom sweep threshold): DFI for Hegota (Heze), with a view to resurrecting it for Izar (not a commitment)"
       }
     ],
     "eisblume_interop_results": [
       {
         "timestamp": "00:26:49",
-        "highlight": "Key decisions: default account usable standalone; ERC-1271 support in default account; signature hash extended to 40 bytes (Shake256-320) for 160-bit security"
+        "highlight": "Key decisions: default account to be a simple account usable by all users in a PQ world; ERC-1271 support in default account; signature hash extended to 40 bytes (SHAKE256-320) to match leanSPHINCS' 160-bit security"
       },
       {
         "timestamp": "00:30:35",
-        "highlight": "DevNet 1 will use RLP + 40-byte sig hash; SSZ vs RLP decision deferred to Dec 29 ACDE"
+        "highlight": "devnet 1 will use RLP + 40-byte sig hash; SSZ vs RLP decision deferred to next ACDE"
       },
       {
         "timestamp": "00:27:09",
-        "highlight": "Hegota DevNet 1 targeted for December 21; includes 160-bit crypto upgrade from DevNet 0's 144-bit"
+        "highlight": "Hegota devnet 1 targeted for December 21; includes 160-bit crypto upgrade from devnet 0's 144-bit"
       }
     ],
     "eip_proposals_hegota": [
       {
-        "timestamp": "00:41:50",
+        "timestamp": "00:42:15",
         "highlight": "EIP-7851 (SETSELFDELEGATE): moved from DFI to SFI for Hegota"
       },
       {
-        "timestamp": "00:44:46",
+        "timestamp": "00:42:39",
         "highlight": "EIP-8151 (restricted ecRecover): moved from CFI to SFI for Hegota; notable wallet/app impact on ecRecover-only flows"
       },
       {
-        "timestamp": "00:44:27",
+        "timestamp": "00:44:24",
         "highlight": "EIP-8163 (reserve EXTENSION opcode): SFI'd for Hegota as informational-only EIP"
       },
       {
-        "timestamp": "01:17:44",
-        "highlight": "Additional signature verifiers (SLH-DSA, ML-DSA-44, P-384/P-521): all remain PFI pending benchmarks; keccak-f opcode (EIP-8563) default-in pending PR/EIP review next week"
+        "timestamp": "01:20:34",
+        "highlight": "Additional signature verifiers (SLH-DSA EIP-8562, ML-DSA-44, P-384/P-521): moved to PFI, default out; keccak-f opcode (EIP-8563) default in but not yet SFI; final round of decisions next week"
       },
       {
         "timestamp": "01:23:54",
-        "highlight": "EIP-8455 (RESERVOIR) and EIP-8456 (CALLSTATUS): DFI for Hegota; will revisit for Isar"
+        "highlight": "EIP-8455 (RESERVOIR) and EIP-8456 (CALLSTATUS): DFI for Hegota; will revisit for I-star"
       },
       {
-        "timestamp": "01:38:28",
-        "highlight": "Bulk DFI: 20 EIPs including 3298, 5920, 7668, 7709, 7906, 7979, 8077, 8131, 8250, 8253, 8272, 8279, 8298, 8360, 1930, 7907, 8368, 8372, 8555, and others"
+        "timestamp": "01:39:21",
+        "highlight": "Bulk DFI: 20 EIPs (1930, 3298, 5920, 7668, 7709, 7906, 7907, 7979, 8077, 8131, 8173, 8250, 8253, 8272, 8279, 8298, 8360, 8368, 8372, 8555)"
       },
       {
         "timestamp": "01:30:36",
         "highlight": "EIP-8116 (replace cumulative receipt fields): demoted CFI \u2192 PFI; may interact with frame transaction receipts"
       },
       {
-        "timestamp": "01:44:15",
-        "highlight": "EIP-4758 (deactivate SELFDESTRUCT): kept PFI pending confirmation that frame transaction revert behavior is safe; not being shipped"
+        "timestamp": "01:44:59",
+        "highlight": "EIP-4758 (deactivate SELFDESTRUCT): demoted CFI \u2192 PFI instead of DFI, pending one more review that reverting SELFDESTRUCT inside frame transactions is safe; not intended for inclusion"
       }
     ]
   },
   "action_items": [
     {
-      "timestamp": "00:21:14",
+      "timestamp": "00:21:15",
       "action": "CL teams: attend PQCL breakout Dec 18 to decide attester/proposer slashing soft-fork approach for Gloas",
       "owner": "CL client teams + Ben Edgington"
     },
     {
-      "timestamp": "01:17:44",
-      "action": "Benchmark SLH-DSA SHAKE verify via keccak-f opcode vs raw EVM; share gas numbers on EIP-8563 PR before Dec 29 ACDE",
-      "owner": "Kevaundray Wedderburn, Sirius, Nico"
+      "timestamp": "01:19:12",
+      "action": "Benchmark SLH-DSA SHAKE verify on a keccak-f opcode vs raw EVM; post gas numbers on the EIP-8563 PR before next ACDE",
+      "owner": "Sirius, Kevaundray Wedderburn"
     },
     {
-      "timestamp": "01:36:09",
-      "action": "Wallets and app devs affected by EIP-8151 ecRecover changes or frame transaction SELFDESTRUCT behavior: review and reach out immediately",
+      "timestamp": "01:47:20",
+      "action": "Wallets and app devs affected by EIP-8151 ecRecover changes or frame transaction SELFDESTRUCT behavior: review and reach out as early as possible",
       "owner": "Ecosystem / wallet teams"
     }
   ],
   "decisions": [
     {
-      "timestamp": "00:24:36",
-      "decision": "DFI for Hegota: EIP-8148 (custom sweep threshold); expected inclusion in Isar"
+      "timestamp": "00:24:31",
+      "decision": "DFI for Hegota (Heze): EIP-8148 (custom sweep threshold), with a view to resurrecting it for Izar"
     },
     {
-      "timestamp": "00:41:50",
-      "decision": "SFI for Hegota: EIP-7851 (SETSELFDELEGATE), EIP-8151 (restricted ecRecover), EIP-8163 (reserve EXTENSION opcode)"
+      "timestamp": "00:42:15",
+      "decision": "SFI for Hegota: EIP-7851 (SETSELFDELEGATE)"
     },
     {
-      "timestamp": "01:21:09",
-      "decision": "Additional crypto verifiers (SLH-DSA, ML-DSA-44, P-384/P-521) default DFI; keccak-f opcode (EIP-8563) default PFI \u2014 both subject to one final round of decisions Dec 29"
+      "timestamp": "00:42:39",
+      "decision": "SFI for Hegota: EIP-8151 (restricted ecRecover)"
+    },
+    {
+      "timestamp": "00:44:24",
+      "decision": "SFI for Hegota: EIP-8163 (reserve EXTENSION opcode)"
+    },
+    {
+      "timestamp": "01:20:34",
+      "decision": "Keccak-f opcode (EIP-8563) default in, not yet SFI; EIP and PR to be reviewed"
     },
     {
       "timestamp": "01:23:54",
       "decision": "DFI for Hegota: EIP-8455 (RESERVOIR), EIP-8456 (CALLSTATUS)"
     },
     {
-      "timestamp": "01:38:28",
-      "decision": "DFI for Hegota: 20 EIPs (3298, 4758 moved to PFI instead, 5920, 7668, 7709, 7906, 7979, 8077, 8131, 8250, 8253, 8272, 8279, 8298, 8360, 1930, 7907, 8368, 8372, 8555); EIP-8116 demoted to PFI; EIP-4758 kept PFI"
+      "timestamp": "01:30:36",
+      "decision": "PFI for Hegota: EIP-8116 demoted from CFI"
     },
     {
-      "timestamp": "01:40:47",
+      "timestamp": "01:39:21",
+      "decision": "DFI for Hegota: 20 EIPs (1930, 3298, 5920, 7668, 7709, 7906, 7907, 7979, 8077, 8131, 8173, 8250, 8253, 8272, 8279, 8298, 8360, 8368, 8372, 8555)"
+    },
+    {
+      "timestamp": "01:39:39",
+      "decision": "PFI for Hegota, default out: EIP-8562 (SLH-DSA verifiers) plus the P-384/P-521 and ML-DSA-44 verifier drafts; final round of decisions next week"
+    },
+    {
+      "timestamp": "01:40:40",
       "decision": "Next ACDE rescheduled to Tuesday December 29, 14:00 UTC"
+    },
+    {
+      "timestamp": "01:44:59",
+      "decision": "PFI for Hegota: EIP-4758 (deactivate SELFDESTRUCT) demoted from CFI instead of DFI, pending review of SELFDESTRUCT behavior in frame transactions"
     }
   ],
   "targets": [
     {
-      "timestamp": "00:06:11",
+      "timestamp": "00:06:30",
       "target": "Glamsterdam mainnet \u2014 January 26, 2027"
     },
     {
       "timestamp": "00:27:09",
-      "target": "Hegota DevNet 1 \u2014 December 21, 2026"
+      "target": "Hegota devnet 1 \u2014 December 21, 2026"
     },
     {
-      "timestamp": "01:41:00",
-      "target": "Hegota spec freeze \u2014 December 29, 2026 (next ACDE)"
+      "timestamp": "01:40:54",
+      "target": "Hegota spec freeze \u2014 December 29, 2026 (next ACDE), if it can be done safely"
     }
   ]
 }

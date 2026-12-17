@@ -1,0 +1,580 @@
+{
+  "meeting": "ACDE #251 - 2026-12-17",
+  "eips": [
+    {
+      "eip": 8560,
+      "title": "Limit Attester Slashing Size",
+      "weight": "discussed",
+      "summary": "Proposal to SFI a soft fork limiting attester slashing size to one validator per block; decision deferred to PQCL breakout.",
+      "moments": [
+        {
+          "timestamp": "00:13:31",
+          "context": "Ben introduced EIP-8560 as an informational EIP describing a coordinated soft fork to limit attester slashings per block to one validator, proposed to coincide with Glamsterdam."
+        },
+        {
+          "timestamp": "00:15:01",
+          "context": "Nico explained the rationale: if BLS keys are cheap to break, current spec allows slashing 131K validators in one slashing; limiting to 1 mitigates this."
+        },
+        {
+          "timestamp": "00:16:49",
+          "context": "Francesco questioned what the EIP actually protects against since aggregate attestation slashings cannot be decomposed into single attestations."
+        },
+        {
+          "timestamp": "00:19:40",
+          "context": "Chat discussion on whether to disable slashing entirely; Ben noted proposer slashing would also need to be turned off. Decision deferred to PQCL breakout call tomorrow."
+        }
+      ]
+    },
+    {
+      "eip": 8148,
+      "title": "Custom sweep threshold for validators",
+      "weight": "discussed",
+      "summary": "DFI'd for Heze to keep scope minimal, with a view to resurrecting it for Izar (not a commitment).",
+      "moments": [
+        {
+          "timestamp": "00:21:55",
+          "context": "Ben proposed DFI for Custom Sweep Threshold for Validators, noting agreement from ACDT on Monday to minimize Heze scope, with expectation it returns for Izar."
+        },
+        {
+          "timestamp": "00:23:18",
+          "context": "Jordan noted the pre-registration contracts include the concept, making it effectively required for Izar."
+        },
+        {
+          "timestamp": "00:23:51",
+          "context": "Dima clarified it might ship in reduced form in Izar—default threshold on new validators but possibly not changing existing validators."
+        },
+        {
+          "timestamp": "00:24:31",
+          "context": "Ben declared the DFI decision for Heze with no objections."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "mentioned",
+      "summary": "Pre-registration contract status shared via link; lean-XMSS not yet finalized but expected within days.",
+      "moments": [
+        {
+          "timestamp": "00:24:06",
+          "context": "Ignacio shared a status link for EIP-8483 workstream. Discussion in chat noted lean-XMSS is not yet final, with EF cryptography team expected to finalize early next week."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Frame Transaction remains SFI'd as core of Hegota EL scope; devnet 1 targeting December 21 with updated specs.",
+      "moments": [
+        {
+          "timestamp": "00:28:07",
+          "context": "Matt described decisions from the Eisblume interop including default account enhancements, proof frame usage, pricing changes, 160-bit sig hash, and signature floor cost reduction for frame transactions."
+        },
+        {
+          "timestamp": "00:40:36",
+          "context": "Listed as already SFI'd on the proposed SFI slide for Hegota core PQ EIPs; confirmed to stay SFI."
+        },
+        {
+          "timestamp": "01:31:15",
+          "context": "Discussion about SELFDESTRUCT behavior within frame transactions—whether it should revert, use SENDALL semantics, or be pulled into a separate EIP for visibility."
+        }
+      ]
+    },
+    {
+      "eip": 1271,
+      "weight": "mentioned",
+      "summary": "ERC-1271 signature support confirmed for inclusion in the default account design for Hegota.",
+      "moments": [
+        {
+          "timestamp": "00:31:17",
+          "context": "Matt stated the team wants to support ERC-1271 signatures in the default account as a critical feature even in a minimal design."
+        }
+      ]
+    },
+    {
+      "eip": 8037,
+      "title": "State Creation Gas Cost Increase",
+      "weight": "mentioned",
+      "summary": "Referenced as an example of a late-discovered breaking change that Barnabas fears could repeat with the 40-byte sig hash.",
+      "moments": [
+        {
+          "timestamp": "00:33:50",
+          "context": "Barnabas worried the extended sig hash could break contracts, comparing it to the 8037 situation where issues were found days before fork."
+        }
+      ]
+    },
+    {
+      "eip": 3009,
+      "weight": "mentioned",
+      "summary": "Referenced in chat as an ecrecover-only pattern that would stop working for delegated accounts under EIP-8151.",
+      "moments": [
+        {
+          "timestamp": "00:36:00",
+          "context": "Sirius listed ERC-3009 alongside permit and Safe owner signatures as ecrecover-only patterns that break for 0xef0101 accounts under 8151."
+        }
+      ]
+    },
+    {
+      "eip": 8151,
+      "title": "Account Code Restricted ecRecover",
+      "weight": "discussed",
+      "summary": "Account Code Restricted ecRecover moved from CFI to SFI; flagged as potentially disruptive to app-layer patterns like permit and ERC-1271.",
+      "moments": [
+        {
+          "timestamp": "00:38:48",
+          "context": "Stefan noted small changes to 8151 gas accounting for devnet 1, ensuring warm transaction ecRecover gas remains unchanged."
+        },
+        {
+          "timestamp": "00:42:34",
+          "context": "Ansgar proposed moving 8151 from CFI to SFI. No objections raised; declared SFI'd."
+        },
+        {
+          "timestamp": "00:42:46",
+          "context": "Ansgar explicitly called out 8151 as having potential for app-layer disruption and urged external developers to review it."
+        },
+        {
+          "timestamp": "01:46:48",
+          "context": "Ansgar referenced a comment about wallet impact of 7851 and 8151 on stealth sweeps and ecrecover-only patterns; urged affected parties to review."
+        }
+      ]
+    },
+    {
+      "eip": 7851,
+      "title": "Code-Controlled EOA Delegation",
+      "weight": "discussed",
+      "summary": "SetSelfDelegate moved from DFI to SFI for Hegota after reverting from the SETCODEFROM approach.",
+      "moments": [
+        {
+          "timestamp": "00:41:29",
+          "context": "Ansgar explained 7851 had been DFI'd when SETCODEFROM was planned, but the team reverted course and wants to move it directly to SFI. Ben Adams, champion of the competing EIP, expressed support."
+        },
+        {
+          "timestamp": "00:42:03",
+          "context": "No objections raised; Ansgar declared 7851 moved to SFI."
+        }
+      ]
+    },
+    {
+      "eip": 8163,
+      "title": "Reserve `EXTENSION (0xae)` opcode",
+      "weight": "discussed",
+      "summary": "Informational EIP reserving the EXTENSION opcode for L2 use moved to SFI with no implementation required.",
+      "moments": [
+        {
+          "timestamp": "00:43:37",
+          "context": "Ansgar described it as informational only, pre-committing to keep one opcode unused on L1 for L2s. No objections; declared SFI'd."
+        }
+      ]
+    },
+    {
+      "eip": 8562,
+      "weight": "discussed",
+      "summary": "Native SLH-DSA verifiers for proof frames, the NIST-standard SPHINCS variant; moved to PFI, default out, with a final decision next week.",
+      "moments": [
+        {
+          "timestamp": "00:46:16",
+          "context": "Ansgar introduced native SLH-DSA verification as the first of three proposed verifiers, the one with the most core dev interest."
+        },
+        {
+          "timestamp": "01:39:39",
+          "context": "Ansgar confirmed the three verifier EIPs from the middle slide are officially moved to PFI, with the default understanding they are not shipped."
+        }
+      ]
+    },
+    {
+      "eip": 8563,
+      "weight": "discussed",
+      "summary": "The Keccak-f[1600] permutation opcode, proposed as a lighter alternative to native SLH-DSA verifiers; default in for Hegota but not yet SFI'd.",
+      "moments": [
+        {
+          "timestamp": "00:50:57",
+          "context": "Vitalik proposed exposing F1600, the core permutation of Keccak, as an opcode so SLH-DSA at any security level could be verified efficiently in the EVM."
+        },
+        {
+          "timestamp": "01:20:34",
+          "context": "Ansgar's candidate decision: move forward with the opcode as default in, with the three verifier EIPs default out; Ben Adams asked to see its EIP and PR first."
+        },
+        {
+          "timestamp": "01:42:26",
+          "context": "Lightclient shared 8563 as the EIP number for the keccak-f opcode in chat. Ansgar moved it and the other cryptographic verifier EIPs to PFI for final decision next week."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Referenced as the upcoming in-mempool signature aggregation mechanism that would make native verifier precompiles less necessary.",
+      "moments": [
+        {
+          "timestamp": "01:02:04",
+          "context": "Vitalik argued that 8288 is coming months after Hegota and would provide zero on-chain calldata support for any PQ algorithm, making current native verifier proposals short-term band-aids."
+        }
+      ]
+    },
+    {
+      "eip": 7623,
+      "title": "Increase calldata cost",
+      "weight": "mentioned",
+      "summary": "Referenced for its calldata floor pricing when estimating gas cost of SLH-DSA-192 signatures.",
+      "moments": [
+        {
+          "timestamp": "01:12:41",
+          "context": "Sirius cited the 7623 calldata floor in chat, estimating SLH-DSA-192s signatures at roughly 650K gas for 16,224 bytes of data before any verification cost."
+        }
+      ]
+    },
+    {
+      "eip": 8455,
+      "title": "RESERVOIR Opcode",
+      "weight": "mentioned",
+      "summary": "The reservoir opcode from the Glamsterdam security review; DFI'd for Hegota, to be revisited for I-star.",
+      "moments": [
+        {
+          "timestamp": "01:22:23",
+          "context": "Ansgar raised the reservoir opcode, from the Glamsterdam security reviews, as a candidate to re-enable use cases Glamsterdam broke."
+        },
+        {
+          "timestamp": "01:23:54",
+          "context": "No support beyond Ben Adams' uncertainty; DFI'd for Hegota, to be revisited for I-star."
+        }
+      ]
+    },
+    {
+      "eip": 8456,
+      "title": "CALLSTATUS Instruction",
+      "weight": "mentioned",
+      "summary": "The call status instruction from the Glamsterdam security review; DFI'd for Hegota, to be revisited for I-star.",
+      "moments": [
+        {
+          "timestamp": "01:22:23",
+          "context": "Ansgar raised the call status instruction alongside the reservoir opcode, both from the Glamsterdam security reviews."
+        },
+        {
+          "timestamp": "01:23:27",
+          "context": "Ben Adams said call status could be interesting, but not under the current fork circumstances."
+        },
+        {
+          "timestamp": "01:23:54",
+          "context": "DFI'd for Hegota, to be revisited for I-star."
+        }
+      ]
+    },
+    {
+      "eip": 4758,
+      "title": "Deactivate SELFDESTRUCT",
+      "weight": "discussed",
+      "summary": "Deactivate SELFDESTRUCT demoted from CFI to PFI instead of DFI, kept as a fallback while the frame-transaction SELFDESTRUCT behavior gets one more safety review.",
+      "moments": [
+        {
+          "timestamp": "01:25:00",
+          "context": "Listed on the bulk DFI slide; Ansgar read it out as a candidate for DFI."
+        },
+        {
+          "timestamp": "01:31:03",
+          "context": "Ben flagged that frames currently revert on SELFDESTRUCT, creating different behavior depending on transaction type, which is relevant to this EIP's scope."
+        },
+        {
+          "timestamp": "01:33:58",
+          "context": "Jochem argued that banning SELFDESTRUCT in frames is very destructive and proposed deactivating it across all transaction types via SENDALL semantics instead."
+        },
+        {
+          "timestamp": "01:41:42",
+          "context": "Maria raised concern the DFI decision was rushed; Ansgar agreed to keep 4758 at PFI for one more round of review on frame transaction safety."
+        }
+      ]
+    },
+    {
+      "eip": 8298,
+      "title": "SETCODEFROM Code Reuse Instruction",
+      "weight": "mentioned",
+      "summary": "SETCODEFROM listed on the bulk DFI slide; previously considered for in-place migration but superseded by 7851.",
+      "moments": [
+        {
+          "timestamp": "01:25:00",
+          "context": "Read out as part of the 22 EIPs on the bulk DFI slide; Ansgar had earlier noted the team reverted from SETCODEFROM back to setSelfDelegate (7851)."
+        }
+      ]
+    },
+    {
+      "eip": 3298,
+      "title": "Remove storage-clear refund and refund cap",
+      "weight": "mentioned",
+      "summary": "Remove storage-clear refund listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:00",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 5920,
+      "title": "PAY opcode",
+      "weight": "mentioned",
+      "summary": "PAY opcode listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:00",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 7668,
+      "title": "Remove bloom filters",
+      "weight": "mentioned",
+      "summary": "Remove bloom filters listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:05",
+          "context": "Read out in the list; Marius joked in chat about wanting to remove bloom filters."
+        }
+      ]
+    },
+    {
+      "eip": 7709,
+      "title": "Read BLOCKHASH from Storage and Update Cost",
+      "weight": "mentioned",
+      "summary": "Read BLOCKHASH from storage listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:05",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 7906,
+      "title": "Transaction Assertions via State Diff Opcode",
+      "weight": "mentioned",
+      "summary": "Transaction Assertions listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:05",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 7979,
+      "title": "Call and Return Opcodes for the EVM",
+      "weight": "mentioned",
+      "summary": "Call and return opcodes listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:05",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 8077,
+      "title": "eth/XX - announce transactions with nonce",
+      "weight": "mentioned",
+      "summary": "Announce transactions with nonce listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:16",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 8250,
+      "title": "Keyed Nonces for Frame Transactions",
+      "weight": "mentioned",
+      "summary": "Keyed nonces for frame transactions listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:32",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 8253,
+      "title": "Bump nonce of zero-nonce storage accounts",
+      "weight": "mentioned",
+      "summary": "Bump nonce of zero-nonce storage accounts listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:32",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 8272,
+      "title": "Recent Roots for Frame Transactions",
+      "weight": "mentioned",
+      "summary": "Recent roots for frame transactions listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:32",
+          "context": "Read out in the list of 22 EIPs proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 8360,
+      "title": "TCREATE Opcode",
+      "weight": "mentioned",
+      "summary": "TCREATE opcode listed on the bulk DFI slide and DFI'd; noted as potentially needed if SELFDESTRUCT is fully deactivated.",
+      "moments": [
+        {
+          "timestamp": "01:25:38",
+          "context": "Read out in the list; Jochem later noted he dislikes deactivating SELFDESTRUCT without considering TCREATE."
+        }
+      ]
+    },
+    {
+      "eip": 8131,
+      "title": "Unified Transaction Content Floor",
+      "weight": "mentioned",
+      "summary": "Unified Transaction Content Floor DFI'd for Hegota along with other data repricing EIPs.",
+      "moments": [
+        {
+          "timestamp": "01:25:44",
+          "context": "Toni said in chat he is happy DFI-ing data repricing EIPs including 8131 and 8279."
+        }
+      ]
+    },
+    {
+      "eip": 8279,
+      "title": "Block Access List Byte Floor",
+      "weight": "mentioned",
+      "summary": "Block Access List Byte Floor DFI'd for Hegota as part of the data repricing EIP batch.",
+      "moments": [
+        {
+          "timestamp": "01:25:44",
+          "context": "Toni grouped 8279 with 8131 as data repricing EIPs he is happy to DFI."
+        }
+      ]
+    },
+    {
+      "eip": 1930,
+      "title": "Gas-Guaranteed CALL Variants",
+      "weight": "mentioned",
+      "summary": "Gas-guaranteed call variants listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:54",
+          "context": "Read out in the list of EIPs that never made it to CFI; DFI'd in bulk."
+        }
+      ]
+    },
+    {
+      "eip": 7907,
+      "title": "Meter Contract Code Size",
+      "weight": "mentioned",
+      "summary": "Meter contract code size listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:54",
+          "context": "Read out in the list of EIPs that never made it to CFI; DFI'd in bulk."
+        }
+      ]
+    },
+    {
+      "eip": 8173,
+      "title": "Foundations of EVM Control Flow",
+      "weight": "mentioned",
+      "summary": "EVM control flow informational EIP listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:25:54",
+          "context": "Read out as an informational EIP that never made it to CFI; DFI'd in bulk."
+        }
+      ]
+    },
+    {
+      "eip": 8368,
+      "title": "CPSB Recalibration for New Gas Limit",
+      "weight": "mentioned",
+      "summary": "CPSB recalibration listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:26:08",
+          "context": "Read out in the list of EIPs that never made it to CFI; DFI'd in bulk."
+        }
+      ]
+    },
+    {
+      "eip": 8372,
+      "title": "Normalized state gas limit",
+      "weight": "mentioned",
+      "summary": "Normalized state gas limit listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:26:08",
+          "context": "Read out in the list of EIPs that never made it to CFI; DFI'd in bulk."
+        }
+      ]
+    },
+    {
+      "eip": 8555,
+      "title": "State Gas Refill on SELFDESTRUCT",
+      "weight": "mentioned",
+      "summary": "State gas refill on SELFDESTRUCT listed on the bulk DFI slide and DFI'd without discussion.",
+      "moments": [
+        {
+          "timestamp": "01:26:08",
+          "context": "Read out as the last EIP in the list of 22 proposed for bulk DFI; no one spoke up to retain it."
+        }
+      ]
+    },
+    {
+      "eip": 8116,
+      "title": "Replace cumulative receipt fields",
+      "weight": "discussed",
+      "summary": "Replace cumulative receipt fields demoted from CFI to PFI instead of DFI due to potential synergies with frame transactions.",
+      "moments": [
+        {
+          "timestamp": "01:26:58",
+          "context": "Etan argued 8116 could have synergies with frame transactions for efficiently verifying transaction costs. Ansgar initially proposed DFI but Marius supported PFI given receipts may change for frames."
+        },
+        {
+          "timestamp": "01:29:13",
+          "context": "After discussion on governance process, Ansgar confirmed 8116 moved from CFI to PFI rather than DFI."
+        }
+      ]
+    },
+    {
+      "eip": 8038,
+      "title": "State-Access Gas Cost Update",
+      "weight": "mentioned",
+      "summary": "Referenced alongside 8037 in lightclient's chat message about full revert behavior in the SELFDESTRUCT context.",
+      "moments": [
+        {
+          "timestamp": "01:35:05",
+          "context": "Lightclient noted in chat that you can't compare to 8037/8038 because it is a full revert, in the context of SELFDESTRUCT behavior in frames."
+        }
+      ]
+    },
+    {
+      "eip": 5564,
+      "weight": "mentioned",
+      "summary": "Referenced as a stealth address standard whose sweep flows could be affected by EIP-8151 ecRecover restrictions.",
+      "moments": [
+        {
+          "timestamp": "01:39:24",
+          "context": "Sirius cited ERC-5564 stealth addresses in chat as a use case for ephemeral accounts, noting SENDALL semantics would cover the sweep flow."
+        }
+      ]
+    },
+    {
+      "eip": 6780,
+      "title": "SELFDESTRUCT only in same transaction",
+      "weight": "mentioned",
+      "summary": "Referenced as the existing SELFDESTRUCT-only-in-same-transaction semantics that contracts already operate under.",
+      "moments": [
+        {
+          "timestamp": "01:43:52",
+          "context": "Jochem noted that contracts with SELFDESTRUCT already behave as SENDALL per EIP-6780, relevant to the frames SELFDESTRUCT debate."
+        }
+      ]
+    }
+  ]
+}

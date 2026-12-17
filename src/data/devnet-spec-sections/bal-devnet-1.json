@@ -1,0 +1,175 @@
+{
+  "id": "bal-devnet-1",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: bal-devnet-1 targets to launch early Jan 2026.\n(launched [2025-Dec-18 01:00:00 PM UTC](https://github.com/ethpandaops/bal-devnets/blob/master/network-configs/devnet-1/metadata/config.yaml#L27))",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: bal-devnet-1 targets to launch early Jan 2026. (launched [2025-Dec-18 01:00:00 PM UTC](https://github.com/ethpandaops/bal-devnets/blob/master/network-configs/devnet-1/metadata/config.yaml#L27))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for bal-devnet-1",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "[EIP-7928: Block-Level Access Lists](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7928.md) :new:"
+        },
+        {
+          "type": "list",
+          "label": "Key",
+          "items": [
+            {
+              "text": ":up:, EIP has updated!"
+            },
+            {
+              "text": ":new:, new EIP added."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Test Releases**"
+        },
+        {
+          "type": "prose",
+          "text": "**Consensus Specs:** [`v1.6.0-beta.0`](https://github.com/ethereum/consensus-specs/releases/tag/v1.6.0-beta.0) :heavy_check_mark:"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Specs:**  EEST Block-Level Access Lists (BAL) pre-release [v2.0.0](https://github.com/ethereum/execution-spec-tests/releases/tag/bal%40v2.0.0) :heavy_check_mark: :new: <!-- **Execution Test Progress:** Client TDD progress: [pokeball](https://pokebal.raxhvl.com/) -->"
+        },
+        {
+          "type": "prose",
+          "text": "**Spec versions required & Open PRs**"
+        },
+        {
+          "type": "prose",
+          "text": "**Beacon Metrics**"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Metrics**"
+        },
+        {
+          "type": "prose",
+          "text": "**Beacon API**"
+        },
+        {
+          "type": "prose",
+          "text": "**Builder Specs**"
+        },
+        {
+          "type": "prose",
+          "text": "**Consensus Specs**"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution APIs**"
+        },
+        {
+          "type": "prose",
+          "text": "BAL: https://github.com/ethereum/execution-apis/pull/691"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Spec PRs**"
+        }
+      ]
+    },
+    {
+      "heading": "Kurtosis Interop Conifg (Pre-devnet testing)",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "**Working configs**"
+        },
+        {
+          "type": "code",
+          "lang": "yaml=",
+          "text": "participants:\n  - cl_type: lodestar\n    cl_image: ethpandaops/lodestar:bal-devnet-1\n    supernode: true\n    el_type: geth\n    el_image: ethpandaops/geth:bal-devnet-1\n    el_extra_params: [\"--history.state=0\", \"--gcmode=archive\", \"--syncmode=full\"]\n    count: 1\n  - cl_type: lodestar\n    cl_image: ethpandaops/lodestar:bal-devnet-1\n    supernode: true\n    el_type: besu\n    el_image: ethpandaops/besu:bal-devnet-1\n    el_extra_params: [\"--Xbal-trust-state-root=true\"]\n    count: 1\n  - cl_type: lodestar\n    cl_image: ethpandaops/lodestar:bal-devnet-1\n    supernode: true\n    el_type: nethermind\n    el_image: ethpandaops/nethermind:bal-devnet-1\n    count: 1\n  - cl_type: lodestar\n    cl_image: ethpandaops/lodestar:bal-devnet-1\n    supernode: true\n    el_type: nimbus\n    el_image: ethpandaops/nimbus-eth1:bal-devnet-1\n    count: 1\n  - cl_type: lodestar\n    cl_image: ethpandaops/lodestar:bal-devnet-1\n    supernode: true\n    el_type: reth\n    el_image: ethpandaops/reth:bal-devnet-1\n    count: 1\nglobal_log_level: 'debug'\nnetwork_params:\n  genesis_delay: 20\n  fulu_fork_epoch: 0\n  gloas_fork_epoch: 1\n  seconds_per_slot: 6\n  num_validator_keys_per_node: 32\nsnooper_enabled: true\ndora_params:\n  image: ethpandaops/dora:eip7928-support\nadditional_services:\n  - dora\n  - tracoor\n  - tx_fuzz\n  - spamoor\nport_publisher:\n  additional_services:\n    enabled: true\n    public_port_start: 64400\nspamoor_params:\n  image: ethpandaops/spamoor:master\n  spammers:\n    - scenario: evm-fuzz\n      config:\n        throughput: 20\n    - scenario: eoatx\n      config:\n        throughput: 2\n    - scenario: uniswap-swaps\n      config:\n        throughput: 2\n"
+        },
+        {
+          "type": "prose",
+          "text": "**Debug Endpoints**"
+        },
+        {
+          "type": "prose",
+          "text": "**Besu debug endpoint**"
+        },
+        {
+          "type": "prose",
+          "text": "Besu offers a debug endpoint that returns a block and the access list besu generated:"
+        },
+        {
+          "type": "code",
+          "lang": "",
+          "text": "curl -X POST \\\n--data '{\"jsonrpc\":\"2.0\",\"method\":\"debug_getBadBlocks\",\"params\":[],\"id\":1}' \\\nhttp://localhost:8545 \\\n-H \"Content-Type: application/json\""
+        },
+        {
+          "type": "prose",
+          "text": "response structure:"
+        },
+        {
+          "type": "code",
+          "lang": "",
+          "text": "curl -X POST \\\n--data '{\"jsonrpc\":\"2.0\",\"method\":\"debug_getBadBlocks\",\"params\":[],\"id\":1}' http://localhost:34255 -H \"Content-Type: application/json\" \\\n| jq '.result[] | keys' \\\n[\n  \"block\",\n  \"generatedBlockAccessList\",\n  \"hash\",\n  \"rlp\"\n]"
+        },
+        {
+          "type": "prose",
+          "text": "This makes it possible to compare the blocks access list against the generatedBlockAccessList from besu."
+        },
+        {
+          "type": "prose",
+          "text": "**Geth debug endpoint**"
+        },
+        {
+          "type": "prose",
+          "text": "Getting a block access list from geth:"
+        },
+        {
+          "type": "code",
+          "lang": "",
+          "text": "curl -X POST \\\n--data '{\"jsonrpc\":\"2.0\",\"method\":\"debug_getBlockAccessList\",\"params\":[\"0x27\"],\"id\":1}' \\\nhttp://localhost:34245 \\\n-H \"Content-Type: application/json\" | jq\n{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"result\": \"0xf902e2da940000000000000000000000000000000000000005c0c0c0c0c0f89f9400000961ef480eb55e80d19ad83579a64c007002c0f884a00000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001a00000000000000000000000000000000000000000000000000000000000000002a00000000000000000000000000000000000000000000000000000000000000003c0c0c0f89f940000bbddc7ce488642fb579f8b00f3a590007251c0f884a00000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000001a00000000000000000000000000000000000000000000000000000000000000002a00000000000000000000000000000000000000000000000000000000000000003c0c0c0f862940000f90827f1c53a10cb7a02335b175320002935f847f845a00000000000000000000000000000000000000000000000000000000000000026e3e280a05e9c2172450b547db675a481b9ea70667b768629ecb4a12470f8856bafca67a3c0c0c0c0f8a994000f3df6d732807ef1319fb7b8bb8522d0beac02f88ef845a00000000000000000000000000000000000000000000000000000000000000d6fe3e280a000000000000000000000000000000000000000000000000000000000690b64faf845a00000000000000000000000000000000000000000000000000000000000002d6ee3e280a0282240274ce23c0fdc7d13b326ce456854ee1482052270e1fc52639711cfc50fc0c0c0c0e89439ad5577f842342a00497be24ce546734fff6a8dc0c0cbca01884561bdc156f38d02c3c20102c0e2944909b9c2b5e860ec011740cb4fffa8e5bacedec8c0c0c5c40182bb16c3c20101c0e9948943545177806ed17b9f23f0a21ee5948ecaa776c0c0cfce018c033b2e3ca1d03cec6ad6f96ac0c0\"\n}"
+        },
+        {
+          "type": "prose",
+          "text": "<!-- ## Test Vectors"
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "Tests where the coinbase receives ETH through a [EIP-4895](https://eips.ethereum.org/EIPS/eip-4895) withdrawal. In this case, the coinbase address should be included in the BAL, even though there are 0 transactions."
+            },
+            {
+              "text": "External STEEL tests runs against the devnet & against kurtosis testnets"
+            },
+            {
+              "text": "Send transactions with diffferent types 0x1, [0x2](https://eips.ethereum.org/EIPS/eip-1559), [0x3](https://eips.ethereum.org/EIPS/eip-4844), [0x4](https://eips.ethereum.org/EIPS/eip-7702). Especially 0x4 is a interesting test vector."
+            },
+            {
+              "text": "Run the EEST tests against a running testnet/devnet."
+            },
+            {
+              "text": "TxFuzz & Spammor with a evm fuzzer scenario"
+            },
+            {
+              "text": "Transaction ordering tests -->"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

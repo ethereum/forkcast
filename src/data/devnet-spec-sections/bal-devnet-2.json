@@ -1,0 +1,526 @@
+{
+  "id": "bal-devnet-2",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: bal-devnet-2 targets to launch 04 Feb 2026.\n([launched 2026-Feb-06 02:29:50 PM UTC](https://github.com/ethpandaops/bal-devnets/blob/master/network-configs/devnet-2/metadata/config.yaml#L27-L28))",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: bal-devnet-2 targets to launch 04 Feb 2026. ([launched 2026-Feb-06 02:29:50 PM UTC](https://github.com/ethpandaops/bal-devnets/blob/master/network-configs/devnet-2/metadata/config.yaml#L27-L28))"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": "❗ EL clients: please add flags to enable/disable BAL optimizations batch/parallel io and parallel execution.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "❗ EL clients: please add flags to enable/disable BAL optimizations batch/parallel io and parallel execution."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for bal-devnet-2",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Status",
+            "EIP",
+            "Title",
+            "Summary",
+            "PRs"
+          ],
+          "rows": [
+            [
+              "🆙",
+              "[EIP-7708](https://eips.ethereum.org/EIPS/eip-7708)",
+              "ETH transfers emit a log",
+              "All ETH transfers emit a log for unified tracking",
+              "[Respec topic & emitting addr + add LOG2 for SELFDESTRUCT @ self](https://github.com/ethereum/EIPs/pull/9003), [Clarify SELFDESTRUCT LOG2 events](https://github.com/ethereum/EIPs/pull/11127)"
+            ],
+            [
+              "🆕",
+              "[EIP-7778](https://eips.ethereum.org/EIPS/eip-7778)",
+              "Block Gas Accounting without Refunds",
+              "Exclude refunds from block gas accounting to prevent limit circumvention",
+              ""
+            ],
+            [
+              "🆕",
+              "[EIP-7843](https://eips.ethereum.org/EIPS/eip-7843)",
+              "SLOTNUM opcode",
+              "New opcode (0x4b) returning the current slot number",
+              ""
+            ],
+            [
+              "🆙",
+              "[EIP-7928](https://eips.ethereum.org/EIPS/eip-7928)",
+              "Block-Level Access Lists",
+              "Enforced block access lists enabling parallel validation and executionless state updates",
+              "[spurious entry detection](https://github.com/ethereum/EIPs/pull/10990), [gas validation](https://github.com/ethereum/EIPs/pull/11066),"
+            ],
+            [
+              "🆙",
+              "[EIP-8024](https://eips.ethereum.org/EIPS/eip-8024)",
+              "Backward compatible SWAPN, DUPN, EXCHANGE",
+              "New instructions for stack manipulation beyond the 16-item limit",
+              "included WITHOUT [Switch ecoding to push-postfix](https://github.com/ethereum/EIPs/pull/11094)"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Key",
+          "items": [
+            {
+              "text": "🆙 EIP has updated!"
+            },
+            {
+              "text": "🆕 New EIP added."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Implementation tracker EL**"
+        }
+      ]
+    },
+    {
+      "heading": "Execution Layer Client Support",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Geth",
+            "Besu",
+            "Reth",
+            "Nethermind",
+            "Erigon",
+            "Nimbus-EL"
+          ],
+          "rows": [
+            [
+              "7928 (BAL)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "7708 (ETH Logs)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "7778 (Gas Refunds)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "❌",
+              "✅"
+            ],
+            [
+              "7843 (SLOTNUM)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "❌",
+              "✅"
+            ],
+            [
+              "8024 (SWAPN/DUPN)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "❌",
+              "✅"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "label": "Implementation tracker CL",
+          "header": [
+            "Feature/EIP",
+            "Lodestar",
+            "Lighthouse",
+            "Prysm"
+          ],
+          "rows": [
+            [
+              "**EIP-7928**",
+              "✅",
+              "✅",
+              "bal-devnet-1"
+            ],
+            [
+              "**EIP-7843**",
+              "✅",
+              "✅",
+              "❌"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Test Releases**"
+        },
+        {
+          "type": "prose",
+          "text": "**Consensus Specs:** [`v1.6.1`](https://github.com/ethereum/consensus-specs/releases/tag/v1.6.1) :heavy_check_mark:  Same as [bal-devnet-1](https://notes.ethereum.org/@ethpandaops/bal-devnet-1)"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Specs:**  EEST Block-Level Access Lists (BAL) [v5.1.0](https://github.com/ethereum/execution-spec-tests/releases/tag/bal%40v5.1.0) :heavy_check_mark: :new:"
+        },
+        {
+          "type": "prose",
+          "text": "**Spec versions required & Open PRs**"
+        },
+        {
+          "type": "list",
+          "label": "EIP udpates included",
+          "items": [
+            {
+              "text": "[EIP-7708 PR#9003 Respec topic & emitting addr](https://github.com/ethereum/EIPs/pull/9003) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7708 PR#11127 Clarify selfdestruct event](https://github.com/ethereum/EIPs/pull/11127) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7843 PR#11083 consistent naming, engine api](https://github.com/ethereum/EIPs/pull/11083) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7928 PR#10990 clarifications](https://github.com/ethereum/EIPs/pull/10990) Merged :heavy_check_mark:, [more clarifications](https://github.com/ethereum/EIPs/pull/11066) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7928 PR#10895 System contract access clarification](https://github.com/ethereum/EIPs/pull/10895) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7928 PR#10940 BAL retention period WSP](https://github.com/ethereum/EIPs/pull/10940) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7708 PR#11187 Clarify CALL to self does not emit transfer log](https://github.com/ethereum/EIPs/pull/11187) Merged :heavy_check_mark: :new:"
+            },
+            {
+              "text": "[EIP-7708 PR#11190 clarify order of burn logs and coinbase transfer logs](https://github.com/ethereum/EIPs/pull/11190) Merged :heavy_check_mark: :new:"
+            },
+            {
+              "text": "[EIP-7708 PR#11127 Clarify selfdestruct event](https://github.com/ethereum/EIPs/pull/11127) Merged :heavy_check_mark: :new:"
+            },
+            {
+              "text": "[EIP-7778 PR#11191 Revert back to not having a receipt field](https://github.com/ethereum/EIPs/pull/11191) Merged :heavy_check_mark: :new:"
+            },
+            {
+              "text": "[EIP-7778 PR#11138 clarify that user gas accounting remains unchanged](https://github.com/ethereum/EIPs/pull/11138) Merged :heavy_check_mark: :new:"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Consensus Specs**"
+        },
+        {
+          "type": "prose",
+          "text": "Currently, No CL spec changes required."
+        },
+        {
+          "type": "prose",
+          "text": "CLs need to implement [EIP-7843 PR #731 engine_forkchoiceUpdatedV4](https://github.com/ethereum/execution-apis/pull/731)"
+        },
+        {
+          "type": "list",
+          "label": "Execution Specs",
+          "items": [
+            {
+              "text": "[EIP-7708 PR#2023 ETH Transfer Emit](https://github.com/ethereum/execution-specs/pull/2023) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[EIP-7778 PR#1401 Block Gas Accounting](https://github.com/ethereum/execution-specs/pull/1401) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[EIP-7843 PR#2007 SlotNum Opcode](https://github.com/ethereum/execution-specs/pull/2007) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[EIP-7928 PR#1719 feat(specs,tests): Implement EIP-7928 Block-Level Access Lists](https://github.com/ethereum/execution-specs/pull/1719) with: [PR#1917 feat(specs): EIP-7928 move bal from payload](https://github.com/ethereum/execution-specs/pull/1917) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[EIP-8024 PR#2021 feat(src): EIP-8024 tests added](https://github.com/ethereum/execution-specs/pull/2021) Merged :heavy_check_mark:"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Execution APIs**"
+        },
+        {
+          "type": "prose",
+          "text": "[Amsterdam Engine API spec](https://github.com/ethereum/execution-apis/blob/main/src/engine/amsterdam.md)"
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "[EIP-7843 PR #731 engine_forkchoiceUpdatedV4](https://github.com/ethereum/execution-apis/pull/731) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7928 PR #691: ExecutionPayloadV4](https://github.com/ethereum/execution-apis/pull/691) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[EIP-7928 PR#726: Add EIP-7928 Block-level Access Lists JSON RPC methods](https://github.com/ethereum/execution-apis/pull/726) Open :exclamation: "
+            },
+            {
+              "text": "[EIP-7928 PR#727 engine: define EIP-7928 API methods](https://github.com/ethereum/execution-apis/pull/727) Merged :heavy_check_mark: "
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "<!-- **devp2p**"
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "[EIP-7928 GetBlockAccessLists, BlockAccessLists p2p](https://github.com/ethereum/devp2p/pull/264) Open :exclamation: -->"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Other",
+          "items": [
+            {
+              "text": "[bal-devnet-2 STEEL Milestone tracker](https://github.com/ethereum/execution-specs/milestone/32) :heavy_check_mark:"
+            },
+            {
+              "text": "[EIP-7928 Issue#1938 Test vector metadata consideration](https://github.com/ethereum/execution-specs/issues/1938) Open :exclamation:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Client BAL features",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EL Client",
+            "Exec Par.",
+            "Batch IO (required)",
+            "State Par."
+          ],
+          "rows": [
+            [
+              "Geth",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "Nethermind",
+              "❓",
+              "❓",
+              "✅"
+            ],
+            [
+              "Erigon",
+              "✅",
+              "❓",
+              "❓"
+            ],
+            [
+              "Besu",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "Reth",
+              "✅",
+              "❓",
+              "❓"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "These flags allow us to enable / disable devnet-2 features. Especially BAL related features."
+        }
+      ]
+    },
+    {
+      "heading": "Feature flags",
+      "blocks": [
+        {
+          "type": "table",
+          "label": "Besu",
+          "header": [
+            "Option",
+            "Default",
+            "Type",
+            "Description"
+          ],
+          "rows": [
+            [
+              "`--Xbal-optimization-enabled`",
+              "`true`",
+              "boolean",
+              "Allows disabling BAL-based optimizations."
+            ],
+            [
+              "`--Xbal-perfect-parallelization-enabled`",
+              "`true`",
+              "boolean",
+              "Allows disabling BAL-based perfect parallelization even when BALs are present."
+            ],
+            [
+              "`--Xbal-lenient-on-state-root-mismatch`",
+              "`true`",
+              "boolean",
+              "Log an error instead of throwing when the BAL-computed state root does not match the synchronously computed root."
+            ],
+            [
+              "`--Xbal-trust-state-root`",
+              "`false`",
+              "boolean",
+              "Trust the BAL-computed state root without verification."
+            ],
+            [
+              "`--Xbal-log-bals-on-mismatch`",
+              "`false`",
+              "boolean",
+              "Log the constructed block’s BAL when they differ."
+            ],
+            [
+              "`--Xbal-api-enabled`",
+              "`false`",
+              "Boolean",
+              "Enable `eth_getBlockAccessListByBlockNumber` and `eth_getBlockAccessListByBlockHash` methods and BALs in simulation."
+            ],
+            [
+              "`--Xbal-state-root-timeout`",
+              "`1000`",
+              "long",
+              "Timeout in ms when waiting for the BAL-computed state root."
+            ],
+            [
+              "`--Xbal-processing-timeout`",
+              "`1000`",
+              "long",
+              "Timeout in ms when waiting for BAL transaction processing results."
+            ],
+            [
+              "`--Xbal-prefetch-reading-enabled`",
+              "`false`",
+              "boolean",
+              "Enable prefetching of state data based on BAL read operations."
+            ],
+            [
+              "`--Xbal-prefetch-sorting-enabled`",
+              "`true`",
+              "boolean",
+              "Enable sorting optimization during BAL prefetch operations."
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Reth**"
+        },
+        {
+          "type": "code",
+          "lang": "",
+          "text": "/// Whether to disable BAL (Block Access List, EIP-7928) based parallel execution.\n/// When disabled, falls back to transaction-based prewarming even when a BAL is available.\n    disable_bal_parallel_execution: bool,\n/// Whether to disable BAL-driven parallel state root computation.\n/// When disabled, the BAL hashed post state is not sent to the multiproof task for\n/// early parallel state root computation.\n    disable_bal_parallel_state_root: bool,\n/// Whether to disable BAL (Block Access List) batched IO during prewarming.\n/// When disabled, falls back to individual per-slot storage reads instead of\n/// batched cursor reads via `storage_range`.\n    disable_bal_batch_io: bool,"
+        },
+        {
+          "type": "code",
+          "lang": "",
+          "text": "      --engine.disable-bal-parallel-execution\n          Disable BAL (Block Access List, EIP-7928) based parallel execution. When set, falls back to transaction-based prewarming even when a BAL is available\n\n      --engine.disable-bal-parallel-state-root\n          Disable BAL-driven parallel state root computation. When set, the BAL hashed post state is not sent to the multiproof task for early parallel state root computation\n\n      --engine.disable-bal-batch-io\n          Disable BAL (Block Access List) batched IO during prewarming. When set, falls back to individual per-slot storage reads instead of batched cursor reads"
+        },
+        {
+          "type": "prose",
+          "text": "**Nethermind**"
+        },
+        {
+          "type": "prose",
+          "text": "WIP"
+        },
+        {
+          "type": "prose",
+          "text": "**Geth**"
+        },
+        {
+          "type": "prose",
+          "text": "Possible values full, sequential, nobatchio."
+        },
+        {
+          "type": "prose",
+          "text": "`--bal.executionmode=nobatchio`"
+        },
+        {
+          "type": "prose",
+          "text": "**Erigon**"
+        },
+        {
+          "type": "prose",
+          "text": "WIP"
+        },
+        {
+          "type": "prose",
+          "text": "IGNORE_BAL (see https://github.com/erigontech/erigon/pull/19903)"
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Kurtosis example:"
+        },
+        {
+          "type": "code",
+          "lang": "yaml=",
+          "text": "participants:\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-2\n    el_type: geth\n    el_image: ethpandaops/geth:bal-devnet-2\n    el_extra_params: [\"--history.state=0\", \"--gcmode=archive\", \"--syncmode=full\"]\n    count: 1\n  - cl_type: lodestar\n    cl_image: ethpandaops/lodestar:bal-devnet-2\n    el_type: geth\n    el_image: ethpandaops/geth:bal-devnet-2\n    el_extra_params: [\"--history.state=0\", \"--gcmode=archive\", \"--syncmode=full\"]\n    count: 2\nglobal_log_level: 'debug'\nnetwork_params:\n  genesis_delay: 20\n  fulu_fork_epoch: 0\n  gloas_fork_epoch: 1\n  seconds_per_slot: 6\nsnooper_enabled: true\ndora_params:\n  image: ethpandaops/dora:eip7928-support\nethereum_genesis_generator_params:\n  image: ethpandaops/ethereum-genesis-generator:master\nadditional_services:\n  - dora\nport_publisher:\n  additional_services:\n    enabled: true\n    public_port_start: 64400"
+        }
+      ]
+    },
+    {
+      "heading": "Metrics",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "https://notes.ethereum.org/@ethpandaops/bal-otel"
+        }
+      ]
+    }
+  ]
+}

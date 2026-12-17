@@ -1,0 +1,286 @@
+{
+  "id": "heze-devnet-1",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: heze-devnet-1 launched on the 6th of Oct 2026 (genesis 12:46 UTC, Heze at epoch 5).",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: heze-devnet-1 launched on the 6th of Oct 2026 (genesis 12:46 UTC, Heze at epoch 5)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope change.** heze-devnet-1 is a **relaunch of [heze-devnet-0](https://notes.ethereum.org/@ethpandaops/heze-devnet-0)** after devnet-0 was accidentally killed. The spec scope is unchanged: [EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805) on the **Heze** fork, same CL/EL spec PRs and test releases as devnet-0.\nNew spec work moves to [heze-devnet-2](https://notes.ethereum.org/@ethpandaops/heze-devnet-2), which adds 3 new CL EIPs on top of FOCIL: [EIP-8015](https://eips.ethereum.org/EIPS/eip-8015), [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365) and [EIP-8198](https://eips.ethereum.org/EIPS/eip-8198).\n[bogota-devnet-0](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope change.** heze-devnet-1 is a **relaunch of [heze-devnet-0](https://notes.ethereum.org/@ethpandaops/heze-devnet-0)** after devnet-0 was accidentally killed. The spec scope is unchanged: [EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805) on the **Heze** fork, same CL/EL spec PRs and test releases as devnet-0. New spec work moves to [heze-devnet-2](https://notes.ethereum.org/@ethpandaops/heze-devnet-2), which adds 3 new CL EIPs on top of FOCIL: [EIP-8015](https://eips.ethereum.org/EIPS/eip-8015), [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365) and [EIP-8198](https://eips.ethereum.org/EIPS/eip-8198). [bogota-devnet-0](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Changes vs heze-devnet-0",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "Fresh genesis (new fork versions, chain ID `7084864608`), 2200 genesis validators (was 1000)."
+            },
+            {
+              "text": "**Lighthouse** joins with a full set of pairings (besu, ethrex, nethermind, reth); devnet-0 only ran `lighthouse-reth` on `sigp/lighthouse:latest`."
+            },
+            {
+              "text": "Client images bumped to the `heze-devnet-1` tag for lighthouse, lodestar, besu, ethrex and reth; teku and nethermind stay on `heze-devnet-0`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for heze-devnet-1",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Title",
+            "Status"
+          ],
+          "rows": [
+            [
+              "[EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)",
+              "Fork-choice enforced Inclusion Lists (FOCIL)",
+              ":new:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Testing focus",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**IL lifecycle e2e**: 16-member IL committee per slot builds/gossips ILs, proposer aggregates, attesters enforce — verify blocks satisfying all stored ILs get voted, non-compliant ones don't."
+            },
+            {
+              "text": "**Timing windows**: view freeze cutoff (7500 bps), IL submission deadline (6667 bps), proposer IL cutoff (9167 bps) — check client behavior around the boundaries, especially with late/equivocating ILs."
+            },
+            {
+              "text": "**FOCIL × ePBS interaction**: IL satisfaction for `NOT_VALIDATED` payloads (deferred payload processing), the IL bitlist in builder bids, IL compliance when the payload arrives separately from the block."
+            },
+            {
+              "text": "**IL req/resp**: syncing/late nodes fetching ILs via the new req/resp protocol ([PR-5424](https://github.com/ethereum/consensus-specs/pull/5424)) and store handling of req/resp-sourced ILs ([PR-5513](https://github.com/ethereum/consensus-specs/pull/5513))."
+            },
+            {
+              "text": "**Censorship-resistance validation**: run a censoring proposer/builder and verify IL-forced transactions still land — no purpose-built tooling exists yet (no assertoor tasks, no spamoor IL scenarios) :hourglass:"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Specs & Tests**"
+        },
+        {
+          "type": "list",
+          "label": "Consensus Layer",
+          "items": [
+            {
+              "text": "[v1.7.0-beta.2](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-beta.2)",
+              "checked": true
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Execution Layer",
+          "items": [
+            {
+              "text": "[heze-devnet@v0.3.0](https://github.com/ethereum/execution-specs/releases/tag/tests-focil-devnet%40v0.3.0)",
+              "checked": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Open PRs**"
+        },
+        {
+          "type": "list",
+          "label": "Beacon API",
+          "items": [
+            {
+              "text": "[PR-490 - Add EIP-7805 (FOCIL) endpoints](https://github.com/ethereum/beacon-APIs/pull/490) Open :exclamation: — `getInclusionListCommitteeDuties`, `produceInclusionList`/`publishInclusionList`, IL eventstream event. **Unmerged endpoint shapes are the main coordination risk for VC↔BN interop.**"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Consensus Specs",
+          "items": [
+            {
+              "text": "[PR-4931 - Rebase FOCIL onto Gloas](https://github.com/ethereum/consensus-specs/pull/4931) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-4942 - Promote EIP-7805 to Heze](https://github.com/ethereum/consensus-specs/pull/4942) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5094 - Defer payload processing to next block](https://github.com/ethereum/consensus-specs/pull/5094) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5138 - Update inclusion list deadlines](https://github.com/ethereum/consensus-specs/pull/5138) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5289 - Clarify ILs and payload validity comment and align IL p2p rules](https://github.com/ethereum/consensus-specs/pull/5289) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5324 - Simplify `InclusionListStore`](https://github.com/ethereum/consensus-specs/pull/5324) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5410 - Add the IL bitlist to bid](https://github.com/ethereum/consensus-specs/pull/5410) Merged :heavy_check_mark: (reverts [PR-5371](https://github.com/ethereum/consensus-specs/pull/5371))"
+            },
+            {
+              "text": "[PR-5424 - Specify req/resp for inclusion lists](https://github.com/ethereum/consensus-specs/pull/5424) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5433 - Specify the IL-compliance for NOT_VALIDATED payloads](https://github.com/ethereum/consensus-specs/pull/5433) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5458 - Add a subsection for IL satisfaction in optimistic.md](https://github.com/ethereum/consensus-specs/pull/5458) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5462 - Correct `MIN_SLOTS_FOR_INCLUSION_LISTS_REQUESTS` value](https://github.com/ethereum/consensus-specs/pull/5462) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5463 - Set `only_timely` for all `get_inclusion_list_transactions` calls](https://github.com/ethereum/consensus-specs/pull/5463) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5487 - Save signed inclusion lists in `InclusionListStore`](https://github.com/ethereum/consensus-specs/pull/5487) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5507 - Improve the readability of IL store](https://github.com/ethereum/consensus-specs/pull/5507) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5508 - Rename the max IL transaction size constant name](https://github.com/ethereum/consensus-specs/pull/5508) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5512 - Fold inclusion list timeliness into the stored entry](https://github.com/ethereum/consensus-specs/pull/5512) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[PR-5513 - Modify `on_inclusion_list` to handle ILs from req/resp](https://github.com/ethereum/consensus-specs/pull/5513) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5544 - Change IL store's keys to (slot, dependent root)](https://github.com/ethereum/consensus-specs/pull/5544) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5576 - Increase `MAX_SIGNED_INCLUSION_LIST_SIZE` to the worst-case size](https://github.com/ethereum/consensus-specs/pull/5576) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5599 - Add missing dependent block checks to `on_inclusion_list`](https://github.com/ethereum/consensus-specs/pull/5599) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5605 - Add executable gossip validation functions for heze](https://github.com/ethereum/consensus-specs/pull/5605) Merged :heavy_check_mark:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Execution APIs",
+          "items": [
+            {
+              "text": "[PR-609 - Add initial FOCIL spec](https://github.com/ethereum/execution-apis/pull/609) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-871 - fix: rename max IL transactions bytes constants](https://github.com/ethereum/execution-apis/pull/871) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-878 - Add non-zero requirements to getInclusionListV1's response](https://github.com/ethereum/execution-apis/pull/878) Merged :heavy_check_mark:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Execution Specs",
+          "items": [
+            {
+              "text": "[PR-1928 - Initial EIP-7805 spec](https://github.com/ethereum/execution-specs/pull/1928) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-2643 - FOCIL framework support and initial tests](https://github.com/ethereum/execution-specs/pull/2643) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3028 - Bogota fork and Engine API version bumps](https://github.com/ethereum/execution-specs/pull/3028) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3092 - Rename inclusion_list_satisfied field](https://github.com/ethereum/execution-specs/pull/3092) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3095 - Complete inclusion_list_satisfied field rename](https://github.com/ethereum/execution-specs/pull/3095) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3337 - Multiple fixture variants and inclusion_test marker](https://github.com/ethereum/execution-specs/pull/3337) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3370 - Fix FOCIL test generation on updated Amsterdam](https://github.com/ethereum/execution-specs/pull/3370) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3373 - Refactor inclusion-list definitions and tests](https://github.com/ethereum/execution-specs/pull/3373) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3401 - Bogota Engine API update, inclusion-list variants, and spec fixes](https://github.com/ethereum/execution-specs/pull/3401) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3406 - Clear `rlp_modifier` when building inclusion-list variants](https://github.com/ethereum/execution-specs/pull/3406) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3470 - Require null `inclusionListSatisfied` on non-VALID payloads](https://github.com/ethereum/execution-specs/pull/3470) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3471 - Fix invalid inclusion-list engine fixture generation](https://github.com/ethereum/execution-specs/pull/3471) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3594 - Fix FOCIL CI and enforce inclusion-list verdict checks](https://github.com/ethereum/execution-specs/pull/3594) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-3595 - Backport heze-devnet-0 fixes to the EIP-7805 branch](https://github.com/ethereum/execution-specs/pull/3595) Merged :heavy_check_mark:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Kurtosis example (based on the Hegota interop config):"
+        },
+        {
+          "type": "code",
+          "lang": "yaml",
+          "text": "participants_matrix:\n  el:\n    - el_type: ethrex\n      el_image: ethpandaops/ethrex:heze-devnet-1\n    - el_type: besu\n      el_image: ethpandaops/besu:heze-devnet-1\n    - el_type: nethermind\n      el_image: ethpandaops/nethermind:heze-devnet-0\n    - el_type: reth\n      el_image: ethpandaops/reth:heze-devnet-1\n  cl:\n    - cl_type: lighthouse\n      cl_image: ethpandaops/lighthouse:heze-devnet-1\n    - cl_type: lodestar\n      cl_image: ethpandaops/lodestar:heze-devnet-1\n    - cl_type: teku\n      cl_image: ethpandaops/teku:heze-devnet-0\n\nnetwork_params:\n  preset: minimal\n  gloas_fork_epoch: 0\n  heze_fork_epoch: 1\n\nadditional_services:\n  - spamoor\n  - dora\n\nglobal_log_level: debug"
+        },
+        {
+          "type": "prose",
+          "text": "Are you looking for frames? https://notes.ethereum.org/@ethpandaops/bogota-devnet-0"
+        }
+      ]
+    }
+  ]
+}

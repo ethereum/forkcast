@@ -1,0 +1,330 @@
+{
+  "id": "pq-devnet-0",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: pq-devnet-0 launch date: 23.11.2026",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: pq-devnet-0 launch date: 23.11.2026"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** First multi-client devnet of the **PQ** fork: validators and builders sign with leanXMSS instead of BLS, and attestations are aggregated with leanVM STARK proofs. The PQ fork is active **at genesis** on top of Gloas (Fulu, Gloas and PQ at epoch 0, Heze off), so there is no BLS to XMSS transition and no EIP-8483 registration flow in this devnet. Genesis validators get their XMSS public keys and VRF roots from the genesis tool.\nEvery client runs the **same leanVM revision** for signer, prover, verifier and sidecar. A proof made with another revision does not verify.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** First multi-client devnet of the **PQ** fork: validators and builders sign with leanXMSS instead of BLS, and attestations are aggregated with leanVM STARK proofs. The PQ fork is active **at genesis** on top of Gloas (Fulu, Gloas and PQ at epoch 0, Heze off), so there is no BLS to XMSS transition and no EIP-8483 registration flow in this devnet. Genesis validators get their XMSS public keys and VRF roots from the genesis tool. Every client runs the **same leanVM revision** for signer, prover, verifier and sidecar. A proof made with another revision does not verify."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Pinned versions",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Everything below is fixed for pq-devnet-0. A change to any of them is a coordinated restart."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Component",
+            "Pin"
+          ],
+          "rows": [
+            [
+              "Consensus spec",
+              "[`ethereum/consensus-specs@2f43bc0f`](https://github.com/ethereum/consensus-specs/tree/2f43bc0f989f47af81df390a90bc1f78e2436323/specs/_features/pq) (`pq` branch, \"Hash the VRF tree with Keccak-256\")"
+            ],
+            [
+              "leanVM (signer, prover, verifier, sidecar)",
+              "bindings **v0.15.0**, [`leanEthereum/leanVM@c5ee9d23`](https://github.com/leanEthereum/leanVM/tree/c5ee9d239e42d0bc8113eb4aee3e2cae5faf1764). Replaces `283686575c4e`. One version throughout, no backports"
+            ],
+            [
+              "Genesis / key derivation",
+              "[`ethpandaops/eth-beacon-genesis@ff42fce0`](https://github.com/ethpandaops/eth-beacon-genesis/tree/ff42fce0ba5cbb351507af97d3583053df4cd165)"
+            ],
+            [
+              "Genesis XMSS public keys and VRF roots",
+              "`.bin` and `.vrf` files of [`ethpandaops/ethereum-package@d4c9a8ac`](https://github.com/ethpandaops/ethereum-package/tree/d4c9a8ace9dd80ca4f9938885345f8f40a646fd0/static_files/xmss-keys)"
+            ],
+            [
+              "Execution layer",
+              "Glamsterdam, `ethpandaops/geth:glamsterdam-devnet-8`"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Later commits on the consensus-specs `pq` branch (staggered aggregators, VRF secret commitments, `X_MAX_COMMITTEE_COUNT_PER_SLOT`, keccak256 for legacy key derivation) are **not** in pq-devnet-0."
+        }
+      ]
+    },
+    {
+      "heading": "What the PQ fork changes",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Area",
+            "Change"
+          ],
+          "rows": [
+            [
+              "Signatures",
+              "leanXMSS replaces BLS for validators and builders. Each message type signs at an XMSS leaf derived from its slot (or target epoch for attestations), so a key never reuses a leaf"
+            ],
+            [
+              "Aggregation",
+              "No native aggregation. A leanVM STARK proves many XMSS signatures at once (`AttestationProof`), and proofs are merged recursively"
+            ],
+            [
+              "Aggregators",
+              "No self-selection. Each beacon committee has an aggregation committee sampled by effective balance (`AGGREGATORS_PER_COMMITTEE = 4`)"
+            ],
+            [
+              "RANDAO",
+              "XMSS signatures are not unique, so the reveal is a `VRFProof`: the slot's secret plus its Merkle branch to the validator's registered VRF root"
+            ],
+            [
+              "Sync committees",
+              "Removed, together with the light client protocol"
+            ],
+            [
+              "Validator records",
+              "Carry the XMSS public key and VRF root in place of the BLS public key"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Testing focus",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**Interop**: every pair of clients finalizes together on one leanVM revision, with blocks proposed and attestation proofs produced by each client."
+            },
+            {
+              "text": "**Aggregation load**: committee proof and recursive merge times on validator hardware, missed aggregations, and proof sizes on gossip and in blocks."
+            },
+            {
+              "text": "**Validator start-up**: building the XMSS trees takes minutes per key. Clients accept a precomputed cache (`--xmss-cache-url`, or the client's equivalent) and fall back to building the trees when it is unset, unreachable or refused."
+            },
+            {
+              "text": "**Sidecar supervision**: the node keeps working, or recovers, when the leanVM sidecar restarts."
+            },
+            {
+              "text": "**Sync and restart**: a node that was down syncs back and resumes its duties."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Client readiness",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Client",
+            "Branch",
+            "leanVM",
+            "Image",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Lighthouse",
+              "[`ethDreamer/lighthouse@pq-devnet-0`](https://github.com/ethDreamer/lighthouse/tree/pq-devnet-0)",
+              "v0.15.0",
+              "`ethpandaops/lighthouse:pq-devnet-0`",
+              ":heavy_check_mark:"
+            ],
+            [
+              "Teku",
+              "[`Consensys/teku@pq-devnet-0`](https://github.com/Consensys/teku/tree/pq-devnet-0)",
+              "v0.16.0 (proofs compatible with v0.15.0)",
+              "`ethpandaops/teku:pq-devnet-0`",
+              ":heavy_check_mark:"
+            ],
+            [
+              "Prysm",
+              "[`OffchainLabs/prysm@pq-devnet-0`](https://github.com/OffchainLabs/prysm/tree/pq-devnet-0)",
+              "v0.15.0 sidecar",
+              "`ethpandaops/prysm-beacon-chain:pq-devnet-0`, sidecar not in the image yet",
+              ":hourglass:"
+            ],
+            [
+              "Grandine",
+              "[`grandinetech/grandine@pq-devnet-0`](https://github.com/grandinetech/grandine/tree/pq-devnet-0)",
+              "v0.15.0",
+              "`ethpandaops/grandine:pq-devnet-0`, not built yet",
+              ":hourglass:"
+            ],
+            [
+              "ethlambda",
+              "[`lambdaclass/ethlambda@pq-devnet-0`](https://github.com/lambdaclass/ethlambda/tree/pq-devnet-0)",
+              "v0.15.0",
+              "`ghcr.io/lambdaclass/ethlambda:pq-devnet-0`",
+              ":heavy_check_mark:"
+            ],
+            [
+              "Silver",
+              "[`gattaca-com/pq-silver@pq-devnet-0`](https://github.com/gattaca-com/pq-silver/tree/pq-devnet-0)",
+              "v0.15.0 sidecar",
+              "`ethpandaops/silver:pq-devnet-0`, not built yet",
+              ":hourglass:"
+            ],
+            [
+              "Nimbus",
+              "[`status-im/nimbus-eth2@pq-devnet-0`](https://github.com/status-im/nimbus-eth2/tree/pq-devnet-0)",
+              "`283686575c4e`, needs the bump to v0.15.0",
+              "`ethpandaops/nimbus-eth2:pq-devnet-0`",
+              ":x:"
+            ],
+            [
+              "Lodestar",
+              "[`ChainSafe/lodestar@pq-devnet-0`](https://github.com/ChainSafe/lodestar/tree/pq-devnet-0)",
+              "v0.15.0, compiled into the node",
+              "`ethpandaops/lodestar:pq-devnet-0`",
+              ":heavy_check_mark:"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Interop seen so far: Lighthouse + Teku finalizing in Kurtosis (minimal preset), and ethlambda reporting interop with Lighthouse, Teku and Prysm in local devnets."
+        }
+      ]
+    },
+    {
+      "heading": "Validator keys",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Validator XMSS keys are derived from the BLS keys of the default mnemonic, the same way in every client and in the genesis tool."
+        },
+        {
+          "type": "prose",
+          "text": "The XMSS caches of the first 10,000 keys are precomputed:"
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "URL: https://pub-9ca7c570d1d646ab9412620dce6f55d2.r2.dev/b9dec4e1daa17dfe.xmss"
+            },
+            {
+              "text": "Layout: raw leanVM v0.15.0 `cache_to_bytes` output with no framing, 14,696 bytes per key: top tree (4,096), bottom tree 0 for attestations (5,300), bottom tree 24576 for slot duties (5,300)."
+            },
+            {
+              "text": "Mapping: record `i` is key index `i` of the default mnemonic, in the order of the `.bin` public key file. Request bytes `i*14696` to `(i+1)*14696-1` to fetch a single key."
+            },
+            {
+              "text": "Loading: `from_cache_bytes(seed, public_key, bytes)` checks the bytes against the public key, so the file does not need to be trusted."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Specs & Tests**"
+        },
+        {
+          "type": "list",
+          "label": "Consensus Layer",
+          "items": [
+            {
+              "text": "[`pq` branch at 2f43bc0f](https://github.com/ethereum/consensus-specs/tree/2f43bc0f989f47af81df390a90bc1f78e2436323/specs/_features/pq) :hourglass:",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Execution Layer",
+          "items": [
+            {
+              "text": "No execution layer changes, Glamsterdam as in glamsterdam-devnet-8 :heavy_check_mark:",
+              "checked": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Open PRs**"
+        },
+        {
+          "type": "prose",
+          "text": "Not in scope for pq-devnet-0 (PQ is active at genesis), tracked for the transition devnets:"
+        },
+        {
+          "type": "list",
+          "label": "EIPs",
+          "items": [
+            {
+              "text": "[PR-12609 - Add EIP: Post-Quantum Material Registration](https://github.com/ethereum/EIPs/pull/12609) Open :exclamation:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Consensus Specs",
+          "items": [
+            {
+              "text": "[PR-5809 - Add PQ registration requests (EIP-8483)](https://github.com/ethereum/consensus-specs/pull/5809) Open :exclamation:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Uses the `pq` branch of ethereum-package ([PR-1523](https://github.com/ethpandaops/ethereum-package/pull/1523)):"
+        },
+        {
+          "type": "code",
+          "lang": "shell",
+          "text": "kurtosis run github.com/ethpandaops/ethereum-package@pq --args-file https://raw.githubusercontent.com/ethpandaops/ethereum-package/pq/.github/tests/cl-pq.yaml --image-download always"
+        },
+        {
+          "type": "prose",
+          "text": "The package passes each client its PQ flags on its own (sidecar wrapper, key derivation, VRF state URL, XMSS cache URL), with the published files of the default mnemonic as defaults."
+        },
+        {
+          "type": "prose",
+          "text": "That args file is [`.github/tests/cl-pq.yaml`](https://github.com/ethpandaops/ethereum-package/blob/pq/.github/tests/cl-pq.yaml) on the `pq` branch, with every consensus client:"
+        },
+        {
+          "type": "code",
+          "lang": "yaml",
+          "text": "participants:\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:pq-devnet-0\n    supernode: true\n  - cl_type: teku\n    cl_image: ethpandaops/teku:pq-devnet-0\n    supernode: true\n  - cl_type: prysm\n    cl_image: ethpandaops/prysm-beacon-chain:pq-devnet-0\n    vc_image: ethpandaops/prysm-validator:pq-devnet-0\n  - cl_type: lodestar\n    cl_image: ethpandaops/lodestar:pq-devnet-0\n  - cl_type: nimbus\n    cl_image: ethpandaops/nimbus-eth2:pq-devnet-0\n  - cl_type: grandine\n    cl_image: ethpandaops/grandine:pq-devnet-0\n  - cl_type: ethlambda\n    cl_image: ethpandaops/ethlambda:pq-devnet-0\n  - cl_type: silver\n    cl_image: ethpandaops/silver:pq-devnet-0\n    vc_type: lighthouse\n    vc_image: ethpandaops/lighthouse:pq-devnet-0\n\nnetwork_params:\n  preset: mainnet\n  gloas_fork_epoch: 0\n  pq_fork_epoch: 0\n  genesis_delay: 120\n\nadditional_services:\n  - dora"
+        },
+        {
+          "type": "prose",
+          "text": "Silver only supports the mainnet preset and has no validator client of its own, so it runs with a Lighthouse one. For the minimal preset, drop Silver and use the `-minimal` image tags of Prysm, Nimbus and Grandine."
+        }
+      ]
+    }
+  ]
+}

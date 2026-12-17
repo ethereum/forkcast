@@ -1,0 +1,315 @@
+{
+  "id": "bogota-devnet-2",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: bogota-devnet-2 launch is **TBD**. It targeted the week of 2026-10-26, before Devcon, with geth, nethermind and ethrex at genesis ([ACDE #248](https://forkcast.org/calls/acde/248/?summary=notes)). The tests are out and nethermind, ethrex and reth are ready; waiting on geth and the devnet config.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: bogota-devnet-2 launch is **TBD**. It targeted the week of 2026-10-26, before Devcon, with geth, nethermind and ethrex at genesis ([ACDE #248](https://forkcast.org/calls/acde/248/?summary=notes)). The tests are out and nethermind, ethrex and reth are ready; waiting on geth and the devnet config."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** Last EL-only frames devnet: the [bogota-devnet-1](https://notes.ethereum.org/@ethpandaops/bogota-devnet-1) EIPs at their latest spec, plus EIP-8298, EIP-8151, EIP-4758 and EIP-8253. The EL activates **Bogota** at the Heze fork epoch while the CL stays on Gloas (`FRAMES_ENABLED=true`). The first devnet after Devcon is the combined `hegota-devnet-0` (FOCIL + frames).",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** Last EL-only frames devnet: the [bogota-devnet-1](https://notes.ethereum.org/@ethpandaops/bogota-devnet-1) EIPs at their latest spec, plus EIP-8298, EIP-8151, EIP-4758 and EIP-8253. The EL activates **Bogota** at the Heze fork epoch while the CL stays on Gloas (`FRAMES_ENABLED=true`). The first devnet after Devcon is the combined `hegota-devnet-0` (FOCIL + frames)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "text": ":boom: Frame txs are **not compatible with devnet-1**: new `fees` field ([PR-12414](https://github.com/ethereum/EIPs/pull/12414)), the sig hash commits to signature lengths ([PR-12502](https://github.com/ethereum/EIPs/pull/12502)), and `EVENTDATACOPY` moves to `0xB7` ([PR-12530](https://github.com/ethereum/EIPs/pull/12530)).",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":boom: Frame txs are **not compatible with devnet-1**: new `fees` field ([PR-12414](https://github.com/ethereum/EIPs/pull/12414)), the sig hash commits to signature lengths ([PR-12502](https://github.com/ethereum/EIPs/pull/12502)), and `EVENTDATACOPY` moves to `0xB7` ([PR-12530](https://github.com/ethereum/EIPs/pull/12530))."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for bogota-devnet-2",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Title",
+            "Status"
+          ],
+          "rows": [
+            [
+              "[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) [`spec@f1bcca1b`](https://github.com/ethereum/EIPs/blob/f1bcca1b56ee91fe115d2a8d8fd731fd6ca38bb3/EIPS/eip-8141.md)",
+              "Frame Transaction: one `max_fee` budget for execution, state and blob gas ([PR-12414](https://github.com/ethereum/EIPs/pull/12414)), `GASPRICE` under it ([PR-12569](https://github.com/ethereum/EIPs/pull/12569)), signature lengths in the sig hash ([PR-12502](https://github.com/ethereum/EIPs/pull/12502))",
+              ":up:"
+            ],
+            [
+              "[EIP-8250](https://eips.ethereum.org/EIPS/eip-8250) [`spec@1a086d5c`](https://github.com/ethereum/EIPs/blob/1a086d5c67cdcf3a134cc571eb4bb4b9bed6fb02/EIPS/eip-8250.md)",
+              "Keyed Nonces: an empty key set selects the account nonce, key `0` is ordinary, `MAX_NONCE_SEQ` marks single-use keys ([PR-12511](https://github.com/ethereum/EIPs/pull/12511), [PR-12534](https://github.com/ethereum/EIPs/pull/12534))",
+              ":up:"
+            ],
+            [
+              "[EIP-8272](https://eips.ethereum.org/EIPS/eip-8272) [`spec@5e32ce9a`](https://github.com/ethereum/EIPs/blob/5e32ce9abb16d8a8d1a55b65fc2aa55b606b882c/EIPS/eip-8272.md)",
+              "Recent Roots",
+              ""
+            ],
+            [
+              "[EIP-7906](https://eips.ethereum.org/EIPS/eip-7906) [`spec@25ac2920`](https://github.com/ethereum/EIPs/blob/25ac2920ea3a958911e380498bb7c8fbca201542/EIPS/eip-7906.md)",
+              "Transaction Assertions: `TXDIFF` removed, `EVENTDATACOPY` → `0xB7` ([PR-12530](https://github.com/ethereum/EIPs/pull/12530)); keyed senders left out of `nonces_changed` ([PR-12554](https://github.com/ethereum/EIPs/pull/12554)); `TXTRACE` gas pre-charge uses 8141's `max_cost` ([PR-12576](https://github.com/ethereum/EIPs/pull/12576)); `POST_TX` renamed `ASSERT`",
+              ":up:"
+            ],
+            [
+              "[EIP-8298](https://eips.ethereum.org/EIPS/eip-8298) [`spec@f4a9f965`](https://github.com/ethereum/EIPs/blob/f4a9f9655ee88ed923ceac6cb6271820477e11c5/EIPS/eip-8298.md)",
+              "SETCODEFROM (`0xA7`)",
+              ":new:"
+            ],
+            [
+              "[EIP-8151](https://eips.ethereum.org/EIPS/eip-8151) [`spec@e2fad38c`](https://github.com/ethereum/EIPs/blob/e2fad38cfe2d441614fbb3c7eaedce2f661b1886/EIPS/eip-8151.md)",
+              "Account Code Restricted ecRecover",
+              ":new:"
+            ],
+            [
+              "[EIP-4758](https://eips.ethereum.org/EIPS/eip-4758) [`spec@1a0895b7`](https://github.com/ethereum/EIPs/blob/1a0895b7f5adb56df83ca27aa15381ef0705aa74/EIPS/eip-4758.md)",
+              "Deactivate SELFDESTRUCT (`SENDALL`)",
+              ":new:"
+            ],
+            [
+              "[EIP-8253](https://eips.ethereum.org/EIPS/eip-8253) [`spec@0cc66cb8`](https://github.com/ethereum/EIPs/blob/0cc66cb8a489925c5a56ff2df112cbcd1293c148/EIPS/eip-8253.md)",
+              "Bump nonce of zero-nonce storage accounts",
+              ":new:"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Key",
+          "items": [
+            {
+              "text": ":up: EIP has updated"
+            },
+            {
+              "text": ":new: New EIP added"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Pins are from [`tests-bogota-devnet@v2.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-bogota-devnet%40v2.0.0). Not in scope: EIP-8131 and EIP-8279 (dropped at ACDE #248), EIP-8198 ([heze-devnet-3](https://notes.ethereum.org/@ethpandaops/heze-devnet-3))."
+        }
+      ]
+    },
+    {
+      "heading": "Decisions",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**[Frame Breakout #7](https://forkcast.org/calls/aa/007/?summary=notes)** (2026-10-20): one more EL-only devnet before merging with Heze. PR-12502 goes in. `max_fee` goes in if ACDE doesn't object."
+            },
+            {
+              "text": "**[ACDE #248](https://forkcast.org/calls/acde/248/?summary=notes)** (2026-10-22):",
+              "sub": [
+                "Ship bogota-devnet-2 before Devcon with the four new EIPs and three clients; besu didn't object to launching without it.",
+                "The first post-Devcon devnet is the combined FOCIL + frames devnet; if this one slips past Devcon, ACD reconsiders running it.",
+                "SFI of 8250, 8272 and 7906 was postponed to the first ACD after Devcon."
+              ]
+            },
+            {
+              "text": "**[ACDT #102](https://forkcast.org/calls/acdt/102/?summary=notes)** (2026-10-26): devnet-1 gets fuzzed before devnet-2 starts; client branches still outstanding."
+            },
+            {
+              "text": "**[#8141-frames](https://discord.com/channels/595666850260713488/1504671062410137671/1562876220184723549)** (2026-10-22): the EIP PRs in devnet-2 were [confirmed by the EIP author](https://discord.com/channels/595666850260713488/1504671062410137671/1562911068739862721): 7906 PR-12516/12528/12530/12554/12555, 8141 PR-12414/12502/12569, 8250 PR-12511/12534."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Open questions",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**EIP-8253 account list.** The v2.0.0 fixtures, Hive ([hive#1641](https://github.com/ethereum/hive/pull/1641)), nethermind, ethrex and reth read it from `config.zeroNonceStorageAccounts`, which genesis-generator [#335](https://github.com/ethpandaops/ethereum-genesis-generator/pull/335) writes; without it the transition is skipped. geth ([#35993](https://github.com/ethereum/go-ethereum/pull/35993)) still applies it on chain ID 1 only, and the [EIP](https://github.com/ethereum/EIPs/blob/0cc66cb8a489925c5a56ff2df112cbcd1293c148/EIPS/eip-8253.md#account-list) doesn't name the key yet."
+            },
+            {
+              "text": "**`APPROVE` under `STATICCALL`.** EIP-8141 exempts `APPROVE` from the static flag, so it still mutates approval state inside a static context ([raised in #8141-frames](https://discord.com/channels/595666850260713488/1504671062410137671/1562859705653530635) while reviewing the EELS PR). Not answered yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Clients",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Client",
+            "Branch",
+            "Missing for devnet-2"
+          ],
+          "rows": [
+            [
+              "geth",
+              "—",
+              "no branch; open PRs for 8298 ([#35941](https://github.com/ethereum/go-ethereum/pull/35941)) and 8253 ([#35993](https://github.com/ethereum/go-ethereum/pull/35993), chain ID 1 only); nothing public for `max_fee`, sig lengths, the 8250/7906 updates, 8151, 4758"
+            ],
+            [
+              "nethermind",
+              "[`bogota-devnet-2`](https://github.com/NethermindEth/nethermind/tree/bogota-devnet-2) @d087d9a",
+              "— (passes the v2.0.0 frame fixtures)"
+            ],
+            [
+              "ethrex",
+              "[`bogota-devnet-2`](https://github.com/lambdaclass/ethrex/tree/bogota-devnet-2) @3c1419b",
+              "—"
+            ],
+            [
+              "reth",
+              "[`bogota-devnet-2`](https://github.com/paradigmxyz/reth/tree/bogota-devnet-2) @6a62764",
+              "— ([#28183](https://github.com/paradigmxyz/reth/pull/28183))"
+            ],
+            [
+              "nimbus-eth1",
+              "[`bogota-devnet-2`](https://github.com/status-im/nimbus-eth1/tree/bogota-devnet-2) @657286f",
+              "doesn't build ([#5093](https://github.com/status-im/nimbus-eth1/pull/5093)); `max_fee`, 8298, 8151, 4758, 8253"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "besu won't make launch; erigon has a draft port ([#25243](https://github.com/erigontech/erigon/pull/25243)). `ethpandaops/<client>:bogota-devnet-2` images exist for nethermind, ethrex and reth. Status as of 2026-10-28."
+        }
+      ]
+    },
+    {
+      "heading": "Testing focus",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**Fee budget**: base-fee moves absorbed within one `max_fee`; the payer never pays more than `max_fee`; tx invalid below `required_max_fee` ([Fee budget](https://github.com/ethereum/EIPs/blob/f1bcca1b56ee91fe115d2a8d8fd731fd6ca38bb3/EIPS/eip-8141.md#fee-budget))."
+            },
+            {
+              "text": "**Signature lengths**: padding an `ARBITRARY` signature invalidates the tx instead of raising the payer's cost."
+            },
+            {
+              "text": "**Keyed nonces**: empty key set vs key `0`; single-use keys can't be reused."
+            },
+            {
+              "text": "**Post-quantum migration (8298 + 8151)**: an EOA that adopts code loses its ECDSA authority, both for txs and for contracts that `ecrecover` it (e.g. a paymaster signer). Frame txs approved by the adopted code keep working."
+            },
+            {
+              "text": "**`SENDALL`**: balance moves, code and storage stay; it errors inside `ASSERT` frames."
+            },
+            {
+              "text": "**Fork transition**: all 28 EIP-8253 accounts bumped in the first Bogota block, with identical state roots across clients."
+            },
+            {
+              "text": "RPC and tracing gaps from devnet-1 still apply ([known issues](https://notes.ethereum.org/@ethpandaops/bogota-devnet-1#Clients))."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Specs & Tests**"
+        },
+        {
+          "type": "list",
+          "label": "Execution Layer",
+          "items": [
+            {
+              "text": "[`tests-bogota-devnet@v2.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-bogota-devnet%40v2.0.0) from [`devnets/bogota/2`](https://github.com/ethereum/execution-specs/tree/devnets/bogota/2), released 2026-10-27",
+              "checked": true
+            },
+            {
+              "text": "Hive `bogota` / `bogota-quick` run v2.0.0 ([dashboard](https://hive.ethpandaops.io/#/group/bogota))"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Pre-launch Checklist",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "`tests-bogota-devnet@v2.0.0` released",
+              "checked": true
+            },
+            {
+              "text": "EIP-8253 list in the genesis config ([genesis-generator#335](https://github.com/ethpandaops/ethereum-genesis-generator/pull/335))",
+              "checked": false
+            },
+            {
+              "text": "geth `bogota-devnet-2` image (nethermind, ethrex, reth done)",
+              "checked": false
+            },
+            {
+              "text": "spamoor sends devnet-2 frame txs ([spamoor#312](https://github.com/ethpandaops/spamoor/pull/312))",
+              "checked": true
+            },
+            {
+              "text": "dora decoding devnet-2 frame txs ([dora#920](https://github.com/ethpandaops/dora/pull/920), needs a rebase onto spamoor master)",
+              "checked": false
+            },
+            {
+              "text": "ethereum-package auto-enables frames for `bogota` images ([ethereum-package#1512](https://github.com/ethpandaops/ethereum-package/pull/1512)); detection moves ahead of the Heze slot BPO in [#1513](https://github.com/ethpandaops/ethereum-package/pull/1513)",
+              "checked": true
+            },
+            {
+              "text": "devnet-2 config in [bogota-devnets](https://github.com/ethpandaops/bogota-devnets)",
+              "checked": false
+            },
+            {
+              "text": "Kurtosis run finalizes through the fork",
+              "checked": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Kurtosis example. ethereum-package enables frames for `bogota` images; geth joins once it has an image. EIP-8253 is skipped until [genesis-generator#335](https://github.com/ethpandaops/ethereum-genesis-generator/pull/335) is released:"
+        },
+        {
+          "type": "code",
+          "lang": "yaml",
+          "text": "participants:\n  - el_type: nethermind\n    el_image: ethpandaops/nethermind:bogota-devnet-2\n    cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:unstable-8e0aeef\n  - el_type: ethrex\n    el_image: ethpandaops/ethrex:bogota-devnet-2\n    cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:unstable-8e0aeef\n  - el_type: reth\n    el_image: ethpandaops/reth:bogota-devnet-2\n    cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:unstable-8e0aeef\n\nnetwork_params:\n  gloas_fork_epoch: 0\n  heze_fork_epoch: 1\n\nethereum_genesis_generator_params:\n  image: ethpandaops/ethereum-genesis-generator:6.2.7\n\nadditional_services:\n  - dora\n  - spamoor\n\nspamoor_params:\n  image: ethpandaops/spamoor:master\n  spammers:\n    - scenario: frametx\n      config:\n        throughput: 20"
+        },
+        {
+          "type": "prose",
+          "text": "Previous devnet spec for reference: https://notes.ethereum.org/@ethpandaops/bogota-devnet-1 Looking for focil? https://notes.ethereum.org/@ethpandaops/heze-devnet-3"
+        }
+      ]
+    }
+  ]
+}

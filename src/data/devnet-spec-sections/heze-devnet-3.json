@@ -1,0 +1,200 @@
+{
+  "id": "heze-devnet-3",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: heze-devnet-3 launch date: 21.10.2026",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: heze-devnet-3 launch date: 21.10.2026"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** Next spec devnet on the **Heze** fork. Keeps everything from [heze-devnet-2](https://notes.ethereum.org/@ethpandaops/heze-devnet-2) ([EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805), EIP-8015, EIP-8365) and adds EIP-8198 (CL + EL): slots go from 12s to **9s** at the Heze fork.\nExecution runs on ethrex `heze-devnet-3`; consensus clients (Lighthouse, Lodestar, Teku, Prysm) reuse their `heze-devnet-2` images, as the slot duration change is driven by config. 2 nodes per consensus client, 1600 validators.\n[bogota-devnet-0](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** Next spec devnet on the **Heze** fork. Keeps everything from [heze-devnet-2](https://notes.ethereum.org/@ethpandaops/heze-devnet-2) ([EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805), EIP-8015, EIP-8365) and adds EIP-8198 (CL + EL): slots go from 12s to **9s** at the Heze fork. Execution runs on ethrex `heze-devnet-3`; consensus clients (Lighthouse, Lodestar, Teku, Prysm) reuse their `heze-devnet-2` images, as the slot duration change is driven by config. 2 nodes per consensus client, 1600 validators. [bogota-devnet-0](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for heze-devnet-3",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Title",
+            "Layer",
+            "Status"
+          ],
+          "rows": [
+            [
+              "[EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)",
+              "Fork-choice enforced Inclusion Lists (FOCIL)",
+              "CL + EL",
+              ":heavy_check_mark:"
+            ],
+            [
+              "[EIP-8015](https://eips.ethereum.org/EIPS/eip-8015)",
+              "Remove `deposit` and `eth1data` fields",
+              "CL",
+              ":heavy_check_mark:"
+            ],
+            [
+              "[EIP-8365](https://eips.ethereum.org/EIPS/eip-8365)",
+              "Disallow new 0x00 validators",
+              "CL",
+              ":heavy_check_mark:"
+            ],
+            [
+              "[EIP-8198](https://eips.ethereum.org/EIPS/eip-8198)",
+              "Quick Slots",
+              "CL + EL",
+              ":new:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Testing focus",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**heze-devnet-2 regression**: FOCIL (IL lifecycle, timing windows, FOCIL × ePBS, IL req/resp), EIP-8015 and EIP-8365 must keep working."
+            },
+            {
+              "text": "**EIP-8198**: 12s → 9s slots derived from the fork configuration; IL deadlines and ePBS payload timing at the new slot length. On the EL, the base fee max change is derived from the block spacing (3/32 at 9s), and blob throughput per second is kept by a BPO at the Heze fork epoch (target 11, max 17, update fraction 12241084)."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Specs & Tests**"
+        },
+        {
+          "type": "list",
+          "label": "Consensus Layer",
+          "items": [
+            {
+              "text": "[v1.7.0-beta.5](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-beta.5) :hourglass:",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Execution Layer",
+          "items": [
+            {
+              "text": "`tests-heze-devnet@v3.0.0` (EIP-7805 + EIP-8198, filled from [`devnets/heze/3`](https://github.com/ethereum/execution-specs/tree/devnets/heze/3)) :hourglass:",
+              "checked": false
+            },
+            {
+              "text": "Baseline until then: [tests-heze-devnet@v2.0.1](https://github.com/ethereum/execution-specs/releases/tag/tests-heze-devnet%40v2.0.1) (heze-devnet-2 scope, EIP-7805 only, no EIP-8198)"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Open PRs**"
+        },
+        {
+          "type": "prose",
+          "text": "FOCIL PRs are tracked on [heze-devnet-1](https://notes.ethereum.org/@ethpandaops/heze-devnet-1#Open-PRs)."
+        },
+        {
+          "type": "list",
+          "label": "EIPs",
+          "items": [
+            {
+              "text": "[PR-12217 - Update EIP-8198: target 10-second slots and align with the reference specs](https://github.com/ethereum/EIPs/pull/12217) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-12552 - Update EIP-8198: derive base fee responsiveness from slot timing](https://github.com/ethereum/EIPs/pull/12552) Open :exclamation:"
+            },
+            {
+              "text": "[PR-12470 - Update EIP-7805: Rebase and update EIP-7805](https://github.com/ethereum/EIPs/pull/12470) Open :exclamation:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Consensus Specs",
+          "items": [
+            {
+              "text": "[PR-5592 - Add quick slots (EIP-8198)](https://github.com/ethereum/consensus-specs/pull/5592) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5710 - Derive EIP-8198 slot timing from fork configuration](https://github.com/ethereum/consensus-specs/pull/5710) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5717 - Return slot durations as tuples in `get_slot_durations`](https://github.com/ethereum/consensus-specs/pull/5717) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5718 - Add EIP-8198 to Heze](https://github.com/ethereum/consensus-specs/pull/5718) Open :exclamation:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Execution Specs",
+          "items": [
+            {
+              "text": "[EIP-8198](https://eips.ethereum.org/EIPS/eip-8198)",
+              "sub": [
+                "[PR-3703 - Implement EIP-8198 quick slots](https://github.com/ethereum/execution-specs/pull/3703) Merged :heavy_check_mark:",
+                "[PR-3812 - Extend EIP-8198 coverage](https://github.com/ethereum/execution-specs/pull/3812) Merged :heavy_check_mark:",
+                "[PR-3871 - Keep the blob schedule unchanged at Bogota](https://github.com/ethereum/execution-specs/pull/3871) Merged :heavy_check_mark:",
+                "[PR-3873 - Derive the Bogota base fee change from slot spacing](https://github.com/ethereum/execution-specs/pull/3873) Open :exclamation: (EIPs PR-12552)"
+              ]
+            },
+            {
+              "text": "[EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)",
+              "sub": [
+                "[PR-3502 - Skip inclusion-list variants whose entry cannot fit a list](https://github.com/ethereum/execution-specs/pull/3502) Merged :heavy_check_mark:",
+                "[PR-3410 - Check inclusionListSatisfied semantics and probe engine_getInclusionListV1](https://github.com/ethereum/execution-specs/pull/3410) Merged :heavy_check_mark:",
+                "[PR-3804 - Increase coverage for EIP-7805 tests](https://github.com/ethereum/execution-specs/pull/3804) Merged :heavy_check_mark:",
+                "[PR-3868 - Extend FOCIL test coverage](https://github.com/ethereum/execution-specs/pull/3868) Merged :heavy_check_mark:"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Kurtosis example:"
+        },
+        {
+          "type": "code",
+          "lang": "yaml",
+          "text": "participants_matrix:\n  el:\n    - el_type: ethrex\n      el_image: ethpandaops/ethrex:heze-devnet-3\n  cl:\n    - cl_type: lighthouse\n      cl_image: ethpandaops/lighthouse:heze-devnet-2\n      supernode: true\n    - cl_type: lodestar\n      cl_image: ethpandaops/lodestar:heze-devnet-2\n      supernode: true\n    - cl_type: teku\n      cl_image: ethpandaops/teku:heze-devnet-2\n      supernode: true\n    - cl_type: prysm\n      cl_image: ethpandaops/prysm-beacon-chain:heze-devnet-2\n      vc_image: ethpandaops/prysm-validator:heze-devnet-2\n      vc_extra_params:\n        - --enable-beacon-rest-api\n      supernode: true\n\nnetwork_params:\n  gloas_fork_epoch: 0\n  heze_fork_epoch: 1\n  slot_duration_ms_heze: 9000\n\nadditional_services:\n  - spamoor\n  - dora\n\nglobal_log_level: debug\n\nethereum_genesis_generator_params:\n  image: ethpandaops/ethereum-genesis-generator:6.2.7\n\ndora_params:\n  image: ethpandaops/dora:master"
+        },
+        {
+          "type": "prose",
+          "text": "Are you looking for frames? https://notes.ethereum.org/@ethpandaops/bogota-devnet-0"
+        }
+      ]
+    }
+  ]
+}

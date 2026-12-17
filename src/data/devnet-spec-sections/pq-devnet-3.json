@@ -1,0 +1,453 @@
+{
+  "id": "pq-devnet-3",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: pq-devnet-3 target launch date: 10.12.2026",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: pq-devnet-3 target launch date: 10.12.2026"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** The pq-devnet-2 spec with one change: aggregate proofs travel over WOOF on waggle instead of gossipsub. Same 65,536 validators, keys, hosts and validator split as pq-devnet-2, PQ from genesis.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** The pq-devnet-2 spec with one change: aggregate proofs travel over WOOF on waggle instead of gossipsub. Same 65,536 validators, keys, hosts and validator split as pq-devnet-2, PQ from genesis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Series",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Three networks on the same hosts, one after the other. Validators, keys, node layout and spec targets are identical; only the aggregate proof transport changes."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Network",
+            "Aggregate proof transport",
+            "Branch"
+          ],
+          "rows": [
+            [
+              "[pq-devnet-2](https://notes.ethereum.org/@ethpandaops/pq-devnet-2)",
+              "gossipsub (baseline)",
+              "`pq-devnet-2`"
+            ],
+            [
+              "**pq-devnet-3**",
+              "WOOF over waggle ([EIP-8529](https://github.com/ethereum/EIPs/pull/12792)), `PUSH_PHASE` 250 ms, `REQUEST_DELAY` 100 ms",
+              "`pq-devnet-2-waggle`"
+            ],
+            [
+              "[pq-devnet-4](https://notes.ethereum.org/@ethpandaops/pq-devnet-4)",
+              "WOOF + announce and pull, `PUSH_PHASE` 0 ms, `REQUEST_DELAY` 0 ms",
+              "`pq-devnet-2-wap`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Changes since pq-devnet-2",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Change",
+            "pq-devnet-2",
+            "pq-devnet-3"
+          ],
+          "rows": [
+            [
+              "Aggregate proof transport",
+              "gossipsub `beacon_aggregate_and_proof`",
+              "WOOF over waggle ([EIP-8529](https://github.com/ethereum/EIPs/pull/12792)), `PUSH_PHASE` 250 ms, `REQUEST_DELAY` 100 ms"
+            ],
+            [
+              "Client branch",
+              "`pq-devnet-2`",
+              "`pq-devnet-2-waggle`"
+            ],
+            [
+              "Fork versions",
+              "Seeded from `pq-devnet-2`",
+              "Seeded from `pq-devnet-3`"
+            ],
+            [
+              "Hosts",
+              "Mixed CPUs, most without AVX-512 and GFNI until 10.12",
+              "Every host has AVX-512, GFNI and VPCLMULQDQ"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "`DEPOSIT_CHAIN_ID` stays `708091750` and the mnemonic is the same, so the validator keys (ERC-8517) and the genesis validator set are those of pq-devnet-2."
+        }
+      ]
+    },
+    {
+      "heading": "Targets",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Component",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Consensus spec",
+              "[`ethereum/consensus-specs@66f143ec`](https://github.com/ethereum/consensus-specs/commit/66f143ec87da07452e3059b0954584014043125e) (`pq` branch) ([reference tests](https://github.com/ethereum/consensus-specs/actions/runs/46771372083))"
+            ],
+            [
+              "Seed derivation",
+              "[ERC-8517 `@c431c065`](https://github.com/ethereum/ERCs/blob/c431c06599b67dc7cd8385339b930fef0dfad507/ERCS/erc-8517.md)"
+            ],
+            [
+              "Keystore",
+              "[ERC-8519 `@c3874cb5`](https://github.com/ethereum/ERCs/blob/c3874cb53668850bddb0409aa4e27bfcfa0670e9/ERCS/erc-8519.md)"
+            ],
+            [
+              "leanVM",
+              "v0.19.2 (0.19.0 is compatible)"
+            ],
+            [
+              "Telemetry",
+              "[`ethDreamer/pq-measurement-spec@51beb1f1`](https://github.com/ethDreamer/pq-measurement-spec/tree/51beb1f1), wire `eth.telemetry/0.6`, behind `--telemetry-events=pq,cl`"
+            ],
+            [
+              "Execution layer",
+              "[tests@v21.0.3](https://github.com/ethereum/execution-specs/releases/tag/tests%40v21.0.3)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Network",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Class",
+            "Nodes",
+            "Validators per node",
+            "Custody groups",
+            "Down / up",
+            "Added latency"
+          ],
+          "rows": [
+            [
+              "Supernode",
+              "127",
+              "500 (one node 416)",
+              "128",
+              "1 Gbit / 1 Gbit",
+              "None"
+            ],
+            [
+              "Large",
+              "30",
+              "64",
+              "64",
+              "100 / 50 Mbit",
+              "15 ± 5 ms"
+            ],
+            [
+              "Small",
+              "25",
+              "8",
+              "8",
+              "50 / 15 Mbit",
+              "40 ± 10 ms"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Client",
+            "Supernode",
+            "Large",
+            "Small",
+            "Validators"
+          ],
+          "rows": [
+            [
+              "Lighthouse",
+              "50",
+              "7",
+              "9",
+              "25,436"
+            ],
+            [
+              "Prysm",
+              "30",
+              "4",
+              "6",
+              "15,304"
+            ],
+            [
+              "Nimbus",
+              "11",
+              "9",
+              "1",
+              "6,084"
+            ],
+            [
+              "Teku",
+              "7",
+              "2",
+              "4",
+              "3,660"
+            ],
+            [
+              "Lodestar",
+              "7",
+              "2",
+              "2",
+              "3,644"
+            ],
+            [
+              "Grandine",
+              "6",
+              "2",
+              "1",
+              "3,136"
+            ],
+            [
+              "ethlambda",
+              "8",
+              "2",
+              "1",
+              "4,136"
+            ],
+            [
+              "Silver",
+              "8",
+              "2",
+              "1",
+              "4,136"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Every execution client is geth."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Epochs (mod 40)",
+            "Committees per slot",
+            "Validators per committee"
+          ],
+          "rows": [
+            [
+              "0-7",
+              "1",
+              "2,048"
+            ],
+            [
+              "8-15",
+              "2",
+              "1,024"
+            ],
+            [
+              "16-23",
+              "4",
+              "512"
+            ],
+            [
+              "24-31",
+              "8",
+              "256"
+            ],
+            [
+              "32-39",
+              "16",
+              "128"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Tooling",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Tool",
+            "Pin"
+          ],
+          "rows": [
+            [
+              "Genesis generator",
+              "[`ethpandaops/ethereum-genesis-generator@7883808`](https://github.com/ethpandaops/ethereum-genesis-generator/commit/7883808) (`pq`), image `ethpandaops/ethereum-genesis-generator:pq`"
+            ],
+            [
+              "Genesis state",
+              "[`ethpandaops/eth-beacon-genesis@3476158`](https://github.com/ethpandaops/eth-beacon-genesis/commit/34761583630ae42956a9378a92cc4d20b6221415) (`pq`)"
+            ],
+            [
+              "go-eth2-client",
+              "[`pk910/pq-upstream-sync-v0.30.3@97971362`](https://github.com/ethpandaops/go-eth2-client/pull/76)"
+            ],
+            [
+              "Key generator",
+              "`ghcr.io/ethpandaops/eth2-val-tools:master`, `pq-keys`"
+            ],
+            [
+              "Kurtosis keys",
+              "`https://pq-keys.ethpandaops.io/public/v2/kurtosis/1000/`, first 1,000 keys of the default mnemonic on network ID `3151908`"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "sh",
+          "text": "docker run --rm --gpus all -u \"$(id -u):$(id -g)\" -v ~/pq-keys:/out ghcr.io/ethpandaops/eth2-val-tools:master \\\n  pq-keys --mnemonic \"<mnemonic>\" --chain-id <chain_id> --source-min 0 --source-max <count> --out-loc /out"
+        },
+        {
+          "type": "prose",
+          "text": "About 1.1 s per key on an RTX 5090, 19 h for 65,536 keys."
+        }
+      ]
+    },
+    {
+      "heading": "Check values",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Default ethereum-package mnemonic, chain ID `3151908`, validator role."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Account",
+            "leanXMSS public key",
+            "VRF root"
+          ],
+          "rows": [
+            [
+              "0",
+              "`7af1834ab2c0d654f5f7a262e1c7d1422a57718cb03a1a437072a22087d08da1`",
+              "`6f3f2b849d7f825151764bf862b1b132b80cd2b6e38b7024002c1a23aeb4c9d6`"
+            ],
+            [
+              "1",
+              "`dbd6d5a5e0ac91de2d96f48d3b0a4811dc549e671386e6854f6d8ca73e912ba4`",
+              "`57f59083c25b4e982c4641a897472105cac37f1b2ac6dc3445e17ae707a7353a`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Client images",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Branch heads on 10.12. Images are `ethpandaops/<client>:pq-devnet-2-waggle`."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Client",
+            "`pq-devnet-2-waggle`"
+          ],
+          "rows": [
+            [
+              "Lighthouse",
+              "`477a4bc`"
+            ],
+            [
+              "Prysm",
+              "`5a7ecd4`"
+            ],
+            [
+              "Nimbus",
+              "`fb3986d`"
+            ],
+            [
+              "Teku",
+              "`5a193b9`"
+            ],
+            [
+              "Lodestar",
+              "`d3cad31`"
+            ],
+            [
+              "Grandine",
+              "`9b3645a`"
+            ],
+            [
+              "ethlambda",
+              "`8858159`"
+            ],
+            [
+              "Silver",
+              "`5648166`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PRs",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "[PR-2214 - Add ERC: Post-Quantum Validator Seed Derivation](https://github.com/ethereum/ERCs/pull/2214) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-2215 - Add ERC: Post-Quantum Validator and Builder Keystore](https://github.com/ethereum/ERCs/pull/2215) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5879 - Add X_COMMITTEE_COUNTS to rotate committee counts](https://github.com/ethereum/consensus-specs/pull/5879) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-76 - Re-sync pq onto upstream v0.30.3](https://github.com/ethpandaops/go-eth2-client/pull/76) Open :exclamation:"
+            },
+            {
+              "text": "[PR-341 - feat: generate genesis for the consensus-specs pq fork](https://github.com/ethpandaops/ethereum-genesis-generator/pull/341) Open :exclamation:"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Previous devnet: https://notes.ethereum.org/@ethpandaops/pq-devnet-2"
+        }
+      ]
+    }
+  ]
+}

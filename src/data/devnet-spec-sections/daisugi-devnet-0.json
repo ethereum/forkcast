@@ -1,0 +1,412 @@
+{
+  "id": "daisugi-devnet-0",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: daisugi-devnet-0 launched on **2026-11-18 15:00:00 UTC**. The Daisugi fork activates at epoch 10 (**16:04:00 UTC**).",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: daisugi-devnet-0 launched on **2026-11-18 15:00:00 UTC**. The Daisugi fork activates at epoch 10 (**16:04:00 UTC**)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** Post-quantum transaction devnet: native frame transactions (EIP-8141) with keyed nonces (EIP-8250) from genesis, and recursive STARK proof aggregation of post-quantum signatures (EIP-8288) from the Daisugi fork. Daisugi is a CL fork on top of **Electra**; Fulu, Gloas, Heze and the BPO forks are not scheduled.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** Post-quantum transaction devnet: native frame transactions (EIP-8141) with keyed nonces (EIP-8250) from genesis, and recursive STARK proof aggregation of post-quantum signatures (EIP-8288) from the Daisugi fork. Daisugi is a CL fork on top of **Electra**; Fulu, Gloas, Heze and the BPO forks are not scheduled."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "text": ":boom: Daisugi is experimental and not a scheduled mainnet fork. The EIP-8288 format follows the Nethermind prototype where the EIP is still open (see [Open questions](#Open-questions)).",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":boom: Daisugi is experimental and not a scheduled mainnet fork. The EIP-8288 format follows the Nethermind prototype where the EIP is still open (see [Open questions](#Open-questions))."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP list for daisugi-devnet-0",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Title",
+            "Active from"
+          ],
+          "rows": [
+            [
+              "[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141)",
+              "Frame Transaction (type `0x06`)",
+              "EL genesis (`eip8141PrototypeTime`)"
+            ],
+            [
+              "[EIP-8250](https://eips.ethereum.org/EIPS/eip-8250)",
+              "Keyed Nonces",
+              "EL genesis"
+            ],
+            [
+              "[EIP-8288](https://eips.ethereum.org/EIPS/eip-8288)",
+              "Recursive STARK proof of post-quantum signatures",
+              "Daisugi fork (`eip8288PrototypeTime`)"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "The reference implementation is Nethermind [`feature/eip8288-lean`](https://github.com/NethermindEth/nethermind/tree/feature/eip8288-lean) ([#15955](https://github.com/NethermindEth/nethermind/pull/15955)). EIP-8141 follows the rules of that commit: the signature hash commits to signature lengths ([EIPs#12502](https://github.com/ethereum/EIPs/pull/12502)) and `fees` is `[max_fee, max_priority_fee_per_gas]`."
+        }
+      ]
+    },
+    {
+      "heading": "Network parameters",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Parameter",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Network name",
+              "`daisugi-devnet-0`"
+            ],
+            [
+              "Chain ID",
+              "`701563864` (`0x29d103d8`)"
+            ],
+            [
+              "Preset",
+              "mainnet"
+            ],
+            [
+              "Slot time",
+              "12 s (`SLOT_DURATION_MS: 12000`)"
+            ],
+            [
+              "Genesis time",
+              "`1795014000` (2026-11-18 15:00:00 UTC)"
+            ],
+            [
+              "EL genesis block",
+              "`0x3c3a46744395b7beae03e0f994ec80c46d1b8d7646aced7e7b0501dcded7765d` (timestamp `1795013940`)"
+            ],
+            [
+              "Genesis validators root",
+              "`0xbb8095d1b2aadfbc87d5981cd3783ce5e4cbb85e81de5a557593ac64c12eba98`"
+            ],
+            [
+              "`GENESIS_FORK_VERSION`",
+              "`0x10683924`"
+            ],
+            [
+              "`ELECTRA_FORK_EPOCH`",
+              "`0`"
+            ],
+            [
+              "`DAISUGI_FORK_VERSION`",
+              "`0xd0683924`"
+            ],
+            [
+              "`DAISUGI_FORK_EPOCH`",
+              "`10` (slot 320)"
+            ],
+            [
+              "`eip8141PrototypeTime`",
+              "`1795013940` (EL genesis)"
+            ],
+            [
+              "`eip8288PrototypeTime`",
+              "`1795017840` (2026-11-18 16:04:00 UTC)"
+            ],
+            [
+              "Fulu, Gloas, Heze, BPO 1-2",
+              "not scheduled (`18446744073709551615`)"
+            ],
+            [
+              "Gas limit",
+              "`60000000`"
+            ],
+            [
+              "`MAX_PAYLOAD_SIZE`",
+              "`20971520`"
+            ],
+            [
+              "Validators",
+              "4000, each 2048 ETH with `0x02` withdrawal credentials"
+            ],
+            [
+              "Deposit contract",
+              "`0x00000000219ab540356cBB839Cbe05303d7705Fa`"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Config files (`config.yaml`, `genesis.json`, `genesis.ssz`, bootnodes): [network-configs/devnet-0/metadata](https://github.com/ethpandaops/daisugi-devnets/tree/master/network-configs/devnet-0/metadata)."
+        },
+        {
+          "type": "prose",
+          "text": "**Genesis predeploys**"
+        },
+        {
+          "type": "prose",
+          "text": "Both with nonce 1, balance 0 and empty storage:"
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Address",
+            "Code",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "`0x81413f0cF12e9b6a49B1D0439E081c577D57FfFf`",
+              "`0x60083614600a575f5ffd5b5f3560c01c4211601657005b5f5ffd`",
+              "EIP-8141 expiry verifier"
+            ],
+            [
+              "`0x8250968C12e01A19d6F667b9B2F3b3A4d0e51cB7`",
+              "`0x60006000fd`",
+              "EIP-8250 `NONCE_MANAGER`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Consensus layer changes",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Daisugi extends the **Electra** containers. It does not include Fulu (no PeerDAS, no `proposer_lookahead`) or Gloas."
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "`ExecutionPayload` gains `recursive_stark_proof: ByteList[8388608]` as its last field."
+            },
+            {
+              "text": "`ExecutionPayloadHeader` gains `recursive_stark_proof_root: Root` as its last field (the `hash_tree_root` of the proof list)."
+            },
+            {
+              "text": "`BeaconBlockBody`, `BeaconBlock`, `SignedBeaconBlock`, `BeaconState` and the blinded/builder variants are the Electra containers with these two types."
+            },
+            {
+              "text": "A block without post-quantum dependencies carries an empty proof."
+            },
+            {
+              "text": "Beacon API: `version` / `Eth-Consensus-Version` is `daisugi`."
+            },
+            {
+              "text": "Fork digest: computed from `DAISUGI_FORK_VERSION` and the genesis validators root, without the Fulu blob-parameter mix-in."
+            },
+            {
+              "text": "Block hash check: the CL rebuilds the EL header from `keccak256(starkProof)` and a dependency hash it derives from the block's frame transactions, and rejects the block on a mismatch."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Go types for tooling: [go-eth2-client#69](https://github.com/ethpandaops/go-eth2-client/pull/69)."
+        }
+      ]
+    },
+    {
+      "heading": "Engine API",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "The Electra method versions stay in use after the fork: `engine_newPayloadV4`, `engine_getPayloadV4`, `engine_forkchoiceUpdatedV3`."
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "`ExecutionPayload` JSON gains `starkProof` (hex bytes) from the Daisugi fork on."
+            },
+            {
+              "text": "`engine_getPayloadBodies*` responses carry the proof; the CL checks it against the stored header root."
+            },
+            {
+              "text": "The EL derives the header commitments itself: `keccak256(stark_proof)` and `block_deps_hash`."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Execution layer notes",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "Post-quantum transactions are submitted as proof wrappers with `eth_sendProofWrapper`."
+            },
+            {
+              "text": "Accepted signature schemes: leanSPHINCS (`0x10`) and generic leanSTARK (`0x11`)."
+            },
+            {
+              "text": "Nethermind must run with `--TxPool.FrameTxMaxVerifyGas=500000` and `--TxPool.BlobsSupport=Disabled`. Without the second flag, post-quantum transactions do not propagate between nodes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Clients",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Client",
+            "Source",
+            "Image"
+          ],
+          "rows": [
+            [
+              "Nethermind",
+              "[`feature/eip8288-lean`](https://github.com/NethermindEth/nethermind/tree/feature/eip8288-lean) @ `af50ed19`",
+              "`ethpandaops/nethermind:daisugi-devnet-0`"
+            ],
+            [
+              "Lighthouse",
+              "v8.2.2 (`e423a667`) + the [`eip8288-lean`](https://github.com/asanso/AA-PQ/tree/main/aggregation/frames/consensus/eip8288-lean) patch series from asanso/AA-PQ @ `4b0a11e`",
+              "`ethpandaops/lighthouse:daisugi-devnet-0`"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "The devnet runs 4 validator nodes (1000 validators each) and 1 bootnode, all Nethermind + Lighthouse. No other client implements Daisugi yet."
+        }
+      ]
+    },
+    {
+      "heading": "Open questions",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**`DEPS_HASH`.** EIP-8288 leaves the hash function open; the devnet uses Keccak-256, as Nethermind does."
+            },
+            {
+              "text": "**leanSTARK scheme `0x11`.** Accepted beside leanSPHINCS `0x10`, which deviates from the EIP. Its entries are hashed in a second list under the `eip8288/leanstark-deps` domain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Tooling",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Tool",
+            "Status"
+          ],
+          "rows": [
+            [
+              "[Dora](https://dora.daisugi-devnet-0.ethpandaops.io)",
+              "Daisugi fork and STARK proof size/root per block ([dora#938](https://github.com/ethpandaops/dora/pull/938))"
+            ],
+            [
+              "[Checkpoint sync](https://checkpoint-sync.daisugi-devnet-0.ethpandaops.io)",
+              "serves Daisugi states and blocks ([checkpointz#269](https://github.com/ethpandaops/checkpointz/pull/269))"
+            ],
+            [
+              "[Forky](https://forky.daisugi-devnet-0.ethpandaops.io), [Forkmon](https://forkmon.daisugi-devnet-0.ethpandaops.io), [Tracoor](https://tracoor.daisugi-devnet-0.ethpandaops.io)",
+              "enabled"
+            ],
+            [
+              "[Faucet](https://faucet.daisugi-devnet-0.ethpandaops.io), [RPC](https://rpc.daisugi-devnet-0.ethpandaops.io), [Beacon API](https://beacon.daisugi-devnet-0.ethpandaops.io)",
+              "enabled"
+            ],
+            [
+              "Genesis generator",
+              "`DAISUGI_FORK_EPOCH` support in [ethereum-genesis-generator#340](https://github.com/ethpandaops/ethereum-genesis-generator/pull/340), image `ethpandaops/ethereum-genesis-generator:daisugi-devnets`"
+            ],
+            [
+              "Assertoor, Syncoor, Xatu, Buildoor",
+              "disabled, no Daisugi support"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Testing focus",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**Fork transition**: Electra to Daisugi at epoch 10, finality through the fork."
+            },
+            {
+              "text": "**Post-quantum transactions**: valid proof wrappers are included; corrupt, early (pre-fork) and replayed wrappers are rejected."
+            },
+            {
+              "text": "**Proof blocks**: blocks with dependencies carry a proof of roughly 250 kB; all nodes agree on the proof and the block hash."
+            },
+            {
+              "text": "**Propagation**: a wrapper sent to one node reaches the others before inclusion."
+            },
+            {
+              "text": "**Sync**: a node synced from genesis and one synced from a checkpoint reach the same head."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Kurtosis example with ethereum-package `5795b77e65235ad223d4d3b413b2739190bf60cc`. The package uses the generator's built-in CL config template, so the generator image must append `DAISUGI_FORK_VERSION` and `DAISUGI_FORK_EPOCH` to `config.yaml`:"
+        },
+        {
+          "type": "code",
+          "lang": "yaml",
+          "text": "participants:\n  - el_type: nethermind\n    el_image: ethpandaops/nethermind:daisugi-devnet-0\n    el_extra_params:\n      - --TxPool.FrameTxMaxVerifyGas=500000\n      - --TxPool.BlobsSupport=Disabled\n    cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:daisugi-devnet-0\n    count: 4\n\nnetwork_params:\n  preset: mainnet\n  seconds_per_slot: 12\n  genesis_gaslimit: 60000000\n  max_payload_size: 20971520\n  withdrawal_type: \"0x02\"\n  validator_balance: 2048\n  electra_fork_epoch: 0\n  fulu_fork_epoch: 18446744073709551615\n  gloas_fork_epoch: 18446744073709551615\n\nethereum_genesis_generator_params:\n  image: ethpandaops/ethereum-genesis-generator:daisugi-devnets\n  extra_env:\n    DAISUGI_FORK_EPOCH: \"1\"\n\nadditional_services:\n  - dora\n  - checkpointz\n\ndora_params:\n  image: ethpandaops/dora:daisugi-support-latest\n\ncheckpointz_params:\n  image: ethpandaops/checkpointz:daisugi-support"
+        },
+        {
+          "type": "prose",
+          "text": "Devnet repository: https://github.com/ethpandaops/daisugi-devnets"
+        }
+      ]
+    }
+  ]
+}

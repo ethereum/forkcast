@@ -1,0 +1,464 @@
+{
+  "id": "bal-devnet-7",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: bal-devnet-7 target launch: **Monday 18.05** (subject to ACDT today).",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: bal-devnet-7 target launch: **Monday 18.05** (subject to ACDT today)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Last `bal-` prefixed devnet.** Consolidates the bal-devnet-3 optimisations with the EIP-8037 spec changes finalised since bal-devnet-6 — confirmed in [`tests-bal@v7.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-bal@v7.0.0). Future devnet releases will be prefixed `glamsterdam-`.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Last `bal-` prefixed devnet.** Consolidates the bal-devnet-3 optimisations with the EIP-8037 spec changes finalised since bal-devnet-6 — confirmed in [`tests-bal@v7.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-bal@v7.0.0). Future devnet releases will be prefixed `glamsterdam-`."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": "❗ **EIP-8037 final shape** — all spec changes for the EIP land here, pulled from four EIPs PRs: [#11573](https://github.com/ethereum/EIPs/pull/11573) (fixed CPSB + frame accounting, **merged**), [#11606](https://github.com/ethereum/EIPs/pull/11606) (SELFDESTRUCT charges, **merged**), [#11611](https://github.com/ethereum/EIPs/pull/11611) (bal-devnet-6 bug fixes, open), [#11616](https://github.com/ethereum/EIPs/pull/11616) (parameter recalibration, open). EELS reference branch: [`devnets/bal/7`](https://github.com/ethereum/execution-specs/tree/devnets/bal/7).",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "❗ **EIP-8037 final shape** — all spec changes for the EIP land here, pulled from four EIPs PRs: [#11573](https://github.com/ethereum/EIPs/pull/11573) (fixed CPSB + frame accounting, **merged**), [#11606](https://github.com/ethereum/EIPs/pull/11606) (SELFDESTRUCT charges, **merged**), [#11611](https://github.com/ethereum/EIPs/pull/11611) (bal-devnet-6 bug fixes, open), [#11616](https://github.com/ethereum/EIPs/pull/11616) (parameter recalibration, open). EELS reference branch: [`devnets/bal/7`](https://github.com/ethereum/execution-specs/tree/devnets/bal/7)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": "❗ **Parameters:** `cost_per_state_byte` **`1174 → 1530`** (fixed), `STATE_BYTES_PER_NEW_ACCOUNT` `112 → 120`, `STATE_BYTES_PER_STORAGE_SET` `32 → 64`, `STATE_BYTES_PER_AUTH_BASE` unchanged at `23`. `SYSTEM_CALL_GAS_LIMIT` raised from `30M` to `30M + STATE_BYTES_PER_STORAGE_SET × CPSB × SYSTEM_MAX_SSTORES_PER_CALL` (`SYSTEM_MAX_SSTORES_PER_CALL = 16`); the extra is allocated to `state_gas_reservoir` so system calls cannot OOG on state-gas growth alone.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "❗ **Parameters:** `cost_per_state_byte` **`1174 → 1530`** (fixed), `STATE_BYTES_PER_NEW_ACCOUNT` `112 → 120`, `STATE_BYTES_PER_STORAGE_SET` `32 → 64`, `STATE_BYTES_PER_AUTH_BASE` unchanged at `23`. `SYSTEM_CALL_GAS_LIMIT` raised from `30M` to `30M + STATE_BYTES_PER_STORAGE_SET × CPSB × SYSTEM_MAX_SSTORES_PER_CALL` (`SYSTEM_MAX_SSTORES_PER_CALL = 16`); the extra is allocated to `state_gas_reservoir` so system calls cannot OOG on state-gas growth alone."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": "❗ **eth/70 (EIP-7975) and eth/71 (EIP-8159) are now mandatory** — moved from `optional` after the SFI check in #block-access-lists (2026-05-08). Every EL must support both for bal-devnet-7.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "❗ **eth/70 (EIP-7975) and eth/71 (EIP-8159) are now mandatory** — moved from `optional` after the SFI check in #block-access-lists (2026-05-08). Every EL must support both for bal-devnet-7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for bal-devnet-7",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Title",
+            "Status"
+          ],
+          "rows": [
+            [
+              "[EIP-7708](https://eips.ethereum.org/EIPS/eip-7708)",
+              "ETH transfers emit a log (incl. CREATE/CREATE2)",
+              ""
+            ],
+            [
+              "[EIP-7778](https://eips.ethereum.org/EIPS/eip-7778)",
+              "Block Gas Accounting without Refunds",
+              ""
+            ],
+            [
+              "[EIP-7843](https://eips.ethereum.org/EIPS/eip-7843)",
+              "SLOTNUM opcode",
+              ""
+            ],
+            [
+              "[EIP-7928](https://eips.ethereum.org/EIPS/eip-7928)",
+              "Block-Level Access Lists",
+              ""
+            ],
+            [
+              "[EIP-7954](https://eips.ethereum.org/EIPS/eip-7954)",
+              "Increase Maximum Contract Size",
+              ""
+            ],
+            [
+              "[EIP-7975](https://eips.ethereum.org/EIPS/eip-7975)",
+              "eth/70 – partial block receipt lists",
+              ":exclamation: **required**"
+            ],
+            [
+              "[EIP-7976](https://eips.ethereum.org/EIPS/eip-7976)",
+              "Increase Calldata Floor Cost (64/64)",
+              ""
+            ],
+            [
+              "[EIP-7981](https://eips.ethereum.org/EIPS/eip-7981)",
+              "Increase Access List Cost",
+              ""
+            ],
+            [
+              "[EIP-8024](https://eips.ethereum.org/EIPS/eip-8024)",
+              "Backward compatible SWAPN, DUPN, EXCHANGE",
+              ""
+            ],
+            [
+              "[EIP-8037](https://eips.ethereum.org/EIPS/eip-8037)",
+              "State Creation Gas — **CPSB=1530**, system-call gas bump, halt/revert + SELFDESTRUCT refunds",
+              ":up:"
+            ],
+            [
+              "[EIP-8159](https://eips.ethereum.org/EIPS/eip-8159)",
+              "eth/71 – Block Access List Exchange",
+              ":exclamation: **required**"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Key:** :up: updated since bal-devnet-6 · :exclamation: scope changed"
+        }
+      ]
+    },
+    {
+      "heading": "EIP-8037 spec changes in bal-devnet-7",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Per the [`tests-bal@v7.0.0` release notes](https://github.com/ethereum/execution-specs/releases/tag/tests-bal@v7.0.0). EELS branch: `devnets/bal/7`."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "#",
+            "Change",
+            "EIPs PR",
+            "EELS PR / commit"
+          ],
+          "rows": [
+            [
+              "1",
+              "Parameters: `CPSB 1174 → 1530`, `NEW_ACCOUNT 112 → 120`, `STORAGE_SET 32 → 64` (whole-suite recalibration)",
+              "[#11616](https://github.com/ethereum/EIPs/pull/11616) (open)",
+              "[specs#2827](https://github.com/ethereum/execution-specs/pull/2827)"
+            ],
+            [
+              "2",
+              "`SYSTEM_CALL_GAS_LIMIT = 30M + STATE_BYTES_PER_STORAGE_SET × CPSB × SYSTEM_MAX_SSTORES_PER_CALL` (16 slots). Extra goes to `state_gas_reservoir` so system calls can't OOG on state-gas alone.",
+              "—",
+              "commit [`7b3e8016`](https://github.com/ethereum/execution-specs/commit/7b3e8016b1)"
+            ],
+            [
+              "3",
+              "Top-level exceptional halt: refund full `state_gas_used`, including the portion that spilled into `gas_left`, back to the reservoir",
+              "[#11611](https://github.com/ethereum/EIPs/pull/11611) (open)",
+              "[specs#2815](https://github.com/ethereum/execution-specs/pull/2815)"
+            ],
+            [
+              "4",
+              "EIP-7702 authorization state-gas refund is included in `block.state_gas_used` — block-level 2D accounting now matches per-tx",
+              "[#11611](https://github.com/ethereum/EIPs/pull/11611) (open)",
+              "[specs#2816](https://github.com/ethereum/execution-specs/pull/2816)"
+            ],
+            [
+              "5",
+              "Tx-level CREATE halt/revert: refund intrinsic `NEW_ACCOUNT × CPSB` charge to the reservoir",
+              "[#11611](https://github.com/ethereum/EIPs/pull/11611) (open)",
+              "[specs#2823](https://github.com/ethereum/execution-specs/pull/2823)"
+            ],
+            [
+              "6",
+              "Isolated `0 → x → 0` SSTORE refund: same-frame revert returns the charge to the reservoir (no propagation as refund)",
+              "[#11611](https://github.com/ethereum/EIPs/pull/11611) (open)",
+              "[specs#2823](https://github.com/ethereum/execution-specs/pull/2823)"
+            ],
+            [
+              "7",
+              "CREATE address-collision: regular gas burned by the collision is now counted in block regular gas",
+              "[#11611](https://github.com/ethereum/EIPs/pull/11611) (open)",
+              "[specs#2823](https://github.com/ethereum/execution-specs/pull/2823)"
+            ],
+            [
+              "8",
+              "Tx-level CREATE + same-tx `SELFDESTRUCT`: refund intrinsic `NEW_ACCOUNT × CPSB` so a non-persisting account isn't over-charged",
+              "[#11606](https://github.com/ethereum/EIPs/pull/11606) (merged)",
+              "[specs#2828](https://github.com/ethereum/execution-specs/pull/2828)"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Changes 3–8 directly close the bugs Dragan reported in `#el-testing` on 2026-05-04 against `snobal-devnet-6@v1.1.x` (tx-CREATE halt/revert, 7702-in-`block.state_gas_used`, isolated `0→x→0`, CREATE-collision). The `SELFDESTRUCT` charge clarification (#11606) was an outcome of the bal-devnet-6 review and is now spec-canonical."
+        },
+        {
+          "type": "table",
+          "label": "Other changes vs. bal-devnet-6",
+          "header": [
+            "Area",
+            "bal-devnet-6",
+            "bal-devnet-7"
+          ],
+          "rows": [
+            [
+              "Reference block gas limit (for CPSB derivation)",
+              "96M",
+              "**150M** — devnet `gas_limit` raised to match"
+            ],
+            [
+              "Target state growth",
+              "100 GiB/yr",
+              "**120 GiB/yr**"
+            ],
+            [
+              "eth/70 (EIP-7975)",
+              "optional",
+              "**mandatory**"
+            ],
+            [
+              "eth/71 (EIP-8159)",
+              "optional",
+              "**mandatory**"
+            ],
+            [
+              "`STATE_BYTES_PER_AUTH_BASE`",
+              "23",
+              "23 (unchanged; called out for completeness)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Execution Layer Client Support",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Geth",
+            "Besu",
+            "Reth",
+            "Nethermind",
+            "Erigon",
+            "Nimbus-EL",
+            "Ethrex"
+          ],
+          "rows": [
+            [
+              "7708 / 7778 / 7843 / 7928 / 7954 / 7976 / 7981 / 8024",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "7975 (eth/70 — **required**)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "8037 (CPSB=1530 + #11611)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "8159 (eth/71 — **required**)",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅",
+              "✅"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Consensus Layer",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Unchanged from bal-devnet-6. CL teams rebuild against `devnets/bal/7` images."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Feature/EIP",
+            "Lodestar",
+            "Lighthouse",
+            "Prysm"
+          ],
+          "rows": [
+            [
+              "EIP-7928",
+              "✅",
+              "✅",
+              "bal-devnet-1"
+            ],
+            [
+              "EIP-7843",
+              "✅",
+              "✅",
+              "❌"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "`consensus-specs` stays on [`v1.6.1`](https://github.com/ethereum/consensus-specs/releases/tag/v1.6.1)."
+        }
+      ]
+    },
+    {
+      "heading": "Test releases",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**Consensus specs:** [`v1.6.1`](https://github.com/ethereum/consensus-specs/releases/tag/v1.6.1) — unchanged."
+            },
+            {
+              "text": "**Execution specs (EELS):** [`tests-bal@v7.2.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-bal@v7.2.0). Branch [`devnets/bal/7`](https://github.com/ethereum/execution-specs/tree/devnets/bal/7)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Open execution-apis PRs",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "PR",
+            "Author",
+            "Note"
+          ],
+          "rows": [
+            [
+              "[#794](https://github.com/ethereum/execution-apis/pull/794)",
+              "`nero_eth`",
+              "`BlockAccessIndex` `uint64 → uint32`, `blockAccessListHash` on block header, `debug_getRawBlockAccessList`, error code → `-32001 Resource not found`. **Required for bal-devnet-7.**"
+            ],
+            [
+              "[#786](https://github.com/ethereum/execution-apis/pull/786)",
+              "`mkalinin`",
+              "Engine: restrict no-reorg to known-finalized prefix. Required for Glamsterdam, optional here."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Client BAL features",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Unchanged from bal-devnet-6 — per-client flag tables are at https://notes.ethereum.org/@ethpandaops/bal-devnet-6#Feature-flags."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EL Client",
+            "Exec Par.",
+            "Batch IO",
+            "State Par."
+          ],
+          "rows": [
+            [
+              "Geth",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "Nethermind",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "Erigon",
+              "✅",
+              "❓",
+              "❓"
+            ],
+            [
+              "Besu",
+              "✅",
+              "✅",
+              "✅"
+            ],
+            [
+              "Reth",
+              "✅",
+              "✅",
+              "✅"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "yaml",
+          "text": "participants:\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-7\n    supernode: true\n    el_type: geth\n    el_image: ethpandaops/geth:bal-devnet-7\n    el_extra_params: [\"--history.state=0\", \"--gcmode=archive\", \"--syncmode=full\"]\n    count: 1\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-7\n    supernode: true\n    el_type: besu\n    el_image: ethpandaops/besu:bal-devnet-7\n    count: 1\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-7\n    supernode: true\n    el_type: reth\n    el_image: ethpandaops/reth:bal-devnet-7\n    el_extra_params: [\"--txpool.max-account-slots=256\"]\n    count: 1\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-7\n    supernode: true\n    el_type: nethermind\n    el_image: ethpandaops/nethermind:bal-devnet-7\n    count: 1\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-7\n    supernode: true\n    el_type: erigon\n    el_image: ethpandaops/erigon:bal-devnet-7\n    count: 1\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-7\n    supernode: true\n    el_type: ethrex\n    el_image: ethpandaops/ethrex:bal-devnet-7\n    el_extra_params: [\"--syncmode=full\", \"--http.api=eth,net,web3,debug,admin,txpool\"]\n    count: 1\n  - cl_type: lighthouse\n    cl_image: ethpandaops/lighthouse:bal-devnet-7\n    supernode: true\n    el_type: nimbus\n    el_image: ethpandaops/nimbus-eth1:bal-devnet-7\n    count: 1\nnetwork_params:\n  preset: minimal\n  seconds_per_slot: 6\n  genesis_delay: 30\n  fulu_fork_epoch: 0\n  gloas_fork_epoch: 2\n  # 150M matches the EIP-8037 reference gas limit used to derive CPSB=1530.\n  genesis_gaslimit: 150000000\n  gas_limit: 150000000\nsnooper_enabled: true\ndora_params:\n  image: ethpandaops/dora:eip7928-support\nspamoor_params:\n  image: ethpandaops/spamoor:master\n  spammers:\n    - scenario: evm-fuzz\n      config: {funding_gas_limit: 2000000, throughput: 50, payload_seed: \"0x0400\"}\n    - scenario: eoatx\n      config: {funding_gas_limit: 2000000, throughput: 50, gas_limit: 200000}\n    - scenario: deploytx\n      config: {funding_gas_limit: 2000000, throughput: 10, bytecodes: \"0x6000\", gas_limit: 10000000}\n    - scenario: storagerefundtx\n      config: {funding_gas_limit: 2000000, throughput: 20, slots_per_call: 500}\n    - scenario: setcodetx\n      config: {funding_gas_limit: 2000000, throughput: 20}\nethereum_genesis_generator_params:\n  image: ethpandaops/ethereum-genesis-generator:6.0.2\nadditional_services: [dora, spamoor]\nport_publisher:\n  additional_services:\n    enabled: true\n    public_port_start: 64400"
+        }
+      ]
+    },
+    {
+      "heading": "Metrics",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "https://notes.ethereum.org/@ethpandaops/bal-otel"
+        },
+        {
+          "type": "prose",
+          "text": "Previous devnet spec sheet: https://notes.ethereum.org/@ethpandaops/bal-devnet-6"
+        }
+      ]
+    }
+  ]
+}

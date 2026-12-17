@@ -1,0 +1,135 @@
+{
+  "id": "epbs-devnet-0",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: epbs-devnet-0 targets to launch by 4th of March 2026",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: epbs-devnet-0 targets to launch by 4th of March 2026"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: On epbs-devnet-0, only self-built payloads will be tested.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: On epbs-devnet-0, only self-built payloads will be tested."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP list for epbs-devnet-0",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "[EIP-7732: Enshrined Proposer-Builder Separation](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7732.md) :new:"
+        },
+        {
+          "type": "list",
+          "label": "Key",
+          "items": [
+            {
+              "text": ":up:, EIP has updated!"
+            },
+            {
+              "text": ":new:, new EIP added."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "label": "Implementation tracker CL",
+          "header": [
+            "Feature/EIP",
+            "Lodestar",
+            "Lighthouse",
+            "Prysm",
+            "Teku",
+            "Grandine",
+            "Nimbus"
+          ],
+          "rows": [
+            [
+              "**EIP-7732**",
+              ":heavy_check_mark:",
+              ":heavy_check_mark:",
+              ":hammer:",
+              ":hammer:",
+              ":question:",
+              ":hammer:"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Test Releases**"
+        },
+        {
+          "type": "prose",
+          "text": "**Consensus Specs:** [`v1.7.0-alpha.2`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-alpha.2) :heavy_check_mark:"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Specs:** N/A"
+        },
+        {
+          "type": "prose",
+          "text": "**Spec versions required & Open PRs**"
+        },
+        {
+          "type": "prose",
+          "text": "**Beacon Metrics**"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Metrics**"
+        },
+        {
+          "type": "prose",
+          "text": "**Beacon API**"
+        },
+        {
+          "type": "prose",
+          "text": "**Builder Specs**"
+        },
+        {
+          "type": "prose",
+          "text": "**Consensus Specs**"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution APIs**"
+        },
+        {
+          "type": "prose",
+          "text": "For this devnet we are going to use: `engine_forkchoiceUpdatedV3` `engine_newPayloadV5` `engine_getPayloadV5`"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Spec PRs**"
+        }
+      ]
+    },
+    {
+      "heading": "Kurtosis Interop Conifg (Pre-devnet testing)",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "yaml=",
+          "text": "participants_matrix:\n  el:\n    - el_type: geth\n      el_image: ethpandaops/geth:epbs-devnet-0\n  cl:\n    - cl_type: lighthouse\n      cl_image: ethpandaops/lighthouse:epbs-devnet-0\n      cl_extra_params:\n        - --epochs-per-migration 99999\n    - cl_type: lodestar\n      cl_image: ethpandaops/lodestar:epbs-devnet-0\n    - cl_type: nimbus\n      cl_image: ethpandaops/nimbus-eth2:epbs-devnet-0-minimal\n    - cl_type: prysm\n      cl_image: ethpandaops/prysm-beacon-chain:epbs-devnet-0-minimal\n    - cl_type: teku\n      cl_image: ethpandaops/teku:master\nnetwork_params:\n  gloas_fork_epoch: 1\n  preset: minimal\n\nadditional_services:\n  - dora\n\nsnooper_enabled: true\nglobal_log_level: debug\n\ndora_params:\n  image: ethpandaops/dora:gloas-support\n"
+        }
+      ]
+    }
+  ]
+}

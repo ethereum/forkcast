@@ -1,0 +1,158 @@
+{
+  "id": "heze-devnet-2",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: heze-devnet-2 launch date: 20.10.2026",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: heze-devnet-2 launch date: 20.10.2026"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** Next spec devnet on the **Heze** fork. Keeps [EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805) as shipped on [heze-devnet-1](https://notes.ethereum.org/@ethpandaops/heze-devnet-1) and adds 2 new EIPs: EIP-8015 and EIP-8365 (CL only). EIP-8198 (Quick Slots) is **not** included; slots stay at 12s.\nConsensus client images build from the common `heze-devnet-2` branch; execution clients reuse their heze-devnet-1 images, as there is no execution-layer change.\n[bogota-devnet-0](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** Next spec devnet on the **Heze** fork. Keeps [EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805) as shipped on [heze-devnet-1](https://notes.ethereum.org/@ethpandaops/heze-devnet-1) and adds 2 new EIPs: EIP-8015 and EIP-8365 (CL only). EIP-8198 (Quick Slots) is **not** included; slots stay at 12s. Consensus client images build from the common `heze-devnet-2` branch; execution clients reuse their heze-devnet-1 images, as there is no execution-layer change. [bogota-devnet-0](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for heze-devnet-2",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "EIP",
+            "Title",
+            "Layer",
+            "Status"
+          ],
+          "rows": [
+            [
+              "[EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)",
+              "Fork-choice enforced Inclusion Lists (FOCIL)",
+              "CL + EL",
+              ":heavy_check_mark:"
+            ],
+            [
+              "[EIP-8015](https://eips.ethereum.org/EIPS/eip-8015)",
+              "Remove `deposit` and `eth1data` fields",
+              "CL",
+              ":new:"
+            ],
+            [
+              "[EIP-8365](https://eips.ethereum.org/EIPS/eip-8365)",
+              "Disallow new 0x00 validators",
+              "CL",
+              ":new:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Testing focus",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**FOCIL regression**: everything from heze-devnet-1 must keep working (IL lifecycle, timing windows, FOCIL × ePBS, IL req/resp)."
+            },
+            {
+              "text": "**EIP-8015**: blocks without the legacy `deposit`/`eth1data` fields; deposits flowing only through EIP-6110 requests."
+            },
+            {
+              "text": "**EIP-8365**: deposits that would create new validators with 0x00 withdrawal credentials are rejected; existing 0x00 validators keep working."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Specs & Tests**"
+        },
+        {
+          "type": "list",
+          "label": "Consensus Layer",
+          "items": [
+            {
+              "text": "[v1.7.0-beta.4](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-beta.4) :heavy_check_mark:",
+              "checked": true
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "Execution Layer",
+          "items": [
+            {
+              "text": "[heze-devnet@v0.3.0](https://github.com/ethereum/execution-specs/releases/tag/tests-focil-devnet%40v0.3.0) :heavy_check_mark:",
+              "checked": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Open PRs**"
+        },
+        {
+          "type": "prose",
+          "text": "FOCIL PRs are tracked on [heze-devnet-1](https://notes.ethereum.org/@ethpandaops/heze-devnet-1#Open-PRs)."
+        },
+        {
+          "type": "list",
+          "label": "Consensus Specs",
+          "items": [
+            {
+              "text": "[PR-5655 - Add EIP-8015 to Heze](https://github.com/ethereum/consensus-specs/pull/5655) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5713 - Add EIP-8365 to Heze](https://github.com/ethereum/consensus-specs/pull/5713) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5721 - Sign inclusion lists with the inclusion list epoch's fork version](https://github.com/ethereum/consensus-specs/pull/5721) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5724 - Avoid mutating the inclusion list store in read-only lookups](https://github.com/ethereum/consensus-specs/pull/5724) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5727 - Set the IL deadline to 9s into the slot](https://github.com/ethereum/consensus-specs/pull/5727) Merged :heavy_check_mark:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Local testing",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Kurtosis example:"
+        },
+        {
+          "type": "code",
+          "lang": "yaml",
+          "text": "participants_matrix:\n  el:\n    - el_type: besu\n      el_image: ethpandaops/besu:heze-devnet-1\n    - el_type: ethrex\n      el_image: ethpandaops/ethrex:heze-devnet-1\n    - el_type: nethermind\n      el_image: ethpandaops/nethermind:heze-devnet-0\n    - el_type: reth\n      el_image: ethpandaops/reth:heze-devnet-1\n  cl:\n    - cl_type: lighthouse\n      cl_image: ethpandaops/lighthouse:heze-devnet-2\n    - cl_type: lodestar\n      cl_image: ethpandaops/lodestar:heze-devnet-2\n    - cl_type: teku\n      cl_image: ethpandaops/teku:heze-devnet-2\n\nnetwork_params:\n  preset: minimal\n  gloas_fork_epoch: 0\n  heze_fork_epoch: 1\n\nadditional_services:\n  - spamoor\n  - dora\n\nglobal_log_level: debug"
+        },
+        {
+          "type": "prose",
+          "text": "Are you looking for frames? https://notes.ethereum.org/@ethpandaops/bogota-devnet-0"
+        }
+      ]
+    }
+  ]
+}

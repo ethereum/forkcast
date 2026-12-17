@@ -1,0 +1,187 @@
+{
+  "id": "epbs-devnet-1",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: epbs-devnet-1 targets to launch by 31st of March 2026.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: epbs-devnet-1 targets to launch by 31st of March 2026."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: On devnet 1 only local block building will be tested only.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: On devnet 1 only local block building will be tested only."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "EIP List for epbs-devnet-1",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "[EIP-7732: Enshrined Proposer-Builder Separation](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7732.md) :new:"
+        },
+        {
+          "type": "list",
+          "label": "Key",
+          "items": [
+            {
+              "text": ":up:, EIP has updated!"
+            },
+            {
+              "text": ":new:, new EIP added."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "label": "Implementation tracker CL",
+          "header": [
+            "Feature/EIP",
+            "Lodestar",
+            "Lighthouse",
+            "Prysm",
+            "Teku",
+            "Grandine",
+            "Nimbus"
+          ],
+          "rows": [
+            [
+              "**EIP-7732**",
+              ":heavy_check_mark:",
+              ":question:",
+              ":heavy_check_mark:",
+              ":question:",
+              ":question:",
+              ":question:"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Test Releases**"
+        },
+        {
+          "type": "prose",
+          "text": "**Consensus Specs:** [v1.7.0-alpha.4](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0-alpha.4) :heavy_check_mark: **Execution Specs:** N/A"
+        },
+        {
+          "type": "prose",
+          "text": "**Spec versions required & Open PRs**"
+        },
+        {
+          "type": "prose",
+          "text": "**Beacon Metrics**"
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Metrics**"
+        },
+        {
+          "type": "list",
+          "label": "Beacon API",
+          "items": [
+            {
+              "text": "[PR-552 - Standardized Epbs Beacon Api](https://github.com/ethereum/beacon-APIs/pull/552) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[PR-584 - Builder Api to construct payload envelope](https://github.com/ethereum/beacon-APIs/pull/584) Open :exclamation: "
+            },
+            {
+              "text": "[PR-588 - Add execution_payload and execution_payload_gossip event](https://github.com/ethereum/beacon-APIs/pull/588) Open :exclamation: "
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Builder Specs**"
+        },
+        {
+          "type": "list",
+          "label": "Consensus Specs",
+          "items": [
+            {
+              "text": "~~[PR-4843 - Variable PTC deadline](https://github.com/ethereum/consensus-specs/pull/4843) Open~~"
+            },
+            {
+              "text": "[PR-4884 - Add payload data availability vote to the store](https://github.com/ethereum/consensus-specs/pull/4884) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-4897 - Check if pending deposit exists before applying to builder](https://github.com/ethereum/consensus-specs/pull/4897) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-4918 - Only allow attestations for known payload statuses](https://github.com/ethereum/consensus-specs/pull/4918) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-4947 - Add pre-fork subscription note for proposer_preferences topic](https://github.com/ethereum/consensus-specs/pull/4947) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-4948 - Reorder payload status constants](https://github.com/ethereum/consensus-specs/pull/4948) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-4950 - Extend by_root reqresp serve range to match by_range](https://github.com/ethereum/consensus-specs/pull/4950) Merged :heavy_check_mark: "
+            },
+            {
+              "text": "[PR-4979 - Add a PTC Lookbehind slice in the state](https://github.com/ethereum/consensus-specs/pull/4979) Merged :heavy_check_mark: "
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Execution APIs**"
+        },
+        {
+          "type": "prose",
+          "text": "For this devnet we are going to use (same as devnet-0):"
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "engine_forkchoiceUpdatedV3"
+            },
+            {
+              "text": "engine_newPayloadV5"
+            },
+            {
+              "text": "engine_getPayloadV5"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "**Execution Spec PRs**"
+        }
+      ]
+    },
+    {
+      "heading": "Kurtosis Interop Conifg (Pre-devnet testing)",
+      "blocks": [
+        {
+          "type": "code",
+          "lang": "yaml=",
+          "text": "participants_matrix:\n  el:\n    - el_type: geth\n      el_image: ethpandaops/geth:epbs-devnet-1\n    - el_type: nethermind\n      el_image: ethpandaops/nethermind:epbs-devnet-1\n  cl: \n    - cl_type: prysm\n      cl_image: ethpandaops/prysm-beacon-chain:epbs-devnet-1-minimal\n    - cl_type: lodestar\n      cl_image: ethpandaops/lodestar:epbs-devnet-1\n\nnetwork_params:\n  gloas_fork_epoch: 1\n  preset: minimal\n  genesis_delay: 20\n  withdrawal_type: \"0x01\"\n  validator_balance: 40000\n  num_validator_keys_per_node: 1000\n\nadditional_services:\n  - dora\n  - assertoor\n  - spamoor\nspamoor_params:\n  spammers:\n    - scenario: eoatx\n      config:\n        throughput: 100\nassertoor_params:\n  run_stability_check: false\n  run_block_proposal_check: false\n  tests:\n    - { file: \"https://raw.githubusercontent.com/ethpandaops/assertoor/refs/heads/master/playbooks/pectra-dev/kurtosis/bls-changes.yaml\", config: { targetAddress: \"0x332E43696A505EF45b9319973785F837ce5267b9\" } }\n    - { file: \"https://raw.githubusercontent.com/ethpandaops/assertoor/refs/heads/gloas-support/playbooks/gloas-dev/builder-lifecycle.yaml\" }\n\nsnooper_enabled: true\nglobal_log_level: debug\n\nport_publisher:\n  additional_services:\n    enabled: true\n\ndora_params:\n  image: ethpandaops/dora:bbusa-alpha4\n\n"
+        },
+        {
+          "type": "prose",
+          "text": "Previous devnet spec for reference: https://notes.ethereum.org/@ethpandaops/epbs-devnet-0"
+        }
+      ]
+    }
+  ]
+}

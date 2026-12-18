@@ -2,6 +2,16 @@
   "eipId": 8151,
   "commits": [
     {
+      "sha": "a6ff8bb46c29a212a36381bbe5dcb5ca8bd90d6e",
+      "date": "2026-12-18T17:28:19Z",
+      "message": "Update EIP-8151: add informative wallet and application migration note",
+      "author": "siriusthemaster",
+      "prNumber": null,
+      "patch": "@@ -154,6 +154,8 @@ A transaction that calls contracts that hard-code the gas sent to `ecRecover` ca\n \n An account that never writes a vouch slot is not affected by [Vouched Signatures](#vouched-signatures).\n \n+Signatures made before migration (e.g., outstanding permits) may still recover the expected address off chain. If the account fails the [account code check](#account-code-check) at verification time, `ecRecover` returns empty output unless the account [vouches for the exact input](#vouched-signatures).\n+\n ## Reference Implementation\n \n ```python",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
       "sha": "fd8ac9a1c646290c4024c1a64bd27fce663c5e85",
       "date": "2026-12-17T20:26:56Z",
       "message": "Update EIP-8151: drop `TXPARAM(0x08)` digest split and canonical paymaster rule",
@@ -138,11 +148,11 @@
   ],
   "openPrs": [
     {
-      "number": 12960,
-      "title": "Update EIP-8151: add informative wallet and application migration note",
-      "author": "siriusthemaster",
-      "updatedAt": "2026-12-17T17:34:05Z",
-      "additions": 22,
+      "number": 12980,
+      "title": "Update EIP-8151: illustrate the per-address pending transaction limit",
+      "author": "colinlyguo",
+      "updatedAt": "2026-12-18T15:04:28Z",
+      "additions": 4,
       "deletions": 0
     },
     {
@@ -152,6 +162,14 @@
       "updatedAt": "2026-12-17T20:21:54Z",
       "additions": 63,
       "deletions": 25
+    },
+    {
+      "number": 12983,
+      "title": "Update EIP-8151: remove vouching (cleanup PR pending consensus on the vouching design)",
+      "author": "colinlyguo",
+      "updatedAt": "2026-12-18T16:20:45Z",
+      "additions": 10,
+      "deletions": 62
     }
   ]
 }

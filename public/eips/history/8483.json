@@ -2,6 +2,25 @@
   "eipId": 8483,
   "commits": [
     {
+      "sha": "113fd3392a07ea82caefceed53ace32b2ae64f8f",
+      "date": "2026-12-18T14:02:19Z",
+      "message": "Update EIP-8483: add a fixed BAL allowance for system items",
+      "author": "nerolation",
+      "prNumber": null,
+      "patch": "@@ -8,7 +8,7 @@ status: Draft\n type: Standards Track\n category: Core\n created: 2026-11-02\n-requires: 7002, 7251, 7685, 7732, 7997\n+requires: 7002, 7251, 7685, 7732, 7928, 7997\n ---\n \n ## Abstract\n@@ -469,6 +469,16 @@ The verifier is deployed through the [EIP-7997](./eip-7997.md) `CREATE2` factory\n \n The execution layer makes no system call to `LEANXMSS_VERIFIER_ADDRESS`, so missing verifier code does not invalidate a block. Every validator and builder registration reverts until the verifier is deployed there.\n \n+#### Block access list size limit\n+\n+From the fork that activates this EIP, the [EIP-7928](./eip-7928.md) block access list size constraint becomes:\n+\n+```\n+bal_items <= block_gas_limit // ITEM_COST + BAL_SYSTEM_ITEMS\n+```\n+\n+where `BAL_SYSTEM_ITEMS = 12000` and `bal_items` and `ITEM_COST` are as defined in EIP-7928.\n+\n ### Consensus layer\n \n The consensus-specs repository specifies how these requests are validated and how the registered material is recorded.\n@@ -625,7 +635,7 @@ The execution layer queue grows while requests are added before this EIP activat\n \n ### Block access list size\n \n-A full dequeue adds up to 5,124 [EIP-7928](./eip-7928.md) block access list items for validators (3 + 5 × 1024 storage keys and one address) and 4,100 for builders (3 + 4 × 1024 and one address), for up to 9,224 items in one block without consuming block gas. This can exceed the buffer that `ITEM_COST` leaves for system contracts, about `block_gas_limit / 42000` items. Only blocks that drain requests queued in earlier blocks reach these numbers, because a request dequeued in the block that adds it is already in the list. Under EIP-7928, `bal_items <= block_gas_limit // ITEM_COST` is a block-validity rule, so a block whose execution exceeds it is invalid. While a backlog drains, block builders need to leave enough room in the item budget for the slots the dequeue calls will read, and the block gas limit needs to be high enough to cover them even in an empty block. Clients that also run early feasibility checks on `storage_reads` during execution need to allow for these unpaid system-call reads so they do not reject valid blocks.\n+A full dequeue adds up to 5,124 [EIP-7928](./eip-7928.md) block access list items for validators (3 + 5 × 1024 storage keys and one address) and 4,100 for builders (3 + 4 × 1024 and one address), for up to 9,224 items in one block without consuming block gas. Only blocks that drain requests queued in earlier blocks reach these numbers, because a request dequeued in the block that adds it is already in the list. The cheapest way for a transaction to add an item is a cold `SLOAD` at 2,100 gas, more than `ITEM_COST`, so transactions alone stay under `block_gas_limit // ITEM_COST`. `BAL_SYSTEM_ITEMS` covers these dequeue items together with those of the other system contracts and withdrawals, so a block within the block gas limit cannot exceed the item limit, and block builders need not account for them. Clients that also run early feasibility checks on `storage_reads` during execution need to allow for these unpaid system-call reads so they do not reject valid blocks.\n \n ### System call failure\n ",
+      "additions": 12,
+      "deletions": 2
+    },
+    {
+      "sha": "35150b7f2bd6bc6bb7291e2e370d09ddb7d24dc2",
+      "date": "2026-12-18T12:00:33Z",
+      "message": "Update EIP-8483: use standalone leanXMSS verifier and update bytecodes",
+      "author": "jsign",
+      "prNumber": null,
+      "additions": 88,
+      "deletions": 34
+    },
+    {
       "sha": "f34250ba80bf6779e66a9784fde3b0782b5b5b31",
       "date": "2026-12-16T16:48:01Z",
       "message": "Update EIP-8483: 80-byte PQ data and consolidations without PQ material",
@@ -134,12 +153,12 @@
   ],
   "openPrs": [
     {
-      "number": 12962,
-      "title": "Update EIP-8483: use standalone leanXMSS verifier and update bytecodes",
-      "author": "jsign",
-      "updatedAt": "2026-12-17T16:18:11Z",
-      "additions": 84,
-      "deletions": 30
+      "number": 12979,
+      "title": "Update EIP-8483: gas figures for 2,394-byte registrations",
+      "author": "Mannan-Goyal",
+      "updatedAt": "2026-12-18T14:02:46Z",
+      "additions": 2,
+      "deletions": 2
     }
   ]
 }

@@ -2,6 +2,25 @@
   "eipId": 8141,
   "commits": [
     {
+      "sha": "d2bd6d427490825147734314238257fd69b8e35e",
+      "date": "2026-12-18T14:23:46Z",
+      "message": "Update EIP-8141: exclude calldata cost from MAX_VERIFY_GAS",
+      "author": "nerolation",
+      "prNumber": null,
+      "patch": "@@ -1032,7 +1032,7 @@ To be accepted into the public mempool, a frame transaction must satisfy the fol\n     - `only_verify` must call `APPROVE(APPROVE_EXECUTION)`.\n 4. `pay` must execute in `VERIFY` mode, have flags set to `APPROVE_PAYMENT`, and must successfully call `APPROVE(APPROVE_PAYMENT)`\n 5. No frame in the validation prefix may have the `ATOMIC_BATCH_FLAG` set.\n-6. The sum of `limits.execution` values across the validation prefix, including its `proof` frames, must not exceed `MAX_VERIFY_GAS`. Additionally, the sum of `limits.state` values across the validation prefix must not exceed `MAX_VERIFY_STATE_GAS`. State gas does not measure node validation work — simulation work remains bounded by `MAX_VERIFY_GAS` alone — but the cap bounds the state growth admitted through the public mempool. A `deploy` frame may use state gas for account and code creation, and a `VERIFY` frame may use state gas only through `APPROVE` when incrementing the nonce creates the sender account.\n+6. The sum of `limits.execution` values across the validation prefix, including its `proof` frames, must not exceed `MAX_VERIFY_GAS`. Intrinsic gas is not part of any frame's `limits.execution`, so the cost of frame `data` (`frame_data_cost`), including a proof, does not count against `MAX_VERIFY_GAS`. Additionally, the sum of `limits.state` values across the validation prefix must not exceed `MAX_VERIFY_STATE_GAS`. State gas does not measure node validation work — simulation work remains bounded by `MAX_VERIFY_GAS` alone — but the cap bounds the state growth admitted through the public mempool. A `deploy` frame may use state gas for account and code creation, and a `VERIFY` frame may use state gas only through `APPROVE` when incrementing the nonce creates the sender account.\n 7. Nodes should stop simulation immediately once `payer` has been set and the associated `VERIFY` frame completes successfully.\n 8. There must not be `VERIFY` frame after validation prefix.\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "cd68a8f704038dd75361225044e852582f1d4ed1",
+      "date": "2026-12-18T14:16:20Z",
+      "message": "Update EIP-8141: lower FRAME_TX_INTRINSIC_COST to 9000",
+      "author": "qu0b",
+      "prNumber": null,
+      "additions": 4,
+      "deletions": 4
+    },
+    {
       "sha": "e20631d9bdb1971a07c4670519237f5477c8d6cf",
       "date": "2026-12-17T19:51:48Z",
       "message": "Update EIP-8141: Drop the signature hash from TXPARAM",
@@ -885,6 +904,14 @@
   ],
   "openPrs": [
     {
+      "number": 12984,
+      "title": "Update EIP-8141: add forward compatibility section",
+      "author": "CPSTL",
+      "updatedAt": "2026-12-18T18:01:46Z",
+      "additions": 29,
+      "deletions": 0
+    },
+    {
       "number": 12905,
       "title": "Update EIP-8141: drop the SETCODEFROM conditionals",
       "author": "nerolation",
@@ -901,6 +928,14 @@
       "deletions": 28
     },
     {
+      "number": 12845,
+      "title": "Update EIP-8141: Use SSZ with tree hashes",
+      "author": "etan-status",
+      "updatedAt": "2026-12-18T13:34:45Z",
+      "additions": 227,
+      "deletions": 129
+    },
+    {
       "number": 12907,
       "title": "Update EIP-8141: approve only in VERIFY frames",
       "author": "chfast",
@@ -909,12 +944,12 @@
       "deletions": 8
     },
     {
-      "number": 12845,
-      "title": "Update EIP-8141: Use SSZ with tree hashes",
-      "author": "etan-status",
-      "updatedAt": "2026-12-17T16:09:15Z",
-      "additions": 245,
-      "deletions": 140
+      "number": 12981,
+      "title": "Update EIP-8141: replace state gas with reservoir gas ",
+      "author": "jochem-brouwer",
+      "updatedAt": "2026-12-18T15:10:44Z",
+      "additions": 102,
+      "deletions": 82
     },
     {
       "number": 12951,
@@ -941,14 +976,6 @@
       "deletions": 6
     },
     {
-      "number": 12966,
-      "title": "Update EIP-8141: lower FRAME_TX_INTRINSIC_COST to 9000",
-      "author": "qu0b",
-      "updatedAt": "2026-12-17T18:56:26Z",
-      "additions": 3,
-      "deletions": 3
-    },
-    {
       "number": 12821,
       "title": "Update EIP-8141: use the defined APPROVE_NONE constant",
       "author": "tcoratger",
@@ -960,7 +987,7 @@
       "number": 12932,
       "title": "Update EIP-8141: Verify 40-byte leanSPHINCS messages without padding",
       "author": "soispoke",
-      "updatedAt": "2026-12-18T03:18:42Z",
+      "updatedAt": "2026-12-18T08:55:53Z",
       "additions": 23,
       "deletions": 20
     },
@@ -1122,14 +1149,6 @@
       "author": "AnkushinDaniil",
       "updatedAt": "2026-12-16T13:49:48Z",
       "additions": 5,
-      "deletions": 1
-    },
-    {
-      "number": 12617,
-      "title": "Update EIP-8141: exclude calldata cost from MAX_VERIFY_GAS",
-      "author": "nerolation",
-      "updatedAt": "2026-12-16T21:39:25Z",
-      "additions": 1,
       "deletions": 1
     },
     {

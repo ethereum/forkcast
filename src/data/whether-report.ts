@@ -73,31 +73,30 @@ export interface WhetherReport {
 }
 
 export const whetherReport: WhetherReport = {
-  date: '2026-12-11',
+  date: '2026-12-18',
   tagline: 'One half-baked take on the state of protocol development.',
   items: [
     {
       title: 'Shipping Glamsterdam',
       fork: 'glamsterdam',
-      body: 'Hoodi forks December 15 at 19:12 UTC. Mainnet is penciled in for January 26, locked in only once Hoodi clears without issue ([ACDE #250](/calls/acde/250)). Still shipping as-is: the [EIP-8037/8038](/calls/acdt/104) invariant breaks stay in the spec, so if you have contracts to check, now is the time.',
+      body: 'Hoodi forked December 15. Mainnet is confirmed for January 26 ([ACDE #251](/calls/acde/251)). Still shipping as-is: the [EIP-8037/8038](/calls/acdt/104) invariant breaks stay in the spec, so if you have contracts to check, now is the time.',
       actions: [
         {
           label: 'Check your contracts',
           href: 'https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038',
-        },
-        { label: 'Report a break', href: 'mailto:glamsterdam@ethereum.org' },
+        }
       ],
     },
     {
       title: 'Rescoping Hegotá',
       fork: 'hegota',
-      body: "FOCIL is officially out. [ACDC #193](/calls/acdc/193) declined it along with three other CL EIPs, and scheduled the consensus side's post-quantum groundwork: [registering PQ keys](/eips/8483), [no new 0x00 validators](/eips/8365) and [dropping eth1 data](/eips/8015). The execution side settles at ACDE on December 17: [frames](/eips/8141), [SETSELFDELEGATE](/eips/7851) as the migration path, and [the ecrecover change](/eips/8151). [hegota-devnet-0](/networks/hegota-devnet-0), the first devnet with both layers, targets December 11.",
+      body: 'Scope is mostly settled and refocused on the PQAI transition ([ACDE #251](/calls/acde/251)). A handful of smaller decisions remain, and a spec freeze is targeted for the next ACDE on December 29. The first cross-layer devnet is already running: [hegota-devnet-0](/networks/hegota-devnet-0). hegota-devnet-1 is targeting December 21.',
     },
     {
       title: 'PQAI',
       href: '/pqai',
-      body: 'Post-quantum work now has two weekly breakout calls: [PQ-EL](/calls/pqel) for the execution layer and [PQ-CL](/calls/pqcl) for consensus. On the consensus side, [PQ-Orbit](/calls/acdc/193) is a new proposal being considered alongside the original design, PQ Gasper: quicker to ship, with fewer validators voting at a time. Ethereum also has a new home for the transition at [pq.ethereum.org](https://pq.ethereum.org), while Forkcast\'s [PQAI page](/pqai) tracks the details by role. If you build in the app layer, the first PQAI Community Call on December 15 covers what the migration means for you.',
-      actions: [{ label: 'Join the community call', href: 'https://github.com/ethereum/pm/issues/2343' }],
+      body: 'The first [PQAI Community Call](/calls/pqai/001) had a huge turnout; more to come in 2027. The big CL question, [PQ-Orbit](/networks/orb-devnet-0) or PQ Gasper, is up for discussion at ACDC on December 22. For public comms, see: [pq.ethereum.org](https://pq.ethereum.org). For ACD details, Forkcast\'s [PQAI page](/pqai) lists the calls to attend, specs to watch, and devnets to join.',
+      actions: [{ label: 'Watch the community call', href: '/calls/pqai/001' }],
     },
   ],
 };

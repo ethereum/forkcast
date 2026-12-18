@@ -79,7 +79,7 @@ export const whetherReport: WhetherReport = {
     {
       title: 'Shipping Glamsterdam',
       fork: 'glamsterdam',
-      body: 'Hoodi forked December 15. Mainnet is confirmed for January 26 ([ACDE #251](/calls/acde/251)). Still shipping as-is: the [EIP-8037/8038](/calls/acdt/104) invariant breaks stay in the spec, so if you have contracts to check, now is the time.',
+      body: 'Hoodi forked December 15. Mainnet is confirmed for January 26 ([ACDE #251](/calls/acde/251)). Contract authors: check if the [EIP-8037/8038](/calls/acdt/104) gas changes affect you.',
       actions: [
         {
           label: 'Check your contracts',

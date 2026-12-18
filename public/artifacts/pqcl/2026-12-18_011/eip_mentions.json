@@ -1,0 +1,200 @@
+{
+  "meeting": "PQCL #011 - 2026-12-18",
+  "eips": [
+    {
+      "eip": 8560,
+      "title": "Limit Attester Slashing Size",
+      "weight": "discussed",
+      "summary": "Decision reached to fully disable attester slashings while keeping proposer slashings, temporarily until Izar.",
+      "moments": [
+        {
+          "timestamp": "00:03:00",
+          "context": "Discussion opened on whether to limit or completely disable slashings in Glamsterdam before Izar. Three initial options presented: do nothing, limit attester slashings to 1, or disable all slashings."
+        },
+        {
+          "timestamp": "00:05:57",
+          "context": "Pawan advocated disabling attester slashings entirely: with the Lighthouse slasher, a motivated adversary can include an aggregate with one more validator from the committee, so a limit of 1 only punishes misconfigurations."
+        },
+        {
+          "timestamp": "00:06:41",
+          "context": "Caspar posted rationale for disabling both proposer and attester BLS slashings fully, arguing forged keys can be stockpiled and even a handful of forged slashings would be very bad optics."
+        },
+        {
+          "timestamp": "00:09:26",
+          "context": "Potuz argued strongly against disabling proposer slashings, citing risks of equivocating blocks being used to play the MEV market and complicate consensus."
+        },
+        {
+          "timestamp": "00:15:11",
+          "context": "Nico added option 4 to the poll: disable only attester slashings while keeping proposer slashings. This option gathered growing support."
+        },
+        {
+          "timestamp": "00:26:20",
+          "context": "Ben called option 4: keep proposer slashings and fully disable attester slashings, to be ratified formally on next week's call."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Its registration queue feeds the new deposit contract registry, and Maria's fee analysis ended with the current 0.0005 ETH fee kept.",
+      "moments": [
+        {
+          "timestamp": "00:08:41",
+          "context": "Maria asked in chat to discuss the registration fee (typed as \"8384\") after posting on the GitHub issue; Justin agreed to cover it after the slashing topic."
+        },
+        {
+          "timestamp": "00:48:39",
+          "context": "Francesco explained the dependency: when the 8483 queue drains at the H-star fork, public keys would be forwarded to the 8394 deposit contract to mark them as spent in the registry."
+        },
+        {
+          "timestamp": "01:01:38",
+          "context": "Potuz objected that forwarding 8483 keys into the new deposit contract registry makes Heze dependent on the Izar deposit contract and would delay Heze."
+        },
+        {
+          "timestamp": "01:14:02",
+          "context": "Maria presented her analysis of the EIP-8483 registration fee, comparing constant, dynamic and zero-fee policies against a range of attacker budgets. The host introduced it as \"8384\", following her chat typo."
+        },
+        {
+          "timestamp": "01:26:58",
+          "context": "Maria proposed raising the fee from 0.0005 ETH to 0.003 ETH; Dima replied in chat that 0.003 is a lot, 3 ETH for 1,000 validators."
+        },
+        {
+          "timestamp": "01:57:51",
+          "context": "Justin closed with keeping the fee at its current value; Ben said it can be revisited briefly on Tuesday if a strong consensus for a change emerges."
+        }
+      ]
+    },
+    {
+      "eip": 8559,
+      "title": "leanXMSS Signing Protection Interchange",
+      "weight": "discussed",
+      "summary": "Manu presented the leanXMSS signing protection interchange format extending EIP-3076 with used leaf ranges.",
+      "moments": [
+        {
+          "timestamp": "00:31:14",
+          "context": "Manu introduced EIP-8559 as an extension of EIP-3076 that adds used leaf ranges to prevent double-signing when moving XMSS keys between validator clients."
+        },
+        {
+          "timestamp": "00:34:07",
+          "context": "Potuz questioned the format and argued that leaves should be reserved for vanilla client duties to avoid conflicts with off-protocol signing tools like the deposit CLI."
+        },
+        {
+          "timestamp": "00:36:10",
+          "context": "Justin and Pawan expressed strong agreement with a simple counter design for leaf usage, while Potuz pushed back arguing it would lead to double signing with external tooling."
+        },
+        {
+          "timestamp": "00:38:17",
+          "context": "Dima from Lido supported the EIP and the ranges approach, noting their custom signer may use non-sequential leaf derivation from timestamps."
+        },
+        {
+          "timestamp": "00:44:44",
+          "context": "Manu noted that the EthStaker CLI already outputs this EIP-8559 file format when signing a pre-registration, demonstrating practical tooling integration."
+        }
+      ]
+    },
+    {
+      "eip": 3076,
+      "title": "Slashing Protection Interchange Format",
+      "weight": "mentioned",
+      "summary": "Referenced as the existing slashing protection interchange format that EIP-8559 extends.",
+      "moments": [
+        {
+          "timestamp": "00:31:14",
+          "context": "Manu described EIP-8559 as an extension of EIP-3076, incrementing the format version from 5 to 6 to add used leaf ranges for XMSS keys."
+        }
+      ]
+    },
+    {
+      "eip": 8394,
+      "title": "Post-quantum-ready deposit contract",
+      "weight": "discussed",
+      "summary": "Francesco presented the redesigned post-quantum deposit contract addressing front-running via a registry and pre-registration mechanism.",
+      "moments": [
+        {
+          "timestamp": "00:42:16",
+          "context": "Francesco began presenting the new deposit contract design with a public key registry, pre-registration flow, and separate deposit and top-up request types to prevent front-running attacks."
+        },
+        {
+          "timestamp": "00:48:39",
+          "context": "Discussion of how to populate existing public keys from EIP-8483 into the EIP-8394 registry, with the proposal to drain 8483 registrations and forward keys to the deposit contract at the H-star fork."
+        },
+        {
+          "timestamp": "01:09:52",
+          "context": "Mikhail asked whether top-ups surface to the CL as a separate request type. Francesco confirmed two new execution request types, with deposits enqueued before top-ups."
+        }
+      ]
+    },
+    {
+      "eip": 8205,
+      "title": "Withdrawal credentials preregistration",
+      "weight": "mentioned",
+      "summary": "Referenced as a prior approach to withdrawal credentials preregistration that the new deposit contract design supersedes.",
+      "moments": [
+        {
+          "timestamp": "01:00:19",
+          "context": "Dima noted the current spec relied on an 8205-like pre-registration approach via the CL, but the new deposit contract redesign handles it entirely on the EL."
+        }
+      ]
+    },
+    {
+      "eip": 1559,
+      "title": "Fee market change for ETH 1.0 chain",
+      "weight": "mentioned",
+      "summary": "Referenced as an analogy for the dynamic fee mechanism considered for PQ registration.",
+      "moments": [
+        {
+          "timestamp": "01:18:25",
+          "context": "Maria described the lockout attack where an attacker uses 1559-style fee dynamics to price out validators from registering, noting the dynamic fee option resembled a 1559-like mechanism."
+        }
+      ]
+    },
+    {
+      "eip": 8504,
+      "title": "Proof frames for leanSPHINCS signatures",
+      "weight": "mentioned",
+      "summary": "Merlini asked which leanSPHINCS parameter set should be treated as canonical, noting discrepancies with EIP-8504.",
+      "moments": [
+        {
+          "timestamp": "01:26:02",
+          "context": "Merlini asked in chat which parameter set is canonical for app-layer verifiers, noting leanVM's current set differs from EIP-8504's pinned parameters."
+        }
+      ]
+    },
+    {
+      "eip": 8148,
+      "title": "Custom sweep threshold for validators",
+      "weight": "mentioned",
+      "summary": "Cited as needed for home stakers who cannot consolidate without it, in context of registration fee burden.",
+      "moments": [
+        {
+          "timestamp": "01:29:04",
+          "context": "Dima asked what about home stakers who cannot consolidate without EIP-8148, in response to the suggestion that high registration fees incentivize consolidation."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Referenced as a potential but inactive work stream for leanVM with XMSS support on the EL.",
+      "moments": [
+        {
+          "timestamp": "01:42:55",
+          "context": "Francesco noted in chat that using leanVM for proof verification on the EL would require leanVM with XMSS support in EIP-8288, which is not an active work stream."
+        }
+      ]
+    },
+    {
+      "eip": 8373,
+      "weight": "mentioned",
+      "summary": "Merlini cited it in chat while asking whether operators could commit to a PQ key early.",
+      "moments": [
+        {
+          "timestamp": "02:00:27",
+          "context": "Merlini asked in chat whether the pre-registration contract would accept a key commitment made earlier, signed by the withdrawal address and timestamped on chain, then pointed to 8373 (\"bindings before\")."
+        }
+      ]
+    }
+  ]
+}

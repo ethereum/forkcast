@@ -46,6 +46,7 @@ const UNTRACKED_PROPOSALS = new Set([
   7913, // ERC-7913: Signature Verifiers (PQAI 1, chat)
   8047, // Not in the compiled EIP corpus
   8403, // Not in the compiled EIP corpus
+  8373, // ERC-8373: Post-Quantum Anchored Key-Binding (PQCL 11, chat)
   8426, // ERC-8426: Wallet Pass Extension for NFTs (PQAI 1, chat)
   8441, // ERC-8441: Hybrid post-quantum stealth address scheme (PQAI 1, chat)
   8499, // ERC-8499: Hash-Based Key Derivation from BIP-39 (ACDE 250)

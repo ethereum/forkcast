@@ -7,7 +7,7 @@
         "highlight": "Three options debated: do nothing, limit attester slashing to 1, or disable attester/all slashings"
       },
       {
-        "timestamp": "00:06:29",
+        "timestamp": "00:05:57",
         "highlight": "Pawan (Lighthouse): limiting to 1 attester slash is security theater; a motivated adversary sends aggregates with extra validators to avoid it; slasher DB would grow 5x to support it"
       },
       {
@@ -25,8 +25,8 @@
         "highlight": "EIP-8559: extends EIP-3076 slashing-protection interchange format to add used-leaf ranges for XMSS; version bump 5\u21926, JSON format"
       },
       {
-        "timestamp": "00:33:54",
-        "highlight": "Potuz: vanilla clients must specify a canonical leaf-usage scheme so external tooling (deposit CLI, builder auth) can reserve non-overlapping ranges; ranges alone are insufficient without this"
+        "timestamp": "00:34:07",
+        "highlight": "Potuz: the spec should define how vanilla clients use leaves, since operators also sign off-protocol with external tools (deposit CLI, builder auth); the interchange format may need to follow that scheme"
       },
       {
         "timestamp": "00:38:17",
@@ -40,37 +40,41 @@
       },
       {
         "timestamp": "00:48:23",
-        "highlight": "During Hegota system call, PQ pubkeys from EIP-8483 drain are forwarded to deposit contract registry as 'spent' nullifiers before forwarding to CL; prevents re-registration of live validators"
+        "highlight": "From the H-star (Heze) fork, the end-of-block system call forwards PQ pubkeys drained from the EIP-8483 queue to the deposit contract registry as 'spent' nullifiers before sending the requests to the CL; spent keys cannot be re-registered"
       },
       {
         "timestamp": "01:01:38",
-        "highlight": "Potuz: making Hegota consume from the new deposit contract creates a hard dependency on the Izar deposit contract design, which will delay Hegota; strongly opposed"
+        "highlight": "Potuz: forwarding EIP-8483 keys into the new registry makes Heze dependent on the Izar deposit contract design, which will delay Heze; strongly opposed"
       },
       {
-        "timestamp": "01:03:50",
-        "highlight": "Potuz alternative: populate existing-validator pubkeys into registry at Izar deploy time (possibly with a brief deposit pause); avoids Hegota dependency"
+        "timestamp": "01:02:28",
+        "highlight": "Potuz alternative: upload existing keys into the registry when the Izar contract is deployed (possibly with a deposit pause until then), or let pools hard-code the finite set of pre-existing keys; avoids the Heze dependency"
       },
       {
-        "timestamp": "01:06:19",
-        "highlight": "Dima: registry must be fully consistent (all CL-active keys marked spent) at launch; partial registry breaks pre-registration guarantees for all delegated stakers, not just Lido"
+        "timestamp": "01:04:42",
+        "highlight": "Dima: open to populating it at Izar, but the registry must be fully consistent (all CL-active keys marked spent); partial registry breaks pre-registration guarantees for all delegated stakers, not just Lido"
+      },
+      {
+        "timestamp": "01:11:35",
+        "highlight": "Chat side-thread: Ois\u00edn (Obol) asked for EVM access to beacon state; Potuz sketched a CL\u2192EL request/reply over execution requests (not for Heze); Mikhail unsure it belongs in the core protocol"
       }
     ],
     "eip8483_pq_registration_fee": [
       {
-        "timestamp": "01:13:47",
-        "highlight": "Maria's analysis: dynamic fee mostly better but complexity not worth it; constant fee is correct approach"
+        "timestamp": "01:24:05",
+        "highlight": "Maria's analysis: dynamic fee mostly better but the complexity doesn't pay off; moving to a constant fee was a good change"
       },
       {
-        "timestamp": "01:23:59",
-        "highlight": "Optimal fee is 0.003 ETH (6\u00d7 current 0.0005 ETH); shorter pre-registration window (14 days vs 30) halves attacker exposure window; together they approximate dynamic-fee protection"
+        "timestamp": "01:25:43",
+        "highlight": "Optimal fee is 0.003 ETH (\"an order of magnitude above\" the current 0.0005 ETH); shorter pre-registration window (14 days vs 30) halves attacker exposure window; together they approximate dynamic-fee protection"
       },
       {
-        "timestamp": "01:30:10",
-        "highlight": "Pushback: 0.003 ETH = 3 ETH per 1,000 validators; attacker budgets of 100K\u20131M ETH deemed unrealistic; Potuz argues attack is censorable/attributable and can be handled socially"
+        "timestamp": "01:31:20",
+        "highlight": "Pushback: 0.003 ETH = 3 ETH per 1,000 validators (Dima); attacker budgets of 10K\u20131M ETH deemed unrealistically high; Potuz argues attack is censorable/attributable and can be handled socially"
       },
       {
-        "timestamp": "01:51:55",
-        "highlight": "Rough consensus: keep current fee (0.0005 ETH) unchanged; revisit Tuesday if stronger counter-consensus emerges on Discord"
+        "timestamp": "01:59:33",
+        "highlight": "Rough consensus: keep current fee (0.0005 ETH) unchanged; Ben will revisit briefly on Tuesday (Dec 22) if a strong consensus for a change emerges"
       }
     ]
   },
@@ -89,21 +93,21 @@
   "decisions": [
     {
       "timestamp": "00:26:50",
-      "decision": "Fully disable attester slashings in Glamsterdam; keep proposer slashings; re-enable both at Izar. Framing: 'temporarily removing automated BLS slashing.' To be ratified on next week's call."
+      "decision": "Fully disable attester slashings in Glamsterdam; keep proposer slashings; commit to re-enabling attester slashings at Izar. Communicate it as a temporary removal of automated slashing. To be ratified formally on next week's call."
     },
     {
-      "timestamp": "01:51:55",
-      "decision": "EIP-8483 PQ registration fee kept at current value (0.0005 ETH); no change pending Discord discussion before Tuesday's call"
+      "timestamp": "01:57:51",
+      "decision": "EIP-8483 PQ registration fee kept at current value (0.0005 ETH) as the status quo; may be revisited briefly on Tuesday (Dec 22) if a strong consensus for a change emerges"
     }
   ],
   "targets": [
     {
       "timestamp": "00:26:52",
-      "target": "Attester/proposer slashing decision ratified \u2014 next weekly call (~ Dec 25 / early Jan)"
+      "target": "Attester/proposer slashing decision ratified \u2014 next week's call"
     },
     {
-      "timestamp": "01:58:47",
-      "target": "Fee decision revisited \u2014 Tuesday's call if Discord consensus shifts"
+      "timestamp": "01:59:33",
+      "target": "Fee decision revisited \u2014 Tuesday (Dec 22), only if a strong consensus for a change emerges"
     }
   ]
 }

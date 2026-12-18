@@ -54,7 +54,7 @@ export const eipCategories: EipCategory[] = [
       },
       {
         name: 'Post-Quantum Signatures',
-        eips: [8355]
+        eips: [8355, 8562]
       }
     ]
   },

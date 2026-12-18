@@ -2,6 +2,43 @@
   "eipId": 8141,
   "commits": [
     {
+      "sha": "e20631d9bdb1971a07c4670519237f5477c8d6cf",
+      "date": "2026-12-17T19:51:48Z",
+      "message": "Update EIP-8141: Drop the signature hash from TXPARAM",
+      "author": "AnkushinDaniil",
+      "prNumber": null,
+      "additions": 9,
+      "deletions": 11
+    },
+    {
+      "sha": "870c91f28b184b0d2202b796a16a3b32ec56d355",
+      "date": "2026-12-17T19:39:12Z",
+      "message": "Update EIP-7851: allow SETSELFDELEGATE in initcode",
+      "author": "AnkushinDaniil",
+      "prNumber": null,
+      "additions": 5,
+      "deletions": 4
+    },
+    {
+      "sha": "c97a3d15c9bc08cfc01d02b2005c2e9b1f278895",
+      "date": "2026-12-17T18:56:43Z",
+      "message": "Update EIP-8141: Take the signing hash with SHAKE256",
+      "author": "spencer-tb",
+      "prNumber": null,
+      "patch": "@@ -304,7 +304,7 @@ The `ReceiptPayload` carries no transaction-level status: the only statuses it h\n \n #### Signature Hash\n \n-The canonical 32-byte signature hash and its 40-byte extension use the same signing preimage. `keccak40` is the first 40 output bytes of the Ethereum Keccak-256 sponge, in squeeze order. Use Keccak-f[1600] with a 136-byte rate and 64-byte capacity. Append `0x01`, pad with zeros to a multiple of 136 bytes, then XOR the last byte with `0x80`. After absorbing the final block, read the first five 64-bit lanes of the state in order, each little-endian. The first 32 bytes are exactly `keccak(preimage)`.\n+The canonical 32-byte signature hash is the first 32 bytes of the 40-byte signature hash. `shake256(data, n)` is the first `n` bytes of the SHAKE256 output of `data`, as specified in FIPS 202, so `shake256(preimage, 40)` is SHAKE256 with a 320-bit output. Its first 32 bytes are not `keccak(preimage)`.\n \n ```python\n def compute_sig_hash_40(tx: FrameTx) -> bytes:\n@@ -316,7 +316,7 @@ def compute_sig_hash_40(tx: FrameTx) -> bytes:\n             end = claim_length(frame.data)\n             claim, proof = frame.data[:end], frame.data[end:]\n             frame.data = [claim, len(proof)]\n-    return keccak40(bytes([FRAME_TX_TYPE]) + rlp(elided))\n+    return shake256(bytes([FRAME_TX_TYPE]) + rlp(elided), 40)\n \n def compute_sig_hash(tx: FrameTx) -> Hash:\n     return compute_sig_hash_40(tx)[:32]\n@@ -1221,7 +1221,7 @@ A frame transaction with empty `blob_versioned_hashes` uses the plain `Transacti\n \n ### Canonical signature hash\n \n-`TXPARAM` exposes both lengths of the same sponge output. Reading eight more bytes from the final block requires no second pass or extra permutation. The 40-byte hash targets 160 bits of classical collision resistance. Padding or rehashing a 32-byte digest would preserve every collision in it. The two hashes share a prefix and are not independent. The identifying transaction hash, the default account and the canonical paymaster still use the 32-byte hash.\n+The signature hash is SHAKE256, the standard extendable-output function of FIPS 202, so clients compute it with an existing library rather than reading past the end of a Keccak-256 digest. `TXPARAM` exposes both lengths of the same output. The 40-byte hash targets 160 bits of classical collision resistance. Padding or rehashing a 32-byte digest would preserve every collision in it. The two hashes share a prefix and are not independent. The identifying transaction hash, the default account and the canonical paymaster still use the 32-byte hash.\n \n Computing the signature hash in EVM is complicated and expensive. While using the canonical signature hash is not mandatory, it is strongly recommended. Creating a bespoke signature requires precise commitment to the underlying transaction data. Without this, it's possible that some elements can be manipulated in-the-air while the transaction is pending and have unexpected effects. The canonical signature hash covers the full frame list, with the exception for proof bytes described below.\n ",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "sha": "c15747283ca41de73e920cbf6bc04c9423d424b9",
+      "date": "2026-12-17T18:47:51Z",
+      "message": "Update EIP-8141: ban SELFDESTRUCT in frame transactions",
+      "author": "spencer-tb",
+      "prNumber": null,
+      "additions": 16,
+      "deletions": 6
+    },
+    {
       "sha": "17e50434e1fa956e166e6904da52d7d704b8ed87",
       "date": "2026-12-17T05:11:05Z",
       "message": "Update EIP-8141: Extend the canonical signing hash to 40 bytes",
@@ -848,14 +885,6 @@
   ],
   "openPrs": [
     {
-      "number": 12947,
-      "title": "Update EIP-7851: allow SETSELFDELEGATE in initcode",
-      "author": "AnkushinDaniil",
-      "updatedAt": "2026-12-17T05:11:17Z",
-      "additions": 2,
-      "deletions": 1
-    },
-    {
       "number": 12905,
       "title": "Update EIP-8141: drop the SETCODEFROM conditionals",
       "author": "nerolation",
@@ -872,14 +901,6 @@
       "deletions": 28
     },
     {
-      "number": 12946,
-      "title": "Update EIP-8141: ban SELFDESTRUCT in frame transactions",
-      "author": "spencer-tb",
-      "updatedAt": "2026-12-17T05:11:28Z",
-      "additions": 17,
-      "deletions": 5
-    },
-    {
       "number": 12907,
       "title": "Update EIP-8141: approve only in VERIFY frames",
       "author": "chfast",
@@ -891,9 +912,17 @@
       "number": 12845,
       "title": "Update EIP-8141: Use SSZ with tree hashes",
       "author": "etan-status",
-      "updatedAt": "2026-12-15T16:03:36Z",
+      "updatedAt": "2026-12-17T16:09:15Z",
       "additions": 245,
       "deletions": 140
+    },
+    {
+      "number": 12951,
+      "title": "Update EIP-8141: document replay through an address collision",
+      "author": "chfast",
+      "updatedAt": "2026-12-17T09:59:21Z",
+      "additions": 18,
+      "deletions": 0
     },
     {
       "number": 12864,
@@ -912,12 +941,28 @@
       "deletions": 6
     },
     {
+      "number": 12966,
+      "title": "Update EIP-8141: lower FRAME_TX_INTRINSIC_COST to 9000",
+      "author": "qu0b",
+      "updatedAt": "2026-12-17T18:56:26Z",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
       "number": 12821,
       "title": "Update EIP-8141: use the defined APPROVE_NONE constant",
       "author": "tcoratger",
       "updatedAt": "2026-12-15T16:18:20Z",
       "additions": 17,
       "deletions": 17
+    },
+    {
+      "number": 12932,
+      "title": "Update EIP-8141: Verify 40-byte leanSPHINCS messages without padding",
+      "author": "soispoke",
+      "updatedAt": "2026-12-18T03:18:42Z",
+      "additions": 23,
+      "deletions": 20
     },
     {
       "number": 12870,
@@ -944,14 +989,6 @@
       "deletions": 2
     },
     {
-      "number": 12932,
-      "title": "Update EIP-8141: Verify 40-byte leanSPHINCS messages without padding",
-      "author": "soispoke",
-      "updatedAt": "2026-12-15T09:37:51Z",
-      "additions": 128,
-      "deletions": 128
-    },
-    {
       "number": 12616,
       "title": "Update EIP-8141: add lean sphincs",
       "author": "lightclient",
@@ -976,10 +1013,34 @@
       "deletions": 1
     },
     {
+      "number": 12974,
+      "title": "Update EIP-8141: use the signature hash as the transaction hash",
+      "author": "lightclient",
+      "updatedAt": "2026-12-17T19:58:52Z",
+      "additions": 20,
+      "deletions": 14
+    },
+    {
+      "number": 12973,
+      "title": "Update EIP-8141: price protocol verifier signatures at a signature floor",
+      "author": "lightclient",
+      "updatedAt": "2026-12-17T19:58:54Z",
+      "additions": 25,
+      "deletions": 5
+    },
+    {
+      "number": 12972,
+      "title": "Update EIP-8141: keep data costs out of MAX_VERIFY_GAS",
+      "author": "lightclient",
+      "updatedAt": "2026-12-17T19:58:56Z",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
       "number": 12938,
       "title": "Update EIP-8141: Add default code flag and plain set-delegate",
       "author": "babelkushal",
-      "updatedAt": "2026-12-16T05:18:22Z",
+      "updatedAt": "2026-12-17T18:05:30Z",
       "additions": 62,
       "deletions": 18
     },
@@ -1016,12 +1077,12 @@
       "deletions": 1
     },
     {
-      "number": 12930,
-      "title": "Update EIP-8141: Allow variable-length keys and messages in proof frames",
-      "author": "soispoke",
-      "updatedAt": "2026-12-16T10:50:57Z",
-      "additions": 79,
-      "deletions": 59
+      "number": 12776,
+      "title": "Update EIP-8141: Treat exceptional halts like reverts in rollback wording",
+      "author": "Mannan-Goyal",
+      "updatedAt": "2026-12-18T02:58:20Z",
+      "additions": 8,
+      "deletions": 6
     },
     {
       "number": 12839,
@@ -1032,20 +1093,20 @@
       "deletions": 1
     },
     {
-      "number": 12776,
-      "title": "Update EIP-8141: Treat exceptional halts like reverts in rollback wording",
-      "author": "Mannan-Goyal",
-      "updatedAt": "2026-12-15T12:01:21Z",
-      "additions": 8,
-      "deletions": 6
-    },
-    {
       "number": 12898,
       "title": "Update EIP-8141: fix transaction replay by appling EIP-6780 per frame",
       "author": "chfast",
       "updatedAt": "2026-12-15T10:40:52Z",
       "additions": 10,
       "deletions": 1
+    },
+    {
+      "number": 12975,
+      "title": "Update EIP-8141: delegate to the default code with a key in state",
+      "author": "lightclient",
+      "updatedAt": "2026-12-17T22:40:17Z",
+      "additions": 131,
+      "deletions": 27
     },
     {
       "number": 12775,

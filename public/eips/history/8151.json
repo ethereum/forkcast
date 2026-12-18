@@ -2,6 +2,36 @@
   "eipId": 8151,
   "commits": [
     {
+      "sha": "fd8ac9a1c646290c4024c1a64bd27fce663c5e85",
+      "date": "2026-12-17T20:26:56Z",
+      "message": "Update EIP-8151: drop `TXPARAM(0x08)` digest split and canonical paymaster rule",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "patch": "@@ -102,20 +102,7 @@ A node should revalidate a transaction when the code class of one of its signer\n \n #### Pending Transaction Limit\n \n-A node should limit how many pending transactions may depend on any one recovered address, so that one code adoption cannot invalidate an unbounded number of transactions. The limit is split in two by the digest passed to `ecRecover`:\n-\n-- A recovery whose digest is the transaction's canonical signature hash, as returned by `TXPARAM(0x08)`, counts against a reserved share; recoveries over other digests cannot use it. Only the holder of that key can produce such a recovery, by signing this transaction.\n-- A recovery over any other digest counts against a separate, smaller share. When this share is full, nodes may keep the transactions with the highest fees.\n-\n-The split exists because a recovery over any other digest needs nothing new from the key holder. Anyone holding one signature made with a key, for example from an earlier transaction, can pass it to `ecRecover` again in the validation prefix of their own transactions. Anyone who knows the key's public key, which any transaction it has signed reveals, can also construct a `(digest, v, r, s)` tuple that recovers the key's address without the private key, because nothing constrains which digest such a recovery uses. They cannot do this for the transaction's canonical signature hash, which is why only that digest gets the reserved share. Without the split, they could fill the limit for that key's address.\n-\n-The split covers every recovery in the validation prefix, including those in a `deploy` frame or a `pay` frame. Recoveries in a `pay` frame are made by the paymaster's own code. They are counted apart from recoveries in other frames, with the same split, and within each share they count once per paymaster, not once per transaction.\n-\n-#### Canonical Paymaster Signer\n-\n-A node that handles a canonical paymaster `pay` frame without tracing it, for example by direct evaluation, does not see the paymaster's `ecRecover` call. It should add the paymaster's signer to the transaction's signer dependencies explicitly, counted as a `pay` frame recovery over the canonical signature hash, which is the digest the canonical paymaster uses.\n-\n-Like any `pay` frame recovery, the signer counts once per paymaster. A canonical paymaster has no cap on its number of pending transactions, so one code adoption by its signer invalidates all of them. Their number is bounded by that paymaster's balance reservation in EIP-8141, not by this limit, which bounds only how many paymasters may count against one signer.\n+A node should limit how many pending transactions may depend on any one recovered address, so that one code adoption cannot invalidate an unbounded number of transactions. When the limit is full, nodes may keep the transactions with the highest fees to prevent low-fee transactions from filling the limit for that address.\n \n ## Rationale\n ",
+      "additions": 1,
+      "deletions": 14
+    },
+    {
+      "sha": "328e598145cc640e765827db7f8ce2dca4a0ed9c",
+      "date": "2026-12-17T16:55:16Z",
+      "message": "Update EIP-8151: clarify migrated account code in motivation",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "patch": "@@ -19,7 +19,7 @@ An account that fails this check can still make `ecRecover` return its address f\n \n ## Motivation\n \n-EOAs can use [EIP-7702](./eip-7702.md) as a bridge to post-quantum authorization. After migration, the account has regular deployed code instead of an EIP-7702 delegation indicator `0xef0100 || delegate_address`, so [EIP-3607](./eip-3607.md) disables protocol-level ECDSA transaction origination. However, `ecRecover` ignores account state. A quantum-capable attacker deriving the old ECDSA private key could still authorize token transfers through contracts, including [ERC-20](./eip-20.md) `permit` implementations ([ERC-2612](./eip-2612.md)). This EIP applies the same rule to `ecRecover`: recovery returns empty output when the account has non-empty raw code that is not a valid EIP-7702 delegation indicator. As a result, after the account has migrated to post-quantum authorization, the old ECDSA private key can no longer be used for contract authorization that relies on `ecRecover`.\n+EOAs can use [EIP-7702](./eip-7702.md) as a bridge to post-quantum authorization. After migration, the account holds non-empty code other than an EIP-7702 delegation indicator `0xef0100 || delegate_address`, so [EIP-3607](./eip-3607.md) disables protocol-level ECDSA transaction origination. However, `ecRecover` ignores account state. A quantum-capable attacker deriving the old ECDSA private key could still authorize token transfers through contracts, including [ERC-20](./eip-20.md) `permit` implementations ([ERC-2612](./eip-2612.md)). This EIP applies the same rule to `ecRecover`: recovery returns empty output when the account has non-empty raw code that is not a valid EIP-7702 delegation indicator. As a result, after the account has migrated to post-quantum authorization, the old ECDSA private key can no longer be used for contract authorization that relies on `ecRecover`.\n \n Some contracts accept only `ecRecover` and cannot be changed, for example a multisig with a fixed list of owner addresses. A migrated owner could never sign for such a contract again. An account that fails the check can therefore vouch for single signatures from its own code, under whatever authorization that code requires.\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "9a6c42dc43301e5ae97fbb94ab809e26c38d081e",
+      "date": "2026-12-17T16:49:05Z",
+      "message": "Update EIP-8151: Specify that the authorization recovery cost is unchanged",
+      "author": "danceratopz",
+      "prNumber": null,
+      "patch": "@@ -75,6 +75,8 @@ When ECDSA recovery fails, no state access is performed and no fee is added to t\n \n When ECDSA recovery succeeds, the code-check cost is [EIP-8038](./eip-8038.md) `COLD_ACCOUNT_ACCESS` (`3000` gas) or `WARM_ACCESS` (`100` gas), plus one `WARM_ACCESS` (`100` gas) for the code query. That is `3100` gas cold and `200` gas warm. The total cost is `5900` gas cold and `3000` gas warm. The address is added to `accessed_addresses` only after this cost is paid, and it stays warm for later operations unless an enclosing scope reverts.\n \n+These costs apply to calls to the `ecRecover` precompile only. [EIP-8037](./eip-8037.md) defines `EXECUTION_PER_AUTH_BASE_COST` as a sum that includes `PRECOMPILE_ECRECOVER` for recovering the authority of an [EIP-7702](./eip-7702.md) authorization. That term stays at `3000` gas and does not follow the precompile's new base cost, so `EXECUTION_PER_AUTH_BASE_COST` is unchanged at `7816` gas.\n+\n ### Block Access List\n \n When [EIP-7928](./eip-7928.md) is active, paying the code-check cost is an account read of `recovered_address`:\n@@ -131,7 +133,7 @@ An execution failure (`success = 0`) would break deployed contracts that wrap `e\n \n ### Account Access Gas\n \n-The base cost of `ecRecover` is lowered from `3000` to `3000 - 2 * WARM_ACCESS = 2800` gas, which is charged before recovery. A failed recovery stops there. Only the charge of the precompile changes. The signature recovery that [EIP-8037](./eip-8037.md) prices into `EXECUTION_PER_AUTH_BASE_COST` stays at `3000` gas.\n+The base cost of `ecRecover` is lowered from `3000` to `3000 - 2 * WARM_ACCESS = 2800` gas, which is charged before recovery. A failed recovery stops there. The reduction offsets the code check that this EIP adds to the precompile. Processing an authorization gains no such check, so its signature recovery keeps its price.\n \n The lower base stays far above the measured cost of recovery: [EIP-7904](./eip-7904.md) measures `ecRecover` at `841` gas at a 100 Mgas/s throughput target, so `2800` gas keeps a wide margin, and a later repricing can go lower.\n ",
+      "additions": 3,
+      "deletions": 1
+    },
+    {
       "sha": "aa898f9d7fb96663cb153d90f97319749a0bffa0",
       "date": "2026-12-15T14:50:46Z",
       "message": "Update EIP-8151: lower gas to fix possible hardcoded gas",
@@ -108,10 +138,18 @@
   ],
   "openPrs": [
     {
+      "number": 12960,
+      "title": "Update EIP-8151: add informative wallet and application migration note",
+      "author": "siriusthemaster",
+      "updatedAt": "2026-12-17T17:34:05Z",
+      "additions": 22,
+      "deletions": 0
+    },
+    {
       "number": 12949,
       "title": "Update EIP-8151: Use a `VOUCH` precompile instead of TSTORE",
       "author": "marioevz",
-      "updatedAt": "2026-12-17T05:11:16Z",
+      "updatedAt": "2026-12-17T20:21:54Z",
       "additions": 63,
       "deletions": 25
     }

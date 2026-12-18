@@ -2,6 +2,73 @@
   "eipId": 7851,
   "commits": [
     {
+      "sha": "d108f5a94fb08c857cedf548c426454b8eafeabf",
+      "date": "2026-12-17T21:04:20Z",
+      "message": "Update EIP-7851: include ERC-7562 deployment frame in mempool exception",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "patch": "@@ -93,7 +93,7 @@ When processing a new block, transaction pools should also evict pending ECDSA-a\n \n These rules apply only to public mempool validation and do not affect consensus.\n \n-A node that admits a transaction to its public mempool first simulates the part of it that decides validity: the validation phase of an [ERC-7562](./eip-7562.md) user operation, or the validation prefix of an [EIP-8141](./eip-8141.md) frame transaction. That simulation should treat `SETSELFDELEGATE` as a banned opcode, as it treats `SELFDESTRUCT`, so that validation cannot change the code of an account that other pending transactions depend on. The one exception is `SETSELFDELEGATE` that executes for `tx.sender` while `tx.sender` is being created inside the first `deploy` frame of an EIP-8141 frame transaction, where installing the sender's code is the purpose of that frame.\n+A node that admits a transaction to its public mempool first simulates the part of it that decides validity: the validation phase of an [ERC-7562](./eip-7562.md) user operation, or the validation prefix of an [EIP-8141](./eip-8141.md) frame transaction. That simulation should treat `SETSELFDELEGATE` as a banned opcode, as it treats `SELFDESTRUCT`, so that validation cannot change the code of an account that other pending transactions depend on. The exception is `SETSELFDELEGATE` that executes for the sender while the sender is being created in the deployment frame of an ERC-7562 user operation, or for `tx.sender` while `tx.sender` is being created inside the first `deploy` frame of an EIP-8141 frame transaction, where installing the sender's code is the purpose of that frame.\n \n An account with `0xef0101 || delegate_address` can still change its delegate with `SETSELFDELEGATE`. Rules that restrict accounts with mutable code should therefore treat it as they treat an account with an EIP-7702 delegation indicator. Regular deployed contracts cannot execute `SETSELFDELEGATE` and need no additional rule.\n ",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "870c91f28b184b0d2202b796a16a3b32ec56d355",
+      "date": "2026-12-17T19:39:12Z",
+      "message": "Update EIP-7851: allow SETSELFDELEGATE in initcode",
+      "author": "AnkushinDaniil",
+      "prNumber": null,
+      "additions": 22,
+      "deletions": 10
+    },
+    {
+      "sha": "7620737a0a26514306408f51e55d6f00160a5d4a",
+      "date": "2026-12-11T14:01:38Z",
+      "message": "Update EIP-7851: clarify stealth wallet sweeps",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "patch": "@@ -75,6 +75,8 @@ When [EIP-8037](./eip-8037.md) is active, the write creates no state, since it r\n \n Once written, an indicator recorded from an ECDSA-enabled delegation disables ECDSA authority and sets the delegate. One recorded from an ECDSA-disabled delegation redelegates while keeping ECDSA authority disabled.\n \n+[EIP-7702](./eip-7702.md) processes the authorization list before execution, so a single transaction can install a `0xef0100` delegation on an undelegated EOA and call that account to sweep funds and execute `SETSELFDELEGATE`. If the top-level call reverts, the sweep and pending update both roll back, and the account retains the initial `0xef0100` delegation.\n+\n ### Validation\n \n During [EIP-7702](./eip-7702.md) authorization processing, if `authority` currently has code that is exactly 23 bytes long and starts with `0xef0101`, any authorization signed by `authority` must be considered invalid and skipped.\n@@ -123,7 +125,9 @@ For the same reason, a wallet cannot call its new delegate before the write. To\n \n The execution load change is small. Execution paths that already resolve delegated code can reuse the existing delegation-code lookup. Transaction pools may need one additional account-code read for the sender to reject ECDSA-authenticated transactions from ECDSA-disabled authorities.\n \n-This EIP only invalidates protocol-level ECDSA-authenticated transactions and [EIP-7702](./eip-7702.md) authorizations. Contracts that verify ECDSA signatures directly, such as token `permit` functions, will not automatically reject signatures from an ECDSA-disabled authority. A separate proposal is needed to apply a corresponding restriction to the `ecRecover` precompile.\n+This EIP only invalidates protocol-level ECDSA-authenticated transactions and [EIP-7702](./eip-7702.md) authorizations. Contracts that verify ECDSA signatures directly, such as token `permit` functions, will not automatically reject signatures from an ECDSA-disabled authority.\n+\n+Wallets should refuse to execute `SETSELFDELEGATE` unless the proposed delegate can authorize spending without relying on the delegating account's protocol-level ECDSA authority. If [EIP-8151](./eip-8151.md) is also active, `ecRecover` returns empty output for a `0xef0101` account unless the account vouches for the exact `(hash, v, r, s)` input. A stealth wallet that authorizes sweeps solely by checking its one-time key's signature with `ecRecover` could then lock its funds.\n \n A future hard fork may let an ECDSA-disabled account hold regular code in place of a delegation indicator, for example with an instruction such as `SETCODEFROM` of [EIP-8298](./eip-8298.md). Developers have to expect that the following may change, and contracts that cannot be upgraded should not rely on any of it:\n ",
+      "additions": 5,
+      "deletions": 1
+    },
+    {
+      "sha": "3e077bf4a72708a04cf0afeb98eabf66eeabe190",
+      "date": "2026-12-10T17:18:36Z",
+      "message": "Update EIP-7851: set-delegate in the default code",
+      "author": "nerolation",
+      "prNumber": null,
+      "additions": 37,
+      "deletions": 23
+    },
+    {
+      "sha": "32f754e11941d58dc8768e84c05d4ba19a22b4c8",
+      "date": "2026-12-08T20:10:42Z",
+      "message": "Update EIP-7851: assign opcode 0xA7 to SETSELFDELEGATE",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "patch": "@@ -29,7 +29,7 @@ This EIP extends [EIP-7702](./eip-7702.md) with an ECDSA-disabled delegation pre\n \n | Parameter | Value |\n | --- | --- |\n-| `SETSELFDELEGATE_OPCODE` | `TBD` |\n+| `SETSELFDELEGATE_OPCODE` | `0xA7` |\n | `SETSELFDELEGATE_GAS` | `9500` |\n \n ### Delegated Code Execution",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "2531ce094ea203db1999382143aa12b081b524e1",
+      "date": "2026-12-04T19:55:07Z",
+      "message": "Update EIP-7851: defer `SETSELFDELEGATE` update, halt non-delegated accounts, and add mempool rules",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "additions": 21,
+      "deletions": 7
+    },
+    {
+      "sha": "af5ea76669821d1eb8dfc60e3373a0a7fa9a7759",
+      "date": "2026-11-05T15:26:46Z",
+      "message": "Update EIP-7851: sync relevant EIP-8298 clarifications before archival",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "patch": "@@ -13,11 +13,11 @@ requires: 7702\n \n ## Abstract\n \n-This EIP extends [EIP-7702](./eip-7702.md) with an ECDSA-disabled delegation prefix `0xef0101` and a self-only opcode `SETSELFDELEGATE`. EIP-7702 bootstraps delegation by writing `0xef0100 || delegate_address` through the original EOA key. Delegated wallet code can then call `SETSELFDELEGATE` to write `0xef0101 || delegate_address`, permanently disabling residual ECDSA authority while preserving code-controlled delegate updates.\n+This EIP extends [EIP-7702](./eip-7702.md) with an ECDSA-disabled delegation prefix `0xef0101` and a self-only EVM instruction `SETSELFDELEGATE`. EIP-7702 bootstraps delegation by writing `0xef0100 || delegate_address` through the original EOA key. Delegated wallet code can then call `SETSELFDELEGATE` to write `0xef0101 || delegate_address`, permanently disabling residual ECDSA authority while preserving code-controlled delegate updates.\n \n ## Motivation\n \n-[EIP-7702](./eip-7702.md) bootstraps delegation with the original EOA key, but after control has moved into wallet code, users may operate the account through the wallet code itself. This EIP lets wallet code control the delegation lifecycle and burn residual ECDSA authority.\n+[EIP-7702](./eip-7702.md) bootstraps delegation with the original EOA key, but after control has moved into wallet code, users may operate the account through the wallet code itself. This EIP lets wallet code control the delegation lifecycle and permanently disable residual protocol-level ECDSA authority.\n \n ## Specification\n \n@@ -70,9 +70,7 @@ Execution proceeds as follows:\n 2. If `code` is exactly 23 bytes long and starts with either `0xef0100` or `0xef0101`, set `code(authority) = 0xef0101 || delegate_address` and push `1`.\n 3. Otherwise, push `0` and make no state change.\n \n-After a successful update, later code-executing operations targeting `authority` follow the updated delegation indicator to obtain the code to execute.\n-\n-More specifically, the effect is frame-local. Frames that have already obtained code continue executing that code. A re-entrant call to `authority` later in the same transaction is a later code-executing operation and therefore loads code through the updated delegation indicator.\n+Frames that have already loaded code continue running that code. `CODESIZE` and `CODECOPY` in those frames continue to refer to that code, while `EXTCODESIZE`, `EXTCODEHASH` and `EXTCODECOPY` of `authority` observe the updated 23-byte delegation indicator without following it to the delegate's code. After a successful update, later code-executing operations targeting `authority`, including re-entrant calls in the same transaction, follow the updated delegation indicator, subject to normal revert semantics.\n \n Calling `SETSELFDELEGATE` from an ECDSA-enabled delegation disables ECDSA authority and sets the delegate. Calling it from an ECDSA-disabled delegation redelegates while keeping ECDSA authority disabled.\n \n@@ -82,6 +80,8 @@ During [EIP-7702](./eip-7702.md) authorization processing, if `authority` curren\n \n An ECDSA-authenticated transaction whose recovered sender has code that is exactly 23 bytes long and starts with `0xef0101` in the current state is invalid and must not be included in a block. Transaction pools must reject such transactions.\n \n+When processing a new block, transaction pools should also evict pending ECDSA-authenticated transactions whose sender now has an ECDSA-disabled delegation.\n+\n ## Rationale\n \n [EIP-7702](./eip-7702.md) bootstraps delegation with the original EOA key. After bootstrap, the account may be controlled through wallet code, passkeys, multisig, social recovery, or modules. The ECDSA-disabled lifecycle should therefore be available from the delegated account's execution path.\n@@ -102,7 +102,7 @@ Wallet code can still update the delegate while remaining ECDSA-disabled. Wallet\n \n The execution load change is small. Execution paths that already resolve delegated code can reuse the existing delegation-code lookup. Transaction pools may need one additional account-code read for the sender to reject ECDSA-authenticated transactions from ECDSA-disabled authorities.\n \n-This EIP only invalidates protocol-level ECDSA-authenticated transactions and [EIP-7702](./eip-7702.md) authorizations. Contracts that verify ECDSA signatures directly, such as token `permit` functions, will not automatically reject signatures from an ECDSA-disabled authority. For addressing the behavior of the `ecrecover` precompile with ECDSA-disabled authorities, see companion proposal [EIP-8151](./eip-8151.md).\n+This EIP only invalidates protocol-level ECDSA-authenticated transactions and [EIP-7702](./eip-7702.md) authorizations. Contracts that verify ECDSA signatures directly, such as token `permit` functions, will not automatically reject signatures from an ECDSA-disabled authority. A separate proposal is needed to apply a corresponding restriction to the `ecRecover` precompile.\n \n ## Copyright\n ",
+      "additions": 6,
+      "deletions": 6
+    },
+    {
       "sha": "07f3bb3626d4db1f2ac501734fec5b3d32e185c5",
       "date": "2026-05-14T19:02:53Z",
       "message": "Update EIP-7851: tweak wording based on forum discussions",

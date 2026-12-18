@@ -22,10 +22,8 @@ import {
   PQAI_FORK,
   PQAI_FORK_LABEL,
   PQAI_LAST_UPDATED,
-  PqaiDecisionStatus,
   PqaiHorizon,
   PqaiStakeholderKey,
-  pqaiDecisions,
   pqaiStakeholders,
   pqaiViews,
 } from '../data/pqai';
@@ -84,14 +82,10 @@ const EipStageChip: React.FC<{ id: number }> = ({ id }) => {
 };
 
 const HORIZONS: { horizon: PqaiHorizon; label: string }[] = [
-  { horizon: 'next', label: `Proposed for ${PQAI_FORK_LABEL}` },
+  { horizon: 'next', label: `Scheduled for ${PQAI_FORK_LABEL}` },
+  { horizon: 'open', label: `Proposed for ${PQAI_FORK_LABEL}, not decided` },
   { horizon: 'later', label: 'Expected in a later upgrade' },
 ];
-
-const DECISION_TONE: Record<PqaiDecisionStatus, string> = {
-  decided: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300',
-  open: 'bg-amber-100 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
-};
 
 interface RelevantCall {
   call: MentionCall;
@@ -182,7 +176,6 @@ const PqaiPageInner: React.FC = () => {
     trackEvent('PQAI View', { view: viewKey });
   }, [viewKey, trackEvent]);
 
-  const decisions = pqaiDecisions.filter((d) => d.concerns.includes(viewKey));
   const eips = view.eips
     .map((e) => ({ ...e, eip: eipById.get(e.id) }))
     .filter((e): e is typeof e & { eip: EIP } => Boolean(e.eip));
@@ -200,7 +193,7 @@ const PqaiPageInner: React.FC = () => {
           <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-100">PQAI Transition</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Ethereum is moving to cryptography that holds against quantum computers and AI-assisted breaks. This view
-            covers where it is heading, what is still open, and what you can do about it. More on the
+            covers what is scheduled for {PQAI_FORK_LABEL}, what comes later, and how to prepare. More on the
             transition at{' '}
             <ExternalLink href="https://pq.ethereum.org" linkType="pq_ethereum_org" className={linkClass}>
               pq.ethereum.org
@@ -280,14 +273,6 @@ const PqaiPageInner: React.FC = () => {
                           {item.note}
                         </p>
                       )}
-                      {item.alternatives && item.alternatives.length > 0 && (
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                          <span>Alternative:</span>
-                          {item.alternatives.map((id) => (
-                            <EipStageChip key={id} id={id} />
-                          ))}
-                        </div>
-                      )}
                     </li>
                   ))}
                 </ul>
@@ -296,27 +281,8 @@ const PqaiPageInner: React.FC = () => {
           })}
         </div>
 
-        {/* Decided and open */}
-        <SectionHeading sub="Each item links to the call it comes from.">Decided and open</SectionHeading>
-        <ul className="ml-0 list-none divide-y divide-slate-100 dark:divide-slate-800">
-          {decisions.map((d) => (
-            <li key={d.title} className="py-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`rounded px-2 py-0.5 text-xs font-medium capitalize ${DECISION_TONE[d.status]}`}>
-                  {d.status}
-                </span>
-                <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{d.title}</span>
-                <Link to={`/calls/${d.call.path}`} className={`text-xs ${linkClass}`}>
-                  {d.call.label}
-                </Link>
-              </div>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{d.detail}</p>
-            </li>
-          ))}
-        </ul>
-
         {/* Actions */}
-        <SectionHeading>What you can do now</SectionHeading>
+        <SectionHeading>How to prepare</SectionHeading>
         <div className="grid gap-3 sm:grid-cols-3">
           <ActionGroup verb="Join a call">
             {nextCalls.length === 0 ? (
@@ -338,15 +304,15 @@ const PqaiPageInner: React.FC = () => {
             {view.callNote && <p className="mt-3 text-xs text-slate-400 dark:text-slate-400">{view.callNote}</p>}
           </ActionGroup>
 
-          {view.reviews.length > 0 && (
-            <ActionGroup verb="Comment on the spec">
+          {view.resources.length > 0 && (
+            <ActionGroup verb="Build against">
               <ul className="ml-0 list-none space-y-2">
-                {view.reviews.map((r) => (
+                {view.resources.map((r) => (
                   <li key={r.href} className="text-sm">
-                    <ExternalLink href={r.href} linkType="spec_pr" className={linkClass}>
+                    <ExternalLink href={r.href} linkType="resource" className={linkClass}>
                       {r.label}
                     </ExternalLink>
-                    {r.why && <span className="block text-xs text-slate-500 dark:text-slate-400">{r.why}</span>}
+                    {r.note && <span className="block text-xs text-slate-500 dark:text-slate-400">{r.note}</span>}
                   </li>
                 ))}
               </ul>

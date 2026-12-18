@@ -9,6 +9,7 @@
         "acdc/2026-10-29_190",
         "acdc/2026-12-10_193",
         "acde/2026-10-22_248",
+        "acde/2026-12-17_251",
         "acdt/2026-10-12_100",
         "acdt/2026-10-19_101",
         "acdt/2026-11-23_104",
@@ -21,11 +22,11 @@
         "pqel/2026-12-08_001"
       ]
     },
-    "spec": "2026-12-15T18:32:37.144Z",
-    "discord": "2026-12-16T11:43:55.273000+00:00"
+    "spec": "2026-12-17T16:52:05.205Z",
+    "discord": "2026-12-18T04:39:11.217000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-16",
+    "generated": "2026-12-18",
     "standing": [
       "2026-12-07-03",
       "2026-12-08-01",
@@ -34,7 +35,6 @@
       "2026-12-08-06",
       "2026-12-08-07",
       "2026-12-08-08",
-      "2026-12-08-09",
       "2026-12-08-11",
       "2026-12-09-01",
       "2026-12-09-02",
@@ -42,48 +42,43 @@
       "2026-12-10-05",
       "2026-12-11-04",
       "2026-12-11-05",
+      "2026-12-11-06",
       "2026-12-14-01",
       "2026-12-15-01",
       "2026-12-15-02",
       "2026-12-15-03",
       "2026-12-15-04",
       "2026-12-15-05",
-      "2026-12-15-06"
+      "2026-12-15-06",
+      "2026-12-16-01"
     ],
     "lines": [
       {
         "label": "timeline",
-        "text": "hegota-devnet-0 launched 2026-12-14, Barnabas said on ACDT #107, running consensus-specs 1.7.0 Beta 6 with leanVM 0.23.0-beta3 and Hegota devnet 0.1.0 execution specs.",
+        "text": "hegota-devnet-0 launched 2026-12-14 per Barnabas on ACDT #107, running consensus-specs 1.7.0 Beta 6 with leanVM 0.23.0-beta3 and devnet 0.1.0 execution specs.",
         "entries": [
           "2026-12-14-01"
         ]
       },
       {
         "label": "timeline",
-        "text": "Spec freeze: qu0b said on Discord on 2026-12-11 that devnet-0 is frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6, with no more spec changes.",
+        "text": "Spec freeze: qu0b said on Discord that devnet-0 is frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6, with no more spec changes.",
         "entries": [
           "2026-12-11-04"
         ]
       },
       {
         "label": "scope",
-        "text": "Composition: a cross-layer devnet replacing bogota-devnet-3, combining the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365) with the PQ-only Bogota EL subset.",
+        "text": "Overall shape: the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, FOCIL removed) plus the PQ-only Bogota EL subset, replacing a bogota-devnet-3.",
         "entries": [
           "2026-12-15-02",
+          "2026-12-07-03",
           "2026-12-08-01"
         ]
       },
       {
         "label": "scope",
-        "text": "FOCIL is removed from the Heze specs, per the spec page and jtraglia on Discord.",
-        "entries": [
-          "2026-12-15-02",
-          "2026-12-07-03"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8141 Frame Transactions is frozen at 2a8d5a46 with unaggregated leanSPHINCS (5,646B signature, 36B public key, 21,200 gas) and P256_VERIFIER removed.",
+        "text": "EIP-8141 Frame Transactions is frozen at 2a8d5a46 with unaggregated leanSPHINCS (5,646B signature, 36B public key, 21,200 gas) and P256_VERIFIER 0x81a2 removed.",
         "entries": [
           "2026-12-15-01",
           "2026-12-15-02"
@@ -91,30 +86,53 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8141 max_verify_gas stays at 100k for devnet-0 pending more testing, per wolovim's Discord notes of the breakout.",
+        "text": "EIP-8141 pricing per the spec page keeps MAX_VERIFY_GAS at 100,000 and prices all frame bytes and blob hashes at the floor.",
         "entries": [
-          "2026-12-08-09"
+          "2026-12-11-06"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298 SETCODEFROM, with no delegatecall restriction; EIPs PR 12858 restricting it was rejected, per Ansgar Dietrichs.",
+        "text": "EIP-8483 uses 144-bit single-tree leanXMSS from leanVM v0.23.0-beta.3 (36B pk, 1,894B sig) on both layers, validator pq_data Bytes72, builder Bytes36.",
+        "entries": [
+          "2026-12-15-05",
+          "2026-12-10-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8483 EL system contracts and execution requests are included, with provisional validator and builder predeploy addresses listed on the spec page.",
+        "entries": [
+          "2026-12-15-03",
+          "2026-12-15-06"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "System contracts: barnabasbusa said on Discord that sys-asm PR 60 is deployed on hegota-devnet-0, with PR 62 targeted for hegota-devnet-1.",
+        "entries": [
+          "2026-12-16-01"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298 SETCODEFROM, at provisional opcode 0xA7 costing 100 gas plus 9,000 when the indicator changes.",
         "entries": [
           "2026-12-08-03",
-          "2026-12-08-05",
-          "2026-12-15-03"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-7851 is specified at provisional opcode 0xA7, costing 100 gas plus 9,000 when the indicator changes, with prefix 0xef0101 and a deferred write.",
-        "entries": [
+          "2026-12-15-03",
           "2026-12-15-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8151 ecRecover restriction is included, with the TSTORE-based exception (EIPs PR 12862) accepted unless major Discord protest arose within 24 hours of 2026-12-08.",
+        "text": "EIP-7851 delegatecall behavior is not restricted for devnet-0; Ansgar Dietrichs' summary says EIPs PR 12858 adding that restriction is rejected.",
+        "entries": [
+          "2026-12-08-05"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8151 ecRecover restriction is included, with the TSTORE-based exception (EIPs PR 12862) accepted unless major Discord protest arose within 24 hours.",
         "entries": [
           "2026-12-15-03",
           "2026-12-08-07"
@@ -122,72 +140,50 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8483 uses 144-bit single-tree leanXMSS (36B pk, 1,894B sig) on both layers, with EL system contracts, execution requests and provisional predeploy addresses.",
+        "text": "Excluded EIPs: the non-PQ EL companions 7906, 8250 and 8272 from bogota-devnet-2, and the SELFDESTRUCT removal EIP-4758, with no same-transaction refund.",
         "entries": [
-          "2026-12-15-05",
           "2026-12-15-03",
-          "2026-12-15-06"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "leanVM Beta 3 was chosen for version 0.23 just before ACDC #193, Barnabas said, so the devnet could be based on it.",
-        "entries": [
-          "2026-12-10-04"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "Excluded: the non-PQ EL companion EIPs from bogota-devnet-2 (EIP-7906, EIP-8250, EIP-8272), per the spec page.",
-        "entries": [
-          "2026-12-15-03"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "SELFDESTRUCT removal (EIP-4758) stays out of scope, with no same-transaction SELFDESTRUCT refund, per Ansgar Dietrichs' Discord summary.",
-        "entries": [
           "2026-12-09-01"
         ]
       },
       {
         "label": "deferred",
-        "text": "Frames SSZ changes are deferred to hegota-devnet-1, with devnet 0 keeping the old format, per barnabasbusa and m0_ox on Discord.",
-        "entries": [
-          "2026-12-10-05"
-        ]
-      },
-      {
-        "label": "deferred",
-        "text": "SETSELFDELEGATE delegatecall restriction: Ansgar Dietrichs said a final decision should come between devnet 0 and devnet 1, topping the ecosystem's questions.",
+        "text": "EIP-7851 delegatecall restriction is a top ecosystem question, with a final decision expected between devnet 0 and devnet 1, per Ansgar Dietrichs.",
         "entries": [
           "2026-12-08-06"
         ]
       },
       {
         "label": "deferred",
-        "text": "EIP-8151 ecRecover gas changes stay as currently specified and are to be revisited for a later devnet, per Ansgar Dietrichs.",
+        "text": "EIP-8151 ecRecover gas changes stay as currently written for devnet-0 and are to be revisited for a later devnet.",
         "entries": [
           "2026-12-08-08"
         ]
       },
       {
         "label": "deferred",
-        "text": "36B pubkey / keccak(pk) design follow-ups go to the week-of-2026-12-14 call and devnet-1, qu0b said on Discord.",
+        "text": "Frames SSZ changes: devnet-0 keeps the old format, and m0_ox's Discord summary says SSZ goes to hegota-devnet-1.",
+        "entries": [
+          "2026-12-10-05"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "36B pubkey / keccak(pk) design follow-ups go to the call in the week of 2026-12-14 and devnet-1, per qu0b on Discord.",
         "entries": [
           "2026-12-11-05"
         ]
       },
       {
         "label": "deferred",
-        "text": "SELFDESTRUCT: an app-layer ask to add a same-transaction refund, or restore removal plus TCREATE (EIP-8360), is left for a future devnet.",
+        "text": "SELFDESTRUCT: an app-layer ask for a future devnet to consider a same-transaction refund or re-adding the removal plus TCREATE (EIP-8360).",
         "entries": [
           "2026-12-09-02"
         ]
       },
       {
         "label": "open",
-        "text": "Closed consensus-specs PRs 5941 and 5945: tersec asked on Discord whether to remove them from the hegota-devnet-0 spec list.",
+        "text": "Consensus-specs PRs 5941 and 5945 are closed, and tersec asked on Discord whether to remove them from the devnet-0 spec list.",
         "entries": [
           "2026-12-08-11"
         ]
@@ -1073,6 +1069,29 @@
       ]
     },
     {
+      "id": "2026-12-11-06",
+      "date": "2026-12-11",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec page's EIP list says that for EIP-8141 `MAX_VERIFY_GAS` stays at 100,000, and that all frame bytes and blob hashes are priced at the floor.",
+      "eips": [
+        8141
+      ],
+      "supersedes": [
+        "2026-12-08-09"
+      ],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-11",
+          "where": "devnet spec, EIP list",
+          "quote": "`MAX_VERIFY_GAS` stays `100_000`, `PROOF_COMMIT_FLAG` removed, empty `nonce_keys` reserved in payload), set-delegate operation in the default code for accounts without code, all frame bytes and blob hashes priced at the floor",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    },
+    {
       "id": "2026-12-14-01",
       "date": "2026-12-14",
       "kind": "timeline",
@@ -1246,6 +1265,33 @@
           "where": "devnet spec, EIP list",
           "quote": "provisional predeploys `0x0000A087e18201ADFAb5f03b33Cb571F7E158344` validator / `0x00001d225e8c1148b8f9C412a514727f9808ee20` builder",
           "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-01",
+      "date": "2026-12-16",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "barnabasbusa said sys-asm PR 60 is what is deployed on hegota-devnet-0, with PR 62 targeted for hegota-devnet-1.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "jsign",
+          "createdAt": "2026-12-16T16:26:48.280000+00:00",
+          "where": "#pq-cl › @ignacio (jsign) can we get a status",
+          "quote": "Still, sys-asm#60 as been framed as hegota-devnet-0 version",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/a2da4884cd29738d29f7a0fc723c484fdb24f9c6/pq-cl/_threads/%40ignacio%20(jsign)%20can%20we%20get%20a%20status/2026-12-16.json#L170-L177"
+        },
+        {
+          "source": "discord",
+          "author": "barnabasbusa",
+          "createdAt": "2026-12-16T19:20:09.386000+00:00",
+          "where": "#pq-cl › @ignacio (jsign) can we get a status",
+          "quote": "Everyone is confused, like now pr 60 is what we have deployed on hegota devnet 0 already. \nPr 62 is target for hegota devnet 1",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/a2da4884cd29738d29f7a0fc723c484fdb24f9c6/pq-cl/_threads/%40ignacio%20(jsign)%20can%20we%20get%20a%20status/2026-12-16.json#L626-L633"
         }
       ]
     }

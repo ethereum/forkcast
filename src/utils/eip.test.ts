@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   getEipIdFromHash,
+  getHeadlinerMark,
   getInclusionStageSortRank,
   getSpecificationUrl,
   getStageAbbreviation,
   getSummaryDescription,
-  getUpgradeAnchorExpansionState,
   isPendingEip,
 } from './eip';
 import type { EIP } from '../types';
@@ -86,64 +86,44 @@ describe('getEipIdFromHash', () => {
   });
 });
 
-describe('getUpgradeAnchorExpansionState', () => {
-  it('expands the declined section for declined EIP anchors', () => {
-    const eip = makeEip({
+describe('getHeadlinerMark', () => {
+  const headliner = (
+    forkName: string,
+    status: 'Scheduled' | 'Considered' | 'Included' | 'Declined' | 'Withdrawn',
+    isHeadliner = true
+  ) =>
+    makeEip({
       forkRelationships: [
-        {
-          forkName: 'Glamsterdam',
-          statusHistory: [
-            { status: 'Proposed', call: null, date: null },
-            { status: 'Declined', call: 'acde/225', date: '2025-12-04' },
-          ],
-        },
+        { forkName, isHeadliner, statusHistory: [{ status, call: null, date: null }] },
       ],
     });
 
-    expect(getUpgradeAnchorExpansionState(eip, 'Glamsterdam')).toEqual({
-      declined: true,
-      headlinerProposals: false,
+  it('returns null for a non-headliner', () => {
+    expect(getHeadlinerMark(headliner('Hegota', 'Scheduled', false), 'Hegota')).toBeNull();
+  });
+
+  it('marks every headliner with a filled star outside Glamsterdam', () => {
+    expect(getHeadlinerMark(headliner('Hegota', 'Considered'), 'Hegota')?.symbol).toBe('★');
+  });
+
+  it('keeps a selected headliner filled once it is included in Glamsterdam', () => {
+    expect(getHeadlinerMark(headliner('Glamsterdam', 'Included'), 'Glamsterdam')).toEqual({
+      symbol: '★',
+      label: 'Selected headliner feature',
     });
   });
 
-  it('expands headliner proposals for unselected headliner candidate anchors', () => {
-    const eip = makeEip({
-      forkRelationships: [
-        {
-          forkName: 'Glamsterdam',
-          wasHeadlinerCandidate: true,
-          isHeadliner: false,
-          statusHistory: [
-            { status: 'Considered', call: null, date: null },
-            { status: 'Declined', call: 'acdc/171', date: '2025-12-11' },
-          ],
-        },
-      ],
-    });
-
-    expect(getUpgradeAnchorExpansionState(eip, 'Glamsterdam')).toEqual({
-      declined: true,
-      headlinerProposals: true,
-    });
+  it('labels a declined or withdrawn headliner in Glamsterdam as declined, not proposed', () => {
+    for (const status of ['Declined', 'Withdrawn'] as const) {
+      expect(getHeadlinerMark(headliner('Glamsterdam', status), 'Glamsterdam')).toEqual({
+        symbol: '☆',
+        label: 'Declined headliner feature',
+      });
+    }
   });
 
-  it('does not expand headliner proposals for selected headliner anchors', () => {
-    const eip = makeEip({
-      forkRelationships: [
-        {
-          forkName: 'Glamsterdam',
-          wasHeadlinerCandidate: true,
-          isHeadliner: true,
-          statusHistory: [
-            { status: 'Scheduled', call: null, date: null },
-          ],
-        },
-      ],
-    });
-
-    expect(getUpgradeAnchorExpansionState(eip, 'Glamsterdam')).toEqual({
-      declined: false,
-      headlinerProposals: false,
-    });
+  it('distinguishes selected from proposed headliners in Glamsterdam', () => {
+    expect(getHeadlinerMark(headliner('Glamsterdam', 'Scheduled'), 'Glamsterdam')?.symbol).toBe('★');
+    expect(getHeadlinerMark(headliner('Glamsterdam', 'Considered'), 'Glamsterdam')?.symbol).toBe('☆');
   });
 });

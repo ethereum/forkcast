@@ -1,108 +1,134 @@
 import React from 'react';
 import { Link } from '../navigation';
 import { networkUpgrades, shortUpgradeName } from '../../data/upgrades';
-import { calculateTimelineMarkerPosition } from '../../utils/timeline';
+import { activationTime, shareElapsed } from '../../domain/upgrades/summary';
 
 interface NetworkUpgradeTimelineProps {
   currentForkName: string;
+  /** The current upgrade's box is the far end of a `ZoomConnector` projection. */
+  zoomed?: boolean;
 }
 
-export const NetworkUpgradeTimeline: React.FC<NetworkUpgradeTimelineProps> = ({ currentForkName }) => {
+/** Height of the row each stop's node sits in; the arrow runs through its middle. */
+const NODE_ROW = 'h-3';
+
+/** Keeps the "we are here" pulse clear of the dots either side of it. */
+const HERE_INSET = 0.12;
+
+/**
+ * The upgrades that have pages, as stops on one arrow that fades in from the left and
+ * runs off to the right: there were upgrades before these and there will be more after.
+ * Each upgrade's box hangs below the arrow, and the "we are here" label sits above it,
+ * so the lines a `ZoomConnector` draws down from the current box never cross the label.
+ * The stops sit in equal columns; each dot says whether its upgrade is live (filled
+ * green) or still to come (hollow), as on the phase timeline. "we are here" sits between
+ * the last live upgrade and the next by how much of the time between them has passed.
+ */
+export const NetworkUpgradeTimeline: React.FC<NetworkUpgradeTimelineProps> = ({ currentForkName, zoomed = false }) => {
   const currentForkId = currentForkName.toLowerCase();
   const upgrades = networkUpgrades.filter(u => !u.disabled);
-
-  // Calculate position for 'we are here' marker
-  const markerPercent = calculateTimelineMarkerPosition(upgrades);
-  const timelineHeight = 24;
+  const lastLiveIndex = upgrades.map(u => u.status).lastIndexOf('Live');
+  const next = upgrades[lastLiveIndex + 1];
+  const elapsed =
+    lastLiveIndex >= 0 && next
+      ? (shareElapsed(activationTime(upgrades[lastLiveIndex]), activationTime(next), Date.now()) ?? 0.5)
+      : null;
+  const hereLeft =
+    elapsed === null
+      ? null
+      : `${((lastLiveIndex + 0.5 + HERE_INSET + elapsed * (1 - 2 * HERE_INSET)) / upgrades.length) * 100}%`;
 
   return (
-    <div className="mb-6 hidden sm:block">
-      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded px-6 py-4 relative overflow-visible min-h-[60px]">
-        {/* Timeline line with rounded end caps and muted gradient */}
-        <svg className="absolute left-0 right-0" style={{ top: '50%', height: timelineHeight, width: '100%', pointerEvents: 'none', zIndex: 0, overflow: 'visible', transform: 'translateY(-50%)' }} viewBox="0 0 100 14" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="timeline-gradient" x1="6" y1="6" x2="94" y2="6" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#e0e7ff" /> {/* indigo-100 */}
-              <stop offset="100%" stopColor="#bae6fd" /> {/* cyan-100 */}
-            </linearGradient>
-          </defs>
-          {/* Main line with rounded end caps */}
-          <line x1="4" y1="8" x2="94" y2="8" stroke="url(#timeline-gradient)" strokeWidth="2" strokeLinecap="round" opacity="1" />
-          {/* Smaller arrowhead at the end, flush with the box edge */}
-          <g transform="translate(94,8)">
-            <polygon points="0,-3 2,0 0,3" fill="#bae6fd" opacity="1" />
-          </g>
+    // pt-4 is the room the "we are here" label takes above the arrow.
+    <nav aria-label="Network upgrades" className="relative mb-10 hidden sm:block pt-4">
+      {/* The arrow: shaft fading in from nothing, head at the right edge. Its centre is
+          the middle of the node row: pt-4 (16px) + half of h-3 (6px). */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-[22px] -translate-y-1/2 flex items-center">
+        <div className="h-0.5 flex-1 rounded-full bg-gradient-to-r from-transparent from-0% via-indigo-200 via-[3%] to-cyan-200 dark:via-indigo-800 dark:to-cyan-800" />
+        <svg className="w-2 h-3 -ml-px text-cyan-200 dark:text-cyan-800" viewBox="0 0 8 12" fill="currentColor">
+          <path d="M0 0 L8 6 L0 12 Z" />
         </svg>
-        {/* Timeline upgrades as flex row, rounded boxes */}
-        <div className="relative flex flex-row justify-between items-stretch w-full px-12" style={{ zIndex: 1, minHeight: timelineHeight }}>
-          {upgrades.map((upgrade) => {
-            const isCurrent = upgrade.id === currentForkId;
-            let labelClass = 'text-slate-600 dark:text-slate-300 font-normal';
-            let boxClass = 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600';
-            let dateClass = 'text-xs text-slate-500 dark:text-slate-400';
-            if (isCurrent) {
-              labelClass = 'text-slate-900 dark:text-slate-100 font-semibold';
-              boxClass = 'bg-white dark:bg-slate-800 border border-purple-200 dark:border-purple-600 shadow-sm';
-              dateClass = 'text-xs text-slate-600 dark:text-slate-300 font-medium';
-            }
+      </div>
 
-            const boxContent = (
-              <div className={`px-3 py-1.5 rounded ${boxClass} mb-1 truncate max-w-[180px] text-center leading-tight flex flex-col items-center transition-all duration-200 ${
-                !isCurrent
-                  ? upgrade.disabled
-                    ? 'cursor-not-allowed'
-                    : 'hover:border-slate-300 dark:hover:border-slate-500 hover:shadow-sm cursor-pointer'
-                  : ''
-              }`} style={{ position: 'relative', zIndex: 2 }}>
-                  <span className={`${labelClass} text-xs mb-0.5 leading-tight`}>
-                    {shortUpgradeName(upgrade.name)}
-                  </span>
-                  <span className={`text-xs ${dateClass}`}>{upgrade.activationDate}</span>
-                </div>
-            );
-
-            // Adjust margins to create more space between Fusaka and Glamsterdam for "we are here"
-            const marginClass = upgrade.id === 'fusaka'
-              ? 'mr-6'
-              : upgrade.id === 'glamsterdam'
-                ? 'ml-6'
-                : '';
-
-            return (
-              <div key={upgrade.id} className={`flex flex-col items-center flex-1 min-w-0 ${marginClass}`} style={{ position: 'relative' }}>
-                {/* Make non-current upgrades clickable only if not disabled */}
-                {!isCurrent && upgrade.path && !upgrade.disabled ? (
-                  <Link to={upgrade.path} className="block">
-                    {boxContent}
-                  </Link>
-                ) : (
-                  boxContent
-                )}
-              </div>
-            );
-          })}
-        </div>
-        {/* 'We are here' marker between upgrades - adjusted positioning */}
-        {markerPercent !== 50 && (
-          <div
-            className="absolute flex flex-col items-center z-20"
-            style={{
-              left: `calc(${markerPercent}%)`,
-              top: '60%',
-              transform: 'translateY(-50%)',
-            }}
-          >
-            {/* Pulsing dot */}
-            <span className="relative flex h-4 w-4">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-200 dark:bg-purple-400 opacity-40"></span>
-              <span className="relative inline-flex rounded-full h-4 w-4 bg-purple-300 dark:bg-purple-400 border-2 border-purple-200 dark:border-purple-500"></span>
+      <div
+        className="relative grid items-start"
+        style={{ gridTemplateColumns: `repeat(${upgrades.length}, minmax(0, 1fr))` }}
+      >
+        {upgrades.map(upgrade => {
+          const isCurrent = upgrade.id === currentForkId;
+          const isSource = isCurrent && zoomed;
+          const pill = (
+            <span
+              data-zoom-source={isSource ? '' : undefined}
+              className={`flex flex-col items-center px-3 py-1 rounded border leading-tight transition-colors ${
+                isSource
+                  ? 'border-purple-300 dark:border-purple-700 bg-purple-50 dark:bg-[color-mix(in_oklab,var(--color-purple-950)_40%,var(--color-slate-900))]'
+                  : isCurrent
+                    ? 'bg-white dark:bg-slate-800 border-purple-300 dark:border-purple-600 shadow-sm ring-2 ring-purple-100 dark:ring-purple-900/40'
+                    : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-500 shadow-sm group-hover:border-purple-300 dark:group-hover:border-purple-600 group-hover:shadow'
+              }`}
+            >
+              <span
+                className={`text-xs ${
+                  isCurrent
+                    ? 'font-semibold text-slate-900 dark:text-slate-100'
+                    : 'font-medium text-slate-700 dark:text-slate-200 group-hover:text-purple-700 dark:group-hover:text-purple-300'
+                }`}
+              >
+                {shortUpgradeName(upgrade.name)}
+              </span>
+              <span className={`text-[11px] whitespace-nowrap ${isCurrent ? 'text-slate-600 dark:text-slate-300' : 'text-slate-500 dark:text-slate-400'}`}>
+                {upgrade.activationDate}
+              </span>
             </span>
-            <div className="text-[10px] text-purple-300 dark:text-purple-400 font-medium mt-0.5 leading-tight text-center">
-              <div>we are here</div>
-            </div>
-          </div>
+          );
+
+          // A dot on the arrow with the box hanging from it on a short stem.
+          const stop = (
+            <>
+              <span className={`${NODE_ROW} flex items-center`}>
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    isCurrent
+                      ? 'bg-purple-400 dark:bg-purple-500'
+                      : upgrade.status === 'Live'
+                        ? 'bg-emerald-400 dark:bg-emerald-500'
+                        : 'border-[1.5px] border-indigo-300 dark:border-indigo-600 bg-slate-50 dark:bg-slate-900'
+                  }`}
+                />
+              </span>
+              <span className={`w-px h-2 ${isCurrent ? 'bg-purple-300 dark:bg-purple-700' : 'bg-slate-200 dark:bg-slate-600'}`} />
+              {pill}
+            </>
+          );
+
+          return isCurrent || !upgrade.path ? (
+            <span key={upgrade.id} className="flex flex-col items-center" aria-current={isCurrent ? 'page' : undefined}>
+              {stop}
+            </span>
+          ) : (
+            <Link key={upgrade.id} to={upgrade.path} className="group flex flex-col items-center justify-self-center">
+              {stop}
+            </Link>
+          );
+        })}
+
+        {hereLeft && (
+          <span
+            className={`absolute top-0 -translate-x-1/2 ${NODE_ROW} flex items-center`}
+            style={{ left: hereLeft }}
+            title="We are here"
+          >
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-300 dark:bg-purple-400 opacity-50" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-purple-300 dark:bg-purple-400 border-2 border-purple-200 dark:border-purple-500" />
+            </span>
+            <span className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 text-[10px] font-medium text-purple-400 whitespace-nowrap">
+              we are here
+            </span>
+          </span>
         )}
       </div>
-    </div>
+    </nav>
   );
 };

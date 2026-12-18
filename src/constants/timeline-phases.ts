@@ -39,7 +39,7 @@ export const GLAMSTERDAM_TIMELINE_PHASES: TimelinePhase[] = [
     id: 'mainnet',
     title: 'Mainnet Deployment',
     dateRange: 'Jan 26, 2027',
-    description: 'Final deployment of Glamsterdam to Ethereum mainnet after successful testnet validation. Penciled in for Jan 26, 2027 (epoch 505600), to be confirmed once Hoodi has run without issue.',
+    description: 'Final deployment of Glamsterdam to Ethereum mainnet after successful testnet validation, on Jan 26, 2027 (epoch 505600).',
     status: 'upcoming'
   }
 ];
@@ -116,14 +116,14 @@ export const FUSAKA_TIMELINE_PHASES: TimelinePhase[] = [
 export const HEGOTA_TIMELINE_PHASES: TimelinePhase[] = [
   {
     id: 'fork-focus',
-    title: 'Fork Focus Discussion & Headliner Proposals',
+    title: 'Fork Focus & Headliner Proposals',
     dateRange: 'Jan 8 - Feb 4',
     description: 'ACD calls focus on discussing Hegotá\'s high-level goals. Headliner champions present proposals.',
     status: 'completed'
   },
   {
     id: 'headliner-discussion',
-    title: 'Headliner Discussion & Finalization',
+    title: 'Headliner Selection',
     dateRange: 'Feb 5 - Mar 26',
     description: 'ACD evaluates candidate headliners, solicits community feedback, and finalizes decisions.',
     status: 'completed'
@@ -136,18 +136,18 @@ export const HEGOTA_TIMELINE_PHASES: TimelinePhase[] = [
     status: 'completed'
   },
   {
-    id: 'cfi-decisions',
-    title: 'Non-Headliner EIP CFI Decisions',
-    dateRange: 'TBD',
-    description: 'ACDC and ACDE calls select which Proposed for Inclusion EIPs advance to Considered for Inclusion.',
+    id: 'scoping',
+    title: 'CFI & SFI Decisions',
+    dateRange: 'Since Aug',
+    description: 'For Hegotá, ACDC and ACDE calls are deciding what to consider and what to schedule together rather than in two rounds, while devnets run alongside.',
     status: 'in-progress'
   },
   {
-    id: 'cfi-to-sfi',
-    title: 'CFI → SFI EIP Decisions',
-    dateRange: 'TBD',
-    description: 'As Hegotá devnets begin, final decisions on which CFI EIPs will be included in the upgrade\'s devnet.',
-    status: 'upcoming'
+    id: 'devnets',
+    title: 'Devnets',
+    dateRange: 'Since Dec 14',
+    description: 'hegota-devnet-0, the first devnet with both layers, launched December 14 and runs while scope is still being settled.',
+    status: 'in-progress'
   }
 ];
 
@@ -302,9 +302,8 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
     {
       phaseId: 'mainnet-deployment',
       status: 'upcoming',
-      // Penciled in on ACDE #250, pending a clean Hoodi fork.
       projectedDate: 'Jan 26, 2027',
-      progressNotes: 'Penciled in for Jan 26, 2027, pending a clean run on Hoodi'
+      progressNotes: 'Scheduled for Jan 26, 2027'
     }
   ]
 };

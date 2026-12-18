@@ -1,203 +1,165 @@
 import React from 'react';
 import { Link } from '../navigation';
-import { EIP } from '../../types';
-import { getInclusionStage } from '../../utils';
 import { ActivationDetails } from '../../data/upgrades';
-import { CopyLinkButton } from '../ui/CopyLinkButton';
+import { getUpgradeTimeline, hasOverview } from '../../domain/upgrades/summary';
+import { useAnalytics } from '../../hooks/useAnalytics';
+import { PanelHeader, UpgradeTimeline } from './UpgradeTimeline';
 
 interface OverviewSectionProps {
-  eips: EIP[];
   forkName: string;
   status: string;
   activationDate?: string;
-  onStageClick: (stageId: string) => void;
   activationDetails?: ActivationDetails;
 }
 
-export const OverviewSection: React.FC<OverviewSectionProps> = ({
-  eips,
-  forkName,
-  status,
-  activationDate,
-  onStageClick,
-  activationDetails,
-}) => {
-  // For Live upgrades, only show Included (declined is replaced by activation details)
-  const stageStats = status === 'Live'
-    ? [
-        {
-          stage: 'Included',
-          count: eips.filter(eip => getInclusionStage(eip, forkName) === 'Included').length,
-          color: 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300'
-        }
-      ]
-    : [
-        {
-          stage: 'Proposed for Inclusion',
-          count: eips.filter(eip => {
-            return getInclusionStage(eip, forkName) === 'Proposed for Inclusion';
-          }).length,
-          color: 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300'
-        },
-        {
-          stage: 'Considered for Inclusion',
-          count: eips.filter(eip => getInclusionStage(eip, forkName) === 'Considered for Inclusion').length,
-          color: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300'
-        },
-        {
-          stage: 'Scheduled for Inclusion',
-          count: eips.filter(eip => getInclusionStage(eip, forkName) === 'Scheduled for Inclusion').length,
-          color: 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300'
-        },
-        {
-          stage: 'Declined for Inclusion',
-          count: eips.filter(eip => getInclusionStage(eip, forkName) === 'Declined for Inclusion').length,
-          color: 'bg-red-50 text-red-800 dark:bg-red-900/20 dark:text-red-300'
-        }
-      ];
+/** In running text: reads as text first, link second. */
+const linkClass =
+  'text-slate-900 dark:text-slate-100 underline decoration-slate-400/60 dark:decoration-slate-500 decoration-1 underline-offset-2 hover:text-purple-700 hover:decoration-purple-400 dark:hover:text-purple-300 dark:hover:decoration-purple-400 transition-colors';
 
+/** A bold lead-in that the paragraph runs on from, so the headline costs no line of its own. */
+const Lede: React.FC<{ headline: string; children?: React.ReactNode }> = ({ headline, children }) => (
+  <p>
+    <strong className="font-semibold text-slate-900 dark:text-slate-100">{headline}.</strong> {children}
+  </p>
+);
+
+/** Notes for a particular audience, side by side where there is room: not from `lg` up, where they share the row with the timeline. */
+const HeadsUp: React.FC<{ items: { audience: string; note: React.ReactNode }[] }> = ({ items }) => (
+  <div className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-1 text-[13px]">
+    {items.map(({ audience, note }) => (
+      <p key={audience}>
+        <span className="font-medium text-slate-900 dark:text-slate-100">{audience}:</span> {note}
+      </p>
+    ))}
+  </div>
+);
+
+const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activationDate, activationDetails }) => {
+  const { trackLinkClick } = useAnalytics();
+  const fork = forkName.toLowerCase();
+
+  if (fork === 'hegota') {
+    return (
+      <Lede headline="Rescoping underway">
+        Scope has been cut back sharply to prioritize the{' '}
+        <Link to="/pqai" className={linkClass}>post-quantum (PQAI) transition</Link>.{' '}
+        <a href="#eip-7805" className={linkClass}>FOCIL</a> was DFI'd on{' '}
+        <Link to="/calls/acdc/193" className={linkClass}>ACDC 193</Link>, leaving{' '}
+        <a href="#eip-8141" className={linkClass}>Frame Transaction</a> as the sole headliner.{' '}
+        <Link to="/calls/acde/251" className={linkClass}>ACDE 251</Link> settled most of the execution-layer
+        scope.
+      </Lede>
+    );
+  }
+
+  if (fork === 'glamsterdam') {
+    return (
+      <>
+        <Lede headline="Mainnet on January 26">
+          Live on <Link to="/networks/hoodi" className={linkClass}>Hoodi</Link> since December 15.
+        </Lede>
+        <HeadsUp
+          items={[
+            {
+              audience: 'Contract authors',
+              note: (
+                <>
+                  check if{' '}
+                  <a
+                    href="https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    EIP-8037/8038 affect you
+                  </a>
+                  .
+                </>
+              ),
+            },
+            {
+              audience: 'Wallets and exchanges',
+              note: (
+                <>
+                  a first transfer to a new address costs 204,600 gas under{' '}
+                  <Link to="/eips/2780" className={linkClass}>EIP-2780</Link>; estimate gas per transfer.
+                </>
+              ),
+            },
+          ]}
+        />
+      </>
+    );
+  }
+
+  if (status === 'Live' && activationDetails) {
+    const source = `https://ethereum.org/ethereum-forks/#${fork}`;
+    return (
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <Lede headline={`Live on mainnet${activationDate ? ` since ${activationDate}` : ''}`} />
+        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px]">
+          {[
+            ['Block', activationDetails.blockNumber],
+            ['Epoch', activationDetails.epochNumber],
+            ['Slot', activationDetails.slotNumber],
+          ].map(([label, value]) => (
+            <span key={label}>
+              <span className="text-slate-500 dark:text-slate-400">{label}</span>{' '}
+              <span className="font-medium tabular-nums text-slate-900 dark:text-slate-100">{value.toLocaleString()}</span>
+            </span>
+          ))}
+          <a
+            href={source}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackLinkClick('upgrade_status_source', source)}
+            className="text-[11px] text-slate-500 hover:text-purple-700 dark:text-slate-400 dark:hover:text-purple-300 transition-colors"
+          >
+            ethereum.org ↗
+          </a>
+        </p>
+      </div>
+    );
+  }
+
+  return null;
+};
+
+/**
+ * Where the upgrade stands: the editorial note (or where a live upgrade activated) beside
+ * its phase timeline from `lg` up, the note taking the wider share, and above it below
+ * that. Tinted because it is the page's one dated, changing block, set apart from the
+ * reference material below; purple is the page's "now" colour. The tint is
+ * mixed into the page colour rather than laid over it, so the panel is opaque and hides
+ * the `ZoomConnector` lines that run behind it.
+ */
+export const OverviewSection: React.FC<OverviewSectionProps> = props => {
+  const showStatus = hasOverview(props.forkName, props.status, props.activationDetails);
+  const showTimeline = !!getUpgradeTimeline(props.forkName);
+  if (!showStatus && !showTimeline) return null;
 
   return (
-    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded p-6" id="overview" data-section>
-      <div className="flex items-center gap-3 mb-4">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Upgrade Overview</h2>
-        <div className="flex items-center relative top-0.5">
-          <CopyLinkButton
-            sectionId="overview"
-            title="Copy link to overview"
-            size="sm"
-          />
-        </div>
+    <section
+      id="overview"
+      aria-label="Status"
+      data-zoom-target=""
+      className="rounded-lg border border-purple-300 dark:border-purple-800 shadow-sm dark:shadow-none bg-[color-mix(in_oklab,var(--color-purple-50)_60%,var(--color-slate-50))] dark:bg-[color-mix(in_oklab,var(--color-purple-950)_20%,var(--color-slate-900))] px-4 py-3.5 sm:px-5"
+    >
+      <div className={showStatus && showTimeline ? 'grid gap-3.5 lg:grid-cols-[3fr_2fr] lg:gap-0' : undefined}>
+        {showStatus && (
+          <div role="group" aria-labelledby="overview-status-label" className="lg:pr-6">
+            <PanelHeader id="overview-status-label" label="Status" />
+            <div className="space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <StatusText {...props} />
+            </div>
+          </div>
+        )}
+        {showTimeline && (
+          <div className={showStatus ? 'lg:border-l lg:border-purple-200/60 lg:dark:border-purple-900/50 lg:pl-6' : undefined}>
+            <UpgradeTimeline forkName={props.forkName} column={showStatus} />
+          </div>
+        )}
       </div>
-
-      {/* Headliner selection notice for Hegota */}
-      {forkName.toLowerCase() === 'hegota' && (
-        <div className="p-4 mb-6 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-700 rounded">
-          <div className="flex items-start gap-3">
-            <svg className="w-5 h-5 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-            </svg>
-            <div>
-              <h4 className="font-medium text-purple-900 dark:text-purple-100 text-sm mb-1">Rescoping Underway</h4>
-              <p className="text-purple-800 dark:text-purple-200 text-xs leading-relaxed">
-                <a href="#eip-7805" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">FOCIL (EIP-7805)</a>
-                {' '}was DFI'd on{' '}
-                <Link to="/calls/acdc/193" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">ACDC 193</Link>
-                {' '}after its champions withdrew support, leaving{' '}
-                <a href="#eip-8141" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">Frame Transaction (EIP-8141)</a>
-                {' '}as the sole headliner. Scope has been cut back to make room for post-quantum work, and{' '}
-                <Link to="/calls/acde/251" className="text-purple-600 dark:text-purple-300 underline decoration-1 underline-offset-2 hover:text-purple-800 dark:hover:text-purple-100">ACDE 251</Link>
-                {' '}settled most of the execution-layer scope; a few items, including additional signature verifiers
-                and a Keccak-f opcode, are still under discussion.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Testnet notice for Glamsterdam */}
-      {forkName.toLowerCase() === 'glamsterdam' && (
-        <div className="p-4 mb-6 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-700 rounded">
-          <div className="flex items-start gap-3">
-            <svg className="w-5 h-5 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-            </svg>
-            <p className="text-purple-800 dark:text-purple-200 text-xs leading-relaxed">
-              <Link
-                to="/networks/hoodi"
-                className="font-semibold underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100"
-              >
-                Hoodi
-              </Link>
-              {' '}forked December 15, after{' '}
-              <Link to="/calls/acdc/192" className="underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100">
-                ACDC 192
-              </Link>
-              {' '}agreed to ship the repricing EIPs as-is. Mainnet is penciled in for January 26, pending a clean run on Hoodi. Contract authors: check
-              whether{' '}
-              <a
-                href="https://blog.ethereum.org/en/2026/11/06/glamsterdam-8037-8038"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100"
-              >
-                EIP-8037/8038 affect you
-              </a>
-              . Wallet and exchange devs: under{' '}
-              <Link to="/eips/2780" className="underline decoration-1 underline-offset-2 hover:text-purple-900 dark:hover:text-purple-100">
-                EIP-2780
-              </Link>
-              , a plain first transfer to a new address uses 204,600 gas, so estimate gas per
-              transfer.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Stage counts grid */}
-      <div className={status === 'Live' ? 'grid grid-cols-1 md:grid-cols-3 gap-4' : 'grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4'}>
-          {/* Live status info box - only for Live upgrades */}
-          {status === 'Live' && (
-            <div className="flex flex-col items-center justify-center p-4 rounded bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-700">
-              <svg className="w-6 h-6 text-emerald-600 dark:text-emerald-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div className="text-xs font-medium text-emerald-800 dark:text-emerald-200 text-center">
-                Live on Mainnet
-              </div>
-              {activationDate && (
-                <div className="text-xs text-emerald-700 dark:text-emerald-300 mt-1">
-                  {activationDate}
-                </div>
-              )}
-            </div>
-          )}
-          {stageStats.map(({ stage, count, color }) => {
-            const stageId = stage.toLowerCase().replace(/\s+/g, '-');
-            const hasEips = count > 0;
-
-            return (
-              <button
-                key={stage}
-                onClick={() => hasEips && onStageClick(stageId)}
-                disabled={!hasEips}
-                className={`text-center p-4 rounded transition-all duration-200 ${
-                  hasEips
-                    ? 'bg-slate-50 dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 hover:shadow-sm cursor-pointer'
-                    : 'bg-slate-50 dark:bg-slate-700 opacity-50 cursor-not-allowed'
-                }`}
-              >
-                <div className="font-light text-slate-900 dark:text-slate-100 mb-1 text-2xl">{count}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">EIP{count !== 1 ? 's' : ''}</div>
-                <div className={`text-xs font-medium px-2 py-1 rounded inline-block ${color}`}>
-                  {stage}
-                </div>
-              </button>
-            );
-          })}
-          {/* Activation details for Live upgrades */}
-          {status === 'Live' && activationDetails && (
-            <a
-              href={`https://ethereum.org/ethereum-forks/#${forkName.toLowerCase()}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-4 rounded bg-slate-50 dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 hover:shadow-sm cursor-pointer transition-all duration-200 space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-500 dark:text-slate-400">Block</span>
-                <span className="text-sm font-medium text-slate-900 dark:text-slate-100">{activationDetails.blockNumber.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-500 dark:text-slate-400">Epoch</span>
-                <span className="text-sm font-medium text-slate-900 dark:text-slate-100">{activationDetails.epochNumber.toLocaleString()}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-500 dark:text-slate-400">Slot</span>
-                <span className="text-sm font-medium text-slate-900 dark:text-slate-100">{activationDetails.slotNumber.toLocaleString()}</span>
-              </div>
-            </a>
-          )}
-        </div>
-    </div>
+    </section>
   );
 };

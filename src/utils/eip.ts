@@ -104,6 +104,31 @@ export const isHeadliner = (eip: EIP, forkName?: string): boolean => {
 };
 
 /**
+ * The star shown beside a headliner on an upgrade page. Glamsterdam distinguishes a
+ * selected headliner (★, Scheduled or Included) from one still only proposed (☆), and
+ * from one that was declined or withdrawn (☆).
+ */
+export const getHeadlinerMark = (
+  eip: EIP,
+  forkName: string
+): { symbol: '★' | '☆'; label: string } | null => {
+  if (!isHeadliner(eip, forkName)) return null;
+  if (forkName.toLowerCase() !== 'glamsterdam') {
+    return { symbol: '★', label: 'Headliner feature' };
+  }
+  switch (getInclusionStage(eip, forkName)) {
+    case 'Scheduled for Inclusion':
+    case 'Included':
+      return { symbol: '★', label: 'Selected headliner feature' };
+    case 'Declined for Inclusion':
+    case 'Withdrawn':
+      return { symbol: '☆', label: 'Declined headliner feature' };
+    default:
+      return { symbol: '☆', label: 'Proposed headliner feature' };
+  }
+};
+
+/**
  * Get the layer (EL/CL) for an EIP
  */
 export const getEipLayer = (eip: EIP): 'EL' | 'CL' | null => {
@@ -198,16 +223,6 @@ export const buildDependentsMap = (eips: EIP[]): Map<number, EIP[]> => {
   }
   return map;
 };
-
-export interface UpgradeAnchorExpansionState {
-  declined: boolean;
-  headlinerProposals: boolean;
-}
-
-export const getUpgradeAnchorExpansionState = (eip: EIP, forkName?: string): UpgradeAnchorExpansionState => ({
-  declined: getInclusionStage(eip, forkName) === 'Declined for Inclusion',
-  headlinerProposals: isUnselectedHeadlinerCandidate(eip, forkName),
-});
 
 /**
  * Sort comparator for ordering by layer (EL first, then CL)

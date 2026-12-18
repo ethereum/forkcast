@@ -142,7 +142,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
     description: 'Major network upgrade featuring Block-level Access Lists and ePBS. Named after the combination of "Amsterdam" (execution layer upgrade, named after the previous Devconnect location) and "Gloas" (consensus layer upgrade, named after a star).',
     tagline: 'ePBS (EIP-7732) and Block-Level Access Lists (EIP-7928)',
     status: 'Upcoming',
-    activationDate: 'TBD',
+    activationDate: 'Jan 26, 2027',
     projectedActivation: '2027-01-26',
     disabled: false,
     metaEipLink: 'https://ethereum-magicians.org/t/eip-7773-glamsterdam-network-upgrade-meta-thread/21195',

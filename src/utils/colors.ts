@@ -12,7 +12,7 @@ export const getInclusionStageColor = (stage: InclusionStage): string => {
     case 'Scheduled for Inclusion':
       return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/20 dark:text-emerald-300';
     case 'Informational':
-      return 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300';
+      return 'bg-stone-200 text-stone-700 dark:bg-stone-700/40 dark:text-stone-300';
     case 'Networking':
       return 'bg-purple-100 text-purple-700 dark:bg-purple-900/20 dark:text-purple-300';
     case 'Declined for Inclusion':

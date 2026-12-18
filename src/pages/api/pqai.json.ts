@@ -3,7 +3,6 @@ import {
   PQAI_FORK,
   PQAI_FORK_LABEL,
   PQAI_LAST_UPDATED,
-  pqaiDecisions,
   pqaiStakeholders,
   pqaiViews,
 } from '../../data/pqai';
@@ -25,10 +24,6 @@ export const GET: APIRoute = () => {
     fork: PQAI_FORK,
     forkLabel: PQAI_FORK_LABEL,
     url: '/pqai/',
-    decisions: pqaiDecisions.map((d) => ({
-      ...d,
-      call: { ...d.call, url: `/calls/${d.call.path}/` },
-    })),
     stakeholders: pqaiStakeholders.map((s) => ({
       ...s,
       url: `/pqai/?view=${s.key}`,

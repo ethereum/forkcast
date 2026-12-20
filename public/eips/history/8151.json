@@ -2,6 +2,16 @@
   "eipId": 8151,
   "commits": [
     {
+      "sha": "bc465314a94ae1d9986c557429ba2dd45d0d3f9b",
+      "date": "2026-12-19T18:57:21Z",
+      "message": "Update EIP-8151: illustrate the per-address pending transaction limit",
+      "author": "colinlyguo",
+      "prNumber": null,
+      "patch": "@@ -144,6 +144,10 @@ The slot covers the whole input and not only the hash. Once secp256k1 is broken,\n \n The read is a lookup in memory that touches no state, so it is not charged.\n \n+### Choosing the Pending Transaction Limit\n+\n+A node that raises its [pending transaction limit](#pending-transaction-limit) can admit more transactions that depend on the same recovered address, but may have to revalidate more transactions when that address's code class changes. For an existing account with empty code, the [set-delegate operation in EIP-8141](./eip-8141.md#set-delegate-operation) charges `9000` execution gas and `23 × 1530 = 35190` state gas to write the ECDSA-disabled delegation indicator. If a node sets its limit to 16 and that change invalidates all 16 transactions, the write alone costs about `2760` gas per invalidated transaction (`44190 / 16`). If the account already has an EIP-7702 delegation and its delegated code executes [`SETSELFDELEGATE`](./eip-7851.md#setselfdelegate), replacing the indicator costs `9100` execution gas and no state gas, or about `570` gas per transaction if all 16 are invalidated. A node can adjust its local limit if a future upgrade changes the gas cost of this write.\n+\n ## Backwards Compatibility\n \n For addresses whose raw code is neither empty nor exactly an EIP-7702 delegation indicator, `ecRecover` now returns empty output where it previously returned the recovered address, unless the account vouches for the input. Recovery failure still returns empty output, but now costs `2800` gas (from `3000` gas).",
+      "additions": 4,
+      "deletions": 0
+    },
+    {
       "sha": "a6ff8bb46c29a212a36381bbe5dcb5ca8bd90d6e",
       "date": "2026-12-18T17:28:19Z",
       "message": "Update EIP-8151: add informative wallet and application migration note",
@@ -151,17 +161,9 @@
       "number": 12983,
       "title": "Update EIP-7851: separate vouching from EIP-8151",
       "author": "colinlyguo",
-      "updatedAt": "2026-12-19T18:01:34Z",
+      "updatedAt": "2026-12-19T19:02:58Z",
       "additions": 11,
       "deletions": 63
-    },
-    {
-      "number": 12980,
-      "title": "Update EIP-8151: illustrate the per-address pending transaction limit",
-      "author": "colinlyguo",
-      "updatedAt": "2026-12-19T17:12:33Z",
-      "additions": 4,
-      "deletions": 0
     }
   ]
 }

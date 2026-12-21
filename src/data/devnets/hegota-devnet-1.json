@@ -2,11 +2,11 @@
   "id": "hegota-devnet-1",
   "title": "hegota-devnet-1",
   "sourceUrl": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1",
-  "scrapedAt": "2026-12-19T06:28:56.669Z",
+  "scrapedAt": "2026-12-21T18:26:33.124Z",
   "announcements": [
-    "**Target: week of Monday 2026-12-21 (`devnet-1` cut Dec 21, launch Dec 21 to 23).** Second joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet, superseding [`hegota-devnet-0`](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) (launched 2026-12-14). Scope tracks the Berlin Interop ([Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log)), with the next CL sync at [ACDC #194](https://github.com/ethereum/pm/issues/2346) (2026-12-22) and the `devnet-2` spec freeze / SSZ2 gate at the next ACDE on **Tue 2026-12-29 (14:00 UTC)**.",
-    "**Scope (draft).** Everything in `hegota-devnet-0`, upgraded to **160-bit cryptography** ([`leanVM bindings-v0.25.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0), matching `lean-xmss@627950c`; breaking compatibility with `devnet-0`, all keys and genesis regenerate), **EIP-8483** (`80B`/`40B` `pq_data`, constant `0.0005 ETH` fee, any-leaf PoP, PoP-less consolidations, `sweep_threshold`, standalone `leanXMSS` verifier, fixed `+12,000` BAL system-item allowance), **EIP-8141** (RLP + `SHAKE256/320` 40B `sighash`, 32B `sighash` as user-facing tx hash, `sighash` dropped from `TXPARAM`, codeless native default account delegation with scheme/key in state, `SELFDESTRUCT` banned in frames, `12,000 -> 9,000` frame base gas, data costs excluded from `MAX_VERIFY_GAS`, `48` gas/byte protocol-verifier signature floor), **EIP-7851** (`SETSELFDELEGATE` in `initcode`, ERC-7562 deployment frame mempool exception), **EIP-8151** (`2,800` gas, simplified mempool rule), **EIP-8565** (`VOUCH` opcode), and **EIP-8163** (`EXTENSION 0xae`, test-only). `EIP-8148` is removed from Heze (`consensus-specs#6018`).",
-    "**Remaining blockers before Monday's cut:**\n- **Merge open EL EIP PRs:** [`#12932`](https://github.com/ethereum/EIPs/pull/12932) (40B `leanSPHINCS`), [`#12972`](https://github.com/ethereum/EIPs/pull/12972) (`MAX_VERIFY_GAS`), [`#12973`](https://github.com/ethereum/EIPs/pull/12973) (`48` gas/byte sig floor), [`#12974`](https://github.com/ethereum/EIPs/pull/12974) (32B `sighash` as tx hash), and [`#12975`](https://github.com/ethereum/EIPs/pull/12975) (default-code delegation with key in state).\n- **Cut EL test release:** Merge [`EELS#4183`](https://github.com/ethereum/execution-specs/pull/4183) (already synced to `sys-asm@38c6ece0`) and remaining EL test PRs, then tag `tests-hegota-devnet@v1.0.0` (tracked in [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191)).\n- **Tooling updates:** Bump `eth2-val-tools` to `bindings-v0.25.0`, and finish `go-eth2-client` / `eth-beacon-genesis` / `ethereum-package` / `dora` / `spamoor` for `consensus-specs v1.7.0`. (`ethereum-genesis-generator` [`v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) is released.)"
+    "**Target: week of Monday 2026-12-21 (`devnet-1` cut Dec 21, launch Dec 21 to 23).** Second joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet, superseding [`hegota-devnet-0`](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) (launched 2026-12-14). Scope tracks the Berlin Interop ([Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log)) and the EL test release tracker [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191), with the next CL sync at [ACDC #194](https://github.com/ethereum/pm/issues/2346) (2026-12-22), the `devnet-2` gas decisions at ACDT on **Mon 2026-12-28**, and the `devnet-2` spec freeze / SSZ2 gate at the next ACDE on **Tue 2026-12-29 (14:00 UTC)**.",
+    "**Scope (draft).** Everything in `hegota-devnet-0`, upgraded to **160-bit cryptography** ([`leanVM bindings-v0.25.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0), matching `lean-xmss@627950c`; breaking compatibility with `devnet-0`, all keys and genesis regenerate), **EIP-8483** (`80B`/`40B` `pq_data`, `0x01` validators, constant `0.0005 ETH` fee, any-leaf PoP, PoP-less consolidations, `sweep_threshold`, standalone `leanXMSS` verifier, fixed `+12,000` BAL system-item allowance), **EIP-8141** (RLP + `SHAKE256` 40B `sighash`, tx hash = 32B `sighash` with proofs elided, `sighash` dropped from `TXPARAM`, delegation to the default code with a key in state, total gas cap, fee fields below `2**128`, `APPROVE` halts at the max sender nonce and when static outside `VERIFY`, `48` gas/byte protocol-verifier proof floor), **EIP-4758** (deactivate `SELFDESTRUCT` via `SENDALL`, replacing the EIP-8141 frame ban), **EIP-7851** (`SETSELFDELEGATE` in `initcode`, ERC-7562 deployment frame mempool exception), **EIP-8151** (`2,800` gas, `TSTORE` vouch removed), and **EIP-8565** (`VOUCH` opcode). Frame base gas stays at `12,000`; `9,000` is deferred to `devnet-2` unless ACDT decides otherwise. `EIP-8148` is removed from Heze (`consensus-specs#6018`).",
+    "**Remaining blockers before the cut** (from [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191)):\n- **Merge open EELS PRs:** [`#4209`](https://github.com/ethereum/execution-specs/pull/4209) (EIP-8141 claims and hashes), [`#4225`](https://github.com/ethereum/execution-specs/pull/4225) (draft, EIP-8141 gas cap, fee caps, `APPROVE` halts), [`#4224`](https://github.com/ethereum/execution-specs/pull/4224) (EIP-8565 `VOUCH`), [`#4214`](https://github.com/ethereum/execution-specs/pull/4214) and [`#4183`](https://github.com/ethereum/execution-specs/pull/4183) (EIP-8483), EIP-7851 keyed accounts (in progress) and `SETSELFDELEGATE` in `initcode` (no PR yet), and the EIP-4758 rebase onto `forks/bogota` and `#4209` (no PR yet).\n- **Open EIPs PRs:** EIP-4758 [`#12492`](https://github.com/ethereum/EIPs/pull/12492) (back to Draft) and [`#12823`](https://github.com/ethereum/EIPs/pull/12823) (send to the beneficiary and halt). All other `devnet-1` EIPs PRs are merged.\n- **Cut EL test release:** create the `devnets/hegota/1` EELS branch and tag `tests-hegota-devnet@v1.0.0`.\n- **Tooling updates:** Bump `eth2-val-tools` to `bindings-v0.25.0`, and finish `go-eth2-client` / `eth-beacon-genesis` / `ethereum-package` / `dora` / `spamoor` for `consensus-specs v1.7.0`. (`ethereum-genesis-generator` [`v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) is released.)"
   ],
   "eips": [
     {
@@ -14,7 +14,7 @@
       "title": "Post-Quantum Material Registration",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8483",
-      "change": "160-bit `leanXMSS` (`bindings-v0.25.0` / `lean-xmss@627950c`: 40B `P || root` pk, 2,264B sig with 4B BE `leafIndex`, `leanXMSS:160-v1` context), 80B validator / 40B builder `pq_data`, constant `0.0005 ETH` fee, any-leaf PoP, 128B PoP-less consolidations + `sweep_threshold`, standalone `leanXMSS` verifier ([PR-12962](https://github.com/ethereum/EIPs/pull/12962), [sys-asm#62](https://github.com/ethereum/sys-asm/pull/62), [#63](https://github.com/ethereum/sys-asm/pull/63) merged), fixed `+12,000` BAL system-item allowance ([PR-12978](https://github.com/ethereum/EIPs/pull/12978) merged)",
+      "change": "160-bit `leanXMSS` (`bindings-v0.25.0` / `lean-xmss@627950c`: 40B `P || root` pk, 2,264B sig with 4B BE `leafIndex`, `leanXMSS:160-v1` context), 80B validator / 40B builder `pq_data`, `0x01` validators can register (`PR-12861`), constant `0.0005 ETH` fee, any-leaf PoP, 128B PoP-less consolidations + `sweep_threshold`, standalone `leanXMSS` verifier ([PR-12962](https://github.com/ethereum/EIPs/pull/12962), [sys-asm#62](https://github.com/ethereum/sys-asm/pull/62), [#63](https://github.com/ethereum/sys-asm/pull/63) merged), fixed `+12,000` BAL system-item allowance ([PR-12978](https://github.com/ethereum/EIPs/pull/12978) merged)",
       "layer": "CL + EL",
       "pin": {
         "commit": "113fd339",
@@ -50,19 +50,35 @@
       "title": "Frame Transaction",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8141",
-      "change": "160-bit `leanSPHINCS` (40B pk stored in 2 slots, 40B msg, 6,772B sig; [PR-12932](https://github.com/ethereum/EIPs/pull/12932)); RLP + `SHAKE256/320` 40B `sighash` (`PR-12954` merged); 32B `sighash` as user-facing tx hash (`PR-12974`); `sighash` dropped from `TXPARAM` with zero-`msg` sentinel in `HASCLAIM` (`PR-12958` merged); delegation to codeless default code with scheme/key in state, no un-delegation (`PR-12975`); `SELFDESTRUCT` banned in frames (`PR-12946` merged); `12,000 -> 9,000` `FRAME_TX_INTRINSIC_COST` (`PR-12966` merged); data costs excluded from `MAX_VERIFY_GAS` (`PR-12972`); `48` gas/byte protocol-verifier sig floor (`PR-12973`, temp until EIP-8288); minimal mempool v1 (`PROOF`/`VERIFY` shapes only, paymasters out, expiry kept)",
-      "layer": "EL"
+      "change": "160-bit `leanSPHINCS` (40B pk and msg, 6,772B sig; `PR-12932`); length-prefixed claims, RLP + `SHAKE256` 40B `sighash`, 32B hash = its first 32 bytes (`PR-12931`, `PR-12954`); `sighash` dropped from `TXPARAM` with zero-`msg` sentinel in `HASCLAIM` (`PR-12958`); tx hash = 32B `sighash` with proofs elided (`PR-12882`); `48` gas/byte floor for protocol-verifier proofs, `64` for other bytes, until EIP-8288 (`PR-12919`); delegation to the default code with a key in state (`PR-12975`); total gas limit capped at `TX_MAX_TOTAL_GAS_LIMIT` (`PR-12999`); fee fields below `2128` (`PR-12863`); payment `APPROVE` halts at the max sender nonce (`PR-12864`) and in a static context outside `VERIFY` (`PR-12827`); minimal mempool v1 (`PROOF`/`VERIFY` shapes only, paymasters out, expiry kept). `FRAME_TX_INTRINSIC_COST` stays `12,000` (`PR-12966`'s `9,000` deferred). All merged.",
+      "layer": "EL",
+      "pin": {
+        "commit": "9d3f9505",
+        "url": "https://github.com/ethereum/EIPs/blob/9d3f9505124460a9c2bfe1b5e3a78b052c1b16c1/EIPS/eip-8141.md"
+      }
+    },
+    {
+      "number": 4758,
+      "title": "Deactivate SELFDESTRUCT",
+      "status": "new",
+      "url": "https://eips.ethereum.org/EIPS/eip-4758",
+      "change": "Deactivate `SELFDESTRUCT` (`SENDALL`), as shipped in `bogota-devnet@v2.0.0`; replaces the EIP-8141 `SELFDESTRUCT` ban in frames (EELS `#4199` closed). EIPs [PR-12492](https://github.com/ethereum/EIPs/pull/12492) and [PR-12823](https://github.com/ethereum/EIPs/pull/12823) open",
+      "layer": "EL",
+      "pin": {
+        "commit": "1a0895b7",
+        "url": "https://github.com/ethereum/EIPs/blob/1a0895b7f5adb56df83ca27aa15381ef0705aa74/EIPS/eip-4758.md"
+      }
     },
     {
       "number": 7851,
       "title": "Code-Controlled EOA Delegation",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-7851",
-      "change": "`SETSELFDELEGATE` (`0xA7` provisional) allowed in `initcode` (`PR-12947` merged) + ERC-7562 deployment frame mempool exception (`PR-12971` merged)",
+      "change": "`SETSELFDELEGATE` (`0xA7` provisional) allowed in `initcode` (`PR-12947` merged) + ERC-7562 deployment frame mempool exception (`PR-12971` merged); keyed accounts (default code with a key in storage, set-key operation, 1-byte set-delegate selector); vouch operation (`0x02`) waits for EIP-8565",
       "layer": "EL",
       "pin": {
-        "commit": "d108f5a9",
-        "url": "https://github.com/ethereum/EIPs/blob/d108f5a9/EIPS/eip-7851.md"
+        "commit": "70b153fe",
+        "url": "https://github.com/ethereum/EIPs/blob/70b153fe/EIPS/eip-7851.md"
       }
     },
     {
@@ -70,11 +86,11 @@
       "title": "Account Code Restricted ecRecover",
       "status": "updated",
       "url": "https://eips.ethereum.org/EIPS/eip-8151",
-      "change": "`2,800` gas base cost (`PR-12854` merged, warm address); authorization recovery cost unchanged (`PR-12964` merged); dropped `TXPARAM(0x08)` digest split & canonical paymaster rule (`PR-12967` merged)",
+      "change": "`2,800` gas base cost (`PR-12854` merged, warm address); authorization recovery cost unchanged (`PR-12964` merged); dropped `TXPARAM(0x08)` digest split & canonical paymaster rule (`PR-12967` merged); `TSTORE` vouch removed, vouching moves to EIP-8565 (`PR-12983` merged). `devnet-0` `vouched_signatures` fixtures no longer apply",
       "layer": "EL",
       "pin": {
-        "commit": "a6ff8bb4",
-        "url": "https://github.com/ethereum/EIPs/blob/a6ff8bb4/EIPS/eip-8151.md"
+        "commit": "70b153fe",
+        "url": "https://github.com/ethereum/EIPs/blob/70b153fe/EIPS/eip-8151.md"
       }
     },
     {
@@ -82,23 +98,11 @@
       "title": "VOUCH Instruction for ecRecover",
       "status": "new",
       "url": "https://eips.ethereum.org/EIPS/eip-8565",
-      "change": "Transaction-scoped `VOUCH` instruction for EIP-8151 `ecRecover` ([PR-12965](https://github.com/ethereum/EIPs/pull/12965) merged; replaces per-frame `TSTORE` vouching and supersedes precompile `PR-12949`)",
+      "change": "Transaction-scoped `VOUCH` instruction for EIP-8151 `ecRecover` ([PR-12965](https://github.com/ethereum/EIPs/pull/12965) merged; replaces per-frame `TSTORE` vouching and supersedes precompile `PR-12949`). Requires EIP-8151",
       "layer": "EL",
       "pin": {
-        "commit": "b178fd67",
-        "url": "https://github.com/ethereum/EIPs/blob/b178fd67/EIPS/eip-8565.md"
-      }
-    },
-    {
-      "number": 8163,
-      "title": "Reserve `EXTENSION (0xae)` opcode",
-      "status": "new",
-      "url": "https://eips.ethereum.org/EIPS/eip-8163",
-      "change": "Reserve `EXTENSION (0xae)` opcode (test-only in [EELS#4211](https://github.com/ethereum/execution-specs/pull/4211), no client code change as `0xae` is already invalid)",
-      "layer": "EL",
-      "pin": {
-        "commit": "6c7f0f20",
-        "url": "https://github.com/ethereum/EIPs/blob/6c7f0f20/EIPS/eip-8163.md"
+        "commit": "70b153fe",
+        "url": "https://github.com/ethereum/EIPs/blob/70b153fe/EIPS/eip-8565.md"
       }
     }
   ],
@@ -114,15 +118,16 @@
     "heading": "Testing focus",
     "items": [
       "**160-bit crypto end-to-end (`bindings-v0.25.0`):** `leanXMSS` (`P || root`, 4B BE `leafIndex`, `leanXMSS:160-v1`, any-leaf PoP via standalone 908B verifier) in EIP-8483 and `leanSPHINCS` (6,772B sig, 40B pk/msg) in EIP-8141 `PROOF` frames.",
-      "**EIP-8141 Eisblume semantics:** 40B `SHAKE256/320` `sighash`, 32B `sighash` as user-facing tx hash, zero-`msg` `HASCLAIM` (no `TXPARAM` sighash), delegation to codeless default code with key/scheme in state, `SELFDESTRUCT` ban in frames, data costs outside `MAX_VERIFY_GAS`, and `48` gas/byte protocol-verifier sig floor.",
-      "**EIP-7851, EIP-8151 & `VOUCH`:** Counterfactual PQ account creation via `SETSELFDELEGATE` in `initcode`, `2,800` gas `ecRecover`, and tx-scoped `VOUCH` opcode across frames.",
-      "**EIP-8483 consolidations & sweeps:** 2,394B registration vs. 128B PoP-less consolidation dispatch, 150B record packing (`sweep_threshold`), latest-write slot tracking, inhibitor behavior, and `+12,000` BAL allowance.",
-      "**Gas benchmarking (`devnet-1` -> `devnet-2`):** Frame base gas (`12,000 -> 9,000`, [EELS#4207](https://github.com/ethereum/execution-specs/pull/4207)), `48` gas/byte worst-case block sizes, and protocol verifier pricing ([EELS#4210](https://github.com/ethereum/execution-specs/pull/4210))."
+      "**EIP-8141 Eisblume semantics:** 40B `SHAKE256` `sighash`, tx hash = 32B `sighash` with proofs elided, zero-`msg` `HASCLAIM` (no `TXPARAM` sighash), delegation to the default code with a key in state, total gas cap, fee fields below `2**128`, `APPROVE` halts (max nonce, static outside `VERIFY`), and `48` gas/byte protocol-verifier proof floor.",
+      "**EIP-4758:** `SELFDESTRUCT` as `SENDALL`, including inside frame transactions.",
+      "**EIP-7851, EIP-8151 & `VOUCH`:** Counterfactual PQ account creation via `SETSELFDELEGATE` in `initcode`, `2,800` gas `ecRecover` without `TSTORE` vouching, and tx-scoped `VOUCH` opcode across frames.",
+      "**EIP-8483 consolidations & sweeps:** 2,394B registration vs. 128B PoP-less consolidation dispatch, 150B record packing (`sweep_threshold`), `0x01` registrations, latest-write slot tracking, inhibitor behavior, and `+12,000` BAL allowance.",
+      "**Gas benchmarking (`devnet-1` -> `devnet-2`):** Frame base gas (`12,000` vs `9,000`, [EELS#4207](https://github.com/ethereum/execution-specs/pull/4207)), `48` gas/byte worst-case block sizes, and protocol verifier pricing ([EELS#4210](https://github.com/ethereum/execution-specs/pull/4210))."
     ]
   },
   "specReferences": {
     "consensusSpecs": null,
     "executionSpecs": null
   },
-  "editedAt": "2026-12-18T22:07:05.000Z"
+  "editedAt": "2026-12-21T16:31:22.000Z"
 }

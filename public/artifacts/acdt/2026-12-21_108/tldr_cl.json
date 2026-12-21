@@ -4,7 +4,7 @@
     "fork_status_and_schedule": [
       {
         "timestamp": "00:01:07",
-        "highlight": "EIP-8560 (attest-to-slashing disable) agreed for Glamsterdam as a soft fork"
+        "highlight": "EIP-8560 (temporarily disable attester slashings) is already agreed for Glamsterdam as a soft fork; Ben asked for a testnet plan"
       },
       {
         "timestamp": "00:03:27",
@@ -12,13 +12,13 @@
       },
       {
         "timestamp": "00:08:12",
-        "highlight": "EthPandaOps to coordinate Hoodi upgrade once majority of clients have Glamsterdam releases; informal coordination preferred over strict epoch gating"
+        "highlight": "ethPandaOps to coordinate Hoodi upgrade once majority of clients have Glamsterdam releases; informal coordination preferred over strict epoch gating"
       }
     ],
     "epbs_updates": [
       {
         "timestamp": "00:09:28",
-        "highlight": "Default ePBS bid timeout agreed at 500ms; Lighthouse moving back to 500ms for mainnet release; Nimbus will not implement socket pre-warming before mainnet release"
+        "highlight": "Default ePBS bid timeout agreed at 500ms; Lighthouse moving back to 500ms for mainnet release; Nimbus won't pre-warm the builder connection for its mainnet release, and Potuz is fine with it keeping a different default"
       }
     ],
     "pq_registration_freeze_izar": [
@@ -27,26 +27,26 @@
         "highlight": "Core problem: PQ registrations are overwritten in state, causing potential branch divergence at Izar transition; invariant that pubkey-index mapping never changes complicates the fork"
       },
       {
-        "timestamp": "00:35:57",
-        "highlight": "Proposal: introduce PQ_REGISTRATION_FREEZE_EPOCH constant (bundled with Izar release, not Hegota), set ~1024 epochs (~4 days) before Izar fork epoch"
+        "timestamp": "00:42:31",
+        "highlight": "Mikhail (from ethDreamer's chat): a PQ registration freeze parameter in Heze, set to FAR_FUTURE_EPOCH and given a value with the Izar release, well before the Izar fork epoch; Potuz and Francesco see no need for it in Heze"
       },
       {
-        "timestamp": "00:38:25",
-        "highlight": "Clients auto-cancel Izar fork (set fork epoch to FAR_FUTURE_EPOCH) if freeze checkpoint is not finalized by ~32 epochs before Izar; avoids need for manual release coordination"
+        "timestamp": "00:38:06",
+        "highlight": "Potuz: clients should auto-cancel the Izar fork (fork epoch to FAR_FUTURE_EPOCH) if the cutoff checkpoint isn't finalized in time, rather than rely on operators upgrading; ethDreamer later summarized it as a check ~32 epochs before Izar"
       },
       {
-        "timestamp": "00:58:33",
-        "highlight": "Unlimited re-registrations required (Lido: operators make mistakes; consolidation path needs escape hatch); limiting to 1 or 2 registrations rejected"
+        "timestamp": "01:06:17",
+        "highlight": "Dima (Lido) opposed limiting re-registrations to 1 or 2 (operators make mistakes; consolidation needs an escape path); Potuz also wants re-registration, e.g. for a signature-scheme change"
       },
       {
-        "timestamp": "01:08:07",
-        "highlight": "Francesco proposed append-only 2-slot-per-period approach as alternative; Mikhail to publish snapshot branch for comparison tomorrow at ACDC"
+        "timestamp": "00:58:20",
+        "highlight": "Francesco proposed keeping at most two records per validator (no destructive overwrites) instead of a freeze; Mikhail to share his snapshot branch tomorrow"
       }
     ],
     "bls_key_root_in_beacon_state": [
       {
         "timestamp": "00:16:36",
-        "highlight": "Lido requested adding BLS key Merkle root to post-Izar beacon state; rejected \u2014 no broad support; suggested to explore contract-based or EL-side alternatives instead"
+        "highlight": "Lido requested adding a legacy BLS key Merkle root to the post-Izar beacon state; little support (Potuz: ~320 MB of allocations at the fork, saves ~7 roots per proof); Dima to explore other solutions"
       }
     ]
   },
@@ -54,32 +54,32 @@
     {
       "timestamp": "00:09:04",
       "action": "Coordinate Hoodi upgrade for EIP-8560 once majority of Glamsterdam client releases are available",
-      "owner": "EthPandaOps (Parithosh)"
+      "owner": "ethPandaOps (Parithosh)"
     },
     {
       "timestamp": "01:19:11",
-      "action": "Publish snapshot-based PQ registration branch for review before ACDC",
+      "action": "Share the snapshot-approach PQ registration branch tomorrow",
       "owner": "Mikhail Kalinin"
     }
   ],
   "decisions": [
     {
       "timestamp": "00:16:03",
-      "decision": "500ms default ePBS bid timeout agreed across all CL clients"
+      "decision": "500ms default ePBS bid timeout; Nimbus may keep a different default for its mainnet release"
     },
     {
       "timestamp": "00:30:52",
-      "decision": "BLS key Merkle root will not be added to beacon state; Lido to explore EL/contract-based alternatives"
+      "decision": "BLS key Merkle root not added to the beacon state for now; Lido to explore other solutions and come back if they prove infeasible"
     },
     {
-      "timestamp": "01:12:25",
-      "decision": "Izar PQ registration freeze epoch constant bundled with Izar releases (not Hegota); clients auto-abort Izar fork if freeze checkpoint not finalized in time"
+      "timestamp": "01:18:23",
+      "decision": "Tentatively: clients auto-cancel the Izar fork if the PQ registration cutoff epoch isn't finalized in time; to revisit on Discord or at PQCL if it doesn't work"
     }
   ],
   "targets": [
     {
       "timestamp": "01:18:44",
-      "target": "ACDC (Dec 22) \u2014 discuss PQ Gasper vs PQ Orbit; Mikhail to share snapshot branch"
+      "target": "ACDC (Dec 22): come prepared to discuss PQ Gasper vs PQ Orbit"
     }
   ]
 }

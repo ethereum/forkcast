@@ -22,37 +22,37 @@
     "eip_proposals_hegota": [
       {
         "timestamp": "00:15:54",
-        "highlight": "EIP-8565 (VOUCH opcode): replaces T-Store-based vouching from EIP-8151; only readable via EC Recover"
+        "highlight": "EIP-8565 (VOUCH opcode): moves vouching out of EIP-8151 and off TSTORE into a new opcode, readable only behind ecRecover"
       },
       {
         "timestamp": "00:44:43",
         "highlight": "EIP-8565 added to Hegota devnet-1; design space remains open until spec freeze"
       },
       {
-        "timestamp": "00:53:26",
-        "highlight": "EIP-4758 (deactivate self-destruct \u2192 SENDALL): added to Hegota devnet-1; self-destruct ban removed from EIP-8141 frames"
+        "timestamp": "01:08:09",
+        "highlight": "EIP-4758 (deactivate self-destruct \u2192 SENDALL): added to Hegota devnet-1; self-destruct ban removed from EIP-8141 frames; PFI\u2192SFI move left to an ACD call"
       },
       {
-        "timestamp": "01:19:05",
-        "highlight": "SSZ signing hash: devnet-1 uses linear hash + 40-byte SHAKE; tree-hash vs linear-hash decision deferred to devnet-2"
+        "timestamp": "01:22:18",
+        "highlight": "Frame tx signing hash: devnet-1 uses linear hash + 40-byte SHAKE; tree hash vs linear hash to be decided at next week's ACDE, for devnet-2 at the earliest"
       }
     ],
     "el_breakout_frames_evm": [
       {
-        "timestamp": "00:30:14",
-        "highlight": "Pawel/jochem: T-Store per-frame scoping creates cross-frame vouching gap; VOUCH opcode is the chosen workaround"
+        "timestamp": "00:19:40",
+        "highlight": "Pawe\u0142 objected to adding new EVM memory as a workaround for frames clearing transient storage; Toni: the options are TSTORE living across frames or a VOUCH opcode readable only behind ecRecover"
       },
       {
         "timestamp": "00:45:04",
-        "highlight": "jochem: self-destruct opcode is two operations (SENDALL 89%, destroy 11%); banning both in frames breaks Solady force-send fallback"
+        "highlight": "Jochem: self-destruct opcode is two operations (SENDALL 89%, destroy 11%); banning both in frames breaks Solady force-send fallback"
       },
       {
         "timestamp": "01:08:42",
-        "highlight": "jochem proposes replacing frame state gas with reservoir gas (EIPs/pull/12981); too large for devnet-1, targeting devnet-2"
+        "highlight": "Jochem proposes replacing frame state gas with reservoir gas (EIPs/pull/12981); too large for devnet-1, targeting devnet-2"
       },
       {
         "timestamp": "01:11:31",
-        "highlight": "lightclient: reservoir removal from EVM is long-term goal if legacy transactions are deprecated post-Hegota"
+        "highlight": "lightclient: if legacy EOA transactions are disabled in the next few years, frames could let the reservoir be removed from the EVM entirely"
       }
     ],
     "organizational": [
@@ -66,24 +66,24 @@
       },
       {
         "timestamp": "00:27:37",
-        "highlight": "ACDC tomorrow (Dec 22): PQ Orbit deep-dive; possible SFI decision for Izar"
+        "highlight": "ACDC tomorrow (Dec 22): PQ Orbit deep-dive; Ben flagged it may be adopted as the Izar headliner if there is unanimity"
       },
       {
-        "timestamp": "01:29:15",
+        "timestamp": "01:28:45",
         "highlight": "Ansgar: teams must be prepared to make all necessary decisions on next week's calls despite holidays"
       }
     ]
   },
   "action_items": [
     {
-      "timestamp": "00:45:04",
-      "action": "Review jochem's EVM self-destruct analysis gist; post findings in ephemeral-accounts channel",
-      "owner": "All EL teams"
+      "timestamp": "01:04:59",
+      "action": "Post the CREATE + DELEGATECALL workaround for ephemeral-contract users in the ephemeral accounts channel",
+      "owner": "Jochem"
     },
     {
-      "timestamp": "01:19:05",
-      "action": "Test SSZ tree-hash Kurtosis devnet (Nethermind + Nimbus already added); send image to Etan before ACDE",
-      "owner": "All EL/CL teams"
+      "timestamp": "01:19:50",
+      "action": "Try the SSZ tree-hash Kurtosis devnet (Nethermind + Nimbus already added) and give Etan feedback before next week's ACDE",
+      "owner": "Interested client teams"
     },
     {
       "timestamp": "01:08:42",
@@ -101,10 +101,6 @@
       "decision": "EIP-4758 (SENDALL/deactivate self-destruct) added to Hegota devnet-1; self-destruct ban removed from EIP-8141 frame transactions"
     },
     {
-      "timestamp": "01:11:03",
-      "decision": "Reservoir-gas change for frames deferred to devnet-2; devnet-1 keeps current state gas accounting"
-    },
-    {
       "timestamp": "00:25:35",
       "decision": "ACDT on December 28th will proceed; PQCL breakouts cancelled until January 5th"
     }
@@ -112,15 +108,15 @@
   "targets": [
     {
       "timestamp": "01:30:31",
-      "target": "Hegota devnet-1 spec release: today/tomorrow (Dec 21-22); network launch mid-week"
+      "target": "Hegota devnet-1 spec release: today/tomorrow (Dec 21-22); launch optimistically mid-week"
     },
     {
       "timestamp": "01:27:00",
-      "target": "Hegota devnet-2: January 14th (per Stefan's EL timeline)"
+      "target": "Hegota devnet-2: January 14th in Stefan's proposed EL timeline"
     },
     {
       "timestamp": "00:27:37",
-      "target": "ACDC December 22nd: PQ Orbit SFI/Izar headliner decision"
+      "target": "ACDC December 22nd: possible PQ Orbit adoption as Izar headliner"
     }
   ]
 }

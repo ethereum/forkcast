@@ -1,0 +1,53 @@
+{
+  "meeting": "ACDT #108 - 2026-12-21 (CL Breakout)",
+  "eips": [
+    {
+      "eip": 8560,
+      "title": "Temporarily Disable Attester Slashings",
+      "weight": "discussed",
+      "summary": "Testing plan for deploying the attester slashing soft fork across testnets and mainnet was discussed at length.",
+      "moments": [
+        {
+          "timestamp": "00:00:47",
+          "context": "Justin Traglia introduced the first agenda item as a testing plan for EIP-8560, the attester slashing change, and Ben Edgington led the discussion."
+        },
+        {
+          "timestamp": "00:01:09",
+          "context": "Ben Edgington noted the soft fork to disable attester slashings has been agreed for Glamsterdam and asked about test plans for Sepolia and Hoodi, concerned it may have dropped off the radar."
+        },
+        {
+          "timestamp": "00:02:01",
+          "context": "Parithosh explained Sepolia is low risk since validators are known entities, and for Hoodi they aim to get 80% upgraded quickly once client releases are out."
+        },
+        {
+          "timestamp": "00:03:50",
+          "context": "Discussion about whether the behavior activates at Glamsterdam fork epoch on all networks. Nico confirmed Lodestar ties it to the fork epoch and it deactivates at Izar. Concern raised that on Hoodi the fork epoch is in the past so it activates immediately upon upgrade."
+        },
+        {
+          "timestamp": "00:04:15",
+          "context": "Potuz noted it becomes very cheap to cause a split on Hoodi; he later added that even if a slashing were finalized, nodes could checkpoint sync past it."
+        },
+        {
+          "timestamp": "00:09:05",
+          "context": "Parithosh said PandaOps will own the comms and coordination of the Hoodi rollout."
+        }
+      ]
+    },
+    {
+      "eip": 7732,
+      "title": "Enshrined Proposer-Builder Separation",
+      "weight": "discussed",
+      "summary": "The ePBS default bid timeout was set at 500ms; referred to as ePBS throughout, never by number.",
+      "moments": [
+        {
+          "timestamp": "00:09:28",
+          "context": "Nico presented Hoodi data from the ePBS channel showing even Sydney and New Zealand fit a 500ms bid timeout, provided clients pre-warm the builder connection."
+        },
+        {
+          "timestamp": "00:15:56",
+          "context": "Justin noted consensus around a 500ms default after Lighthouse said it would move back to 500ms for its mainnet release."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "meeting": "ACDT #108 - 2026-12-21",
+  "eips": [
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "mentioned",
+      "summary": "Parithosh listed the merged EIP-8483 registration contracts among the open questions for orb devnet 1.",
+      "moments": [
+        {
+          "timestamp": "00:13:56",
+          "context": "Parithosh listed the merged EIP-8483 contracts as one of the open questions for orb devnet 1, asking if LeanVM 0.25 including those contracts would be finalized."
+        }
+      ]
+    },
+    {
+      "eip": 8565,
+      "title": "VOUCH Instruction for ecRecover",
+      "weight": "discussed",
+      "summary": "Debated whether the new VOUCH opcode EIP should be added to Hegota devnet 1; decided to include it.",
+      "moments": [
+        {
+          "timestamp": "00:15:44",
+          "context": "Mario introduced EIP-8565 as the vouch opcode proposal, explaining it replaced the earlier TSTORE-based vouching mechanism from EIP-8151 with a dedicated opcode readable only behind ecRecover."
+        },
+        {
+          "timestamp": "00:19:45",
+          "context": "Paweł Bylica objected strongly, calling the new opcode and new memory type 'insane' — a second level of hacking on top of frames modifying transient storage semantics."
+        },
+        {
+          "timestamp": "00:21:53",
+          "context": "Toni provided context that the vouch mechanism had been in EIP-8151 for weeks and was discussed at Interop; the new EIP just moved it to a separate opcode for better backwards compatibility."
+        },
+        {
+          "timestamp": "00:34:10",
+          "context": "Mario asked whether it was too early to add EIP-8565 to devnet 1; Toni said no, since it would have gone on the devnet with EIP-8151 anyway."
+        },
+        {
+          "timestamp": "00:36:29",
+          "context": "Marius said he saw no better way but still found it 'incredibly ugly'; Ansgar then recommended putting it on the devnet as proposed, with one last review round before the specs are locked."
+        },
+        {
+          "timestamp": "00:44:43",
+          "context": "With no objections, Mario formally decided EIP-8565 goes into Hegota devnet 1."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Frame transaction EIP discussed regarding its SELFDESTRUCT ban, transient storage scoping, and gas accounting behavior across frames.",
+      "moments": [
+        {
+          "timestamp": "00:16:13",
+          "context": "Mario explained that EIP-8141 frame transactions clear transient storage per frame, which broke cross-frame vouching and motivated the new VOUCH opcode in EIP-8565."
+        },
+        {
+          "timestamp": "00:45:02",
+          "context": "Jochem presented analysis on banning SELFDESTRUCT in frame transactions under EIP-8141, arguing the ban is too destructive because it also removes the send-all use case needed by app-layer contracts."
+        },
+        {
+          "timestamp": "01:00:06",
+          "context": "Jochem asked to remove the frame-transaction SELFDESTRUCT ban from EIP-8141 and move EIP-4758 to SFI for Hegota, targeting devnet 1."
+        },
+        {
+          "timestamp": "01:08:09",
+          "context": "Mario confirmed EIP-4758 goes into Hegota devnet 1 and the SELFDESTRUCT ban is removed from frame transactions."
+        },
+        {
+          "timestamp": "01:08:42",
+          "context": "Jochem raised that frame transaction gas accounting in EIP-8141 differs from legacy transactions and proposed replacing state gas with reservoir gas (EIPs PR 12981), maybe for devnet 2; lightclient suggested keeping devnet 1 as is and looking into it over the next week or two."
+        },
+        {
+          "timestamp": "01:19:10",
+          "context": "Etan said next week's ACD should decide between the linear hash and the tree hash for the frame transaction signing hash; devnet 1 uses the linear hash with a 40-byte SHAKE."
+        }
+      ]
+    },
+    {
+      "eip": 8151,
+      "title": "Account Code Restricted ecRecover",
+      "weight": "mentioned",
+      "summary": "Referenced as the predecessor EIP that originally contained the vouching mechanism now extracted into EIP-8565.",
+      "moments": [
+        {
+          "timestamp": "00:18:41",
+          "context": "Toni noted the vouching functionality was previously in EIP-8151 and a new PR pulled it out into EIP-8565, so the substance is not new, only the separation."
+        },
+        {
+          "timestamp": "00:34:29",
+          "context": "Toni said EIP-8565 would have gone on devnet with EIP-8151 anyway; the only change is better backwards compatibility via a dedicated opcode."
+        }
+      ]
+    },
+    {
+      "eip": 7851,
+      "title": "Code-Controlled EOA Delegation",
+      "weight": "mentioned",
+      "summary": "Sirius mentioned opening EIP-7851 related txpool fixes in Besu and Nimbus for ECDSA rejection after SETSELFDELEGATE transitions.",
+      "moments": [
+        {
+          "timestamp": "00:28:05",
+          "context": "Sirius posted in chat about EIP-7851 txpool fixes in Besu and Nimbus to reject ECDSA admission and evict parked ECDSA transactions after SETSELFDELEGATE transitions, ahead of Hegota devnet 1."
+        }
+      ]
+    },
+    {
+      "eip": 4337,
+      "weight": "mentioned",
+      "summary": "ERC-4337 batching cited as the existing precedent for transient storage spanning several users in one transaction.",
+      "moments": [
+        {
+          "timestamp": "00:40:40",
+          "context": "frangio pointed to 4337 batching as a place where contracts already have to handle transient storage across a batch."
+        },
+        {
+          "timestamp": "00:40:45",
+          "context": "lightclient replied that 4337 batching is not really used and that its interaction with TSTORE is a reason not to support transient storage across frames."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "mentioned",
+      "summary": "Mentioned as an example where 7702 delegations cause SELFDESTRUCT to behave as SENDALL rather than true self-destruct.",
+      "moments": [
+        {
+          "timestamp": "00:46:42",
+          "context": "Jochem noted that accounts created in a transaction with a 7702 delegation trigger SENDALL behavior rather than true self-destruct when the opcode is called."
+        }
+      ]
+    },
+    {
+      "eip": 5920,
+      "title": "PAY opcode",
+      "weight": "mentioned",
+      "summary": "The PAY opcode came up as the app layer's long-requested way to send ETH without executing recipient code.",
+      "moments": [
+        {
+          "timestamp": "00:47:57",
+          "context": "Jochem said the app layer has been proposing the PAY opcode for three or so forks, since SENDALL is the only way to send ETH without calling into the recipient."
+        },
+        {
+          "timestamp": "00:50:56",
+          "context": "Marius (chat) preferred no SELFDESTRUCT in frames and shipping the PAY opcode later; Milos later replied in chat that PAY does not cover the ephemeral-contract cases."
+        }
+      ]
+    },
+    {
+      "eip": 8037,
+      "title": "State Creation Gas Cost Increase",
+      "weight": "mentioned",
+      "summary": "Referenced as already repricing SELFDESTRUCT's create-and-destroy pattern in Glamsterdam, making ephemeral contracts expensive.",
+      "moments": [
+        {
+          "timestamp": "00:50:20",
+          "context": "Jochem noted that Glamsterdam already reprices the destroy mode of SELFDESTRUCT: the account must be created and its code deployed at the new state gas costs, with no refund, so ephemeral contracts are already very expensive."
+        },
+        {
+          "timestamp": "00:56:23",
+          "context": "Maria said EIP-8037 removes the gas savings that ephemeral contract users originally wanted, so the functionality argument matters more than the gas argument."
+        },
+        {
+          "timestamp": "01:10:35",
+          "context": "Jochem proposed redefining frame gas as reservoir gas, 'as with 8037'."
+        }
+      ]
+    },
+    {
+      "eip": 4758,
+      "title": "Deactivate SELFDESTRUCT",
+      "weight": "discussed",
+      "summary": "Decided to add deactivate-SELFDESTRUCT EIP to Hegota devnet 1 to replace the frame transaction SELFDESTRUCT ban.",
+      "moments": [
+        {
+          "timestamp": "00:52:35",
+          "context": "Jochem proposed shipping EIP-4758 (converting all SELFDESTRUCT to SENDALL) in Hegota instead of banning SELFDESTRUCT in frames, preserving the permissionless ETH-send use case."
+        },
+        {
+          "timestamp": "01:00:06",
+          "context": "Jochem formally asked to remove the frame SELFDESTRUCT ban from EIP-8141 and move EIP-4758 from PFI to SFI for Hegota, targeting devnet 1."
+        },
+        {
+          "timestamp": "01:08:09",
+          "context": "After Maria argued the ban removal and EIP-4758 are one decision, Mario called for objections, heard none, and confirmed EIP-4758 goes into Hegota devnet 1 in place of the ban."
+        }
+      ]
+    },
+    {
+      "eip": 8360,
+      "title": "TCREATE Opcode",
+      "weight": "discussed",
+      "summary": "TCREATE, referred to by name only, came up as the replacement for ephemeral contracts that the SELFDESTRUCT changes break; not seen as feasible for Hegota.",
+      "moments": [
+        {
+          "timestamp": "00:54:40",
+          "context": "Ben Adams said breaking the ephemeral contract use case drew community pushback before, 'hence TCREATE'."
+        },
+        {
+          "timestamp": "00:58:01",
+          "context": "Paweł noted TCREATE would cause the same replay issues with frames, since it also empties an account and resets its nonce."
+        },
+        {
+          "timestamp": "01:02:27",
+          "context": "spencer said the feeling is not to spend time adding TCREATE this fork because of its complications with frames."
+        },
+        {
+          "timestamp": "01:04:03",
+          "context": "Mario relayed Milos's chat asking whether TCREATE could still be added, since otherwise there is a year without ephemeral contracts; Jochem said he didn't think it was possible for Hegota."
+        },
+        {
+          "timestamp": "01:06:57",
+          "context": "Toni (chat): '1 + 2, consider 3 for I*', i.e. TCREATE for I*."
+        }
+      ]
+    }
+  ]
+}

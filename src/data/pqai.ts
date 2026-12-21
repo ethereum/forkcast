@@ -50,7 +50,7 @@ export const PQAI_FORK_LABEL = 'Hegotá';
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-18';
+export const PQAI_LAST_UPDATED = '2026-12-21';
 
 /**
  * `next` is scheduled for `PQAI_FORK`; `open` is proposed for it and not
@@ -126,6 +126,14 @@ const KECCAK_OPCODE: PqaiDirectionItem = {
   note: 'Default in for Hegotá but not yet scheduled, pending its EIP and implementation (ACDE #251).',
 };
 
+const VOUCH: PqaiDirectionItem = {
+  horizon: 'open',
+  title: 'Vouch for a signature',
+  text: 'An account with code could approve single signatures for ecrecover through a new VOUCH instruction. A vouch would last for the transaction, across its frames, and be readable only through ecrecover.',
+  eips: [8565],
+  note: 'Added to hegota-devnet-1, where it replaces the vouching previously specified in EIP-8151; the design space remains open until the spec freeze (ACDT #108).',
+};
+
 const AGGREGATION: PqaiDirectionItem = {
   horizon: 'later',
   title: 'One proof per block',
@@ -146,7 +154,7 @@ const walletView: PqaiView = {
       title: 'Validation in account code, with a post-quantum signature',
       text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is what the devnets implement. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA.',
       eips: [8141],
-      note: 'The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes; SSZ or RLP encoding is deferred to the next ACDE (ACDE #251).',
+      note: 'The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes (ACDE #251). hegota-devnet-1 uses RLP with a linear hash; tree hash or linear hash is to be decided next week, for hegota-devnet-2 at the earliest (ACDT #108).',
     },
     {
       horizon: 'next',
@@ -159,8 +167,9 @@ const walletView: PqaiView = {
       title: 'Retired key stops working with ecrecover',
       text: 'ecrecover would no longer return the address of an account that has adopted regular code; a 7702 delegation alone does not count. Contracts that authorize through ecrecover would stop accepting the old key.',
       eips: [8151],
-      note: 'An account can still vouch for a specific signature during its own transaction, and ecrecover then returns its address. ACDE #251 recorded notable wallet and app impact on flows that rely only on ecrecover, and asked affected wallets and apps to review and reach out early.',
+      note: 'An account can still vouch for a specific signature during its own transaction (EIP-8565), and ecrecover then returns its address. ACDE #251 recorded notable wallet and app impact on flows that rely only on ecrecover, and asked affected wallets and apps to review and reach out early.',
     },
+    VOUCH,
     OTHER_VERIFIERS,
     KECCAK_OPCODE,
     AGGREGATION,
@@ -180,6 +189,7 @@ const walletView: PqaiView = {
     { id: 8141, role: 'Validation in account code' },
     { id: 7851, role: 'Delegate to wallet code, retire the key' },
     { id: 8151, role: 'Retire the key for ecrecover' },
+    { id: 8565, role: 'Vouch for single signatures for ecrecover' },
     { id: 8562, role: 'Native verifiers for other schemes in PROOF frames' },
     { id: 8563, role: 'Keccak-f permutation opcode' },
     { id: 8288, role: 'Aggregate post-quantum signatures into one proof per block' },
@@ -276,9 +286,17 @@ const appView: PqaiView = {
     {
       horizon: 'next',
       title: 'ecrecover is restricted for migrated accounts',
-      text: 'ecrecover would stop returning the address of an account that has adopted code, unless the account vouches for that specific signature during its own transaction. A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account otherwise.',
+      text: 'ecrecover would stop returning the address of an account that has adopted code, unless the account vouches for that specific signature during its own transaction (EIP-8565). A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account otherwise.',
       eips: [8151],
       note: 'Scheduled at ACDE #251, which urged app developers to review it for breakage.',
+    },
+    VOUCH,
+    {
+      horizon: 'open',
+      title: 'SELFDESTRUCT only sends the balance',
+      text: 'SELFDESTRUCT would become SENDALL everywhere: it would send the full balance to the beneficiary without running the recipient\'s code, and no longer delete code and storage or reset the nonce. Contracts created and destroyed within one transaction, known as ephemeral contracts, would stop working.',
+      eips: [4758],
+      note: 'Added to hegota-devnet-1, where it replaces the SELFDESTRUCT ban EIP-8141 had inside frame transactions. The move to scheduled for Hegotá is left to an ACD call, proposed for the ACDC of 2026-12-22 (ACDT #108).',
     },
   ],
   steps: HEGOTA_DEVNETS,
@@ -294,7 +312,9 @@ const appView: PqaiView = {
   eips: [
     { id: 8141, role: 'Validation in account code' },
     { id: 8151, role: 'Restrict ecrecover for accounts that adopted code' },
+    { id: 8565, role: 'Vouch for single signatures for ecrecover' },
     { id: 7851, role: 'How an account moves to wallet code' },
+    { id: 4758, role: 'Turn SELFDESTRUCT into SENDALL' },
   ],
 };
 

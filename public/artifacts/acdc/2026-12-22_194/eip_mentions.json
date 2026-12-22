@@ -1,0 +1,133 @@
+{
+  "meeting": "ACDC #194 - 2026-12-22",
+  "eips": [
+    {
+      "eip": 4758,
+      "title": "Deactivate SELFDESTRUCT",
+      "weight": "discussed",
+      "summary": "Formalized the move of deactivate SELFDESTRUCT from PFI to SFI for Hegota.",
+      "moments": [
+        {
+          "timestamp": "00:03:33",
+          "context": "Ben asked Ansgar to lead the discussion on formalizing the move of EIP-4758 from PFI to SFI."
+        },
+        {
+          "timestamp": "00:04:11",
+          "context": "Jochem explained that yesterday's ACDT decided to ship EIP-4758 (SELFDESTRUCT to SENDALL behavior) instead of banning SELFDESTRUCT only in frame transactions, and proposed SFI to send a clear signal."
+        },
+        {
+          "timestamp": "00:05:15",
+          "context": "Jochem shared Milos's comment: Milos uses SELFDESTRUCT behavior on-chain, and the move to SENDALL breaks one of his use cases, so the analysis continues."
+        },
+        {
+          "timestamp": "00:06:05",
+          "context": "Ansgar checked that the intent is SFI rather than CFI, reversible only if security or backwards-compatibility issues turn up; Jochem agreed, to give the ecosystem a clear signal."
+        },
+        {
+          "timestamp": "00:08:47",
+          "context": "With no objections and no position from the EL teams, Ansgar declared the EIP SFI'd."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "mentioned",
+      "summary": "Named only as frame transactions, the setting of the rejected proposal to ban SELFDESTRUCT there instead of shipping EIP-4758.",
+      "moments": [
+        {
+          "timestamp": "00:04:29",
+          "context": "Jochem recalled that before ACDT the proposal had been to ban SELFDESTRUCT in frame transactions, which he argued against in favor of EIP-4758."
+        }
+      ]
+    },
+    {
+      "eip": 8560,
+      "title": "Temporarily Disable Attester Slashings",
+      "weight": "discussed",
+      "summary": "SFI'd as a core EIP for Glamsterdam to temporarily disable attester slashings at the Gloas upgrade.",
+      "moments": [
+        {
+          "timestamp": "00:09:19",
+          "context": "Ben introduced EIP-8560 for formalizing the decision to temporarily disable attester slashings with Glamsterdam, keeping proposer slashings, and coordinating testnet upgrades."
+        },
+        {
+          "timestamp": "00:10:36",
+          "context": "Whether EIP-8560 is informational or core: Potuz said the CL spec PR now makes it a hard fork in the spec; danny called it a soft fork by nature but a core part of the upgrade that everyone is expected to run."
+        },
+        {
+          "timestamp": "00:14:24",
+          "context": "Ben agreed to update it to a core EIP, then asked to SFI it for Gloas. No concerns were raised."
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Decided to set the post-quantum material registration fee to zero, simplifying the contract.",
+      "moments": [
+        {
+          "timestamp": "00:15:12",
+          "context": "Ben introduced the fee discussion for EIP-8483, noting Maria's analysis recommending 0.003 ETH but proposing zero fee as the simplest approach with acceptable risk."
+        },
+        {
+          "timestamp": "00:19:17",
+          "context": "Potuz described the asymmetry between what the EL can include before Hegota and what the CL can consume after it, and said the contract should not be deployed until large pools are ready to register."
+        },
+        {
+          "timestamp": "00:21:24",
+          "context": "Barnabé said mitigations such as bumping the rate at which the CL dequeues requests seemed sufficient, and that he was fairly convinced zero fee is fine."
+        },
+        {
+          "timestamp": "00:23:26",
+          "context": "Justin Traglia as champion agreed to zero fee. The decision was confirmed and Justin will update the EIP."
+        }
+      ]
+    },
+    {
+      "eip": 8558,
+      "title": "Post-Quantum Orbit Consensus",
+      "weight": "discussed",
+      "summary": "PQ Orbit Consensus was SFI'd as the Izar headliner after a deep-dive presentation with no objections.",
+      "moments": [
+        {
+          "timestamp": "00:25:34",
+          "context": "Ben introduced EIP-8558 and invited ETH Labs to present a deep dive on PQ Orbit as the leading candidate for post-quantum consensus layer."
+        },
+        {
+          "timestamp": "00:28:43",
+          "context": "Caspar presented PQ Orbit's design: capping attesters per round with a core of ~7000 largest stakers voting every epoch, orbit validators sampled less frequently, unchanged proposer selection, and scaled-up orbit rewards."
+        },
+        {
+          "timestamp": "00:30:52",
+          "context": "Caspar listed the trade-offs: lower economic finality, more concentrated voting, orbit attestations not counted in fork choice or finality, and higher reward variance for small stakers."
+        },
+        {
+          "timestamp": "00:42:03",
+          "context": "Caspar compared PQ Gasper, which keeps today's properties but depends on leanVM and open P2P work, with PQ Orbit, which removes that dependency."
+        },
+        {
+          "timestamp": "01:07:28",
+          "context": "With no objections raised, Ben adopted PQ Orbit as the Izar headliner and SFI'd it, noting it is not necessarily in its final form."
+        },
+        {
+          "timestamp": "01:25:33",
+          "context": "Parithosh proposed coupling PQ Orbit's activation on devnets with the Izar fork epoch; there was no opposition."
+        }
+      ]
+    },
+    {
+      "eip": 7716,
+      "title": "Anti-Correlation Attestation Penalties",
+      "weight": "mentioned",
+      "summary": "Oisin cited it in chat as a model for a future PQDC feature encouraging operators to run a single key.",
+      "moments": [
+        {
+          "timestamp": "00:36:13",
+          "context": "Oisin wondered in chat whether PQDC could longer term have an EIP-7716-like feature that encourages a single operator to run about a single key, if MaxEB limits go high enough."
+        }
+      ]
+    }
+  ]
+}

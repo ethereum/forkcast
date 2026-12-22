@@ -50,7 +50,7 @@ export const PQAI_FORK_LABEL = 'Hegotá';
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-21';
+export const PQAI_LAST_UPDATED = '2026-12-22';
 
 /**
  * `next` is scheduled for `PQAI_FORK`; `open` is proposed for it and not
@@ -206,7 +206,7 @@ const stakersView: PqaiView = {
     {
       horizon: 'next',
       title: 'Register post-quantum material',
-      text: 'The execution address in a validator\'s withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession. A registration request carries a single 80-byte field, holding either the post-quantum data or a target public key (PQ-CL #10), and costs a fixed 0.0005 ETH fee, which PQ-CL #11 kept. The material would stay unused until a later fork.',
+      text: 'The execution address in a validator\'s withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession. A registration request carries a single 80-byte field, holding either the post-quantum data or a target public key (PQ-CL #10). The registration fee was set to zero at ACDC #194. The material would stay unused until a later fork.',
       eips: [8483],
     },
     {
@@ -219,25 +219,32 @@ const stakersView: PqaiView = {
     {
       horizon: 'later',
       title: 'Consensus signatures move to XMSS',
-      text: 'Validators that registered would switch to their XMSS keys; those that did not would be exited. XMSS has no native aggregation, so STARK proofs would replace aggregate signatures.',
+      text: 'Validators that registered would switch to their XMSS keys; those that did not would be exited.',
       eips: [8530],
-      note: 'The consensus design is undecided between post-quantum Gasper and PQ-Orbit. It is to be discussed at the ACDC of 2026-12-22, before any formal decision (PQ-CL #10, #11).',
+    },
+    {
+      horizon: 'later',
+      title: 'PQ-Orbit: a core votes every epoch, the rest are sampled',
+      text: 'A core of about 7,000 seats, assigned to the largest stakers, would vote every epoch; the other validators would be sampled into an orbit. Orbit votes would not count toward fork choice or finality. Block proposals and average rewards are unchanged.',
+      eips: [8558],
+      note: 'Scheduled as the Izar headliner at ACDC #194, as an interim step until leanVM ships.',
     },
   ],
   steps: HEGOTA_DEVNETS,
   callTypes: ['pqcl', 'acdc', 'acdt'],
-  callNote: 'The next ACDC is on 2026-12-22. It is expected to ratify disabling attester slashings from Glamsterdam until Izar, a guard against BLS keys being broken; proposer slashings stay (PQ-CL #11).',
+  callNote: 'Attester slashings are to be temporarily disabled from Glamsterdam (EIP-8560, ACDC #194). The next ACDC is on 2027-01-07.',
   resources: [
     {
       label: 'leanXMSS repository',
       href: 'https://github.com/ethereum/lean-xmss',
-      note: 'At 160-bit security: 2,264-byte signatures and 40-byte public keys; the parameters may still change before they are locked down. hegota-devnet-0 runs the earlier 144-bit parameters; the 160-bit upgrade comes with hegota-devnet-1.',
+      note: 'At 160-bit security: 2,264-byte signatures and 40-byte public keys. leanXMSS is considered frozen absent audit findings (ACDC #194). hegota-devnet-0 runs the earlier 144-bit parameters; the 160-bit upgrade comes with hegota-devnet-1.',
     },
   ],
   eips: [
     { id: 8483, role: 'Register post-quantum material' },
     { id: 8365, role: 'Stop new 0x00 validators' },
     { id: 8530, role: 'Switch consensus signatures to XMSS' },
+    { id: 8558, role: 'PQ-Orbit consensus, the Izar headliner' },
   ],
 };
 
@@ -290,14 +297,14 @@ const appView: PqaiView = {
       eips: [8151],
       note: 'Scheduled at ACDE #251, which urged app developers to review it for breakage.',
     },
-    VOUCH,
     {
-      horizon: 'open',
+      horizon: 'next',
       title: 'SELFDESTRUCT only sends the balance',
       text: 'SELFDESTRUCT would become SENDALL everywhere: it would send the full balance to the beneficiary without running the recipient\'s code, and no longer delete code and storage or reset the nonce. Contracts created and destroyed within one transaction, known as ephemeral contracts, would stop working.',
       eips: [4758],
-      note: 'Added to hegota-devnet-1, where it replaces the SELFDESTRUCT ban EIP-8141 had inside frame transactions. The move to scheduled for Hegotá is left to an ACD call, proposed for the ACDC of 2026-12-22 (ACDT #108).',
+      note: 'Scheduled for Hegotá at ACDC #194; the app-layer breakage is still being investigated.',
     },
+    VOUCH,
   ],
   steps: HEGOTA_DEVNETS,
   callTypes: ['acde', 'acdc', 'pqel', 'acdt'],

@@ -7,49 +7,43 @@
         {
           "type": "callout",
           "kind": "info",
-          "text": ":mega: **Target: week of Monday 2026-12-21 (`devnet-1` cut Dec 21, launch Dec 21 to 23).** Second joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet, superseding [`hegota-devnet-0`](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) (launched 2026-12-14). Scope tracks the Berlin Interop ([Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log)) and the EL test release tracker [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191), with the next CL sync at [ACDC #194](https://github.com/ethereum/pm/issues/2346) (2026-12-22), the `devnet-2` gas decisions at ACDT on **Mon 2026-12-28**, and the `devnet-2` spec freeze / SSZ2 gate at the next ACDE on **Tue 2026-12-29 (14:00 UTC)**.",
+          "text": ":mega: **Target: week of Monday 2026-12-21 (`devnet-1` tests cut Dec 22, launch Dec 22 to 23).** Second joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet, superseding [`hegota-devnet-0`](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) (launched 2026-12-14). Scope tracks the Berlin Interop ([Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log)) and the EL test release [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) ([EELS#4191](https://github.com/ethereum/execution-specs/issues/4191)), with the next CL sync at [ACDC #194](https://github.com/ethereum/pm/issues/2346) (2026-12-22), the `devnet-2` gas decisions at [ACDT #109](https://github.com/ethereum/pm/issues/2354) on **Mon 2026-12-28**, and the `devnet-2` spec freeze / SSZ2 gate at the next ACDE on **Tue 2026-12-29 (14:00 UTC)**.",
           "blocks": [
             {
               "type": "prose",
-              "text": ":mega: **Target: week of Monday 2026-12-21 (`devnet-1` cut Dec 21, launch Dec 21 to 23).** Second joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet, superseding [`hegota-devnet-0`](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) (launched 2026-12-14). Scope tracks the Berlin Interop ([Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log)) and the EL test release tracker [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191), with the next CL sync at [ACDC #194](https://github.com/ethereum/pm/issues/2346) (2026-12-22), the `devnet-2` gas decisions at ACDT on **Mon 2026-12-28**, and the `devnet-2` spec freeze / SSZ2 gate at the next ACDE on **Tue 2026-12-29 (14:00 UTC)**."
+              "text": ":mega: **Target: week of Monday 2026-12-21 (`devnet-1` tests cut Dec 22, launch Dec 22 to 23).** Second joint **Hegotá** (Bogota EL + Heze CL) PQ-readiness devnet, superseding [`hegota-devnet-0`](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0) (launched 2026-12-14). Scope tracks the Berlin Interop ([Eisblume decision log](https://hackmd.io/@matt/eisblume-decision-log)) and the EL test release [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) ([EELS#4191](https://github.com/ethereum/execution-specs/issues/4191)), with the next CL sync at [ACDC #194](https://github.com/ethereum/pm/issues/2346) (2026-12-22), the `devnet-2` gas decisions at [ACDT #109](https://github.com/ethereum/pm/issues/2354) on **Mon 2026-12-28**, and the `devnet-2` spec freeze / SSZ2 gate at the next ACDE on **Tue 2026-12-29 (14:00 UTC)**."
             }
           ]
         },
         {
           "type": "callout",
           "kind": "info",
-          "text": ":checkered_flag: **Scope (draft).** Everything in `hegota-devnet-0`, upgraded to **160-bit cryptography** ([`leanVM bindings-v0.25.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0), matching `lean-xmss@627950c`; breaking compatibility with `devnet-0`, all keys and genesis regenerate), **EIP-8483** (`80B`/`40B` `pq_data`, `0x01` validators, constant `0.0005 ETH` fee, any-leaf PoP, PoP-less consolidations, `sweep_threshold`, standalone `leanXMSS` verifier, fixed `+12,000` BAL system-item allowance), **EIP-8141** (RLP + `SHAKE256` 40B `sighash`, tx hash = 32B `sighash` with proofs elided, `sighash` dropped from `TXPARAM`, delegation to the default code with a key in state, total gas cap, fee fields below `2**128`, `APPROVE` halts at the max sender nonce and when static outside `VERIFY`, `48` gas/byte protocol-verifier proof floor), **EIP-4758** (deactivate `SELFDESTRUCT` via `SENDALL`, replacing the EIP-8141 frame ban), **EIP-7851** (`SETSELFDELEGATE` in `initcode`, ERC-7562 deployment frame mempool exception), **EIP-8151** (`2,800` gas, `TSTORE` vouch removed), and **EIP-8565** (`VOUCH` opcode). Frame base gas stays at `12,000`; `9,000` is deferred to `devnet-2` unless ACDT decides otherwise. `EIP-8148` is removed from Heze (`consensus-specs#6018`).",
+          "text": ":checkered_flag: **Scope.** Everything in `hegota-devnet-0`, upgraded to **160-bit cryptography** ([`leanVM bindings-v0.25.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0), matching `lean-xmss@627950c`; breaking compatibility with `devnet-0`, all keys and genesis regenerate), **EIP-8483** (`80B`/`40B` `pq_data`, `0x01` validators, constant `0.0005 ETH` fee, any-leaf PoP, PoP-less consolidations, `sweep_threshold`, standalone `leanXMSS` verifier, fixed `+12,000` BAL system-item allowance), **EIP-8141** (RLP + `SHAKE256` 40B `sighash`, tx hash = 32B `sighash` with proofs elided, `sighash` dropped from `TXPARAM`, delegation to the default code with a key in state, total gas cap, fee fields below `2**128`, `APPROVE` halts at the max sender nonce and when static outside `VERIFY`, `48` gas/byte protocol-verifier proof floor), **EIP-4758** (deactivate `SELFDESTRUCT` via `SENDALL`, replacing the EIP-8141 frame ban), **EIP-7851** (`SETSELFDELEGATE` in `initcode`, ERC-7562 deployment frame mempool exception), **EIP-8151** (`2,800` gas, `TSTORE` vouch removed), and **EIP-8565** (`VOUCH` opcode). Frame base gas stays at `12,000`; `9,000` is deferred to `devnet-2` ([EELS#4226](https://github.com/ethereum/execution-specs/pull/4226)). `EIP-8148` is removed from Heze (`consensus-specs#6018`).",
           "blocks": [
             {
               "type": "prose",
-              "text": ":checkered_flag: **Scope (draft).** Everything in `hegota-devnet-0`, upgraded to **160-bit cryptography** ([`leanVM bindings-v0.25.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0), matching `lean-xmss@627950c`; breaking compatibility with `devnet-0`, all keys and genesis regenerate), **EIP-8483** (`80B`/`40B` `pq_data`, `0x01` validators, constant `0.0005 ETH` fee, any-leaf PoP, PoP-less consolidations, `sweep_threshold`, standalone `leanXMSS` verifier, fixed `+12,000` BAL system-item allowance), **EIP-8141** (RLP + `SHAKE256` 40B `sighash`, tx hash = 32B `sighash` with proofs elided, `sighash` dropped from `TXPARAM`, delegation to the default code with a key in state, total gas cap, fee fields below `2**128`, `APPROVE` halts at the max sender nonce and when static outside `VERIFY`, `48` gas/byte protocol-verifier proof floor), **EIP-4758** (deactivate `SELFDESTRUCT` via `SENDALL`, replacing the EIP-8141 frame ban), **EIP-7851** (`SETSELFDELEGATE` in `initcode`, ERC-7562 deployment frame mempool exception), **EIP-8151** (`2,800` gas, `TSTORE` vouch removed), and **EIP-8565** (`VOUCH` opcode). Frame base gas stays at `12,000`; `9,000` is deferred to `devnet-2` unless ACDT decides otherwise. `EIP-8148` is removed from Heze (`consensus-specs#6018`)."
+              "text": ":checkered_flag: **Scope.** Everything in `hegota-devnet-0`, upgraded to **160-bit cryptography** ([`leanVM bindings-v0.25.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0), matching `lean-xmss@627950c`; breaking compatibility with `devnet-0`, all keys and genesis regenerate), **EIP-8483** (`80B`/`40B` `pq_data`, `0x01` validators, constant `0.0005 ETH` fee, any-leaf PoP, PoP-less consolidations, `sweep_threshold`, standalone `leanXMSS` verifier, fixed `+12,000` BAL system-item allowance), **EIP-8141** (RLP + `SHAKE256` 40B `sighash`, tx hash = 32B `sighash` with proofs elided, `sighash` dropped from `TXPARAM`, delegation to the default code with a key in state, total gas cap, fee fields below `2**128`, `APPROVE` halts at the max sender nonce and when static outside `VERIFY`, `48` gas/byte protocol-verifier proof floor), **EIP-4758** (deactivate `SELFDESTRUCT` via `SENDALL`, replacing the EIP-8141 frame ban), **EIP-7851** (`SETSELFDELEGATE` in `initcode`, ERC-7562 deployment frame mempool exception), **EIP-8151** (`2,800` gas, `TSTORE` vouch removed), and **EIP-8565** (`VOUCH` opcode). Frame base gas stays at `12,000`; `9,000` is deferred to `devnet-2` ([EELS#4226](https://github.com/ethereum/execution-specs/pull/4226)). `EIP-8148` is removed from Heze (`consensus-specs#6018`)."
             }
           ]
         },
         {
           "type": "callout",
           "kind": "warning",
-          "text": ":boom: **Remaining blockers before the cut** (from [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191)):\n- **Merge open EELS PRs:** [`#4209`](https://github.com/ethereum/execution-specs/pull/4209) (EIP-8141 claims and hashes), [`#4225`](https://github.com/ethereum/execution-specs/pull/4225) (draft, EIP-8141 gas cap, fee caps, `APPROVE` halts), [`#4224`](https://github.com/ethereum/execution-specs/pull/4224) (EIP-8565 `VOUCH`), [`#4214`](https://github.com/ethereum/execution-specs/pull/4214) and [`#4183`](https://github.com/ethereum/execution-specs/pull/4183) (EIP-8483), EIP-7851 keyed accounts (in progress) and `SETSELFDELEGATE` in `initcode` (no PR yet), and the EIP-4758 rebase onto `forks/bogota` and `#4209` (no PR yet).\n- **Open EIPs PRs:** EIP-4758 [`#12492`](https://github.com/ethereum/EIPs/pull/12492) (back to Draft) and [`#12823`](https://github.com/ethereum/EIPs/pull/12823) (send to the beneficiary and halt). All other `devnet-1` EIPs PRs are merged.\n- **Cut EL test release:** create the `devnets/hegota/1` EELS branch and tag `tests-hegota-devnet@v1.0.0`.\n- **Tooling updates:** Bump `eth2-val-tools` to `bindings-v0.25.0`, and finish `go-eth2-client` / `eth-beacon-genesis` / `ethereum-package` / `dora` / `spamoor` for `consensus-specs v1.7.0`. (`ethereum-genesis-generator` [`v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) is released.)",
+          "text": ":boom: **Remaining before launch:**\n- **Client readiness:** Hive is running [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) at [`hive.ethpandaops.io/#/group/hegota`](https://hive.ethpandaops.io/#/group/hegota) for clients with a `hegota-devnet-1` branch; client teams are aligning `:hegota-devnet-1` images and clearing remaining `v1.0.0` failures.\n- **Tooling:** Release `ethereum-genesis-generator` with [`#367`](https://github.com/ethpandaops/ethereum-genesis-generator/pull/367) (`consensus-specs v1.7.0`, merged on `master`), and finish remaining updates in `ethereum-package`, `dora`, `spamoor`, and `assertoor`.",
           "blocks": [
             {
               "type": "prose",
-              "text": ":boom: **Remaining blockers before the cut** (from [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191)):"
+              "text": ":boom: **Remaining before launch:**"
             },
             {
               "type": "list",
               "label": null,
               "items": [
                 {
-                  "text": "**Merge open EELS PRs:** [`#4209`](https://github.com/ethereum/execution-specs/pull/4209) (EIP-8141 claims and hashes), [`#4225`](https://github.com/ethereum/execution-specs/pull/4225) (draft, EIP-8141 gas cap, fee caps, `APPROVE` halts), [`#4224`](https://github.com/ethereum/execution-specs/pull/4224) (EIP-8565 `VOUCH`), [`#4214`](https://github.com/ethereum/execution-specs/pull/4214) and [`#4183`](https://github.com/ethereum/execution-specs/pull/4183) (EIP-8483), EIP-7851 keyed accounts (in progress) and `SETSELFDELEGATE` in `initcode` (no PR yet), and the EIP-4758 rebase onto `forks/bogota` and `#4209` (no PR yet)."
+                  "text": "**Client readiness:** Hive is running [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) at [`hive.ethpandaops.io/#/group/hegota`](https://hive.ethpandaops.io/#/group/hegota) for clients with a `hegota-devnet-1` branch; client teams are aligning `:hegota-devnet-1` images and clearing remaining `v1.0.0` failures."
                 },
                 {
-                  "text": "**Open EIPs PRs:** EIP-4758 [`#12492`](https://github.com/ethereum/EIPs/pull/12492) (back to Draft) and [`#12823`](https://github.com/ethereum/EIPs/pull/12823) (send to the beneficiary and halt). All other `devnet-1` EIPs PRs are merged."
-                },
-                {
-                  "text": "**Cut EL test release:** create the `devnets/hegota/1` EELS branch and tag `tests-hegota-devnet@v1.0.0`."
-                },
-                {
-                  "text": "**Tooling updates:** Bump `eth2-val-tools` to `bindings-v0.25.0`, and finish `go-eth2-client` / `eth-beacon-genesis` / `ethereum-package` / `dora` / `spamoor` for `consensus-specs v1.7.0`. (`ethereum-genesis-generator` [`v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) is released.)"
+                  "text": "**Tooling:** Release `ethereum-genesis-generator` with [`#367`](https://github.com/ethpandaops/ethereum-genesis-generator/pull/367) (`consensus-specs v1.7.0`, merged on `master`), and finish remaining updates in `ethereum-package`, `dora`, `spamoor`, and `assertoor`."
                 }
               ]
             }
@@ -89,20 +83,20 @@
               ":heavy_check_mark:"
             ],
             [
-              "[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) [`spec@9d3f9505`](https://github.com/ethereum/EIPs/blob/9d3f9505124460a9c2bfe1b5e3a78b052c1b16c1/EIPS/eip-8141.md)",
-              "160-bit `leanSPHINCS` (40B pk and msg, 6,772B sig; `PR-12932`); length-prefixed claims, RLP + `SHAKE256` 40B `sighash`, 32B hash = its first 32 bytes (`PR-12931`, `PR-12954`); `sighash` dropped from `TXPARAM` with zero-`msg` sentinel in `HASCLAIM` (`PR-12958`); tx hash = 32B `sighash` with proofs elided (`PR-12882`); `48` gas/byte floor for protocol-verifier proofs, `64` for other bytes, until EIP-8288 (`PR-12919`); delegation to the default code with a key in state (`PR-12975`); total gas limit capped at `TX_MAX_TOTAL_GAS_LIMIT` (`PR-12999`); fee fields below `2**128` (`PR-12863`); payment `APPROVE` halts at the max sender nonce (`PR-12864`) and in a static context outside `VERIFY` (`PR-12827`); minimal mempool v1 (`PROOF`/`VERIFY` shapes only, paymasters out, expiry kept). `FRAME_TX_INTRINSIC_COST` stays `12,000` (`PR-12966`'s `9,000` deferred). All merged.",
+              "[EIP-8141](https://eips.ethereum.org/EIPS/eip-8141) [`spec@19ca3abf`](https://github.com/ethereum/EIPs/blob/19ca3abf6cd6c1ded15cc53ac2dfc9f414987ab0/EIPS/eip-8141.md)",
+              "160-bit `leanSPHINCS` (40B pk and msg, 6,772B sig; `PR-12932`); length-prefixed claims, RLP + `SHAKE256` 40B `sighash`, 32B hash = its first 32 bytes (`PR-12931`, `PR-12954`); `sighash` dropped from `TXPARAM` with zero-`msg` sentinel in `HASCLAIM` (`PR-12958`); tx hash = 32B `sighash` with proofs elided (`PR-12882`); `48` gas/byte floor for protocol-verifier proofs, `64` for other bytes, until EIP-8288 (`PR-12919`); delegation to the default code with a key in state (`PR-12975`); total gas limit capped at `TX_MAX_TOTAL_GAS_LIMIT` (`PR-12999`); fee fields below `2**128` (`PR-12863`); payment `APPROVE` halts at the max sender nonce (`PR-12864`) and in a static context outside `VERIFY` (`PR-12827`); frame `SELFDESTRUCT` ban dropped in favor of EIP-4758 (`PR-13001`); minimal mempool v1 (`PROOF`/`VERIFY` shapes only, paymasters out, expiry kept). `FRAME_TX_INTRINSIC_COST` stays `12,000` (`PR-12966`'s `9,000` deferred). All merged.",
               "EL",
               ":up:"
             ],
             [
-              "[EIP-4758](https://eips.ethereum.org/EIPS/eip-4758) [`spec@1a0895b7`](https://github.com/ethereum/EIPs/blob/1a0895b7f5adb56df83ca27aa15381ef0705aa74/EIPS/eip-4758.md)",
-              "Deactivate `SELFDESTRUCT` (`SENDALL`), as shipped in `bogota-devnet@v2.0.0`; replaces the EIP-8141 `SELFDESTRUCT` ban in frames (EELS `#4199` closed). EIPs [PR-12492](https://github.com/ethereum/EIPs/pull/12492) and [PR-12823](https://github.com/ethereum/EIPs/pull/12823) open",
+              "[EIP-4758](https://eips.ethereum.org/EIPS/eip-4758) [`spec@255a0b12`](https://github.com/ethereum/EIPs/blob/255a0b12/EIPS/eip-4758.md)",
+              "Deactivate `SELFDESTRUCT` (`SENDALL`), as shipped in `bogota-devnet@v2.0.0`; replaces the EIP-8141 `SELFDESTRUCT` ban in frames (`PR-13001` merged, EELS `#4199` closed). EIPs [PR-12492](https://github.com/ethereum/EIPs/pull/12492) and [PR-12823](https://github.com/ethereum/EIPs/pull/12823) merged",
               "EL",
               ":new:"
             ],
             [
               "[EIP-7851](https://eips.ethereum.org/EIPS/eip-7851) [`spec@70b153fe`](https://github.com/ethereum/EIPs/blob/70b153fe/EIPS/eip-7851.md)",
-              "`SETSELFDELEGATE` (`0xA7` provisional) allowed in `initcode` (`PR-12947` merged) + ERC-7562 deployment frame mempool exception (`PR-12971` merged); keyed accounts (default code with a key in storage, set-key operation, 1-byte set-delegate selector); vouch operation (`0x02`) waits for EIP-8565",
+              "`SETSELFDELEGATE` (`0xA7` provisional) allowed in `initcode` (`PR-12947` merged) + ERC-7562 deployment frame mempool exception (`PR-12971` merged); keyed accounts (default code with a key in storage, set-key operation, 1-byte set-delegate selector); vouch operation (`0x02`) implemented via EIP-8565 (`EELS#4231`)",
               "EL",
               ":up:"
             ],
@@ -122,21 +116,27 @@
         },
         {
           "type": "prose",
-          "text": "**Key:** :new: Added in `hegota-devnet-1` | :up: Updated vs. `hegota-devnet-0` | :heavy_check_mark: Unchanged from `hegota-devnet-0`. Final `spec@<sha>` pins will match `ReferenceSpec` once `tests-hegota-devnet@v1.0.0` is tagged."
+          "text": "**Key:** :new: Added in `hegota-devnet-1` | :up: Updated vs. `hegota-devnet-0` | :heavy_check_mark: Unchanged from `hegota-devnet-0`. Matches [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) (known discrepancy vs. EIPs master: `FRAME_TX_INTRINSIC_COST` stays `12,000`)."
         },
         {
           "type": "prose",
-          "text": "**Deferred / Out of scope for `hegota-devnet-1`** (pending decisions at ACDT 2026-12-28):"
+          "text": "**Deferred / Out of scope for `hegota-devnet-1`** (pending decisions at [ACDT #109](https://github.com/ethereum/pm/issues/2354) on 2026-12-28):"
         },
         {
           "type": "list",
           "label": null,
           "items": [
             {
+              "text": "**EIP-8483 zero registration fee:** Agreed at [ACDC #194](https://github.com/ethereum/pm/issues/2346) (drop from `0.0005 ETH` to `0 ETH`); deferred to `devnet-2` since `devnet-1` keeps the frozen `sys-asm@38c6ece0` predeploy bytecode."
+            },
+            {
               "text": "**SSZ2 frame transactions (`SHAKE256/320` 40B tree hashing):** [EIPs#12845](https://github.com/ethereum/EIPs/pull/12845) / [EELS#4145](https://github.com/ethereum/execution-specs/pull/4145) (EIP-7495 helpers `PR-12944` and `PR-12950` merged). `devnet-1` uses **RLP + `SHAKE256`**; SSZ2 decision at Tue Dec 29 ACDE (not automatic; requires libraries and proposal in hand)."
             },
             {
-              "text": "**Final gas constants:** `9,000` vs `12,000` frame base gas ([EIPs#12966](https://github.com/ethereum/EIPs/pull/12966) merged, last commit of [EELS#4225](https://github.com/ethereum/execution-specs/pull/4225), dropped if this stays deferred) and benchmarks ([EELS#4192](https://github.com/ethereum/execution-specs/pull/4192), [#4206](https://github.com/ethereum/execution-specs/pull/4206), [#4207](https://github.com/ethereum/execution-specs/pull/4207), [#4208](https://github.com/ethereum/execution-specs/pull/4208), [#4210](https://github.com/ethereum/execution-specs/pull/4210))."
+              "text": "**Final gas constants:** `9,000` vs `12,000` frame base gas ([EIPs#12966](https://github.com/ethereum/EIPs/pull/12966) merged, split out to [EELS#4226](https://github.com/ethereum/execution-specs/pull/4226) and deferred to `devnet-2`) and benchmarks ([EELS#4192](https://github.com/ethereum/execution-specs/pull/4192), [#4206](https://github.com/ethereum/execution-specs/pull/4206), [#4207](https://github.com/ethereum/execution-specs/pull/4207), [#4208](https://github.com/ethereum/execution-specs/pull/4208), [#4210](https://github.com/ethereum/execution-specs/pull/4210))."
+            },
+            {
+              "text": "**Reservoir gas for frame transactions:** [EIPs#12981](https://github.com/ethereum/EIPs/pull/12981) (replacing frame state gas with reservoir gas; targeting `devnet-2`)."
             },
             {
               "text": "**Mempool v1 full rules** (`EXPIRY`, `MAX_VERIFY_GAS`, peer tests) **and the EL keystore exemption** (wallet group reporting back in 1 to 2 weeks)."
@@ -220,12 +220,12 @@
               "checked": true
             },
             {
-              "text": "**EL:** `tests-hegota-devnet@v1.0.0` release for `devnet-1`, from EELS branch `devnets/hegota/1` (not created yet), tracked in [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191); supersedes [`tests-hegota-devnet@v0.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0)",
-              "checked": false
+              "text": "**EL:** [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) release for `devnet-1`, published 2026-12-22 from EELS branch [`devnets/hegota/1`](https://github.com/ethereum/execution-specs/tree/devnets/hegota/1) (`370d8cba`), tracked in [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191); supersedes [`tests-hegota-devnet@v0.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v0.1.0)",
+              "checked": true
             },
             {
-              "text": "**Hive:** test suite updated for `hegota-devnet-1`",
-              "checked": false
+              "text": "**Hive:** running `tests-hegota-devnet@v1.0.0` for `hegota-devnet-1` at [`hive.ethpandaops.io/#/group/hegota`](https://hive.ethpandaops.io/#/group/hegota)",
+              "checked": true
             }
           ]
         }
@@ -251,22 +251,15 @@
               "text": "**Merged :heavy_check_mark:**",
               "sub": [
                 "EIP-8483: [PR-12861](https://github.com/ethereum/EIPs/pull/12861) (`0x01` validators), [PR-12906](https://github.com/ethereum/EIPs/pull/12906) (constant fee), [PR-12911](https://github.com/ethereum/EIPs/pull/12911) (consolidation + `sweep_threshold`), [PR-12923](https://github.com/ethereum/EIPs/pull/12923) (any-leaf PoP), [PR-12925](https://github.com/ethereum/EIPs/pull/12925) (drop leaf-0 bytecode check), [PR-12927](https://github.com/ethereum/EIPs/pull/12927) (80B `pq_data` + PoP-less consolidations), [PR-12962](https://github.com/ethereum/EIPs/pull/12962) (`35150b7f`, standalone verifier + vanity addresses & bytecodes), [PR-12978](https://github.com/ethereum/EIPs/pull/12978) (`113fd339`, fixed `+12,000` BAL allowance)",
-                "EIP-8141: [PR-12931](https://github.com/ethereum/EIPs/pull/12931) (40B sighash base), [PR-12954](https://github.com/ethereum/EIPs/pull/12954) (`SHAKE256` signing hash), [PR-12958](https://github.com/ethereum/EIPs/pull/12958) (drop `sighash` from `TXPARAM`), [PR-12932](https://github.com/ethereum/EIPs/pull/12932) (40B `leanSPHINCS`, 6,772B sig), [PR-12882](https://github.com/ethereum/EIPs/pull/12882) (tx hash without proofs), [PR-12919](https://github.com/ethereum/EIPs/pull/12919) (`48` gas/byte proof floor), [PR-12975](https://github.com/ethereum/EIPs/pull/12975) (default code with a key in state), [PR-12999](https://github.com/ethereum/EIPs/pull/12999) (total gas cap), [PR-12863](https://github.com/ethereum/EIPs/pull/12863) (fee fields below `2**128`), [PR-12864](https://github.com/ethereum/EIPs/pull/12864) (`APPROVE` nonce overflow), [PR-12827](https://github.com/ethereum/EIPs/pull/12827) (`APPROVE` halts when static outside `VERIFY`), [PR-12966](https://github.com/ethereum/EIPs/pull/12966) (`9,000` intrinsic, deferred to `devnet-2`), [PR-12946](https://github.com/ethereum/EIPs/pull/12946) (`SELFDESTRUCT` ban in frames, replaced by EIP-4758)",
+                "EIP-8141: [PR-12931](https://github.com/ethereum/EIPs/pull/12931) (40B sighash base), [PR-12954](https://github.com/ethereum/EIPs/pull/12954) (`SHAKE256` signing hash), [PR-12958](https://github.com/ethereum/EIPs/pull/12958) (drop `sighash` from `TXPARAM`), [PR-12932](https://github.com/ethereum/EIPs/pull/12932) (40B `leanSPHINCS`, 6,772B sig), [PR-12882](https://github.com/ethereum/EIPs/pull/12882) (tx hash without proofs), [PR-12919](https://github.com/ethereum/EIPs/pull/12919) (`48` gas/byte proof floor), [PR-12975](https://github.com/ethereum/EIPs/pull/12975) (default code with a key in state), [PR-12999](https://github.com/ethereum/EIPs/pull/12999) (total gas cap), [PR-12863](https://github.com/ethereum/EIPs/pull/12863) (fee fields below `2**128`), [PR-12864](https://github.com/ethereum/EIPs/pull/12864) (`APPROVE` nonce overflow), [PR-12827](https://github.com/ethereum/EIPs/pull/12827) (`APPROVE` halts when static outside `VERIFY`), [PR-13001](https://github.com/ethereum/EIPs/pull/13001) (`19ca3abf`, drop `SELFDESTRUCT` ban in frames), [PR-12966](https://github.com/ethereum/EIPs/pull/12966) (`9,000` intrinsic, deferred to `devnet-2`)",
+                "EIP-4758: [PR-12492](https://github.com/ethereum/EIPs/pull/12492) (`1465ee1f`, back to Draft), [PR-12823](https://github.com/ethereum/EIPs/pull/12823) (`255a0b12`, send to the beneficiary and halt)",
                 "EIP-7851: [PR-12947](https://github.com/ethereum/EIPs/pull/12947) (`SETSELFDELEGATE` in `initcode`), [PR-12971](https://github.com/ethereum/EIPs/pull/12971) (ERC-7562 deployment frame mempool exception), [PR-12983](https://github.com/ethereum/EIPs/pull/12983) (`70b153fe`, separate vouching from EIP-8151)",
                 "EIP-8151: [PR-12854](https://github.com/ethereum/EIPs/pull/12854) (`2,800` gas), [PR-12959](https://github.com/ethereum/EIPs/pull/12959) (motivation), [PR-12964](https://github.com/ethereum/EIPs/pull/12964) (auth recovery cost unchanged), [PR-12967](https://github.com/ethereum/EIPs/pull/12967) (drop `TXPARAM(0x08)` digest split & canonical paymaster rule)",
                 "EIP-8565: [PR-12965](https://github.com/ethereum/EIPs/pull/12965) (`VOUCH` instruction for `ecRecover`)"
               ]
             },
             {
-              "text": "**Open :exclamation:**",
-              "sub": [
-                "[PR-12492](https://github.com/ethereum/EIPs/pull/12492) (EIP-4758 back to Draft)",
-                "[PR-12823](https://github.com/ethereum/EIPs/pull/12823) (EIP-4758 send to the beneficiary and halt, as EELS does)",
-                "Eisblume: \"Allow `SETSELFDELEGATE` to be as consistent as possible, even in `DELEGATECALL`\" (EIP-7851, no PR yet)"
-              ]
-            },
-            {
-              "text": "**Superseded / closed:** `PR-12930` (closed; merged via `#12931`), `PR-12949` (precompile superseded by `EIP-8565`), `PR-12938` (earlier `DEFAULT_CODE_FLAG` design, superseded by `PR-12975`), `PR-12974` (superseded by `PR-12882`), `PR-12973` (superseded by `PR-12919`), `PR-12972` (closed, `MAX_VERIFY_GAS` data costs not in `devnet-1`)."
+              "text": "**Superseded / closed:** `PR-12930` (closed; merged via `#12931`), `PR-12946` (reverted by `#13001` in favor of EIP-4758), `PR-12949` (precompile superseded by `EIP-8565`), `PR-12938` (earlier `DEFAULT_CODE_FLAG` design, superseded by `PR-12975`), `PR-12974` (superseded by `PR-12882`), `PR-12973` (superseded by `PR-12919`), `PR-12972` (closed, `MAX_VERIFY_GAS` data costs not in `devnet-1`)."
             }
           ]
         },
@@ -282,13 +275,10 @@
               "text": "[sys-asm#62](https://github.com/ethereum/sys-asm/pull/62) & [sys-asm#63](https://github.com/ethereum/sys-asm/pull/63) **Merged** :heavy_check_mark: (`38c6ece0`: 570B validator / 504B builder queues + 908B `leanXMSS` verifier + canonical EIP-7997 `CREATE2` vanity salts)"
             },
             {
-              "text": "**Merged :heavy_check_mark:** [EELS#4154](https://github.com/ethereum/execution-specs/pull/4154) (EIP-8151 `2,800` gas), [EELS#4223](https://github.com/ethereum/execution-specs/pull/4223) (EIP-8151 `TSTORE` vouch removed), [EELS#3778](https://github.com/ethereum/execution-specs/pull/3778) / [#3904](https://github.com/ethereum/execution-specs/pull/3904) (EIP-4758 `SENDALL`, on `eips/bogota/eip-4758`)"
+              "text": "**Merged :heavy_check_mark:** [EELS#4154](https://github.com/ethereum/execution-specs/pull/4154) (EIP-8151 `2,800` gas), [EELS#4223](https://github.com/ethereum/execution-specs/pull/4223) (EIP-8151 `TSTORE` vouch removed), [EELS#3778](https://github.com/ethereum/execution-specs/pull/3778) / [#3904](https://github.com/ethereum/execution-specs/pull/3904) (EIP-4758 `SENDALL`, rebased onto `forks/bogota`), [EELS#4209](https://github.com/ethereum/execution-specs/pull/4209) (EIP-8141 claims and hashes), [EELS#4225](https://github.com/ethereum/execution-specs/pull/4225) (EIP-8141 gas cap, fee caps, `APPROVE` halts), [EELS#4224](https://github.com/ethereum/execution-specs/pull/4224) (EIP-8565 `VOUCH`), [EELS#4214](https://github.com/ethereum/execution-specs/pull/4214) & [EELS#4183](https://github.com/ethereum/execution-specs/pull/4183) (EIP-8483 `devnet-1` + fixed BAL allowance), [EELS#4227](https://github.com/ethereum/execution-specs/pull/4227) & [#4232](https://github.com/ethereum/execution-specs/pull/4232) (keyed accounts & EIP-7702 non-default delegation), [EELS#4229](https://github.com/ethereum/execution-specs/pull/4229) (`SETSELFDELEGATE` in `initcode`), [EELS#4231](https://github.com/ethereum/execution-specs/pull/4231) (vouch operation `0x02`)"
             },
             {
-              "text": "**Open :exclamation:** [EELS#4209](https://github.com/ethereum/execution-specs/pull/4209) (EIP-8141 claims and hashes), [EELS#4225](https://github.com/ethereum/execution-specs/pull/4225) (draft, EIP-8141 gas cap, fee caps, `APPROVE` halts), [EELS#4224](https://github.com/ethereum/execution-specs/pull/4224) (EIP-8565 `VOUCH`), [EELS#4214](https://github.com/ethereum/execution-specs/pull/4214) (EIP-8483 fixed BAL allowance), [EELS#4183](https://github.com/ethereum/execution-specs/pull/4183) (EIP-8483 `devnet-1`, synced to `sys-asm@38c6ece0`; `#4183` and `#4214` still pin EIP-8483 commits from before `PR-12962` / `PR-12978`)"
-            },
-            {
-              "text": "**No PR yet:** EIP-7851 keyed accounts (in progress, stacked on `#4209`), EIP-7851 `SETSELFDELEGATE` in `initcode`, EIP-4758 rebase onto `forks/bogota` and `#4209`, and a second `eips/bogota/eip-8151` rebase after `#4209` merges"
+              "text": "**Open :exclamation:** draft EIP tracker PRs [#4233](https://github.com/ethereum/execution-specs/pull/4233)–[#4237](https://github.com/ethereum/execution-specs/pull/4237) (follow-up refactors/coverage; all combined into `devnets/hegota/1` `370d8cba` for `tests-hegota-devnet@v1.0.0`)"
             }
           ]
         },
@@ -297,19 +287,10 @@
           "label": "Tooling",
           "items": [
             {
-              "text": "[ethereum-genesis-generator `v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) **Released** :heavy_check_mark: ([PR-359](https://github.com/ethpandaops/ethereum-genesis-generator/pull/359) merged; `ethpandaops/ethereum-genesis-generator:6.2.15` with `sys-asm@38c6ece0` predeploys)"
+              "text": "**Merged / Released :heavy_check_mark:** [go-eth2-client `v0.1.15`](https://github.com/ethpandaops/go-eth2-client/releases/tag/v0.1.15) ([PR-86](https://github.com/ethpandaops/go-eth2-client/pull/86), [PR-88](https://github.com/ethpandaops/go-eth2-client/pull/88)), [eth2-val-tools#6](https://github.com/ethpandaops/eth2-val-tools/pull/6) (`bindings-v0.25.0`, `snapshot`), [eth-beacon-genesis#129](https://github.com/ethpandaops/eth-beacon-genesis/pull/129) & [#132](https://github.com/ethpandaops/eth-beacon-genesis/pull/132) (`v1.7.0`, `snapshot`), `ethereum-genesis-generator` ([`v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) + [PR-367](https://github.com/ethpandaops/ethereum-genesis-generator/pull/367) on `master`, tag pending), `eth-client-docker-image-builder` (`hegota-devnet-1` configured)"
             },
             {
-              "text": "`eth-client-docker-image-builder`: **Configured** :heavy_check_mark: (`hegota-devnet-1` tags enabled for all EL and CL clients)"
-            },
-            {
-              "text": "[go-eth2-client#86](https://github.com/ethpandaops/go-eth2-client/pull/86) Open :exclamation: (bumps Heze `pq_data` to 80B/40B; still needs `sweep_threshold` 150B record, latest-write slot, and `EIP-8148` removal for `v1.7.0`)"
-            },
-            {
-              "text": "[checkpointz#265](https://github.com/ethpandaops/checkpointz/pull/265) Open :exclamation: (Heze support)"
-            },
-            {
-              "text": "**Pending updates:** `eth2-val-tools` (bump `v0.24.0` -> `bindings-v0.25.0`), `eth-beacon-genesis`, `ethereum-package`, `dora` (note [dora#976](https://github.com/ethpandaops/dora/pull/976) targets `bbusa/pq-orbit`), `spamoor`, `hive-tests`."
+              "text": "**Pending:** `ethereum-genesis-generator` release tag for `#367`, `ethereum-package`, `dora`, `spamoor`, `assertoor`, `checkpointz`"
             }
           ]
         }
@@ -364,7 +345,7 @@
               "text": "**BAL item allowance:** [EIPs#12978](https://github.com/ethereum/EIPs/pull/12978) / [EELS#4214](https://github.com/ethereum/execution-specs/pull/4214) sets the EIP-7928 limit to `block_gas_limit // ITEM_COST + 12000` to cover two full 1,024-item dequeues (up to 9,224 BAL items: 5,124 validator + 4,100 builder)."
             },
             {
-              "text": "**Open parameter (`devnet-2`):** Finalize fixed fee (`0.0005 ETH` provisional)."
+              "text": "**Fee change (`devnet-2`):** ACDC #194 agreed to drop the registration fee to `0 ETH`; `devnet-1` keeps the frozen `0.0005 ETH` (`sys-asm@38c6ece0`) bytecode."
             }
           ]
         }
@@ -419,27 +400,27 @@
               "checked": true
             },
             {
-              "text": "`ethereum-genesis-generator` [`v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) released (`#359` merged) and `hegota-devnet-1` configured in `eth-client-docker-image-builder`",
+              "text": "`ethereum-genesis-generator` [`v6.2.15`](https://github.com/ethpandaops/ethereum-genesis-generator/releases/tag/v6.2.15) released (`#359` merged; `#367` for `consensus-specs v1.7.0` merged on `master`, release tag pending) and `hegota-devnet-1` configured in `eth-client-docker-image-builder`",
               "checked": true
             },
             {
-              "text": "EIP-8141, EIP-7851, EIP-8151 and EIP-8565 EIPs PRs merged (`#12932`, `#12882`, `#12919`, `#12975`, `#12983`, `#12999`, `#12863`, `#12864`, `#12827`)",
+              "text": "EIP-8141, EIP-7851, EIP-8151 and EIP-8565 EIPs PRs merged (`#12932`, `#12882`, `#12919`, `#12975`, `#12983`, `#12999`, `#12863`, `#12864`, `#12827`, `#13001`)",
               "checked": true
             },
             {
               "text": "EIP-4758 EIPs PRs merged (`#12492`, `#12823`)",
-              "checked": false
+              "checked": true
             },
             {
-              "text": "Open EELS PRs merged (`#4209`, `#4225`, `#4224`, `#4214`, `#4183`, EIP-7851 and EIP-4758 work)",
-              "checked": false
+              "text": "Open EELS PRs merged (`#4209`, `#4225`, `#4224`, `#4214`, `#4183`, `#4227`, `#4229`, `#4231`, `#4232`, EIP-4758 rebase)",
+              "checked": true
             },
             {
-              "text": "`tests-hegota-devnet@v1.0.0` published from `devnets/hegota/1` (tracked in [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191))",
-              "checked": false
+              "text": "[`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) published from [`devnets/hegota/1`](https://github.com/ethereum/execution-specs/tree/devnets/hegota/1) (`370d8cba`, tracked in [EELS#4191](https://github.com/ethereum/execution-specs/issues/4191))",
+              "checked": true
             },
             {
-              "text": "`eth2-val-tools` bumped to `bindings-v0.25.0` and remaining tooling updated (`go-eth2-client`, `eth-beacon-genesis`, `ethereum-package`, `dora`, `spamoor`)",
+              "text": "`eth2-val-tools` (`#6`), `go-eth2-client` (`v0.1.15`), and `eth-beacon-genesis` (`#129`) updated; remaining tooling pending (`ethereum-package`, `dora`, `spamoor`, `assertoor`)",
               "checked": false
             },
             {
@@ -456,7 +437,7 @@
         {
           "type": "code",
           "lang": "yaml",
-          "text": "participants_matrix:\n  el:\n    - el_type: geth\n      el_image: ethpandaops/geth:hegota-devnet-1\n    - el_type: besu\n      el_image: ethpandaops/besu:hegota-devnet-1\n    - el_type: nethermind\n      el_image: ethpandaops/nethermind:hegota-devnet-1\n    - el_type: reth\n      el_image: ethpandaops/reth:hegota-devnet-1\n    - el_type: erigon\n      el_image: ethpandaops/erigon:hegota-devnet-1\n    - el_type: ethrex\n      el_image: ethpandaops/ethrex:hegota-devnet-1\n    - el_type: nimbus\n      el_image: ethpandaops/nimbus-eth1:hegota-devnet-1\n  cl:\n    - cl_type: lighthouse\n      cl_image: ethpandaops/lighthouse:hegota-devnet-1\n    - cl_type: prysm\n      cl_image: ethpandaops/prysm:hegota-devnet-1\n    - cl_type: teku\n      cl_image: ethpandaops/teku:hegota-devnet-1\n    - cl_type: lodestar\n      cl_image: ethpandaops/lodestar:hegota-devnet-1\n    - cl_type: nimbus\n      cl_image: ethpandaops/nimbus-eth2:hegota-devnet-1\n    - cl_type: grandine\n      cl_image: ethpandaops/grandine:hegota-devnet-1\n    - cl_type: ethlambda\n      cl_image: ethpandaops/ethlambda:hegota-devnet-1\n    - cl_type: silver\n      cl_image: ethpandaops/silver:hegota-devnet-1\n\nnetwork_params:\n  gloas_fork_epoch: 0\n  heze_fork_epoch: 1\n\nadditional_services:\n  - dora\n  - spamoor"
+          "text": "participants_matrix:\n  el:\n    - el_type: geth\n      el_image: ethpandaops/geth:hegota-devnet-1\n    - el_type: besu\n      el_image: ethpandaops/besu:hegota-devnet-1\n    - el_type: nethermind\n      el_image: ethpandaops/nethermind:hegota-devnet-1\n    - el_type: reth\n      el_image: ethpandaops/reth:hegota-devnet-1\n    - el_type: erigon\n      el_image: ethpandaops/erigon:hegota-devnet-1\n    - el_type: ethrex\n      el_image: ethpandaops/ethrex:hegota-devnet-1\n    - el_type: nimbus\n      el_image: ethpandaops/nimbus-eth1:hegota-devnet-1\n  cl:\n    - cl_type: lighthouse\n      cl_image: ethpandaops/lighthouse:hegota-devnet-1\n    - cl_type: prysm\n      cl_image: ethpandaops/prysm-beacon-chain:hegota-devnet-1\n    - cl_type: teku\n      cl_image: ethpandaops/teku:hegota-devnet-1\n    - cl_type: lodestar\n      cl_image: ethpandaops/lodestar:hegota-devnet-1\n    - cl_type: nimbus\n      cl_image: ethpandaops/nimbus-eth2:hegota-devnet-1\n    - cl_type: grandine\n      cl_image: ethpandaops/grandine:hegota-devnet-1\n    - cl_type: ethlambda\n      cl_image: ethpandaops/ethlambda:hegota-devnet-1\n    - cl_type: silver\n      cl_image: ethpandaops/silver:hegota-devnet-1\n\nnetwork_params:\n  gloas_fork_epoch: 0\n  heze_fork_epoch: 1\n\nadditional_services:\n  - dora\n  - spamoor"
         },
         {
           "type": "prose",

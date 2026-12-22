@@ -25,12 +25,18 @@ export function parseGoals(md) {
     if (start === -1) continue;
 
     const items = [];
+    let inNestedBullet = false;
     for (const line of lines.slice(start + 1)) {
       if (/^#{1,6}\s/.test(line) || line.trim().startsWith(':::')) break;
       const bullet = line.match(/^[-*]\s+(.*)$/);
       if (bullet) {
         items.push(bullet[1]);
-      } else if (items.length && /^\s+\S/.test(line) && !/^\s+[-*]\s/.test(line)) {
+        inNestedBullet = false;
+      } else if (/^\s+[-*]\s/.test(line)) {
+        inNestedBullet = true;
+      } else if (!line.trim()) {
+        inNestedBullet = false;
+      } else if (items.length && !inNestedBullet && /^\s+\S/.test(line)) {
         items[items.length - 1] += ` ${line}`;
       }
     }

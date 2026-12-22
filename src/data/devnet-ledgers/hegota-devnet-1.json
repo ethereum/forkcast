@@ -16,22 +16,22 @@
         "acdt/2026-12-07_106",
         "acdt/2026-12-14_107",
         "acdt/2026-12-14_107#cl",
+        "acdt/2026-12-21_108",
         "focil/2026-10-27_045",
         "pqai/2026-12-15_001",
         "pqcl/2026-12-11_009",
         "pqel/2026-12-08_001"
       ]
     },
-    "spec": "2026-12-19T06:28:56.669Z",
-    "discord": "2026-12-20T22:57:38.664000+00:00"
+    "spec": "2026-12-21T18:26:33.124Z",
+    "discord": "2026-12-22T00:57:25.647000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-21",
+    "generated": "2026-12-22",
     "standing": [
       "2026-12-08-01",
       "2026-12-08-02",
       "2026-12-11-01",
-      "2026-12-14-01",
       "2026-12-17-01",
       "2026-12-17-02",
       "2026-12-17-05",
@@ -39,154 +39,173 @@
       "2026-12-18-01",
       "2026-12-18-02",
       "2026-12-18-03",
-      "2026-12-18-04",
-      "2026-12-18-05",
-      "2026-12-18-06",
       "2026-12-18-07",
-      "2026-12-18-08",
-      "2026-12-18-09",
       "2026-12-18-10",
       "2026-12-20-01",
-      "2026-12-20-02"
+      "2026-12-20-02",
+      "2026-12-21-01",
+      "2026-12-21-02",
+      "2026-12-21-03",
+      "2026-12-21-04",
+      "2026-12-21-05",
+      "2026-12-21-06",
+      "2026-12-21-07",
+      "2026-12-21-08",
+      "2026-12-22-01"
     ],
     "lines": [
       {
         "label": "timeline",
-        "text": "Hegota devnet 1 is targeted for the week of 2026-12-21, with the cut on Dec 21 and launch Dec 21 to 23; lightclient said they will try for Dec 21.",
+        "text": "Launch is targeted for Dec 21–23 per lightclient and the spec; on ACDT #108 Mario Vega aimed for sometime this week after spec release.",
         "entries": [
-          "2026-12-17-01"
+          "2026-12-17-01",
+          "2026-12-21-08"
+        ]
+      },
+      {
+        "label": "timeline",
+        "text": "Test release tests-hegota-devnet@v1.0.0 was announced by spencer_tb on Discord.",
+        "entries": [
+          "2026-12-22-01"
         ]
       },
       {
         "label": "scope",
-        "text": "Base scope: everything in hegota-devnet-0 upgraded to 160-bit cryptography via leanVM bindings-v0.25.0, breaking devnet-0 compatibility so all keys and genesis regenerate.",
+        "text": "Cryptography: per the draft spec, devnet-1 is devnet-0 upgraded to 160-bit cryptography via leanVM bindings-v0.25.0, breaking compatibility so keys and genesis regenerate.",
         "entries": [
           "2026-12-18-03"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8141 is in the draft scope, using RLP plus a SHAKE256-320 40-byte sighash, with codeless default delegation, SELFDESTRUCT banned in frames and 9,000 frame base gas.",
+        "text": "EIP-8141 is in draft scope with RLP plus a 40-byte SHAKE256-320 sighash, delegation to default code, a total gas cap and 48 gas/byte proof floor.",
         "entries": [
-          "2026-12-18-05",
+          "2026-12-21-02",
           "2026-12-17-02"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8483 is in the draft scope with 80B/40B pq_data, a constant 0.0005 ETH fee, any-leaf PoP, PoP-less consolidations and a standalone leanXMSS verifier.",
+        "text": "EIP-4758 is added to devnet-1, replacing the EIP-8141 frame self-destruct ban, per Mario Vega on ACDT #108 and the spec.",
         "entries": [
-          "2026-12-18-04"
+          "2026-12-21-01"
         ]
       },
       {
         "label": "scope",
-        "text": "Endianness: jsign said on Discord that hegota-devnet-1 will use little-endian because things are frozen for that devnet.",
+        "text": "EIP-8483 is in draft scope with 80B/40B pq_data, 0x01 validators, a constant 0.0005 ETH fee and a standalone leanXMSS verifier.",
+        "entries": [
+          "2026-12-21-05"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8483 endianness stays little-endian for devnet-1 because it is frozen, per jsign on Discord alone.",
         "entries": [
           "2026-12-20-01"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-7851 is in the draft scope, with SETSELFDELEGATE in initcode and an ERC-7562 deployment frame mempool exception.",
+        "text": "EIP-7851 is in draft scope with SETSELFDELEGATE in initcode and an ERC-7562 deployment frame mempool exception.",
         "entries": [
-          "2026-12-18-06"
+          "2026-12-21-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8151 is in the draft scope at 2,800 gas with a simplified mempool rule.",
+        "text": "EIP-8151 is in draft scope at 2,800 gas with the TSTORE vouch removed.",
         "entries": [
-          "2026-12-18-06"
+          "2026-12-21-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8565, the VOUCH opcode, is in the draft scope.",
+        "text": "EIP-8565, the VOUCH opcode, is in draft scope.",
         "entries": [
-          "2026-12-18-06"
+          "2026-12-21-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8163, EXTENSION at 0xae, is in the draft scope as test-only.",
-        "entries": [
-          "2026-12-18-06"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8015, removing deposit and eth1data fields, is in the spec's EIP list, marked unchanged.",
+        "text": "EIP-8015, removing deposit and eth1data fields, is in the spec's EIP list marked unchanged.",
         "entries": [
           "2026-12-18-07"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8365, disallowing new 0x00 validators, is in the spec's EIP list, marked unchanged.",
+        "text": "EIP-8365, disallowing new 0x00 validators, is in the spec's EIP list marked unchanged.",
         "entries": [
           "2026-12-18-07"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8148 is removed from Heze according to the draft spec scope, via consensus-specs#6018.",
+        "text": "EIP-8148 is removed from Heze per the draft spec scope (consensus-specs#6018).",
         "entries": [
           "2026-12-17-10"
         ]
       },
       {
         "label": "scope",
-        "text": "Follow-ups on the 36B pubkey / keccak(pk) design go into devnet-1, per qu0b on Discord alone.",
+        "text": "36B pubkey / keccak(pk) design follow-ups go into devnet-1, per qu0b on Discord alone.",
         "entries": [
           "2026-12-11-01"
         ]
       },
       {
         "label": "deferred",
-        "text": "Smaller nice-to-have changes are left for Hegota devnet 2, with security-critical big changes made now, according to Stefan Starflinger.",
+        "text": "Frame base gas stays 12,000 in devnet-1, with 9,000 deferred to devnet-2 unless ACDT decides otherwise at its 2026-12-28 gas decisions.",
+        "entries": [
+          "2026-12-21-03"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "Linear versus tree hash for signing is for devnet-2 at the earliest, with the decision at next week's ACD, per Etan.",
+        "entries": [
+          "2026-12-21-07"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "Frame gas as reservoir gas, proposed by jochem-brouwer, is tentatively planned for devnet-2 and will be analyzed for addition there.",
+        "entries": [
+          "2026-12-21-06"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "Smaller nice-to-have changes are left for devnet-2 while big security-relevant changes go in now, per Stefan Starflinger.",
         "entries": [
           "2026-12-17-05"
         ]
       },
       {
         "label": "deferred",
-        "text": "The devnet-2 spec freeze and SSZ2 gate are set for the ACDE on Tue 2026-12-29 at 14:00 UTC.",
+        "text": "Devnet-2 spec freeze and SSZ2 gate are set for ACDE on Tue 2026-12-29 at 14:00 UTC, per the spec.",
         "entries": [
           "2026-12-18-02"
         ]
       },
       {
         "label": "deferred",
-        "text": "An endianness change is proposed for hegota-devnet-2 by jsign on Discord, who called it now or never and would vote for big-endian.",
+        "text": "Endianness change is \"now or never\" for devnet-2, jsign proposed on Discord, voting for big-endian over keeping little-endian with a fixed 8148 comment.",
         "entries": [
           "2026-12-20-02"
         ]
       },
       {
         "label": "open",
-        "text": "Open EL EIP PRs #12932, #12965, #12966, #12972, #12973, #12974, #12975 and #12978 must merge before Monday's cut, listed as a blocker.",
-        "entries": [
-          "2026-12-18-08"
-        ]
-      },
-      {
-        "label": "open",
-        "text": "The EL test release blocks the cut: EELS#4183 and remaining EL test PRs must merge before tagging tests-hegota-devnet@v1.0.0.",
-        "entries": [
-          "2026-12-18-09"
-        ]
-      },
-      {
-        "label": "open",
-        "text": "Tooling is a blocker: eth2-val-tools needs bindings-v0.25.0 and several tools still need consensus-specs v1.7.0 support.",
+        "text": "Tooling remains a blocker per the spec: eth2-val-tools to bindings-v0.25.0, plus go-eth2-client, eth-beacon-genesis, ethereum-package, dora and spamoor for consensus-specs v1.7.0.",
         "entries": [
           "2026-12-18-10"
         ]
       },
       {
         "label": "open",
-        "text": "Scope tracking: the spec says devnet-1 scope tracks the Berlin Interop decision log, with the next CL sync at ACDC #194 on 2026-12-22.",
+        "text": "Scope tracks the Berlin Interop Eisblume decision log per the spec, with the next CL sync at ACDC #194 on 2026-12-22.",
         "entries": [
           "2026-12-18-01"
         ]
@@ -200,14 +219,7 @@
       },
       {
         "label": "open",
-        "text": "Transitioning frames to tree hashes was raised by Etan on ACDT #107, and danceratopz said it would presumably be in devnet 1.",
-        "entries": [
-          "2026-12-14-01"
-        ]
-      },
-      {
-        "label": "open",
-        "text": "App-layer feedback: Ansgar Dietrichs said devnet 1 must at least have flexibility to be one round of incorporating app-layer feedback.",
+        "text": "App-layer feedback: Ansgar Dietrichs proposed devnet-1 at least have flexibility for one round of incorporating app-layer feedback.",
         "entries": [
           "2026-12-08-01"
         ]
@@ -1038,6 +1050,247 @@
           "where": "#pq-el › EIP-8483 status_progress",
           "quote": "1) Change to big-endian to make the comment reg 8148 be correct (today is wrong)\n2) Keep little endian, and fix the comment saying isn't the same as 8148.\n\nIMHO, I would vote for 1).",
           "url": "https://github.com/ethereum/eth-rnd-archive/blob/be591eadd4d5a00c7721ebd396537fea5e38e41f/pq-el/_threads/EIP-8483%20status_progress/2026-12-20.json#L2-L9"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-01",
+      "date": "2026-12-21",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "On ACDT #108 Mario Vega said the way forward is to add EIP-4758 to Hegota devnet 1, removing the self-destruct ban from frame transactions, and the spec lists EIP-4758 (deactivate SELFDESTRUCT via SENDALL) as replacing the EIP-8141 frame ban.",
+      "eips": [
+        4758,
+        8141
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Mario Vega",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:07:11",
+          "quote": "Current way forward is, we are gonna add 4758 to Hegota devnet 1. And we are basically removing the ban on self-destruct from frame transactions.",
+          "url": "/calls/acdt/108/#t=4031"
+        },
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-21",
+          "where": "devnet spec, announcement",
+          "quote": "**EIP-4758** (deactivate `SELFDESTRUCT` via `SENDALL`, replacing the EIP-8141 frame ban)",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-02",
+      "date": "2026-12-21",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The draft spec scope includes EIP-8141 with RLP plus a SHAKE256 40B sighash, tx hash as the 32B sighash with proofs elided, sighash dropped from TXPARAM, delegation to the default code with a key in state, a total gas cap, fee fields below 2**128, APPROVE halts (max nonce, static outside VERIFY) and a 48 gas/byte protocol-verifier proof floor.",
+      "eips": [
+        8141
+      ],
+      "supersedes": [
+        "2026-12-18-05"
+      ],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-21",
+          "where": "devnet spec, announcement",
+          "quote": "**EIP-8141** (RLP + `SHAKE256` 40B `sighash`, tx hash = 32B `sighash` with proofs elided, `sighash` dropped from `TXPARAM`, delegation to the default code with a key in state, total gas cap, fee fields below `2**128`,",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        },
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-21",
+          "where": "devnet spec, Testing focus",
+          "quote": "`APPROVE` halts (max nonce, static outside `VERIFY`), and `48` gas/byte protocol-verifier proof floor.",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-03",
+      "date": "2026-12-21",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "The spec says frame base gas stays at 12,000 in devnet-1 and 9,000 is deferred to devnet-2 unless ACDT decides otherwise, with the devnet-2 gas decisions at ACDT on Mon 2026-12-28.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-21",
+          "where": "devnet spec, announcement",
+          "quote": "Frame base gas stays at `12,000`; `9,000` is deferred to `devnet-2` unless ACDT decides otherwise.",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        },
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-21",
+          "where": "devnet spec, announcement",
+          "quote": "the `devnet-2` gas decisions at ACDT on **Mon 2026-12-28**",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-04",
+      "date": "2026-12-21",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The draft spec scope includes EIP-7851 (SETSELFDELEGATE in initcode, ERC-7562 deployment frame mempool exception), EIP-8151 (2,800 gas, TSTORE vouch removed) and EIP-8565 (VOUCH opcode).",
+      "eips": [
+        7851,
+        8151,
+        8565
+      ],
+      "supersedes": [
+        "2026-12-18-06"
+      ],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-21",
+          "where": "devnet spec, announcement",
+          "quote": "**EIP-7851** (`SETSELFDELEGATE` in `initcode`, ERC-7562 deployment frame mempool exception), **EIP-8151** (`2,800` gas, `TSTORE` vouch removed), and **EIP-8565** (`VOUCH` opcode)",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-05",
+      "date": "2026-12-21",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The draft spec scope includes EIP-8483 with 80B/40B pq_data, 0x01 validators, a constant 0.0005 ETH fee, any-leaf PoP, PoP-less consolidations, sweep_threshold, a standalone leanXMSS verifier and a fixed +12,000 BAL system-item allowance.",
+      "eips": [
+        8483
+      ],
+      "supersedes": [
+        "2026-12-18-04"
+      ],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-21",
+          "where": "devnet spec, announcement",
+          "quote": "**EIP-8483** (`80B`/`40B` `pq_data`, `0x01` validators, constant `0.0005 ETH` fee, any-leaf PoP, PoP-less consolidations, `sweep_threshold`, standalone `leanXMSS` verifier, fixed `+12,000` BAL system-item allowance)",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-06",
+      "date": "2026-12-21",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "On ACDT #108, jochem-brouwer's proposal to define frame gas as reservoir gas (as with 8037) was not pushed for devnet 1, with lightclient suggesting keeping devnet 1 as is and tentatively planning it for devnet 2, and Mario Vega summarizing that it will be analyzed for addition into devnet 2.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "jochem-brouwer",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:08:33",
+          "quote": "the idea is instead to, to define it as state gas, is to move, to define it as a reservoir gas, so as with 8037. That's the proposed… PR, I'm not really sure, because I think this is about a big change, and I don't think I want to push this for devnet 1, but, maybe for devnet 2",
+          "url": "/calls/acdt/108/#t=4113"
+        },
+        {
+          "source": "call",
+          "author": "lightclient",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:11:28",
+          "quote": "So on devnet 1, we kind of keep as is, and we kind of tentatively plan for this for devnet 2.",
+          "url": "/calls/acdt/108/#t=4288"
+        },
+        {
+          "source": "call",
+          "author": "Mario Vega",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:18:17",
+          "quote": "And we are gonna analyze this for addition into devnet 2.",
+          "url": "/calls/acdt/108/#t=4697"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-07",
+      "date": "2026-12-21",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "Etan said the decision between the linear hash and the tree hash for signing is to be made at the ACD next week (week of 2026-12-28) and is for devnet 2 at the earliest, not devnet 1.",
+      "eips": [],
+      "supersedes": [
+        "2026-12-14-01"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Etan (Nimbus)",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:19:09",
+          "quote": "So, so next week at the ACD, we want to decide whether to use the linear hash or the tree hash for the, signing",
+          "url": "/calls/acdt/108/#t=4749"
+        },
+        {
+          "source": "call",
+          "author": "Etan (Nimbus)",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:20:40",
+          "quote": "otherwise it's for a future devnet, like, devnet 2 earliest. It's not in devnet 1.",
+          "url": "/calls/acdt/108/#t=4840"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-08",
+      "date": "2026-12-21",
+      "kind": "timeline",
+      "status": "stated",
+      "claim": "On ACDT #108, Mario Vega said the spec side would try to release as soon as possible for clients to consume and then aim to launch a devnet sometime this week (week of 2026-12-21).",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Mario Vega",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:34:20",
+          "quote": "We're gonna try to have it released as soon as possible, and for clients to consume. That will be the first step, and then we can, Aim to, launch sometime this week. A devnet.",
+          "url": "/calls/acdt/108/#t=5660"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-01",
+      "date": "2026-12-22",
+      "kind": "timeline",
+      "status": "happened",
+      "claim": "spencer_tb announced the tests-hegota-devnet@v1.0.0 test release.",
+      "eips": [],
+      "supersedes": [
+        "2026-12-18-08",
+        "2026-12-18-09"
+      ],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "spencer_tb",
+          "createdAt": "2026-12-22T00:57:25.647000+00:00",
+          "where": "#pq-el",
+          "quote": "`hegota-devnet@v1.0.0`: https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet@v1.0.0",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/fd63d1dafffd7eb384a341f0ff3947b279be354d/pq-el/2026-12-22.json#L2-L9"
         }
       ]
     }

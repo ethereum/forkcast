@@ -16,6 +16,7 @@
         "acdt/2026-12-07_106",
         "acdt/2026-12-14_107",
         "acdt/2026-12-14_107#cl",
+        "acdt/2026-12-21_108",
         "focil/2026-10-27_045",
         "pqai/2026-12-15_001",
         "pqcl/2026-12-11_009",
@@ -23,10 +24,10 @@
       ]
     },
     "spec": "2026-12-17T16:52:05.205Z",
-    "discord": "2026-12-20T22:57:38.664000+00:00"
+    "discord": "2026-12-22T00:57:25.647000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-21",
+    "generated": "2026-12-22",
     "standing": [
       "2026-12-07-03",
       "2026-12-08-01",
@@ -37,7 +38,6 @@
       "2026-12-08-08",
       "2026-12-08-11",
       "2026-12-09-01",
-      "2026-12-09-02",
       "2026-12-10-04",
       "2026-12-10-05",
       "2026-12-11-04",
@@ -50,30 +50,31 @@
       "2026-12-15-04",
       "2026-12-15-05",
       "2026-12-15-06",
-      "2026-12-16-01"
+      "2026-12-16-01",
+      "2026-12-21-01"
     ],
     "lines": [
       {
         "label": "timeline",
-        "text": "hegota-devnet-0 launched on 2026-12-14, per Barnabas on ACDT #107, running consensus-specs 1.7.0 Beta 6 and Hegota devnet 0.1.0 execution specs.",
+        "text": "Hegota-devnet-0 launched on 2026-12-14, per Barnabas on ACDT #107, running consensus-specs 1.7.0 Beta 6 with leanVM 0.23.0-beta3 and Hegota devnet 0.1.0 execution specs.",
         "entries": [
           "2026-12-14-01"
         ]
       },
       {
         "label": "timeline",
-        "text": "Spec freeze happened on 2026-12-11 on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6, with no more spec changes for devnet-0, per qu0b on Discord.",
+        "text": "Specs are frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6 with no further devnet-0 spec changes, per qu0b on Discord.",
         "entries": [
           "2026-12-11-04"
         ]
       },
       {
         "label": "scope",
-        "text": "The devnet combines the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, FOCIL removed) with a PQ-only Bogota EL subset, replacing a bogota-devnet-3.",
+        "text": "Hegota-devnet-0 replaces the abandoned bogota-devnet-3 plans, combining the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, FOCIL removed) with the PQ-only Bogota EL subset.",
         "entries": [
+          "2026-12-08-01",
           "2026-12-15-02",
-          "2026-12-07-03",
-          "2026-12-08-01"
+          "2026-12-07-03"
         ]
       },
       {
@@ -93,23 +94,23 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8483 uses 144-bit single-tree leanXMSS from leanVM 0.23.0-beta.3 (36B pk, 1,894B sig) across both layers, with EL system contracts and execution requests.",
+        "text": "EIP-8483 uses 144-bit single-tree leanXMSS from leanVM 0.23.0-beta.3 (36B pk, 1,894B sig), with validator pq_data Bytes72 and builder pq_data Bytes36.",
         "entries": [
           "2026-12-15-05",
-          "2026-12-10-04",
-          "2026-12-15-03"
+          "2026-12-10-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8483 predeploy addresses are provisional: 0x0000A087e18201ADFAb5f03b33Cb571F7E158344 for validators and 0x00001d225e8c1148b8f9C412a514727f9808ee20 for builders.",
+        "text": "EIP-8483 EL system contracts and execution requests are included, with provisional validator and builder predeploy addresses listed on the spec page.",
         "entries": [
+          "2026-12-15-03",
           "2026-12-15-06"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298, at provisional opcode 0xA7 costing 100 gas plus 9,000 when the indicator changes.",
+        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298 SETCODEFROM, at provisional opcode 0xA7 costing 100 gas plus 9,000 when the indicator changes.",
         "entries": [
           "2026-12-08-03",
           "2026-12-15-03",
@@ -118,57 +119,58 @@
       },
       {
         "label": "scope",
-        "text": "EIP-7851 delegatecall behavior is not restricted for devnet 0; EIPs PR 12858 adding that restriction was rejected, per Ansgar Dietrichs.",
+        "text": "EIP-7851 delegatecall behavior is not restricted for devnet-0; EIPs PR 12858 adding that restriction was rejected, per Ansgar Dietrichs.",
         "entries": [
           "2026-12-08-05"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8151 ecRecover restriction is included, with the TSTORE-based ecRecover exception (EIPs PR 12862) accepted unless major Discord protest arose within 24 hours.",
+        "text": "EIP-8151 ecRecover restriction is included, including the TSTORE-based ecRecover exception from EIPs PR 12862.",
         "entries": [
-          "2026-12-08-07",
+          "2026-12-15-03",
+          "2026-12-08-07"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "Non-PQ EL companion EIPs from bogota-devnet-2 (EIP-7906, EIP-8250, EIP-8272) are excluded from hegota-devnet-0.",
+        "entries": [
           "2026-12-15-03"
         ]
       },
       {
         "label": "scope",
-        "text": "Non-PQ EL companion EIPs 7906, 8250 and 8272 from bogota-devnet-2 are excluded, per the spec page.",
-        "entries": [
-          "2026-12-15-03"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "SELFDESTRUCT removal (EIP-4758) stays out of scope with no same-transaction SELFDESTRUCT refund, per Ansgar Dietrichs' Discord summary.",
-        "entries": [
-          "2026-12-09-01"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "sys-asm PR 60 is deployed on hegota-devnet-0, with PR 62 targeted for hegota-devnet-1, per barnabasbusa on Discord.",
+        "text": "sys-asm PR 60 is what is deployed on hegota-devnet-0, with PR 62 targeted for devnet-1, per barnabasbusa on Discord.",
         "entries": [
           "2026-12-16-01"
         ]
       },
       {
         "label": "deferred",
-        "text": "The EIP-7851 delegatecall restriction question is top of the list for the ecosystem to decide between devnet 0 and devnet 1.",
+        "text": "EIP-4758 SELFDESTRUCT removal stays out of devnet-0; Mario Vega said on ACDT #108 the current way forward is adding it to devnet-1.",
+        "entries": [
+          "2026-12-09-01",
+          "2026-12-21-01"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "EIP-7851 delegatecall restriction is a top question for the ecosystem to settle between devnet 0 and devnet 1, per Ansgar Dietrichs.",
         "entries": [
           "2026-12-08-06"
         ]
       },
       {
         "label": "deferred",
-        "text": "Frames SSZ changes are deferred to hegota-devnet-1, with devnet 0 keeping the old format, per Discord.",
+        "text": "Frames SSZ changes go to hegota-devnet-1, with devnet-0 keeping the old format, per Discord discussion and m0_ox's summary.",
         "entries": [
           "2026-12-10-05"
         ]
       },
       {
         "label": "deferred",
-        "text": "EIP-8151 ecRecover gas follows the EIP as it is, with its gas changes to be revisited for a later devnet.",
+        "text": "EIP-8151 ecRecover gas changes stay as currently specified for devnet-0 and are to be revisited for a later devnet.",
         "entries": [
           "2026-12-08-08"
         ]
@@ -178,13 +180,6 @@
         "text": "Follow-ups on the 36B pubkey / keccak(pk) design go to the week of 2026-12-14 call and devnet-1, per qu0b on Discord.",
         "entries": [
           "2026-12-11-05"
-        ]
-      },
-      {
-        "label": "deferred",
-        "text": "An app-layer ask to add a same-transaction SELFDESTRUCT refund, or restore removal plus TCREATE (EIP-8360), is left for a future devnet.",
-        "entries": [
-          "2026-12-09-02"
         ]
       },
       {
@@ -1298,6 +1293,29 @@
           "where": "#pq-cl › @ignacio (jsign) can we get a status",
           "quote": "Everyone is confused, like now pr 60 is what we have deployed on hegota devnet 0 already. \nPr 62 is target for hegota devnet 1",
           "url": "https://github.com/ethereum/eth-rnd-archive/blob/a2da4884cd29738d29f7a0fc723c484fdb24f9c6/pq-cl/_threads/%40ignacio%20(jsign)%20can%20we%20get%20a%20status/2026-12-16.json#L626-L633"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-01",
+      "date": "2026-12-21",
+      "kind": "deferral",
+      "status": "stated",
+      "claim": "On ACDT #108, Mario Vega said the current way forward is to add EIP-4758 to Hegota devnet 1, removing the ban on self-destruct from frame transactions.",
+      "eips": [
+        4758
+      ],
+      "supersedes": [
+        "2026-12-09-02"
+      ],
+      "evidence": [
+        {
+          "source": "call",
+          "author": "Mario Vega",
+          "createdAt": "2026-12-21",
+          "where": "ACDT #108 at 01:07:11",
+          "quote": "Then, let's, formalize it, so, the… Current way forward is, we are gonna add 4758 to Hegota devnet 1. And we are basically removing the ban on self-destruct from frame transactions.",
+          "url": "/calls/acdt/108/#t=4031"
         }
       ]
     }

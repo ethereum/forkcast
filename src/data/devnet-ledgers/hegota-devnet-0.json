@@ -24,10 +24,10 @@
       ]
     },
     "spec": "2026-12-17T16:52:05.205Z",
-    "discord": "2026-12-22T00:57:25.647000+00:00"
+    "discord": "2026-12-23T05:47:48.906000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-22",
+    "generated": "2026-12-23",
     "standing": [
       "2026-12-07-03",
       "2026-12-08-01",
@@ -56,25 +56,31 @@
     "lines": [
       {
         "label": "timeline",
-        "text": "Hegota-devnet-0 launched on 2026-12-14, per Barnabas on ACDT #107, running consensus-specs 1.7.0 Beta 6 with leanVM 0.23.0-beta3 and Hegota devnet 0.1.0 execution specs.",
+        "text": "Hegota-devnet-0 launched on 2026-12-14, Barnabas said on ACDT #107, running consensus-specs 1.7.0 Beta 6 with leanVM 0.23.0-beta3 and devnet 0.1.0 execution specs.",
         "entries": [
           "2026-12-14-01"
         ]
       },
       {
         "label": "timeline",
-        "text": "Specs are frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6 with no further devnet-0 spec changes, per qu0b on Discord.",
+        "text": "The devnet is frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6 with no more spec changes, per qu0b on Discord.",
         "entries": [
           "2026-12-11-04"
         ]
       },
       {
         "label": "scope",
-        "text": "Hegota-devnet-0 replaces the abandoned bogota-devnet-3 plans, combining the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, FOCIL removed) with the PQ-only Bogota EL subset.",
+        "text": "The devnet combines the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, FOCIL removed) with the PQ-only Bogota EL subset, starting with EIP-8141.",
         "entries": [
-          "2026-12-08-01",
           "2026-12-15-02",
           "2026-12-07-03"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "Hegota-devnet-0 replaces bogota-devnet-3 as a cross-layer devnet, per Ansgar Dietrichs on the PQEL breakout and in his summary.",
+        "entries": [
+          "2026-12-08-01"
         ]
       },
       {
@@ -94,39 +100,23 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8483 uses 144-bit single-tree leanXMSS from leanVM 0.23.0-beta.3 (36B pk, 1,894B sig), with validator pq_data Bytes72 and builder pq_data Bytes36.",
-        "entries": [
-          "2026-12-15-05",
-          "2026-12-10-04"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8483 EL system contracts and execution requests are included, with provisional validator and builder predeploy addresses listed on the spec page.",
-        "entries": [
-          "2026-12-15-03",
-          "2026-12-15-06"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298 SETCODEFROM, at provisional opcode 0xA7 costing 100 gas plus 9,000 when the indicator changes.",
+        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298, with no delegatecall restriction; Ansgar Dietrichs' summary says EIPs PR 12858 is rejected.",
         "entries": [
           "2026-12-08-03",
-          "2026-12-15-03",
+          "2026-12-08-05",
+          "2026-12-15-03"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-7851 uses provisional opcode 0xA7, 100 gas plus 9,000 on indicator change, prefix 0xef0101, and a write deferred to top-level frame end.",
+        "entries": [
           "2026-12-15-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-7851 delegatecall behavior is not restricted for devnet-0; EIPs PR 12858 adding that restriction was rejected, per Ansgar Dietrichs.",
-        "entries": [
-          "2026-12-08-05"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8151 ecRecover restriction is included, including the TSTORE-based ecRecover exception from EIPs PR 12862.",
+        "text": "EIP-8151 ecRecover restriction is included, with the TSTORE-based ecRecover exception (EIPs PR 12862) accepted per Ansgar Dietrichs' summary.",
         "entries": [
           "2026-12-15-03",
           "2026-12-08-07"
@@ -134,21 +124,36 @@
       },
       {
         "label": "scope",
-        "text": "Non-PQ EL companion EIPs from bogota-devnet-2 (EIP-7906, EIP-8250, EIP-8272) are excluded from hegota-devnet-0.",
+        "text": "EIP-8483 uses 144-bit single-tree leanXMSS from leanVM bindings-v0.23.0-beta.3 (36B pk, 1,894B sig) on both layers, including EL system contracts and execution requests.",
         "entries": [
+          "2026-12-15-05",
           "2026-12-15-03"
         ]
       },
       {
         "label": "scope",
-        "text": "sys-asm PR 60 is what is deployed on hegota-devnet-0, with PR 62 targeted for devnet-1, per barnabasbusa on Discord.",
+        "text": "EIP-8483 provisional predeploys are 0x0000A087e18201ADFAb5f03b33Cb571F7E158344 (validator) and 0x00001d225e8c1148b8f9C412a514727f9808ee20 (builder).",
+        "entries": [
+          "2026-12-15-06"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "Sys-asm PR 60 is what is deployed on hegota-devnet-0, with PR 62 targeted for hegota-devnet-1, per barnabasbusa on Discord.",
         "entries": [
           "2026-12-16-01"
         ]
       },
       {
+        "label": "scope",
+        "text": "Non-PQ EL companion EIPs 7906, 8250 and 8272 from bogota-devnet-2 are excluded, per the spec page.",
+        "entries": [
+          "2026-12-15-03"
+        ]
+      },
+      {
         "label": "deferred",
-        "text": "EIP-4758 SELFDESTRUCT removal stays out of devnet-0; Mario Vega said on ACDT #108 the current way forward is adding it to devnet-1.",
+        "text": "EIP-4758 SELFDESTRUCT removal stays out of devnet-0; Mario Vega said on ACDT #108 the way forward is adding it to devnet 1.",
         "entries": [
           "2026-12-09-01",
           "2026-12-21-01"
@@ -156,21 +161,21 @@
       },
       {
         "label": "deferred",
-        "text": "EIP-7851 delegatecall restriction is a top question for the ecosystem to settle between devnet 0 and devnet 1, per Ansgar Dietrichs.",
-        "entries": [
-          "2026-12-08-06"
-        ]
-      },
-      {
-        "label": "deferred",
-        "text": "Frames SSZ changes go to hegota-devnet-1, with devnet-0 keeping the old format, per Discord discussion and m0_ox's summary.",
+        "text": "Frames SSZ changes: devnet-0 keeps the old format, and m0_ox's Discord summary says SSZ goes to hegota-devnet-1.",
         "entries": [
           "2026-12-10-05"
         ]
       },
       {
         "label": "deferred",
-        "text": "EIP-8151 ecRecover gas changes stay as currently specified for devnet-0 and are to be revisited for a later devnet.",
+        "text": "The SETSELFDELEGATE delegatecall restriction question is to be decided between devnet 0 and devnet 1, Ansgar Dietrichs said.",
+        "entries": [
+          "2026-12-08-06"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "EIP-8151 ecRecover gas changes stay as in the EIP for devnet-0 and are revisited for a later devnet, per Ansgar Dietrichs.",
         "entries": [
           "2026-12-08-08"
         ]

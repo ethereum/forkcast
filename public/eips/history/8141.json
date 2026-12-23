@@ -2,6 +2,129 @@
   "eipId": 8141,
   "commits": [
     {
+      "sha": "3c628d520099909688da7543dd20ea3af0907f7a",
+      "date": "2026-12-22T14:41:53Z",
+      "message": "Update EIP-8141: add forward compatibility section (#12984)",
+      "author": "CPSTL",
+      "prNumber": 12984,
+      "patch": "@@ -1592,6 +1592,17 @@ Wallets set one `max_fee` budget rather than per-gas caps: the expected cost `ma\n \n A `SENDER` frame that targets a `tx.sender` on the default code and whose `frame.data` starts with `SET_DELEGATE_SELECTOR`, `SET_KEY_SELECTOR`, or `VOUCH_SELECTOR` does not return as a call to empty code: it performs the [set-delegate](#set-delegate-operation), [set-key](#set-key-operation), or [vouch](#vouch-operation) operation or reverts. An account [delegated to the default code](#delegation-to-the-default-code) holds 23 bytes of code, so contracts treat it as a contract, while a call to it executes empty code. A contract that requires an answer from a recipient with code gets none: a safe transfer of an [ERC-721](./eip-721.md) or [ERC-1155](./eip-1155.md) token to such an account reverts, and a contract that asks it to validate a signature through [ERC-1271](./eip-1271.md) gets no reply. An account that an EIP-7702 authorization delegates to an address without code behaves this way today.\n \n+### Forward Compatibility\n+\n+Contracts, wallets and tooling that depend on the current behavior of anything listed below may break. A later fork may:\n+\n+1. Assign meaning to undefined frame modes, flag bits, and `TXPARAM`/`FRAMEPARAM` parameters, which currently halt execution or invalidate the transaction. Code that inspects other frames before approving should reject any mode or flag bit it does not recognize.\n+2. Add protocol verifiers, add signature schemes for the default account, and permit new instructions in the pure context.\n+3. Allow non-empty nonce keys. `TXPARAM(0x01)` is not guaranteed to equal the account nonce.\n+4. Strip proofs from transactions. Only a proof frame's verifier can read its proof.\n+5. Change gas costs and limits defined in this EIP, and gas values exposed through `TXPARAM` and `FRAMEPARAM`.\n+6. Raise `MAX_FRAMES`. A wallet that checks only the first 64 frames before approving could then approve `SENDER` frames it never looked at.\n+\n ## Test Cases\n \n The [transaction hash vectors](../assets/eip-8141/transaction-hash-vectors.json) give the full typed transaction, its signing preimage, both signature hashes (`sigHash` and `wideSigHash`), its transaction hash, and its payload hash, and, for each proof frame, its elided `data`. They cover a transaction without proof frames, whose signing preimage is its full typed transaction (its SHAKE256 transaction hash still differs from its Keccak-256 payload hash), an empty proof, whose elided `data` is its encoded claim followed by `0x00000000`, `mixed`, whose first proof frame has a zero `msg` and whose second has an explicit `msg`, variable-length claims, and 40-byte message resolution (`resolvedClaims`). Each proof-replacement vector differs from `mixed` only in one proof of the same length: it has the same signature hashes and transaction hash and a different payload hash. The `mixed-stripped` entry, marked `\"validTransaction\": false`, is an input to hashing rather than a transaction: `mixed` with its first proof frame already elided, whose signing preimage, signature hashes, and transaction hash equal those of `mixed`, as do those of the fully elided input (`signingPreimage` itself). The `elided-flag-set` entry, also marked `\"validTransaction\": false`, is `mixed` with `ELIDED_FLAG` set on its first proof frame, whose `data` is complete, and is an invalid transaction. These vectors test hashing, not proof validity.",
+      "additions": 11,
+      "deletions": 0
+    },
+    {
+      "sha": "19ca3abf6cd6c1ded15cc53ac2dfc9f414987ab0",
+      "date": "2026-12-21T15:32:50Z",
+      "message": "Update EIP-8141: drop the SELFDESTRUCT ban in frame transactions (#13001)",
+      "author": "spencer-tb",
+      "prNumber": 13001,
+      "additions": 4,
+      "deletions": 14
+    },
+    {
+      "sha": "9d3f9505124460a9c2bfe1b5e3a78b052c1b16c1",
+      "date": "2026-12-21T05:53:48Z",
+      "message": "Update EIP-8141: use the defined APPROVE_NONE constant (#12821)",
+      "author": "tcoratger",
+      "prNumber": 12821,
+      "additions": 23,
+      "deletions": 23
+    },
+    {
+      "sha": "8ba1260da0b22966227f0a71456d36a6fbcf4fa4",
+      "date": "2026-12-21T05:49:15Z",
+      "message": "Update EIP-8141: allow approval scope on every mode but PROOF (#12839)",
+      "author": "tcoratger",
+      "prNumber": 12839,
+      "patch": "@@ -139,7 +139,7 @@ The `flags` field configures additional execution constraints. Bit positions are\n \n | Flag bits | Meaning                      | Valid with  |\n |-----------|------------------------------| ----------- |\n-| 0-1       | Approval scope               | `DEFAULT`, `VERIFY`, `SENDER` |\n+| 0-1       | Approval scope               | Any mode except `PROOF`       |\n | 2         | Atomic batch                 | `DEFAULT`, `SENDER` |\n | 3-5       | reserved                     | No mode     |\n | 6         | Elided proof data            | No mode     |",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "4f04861db98989304507e1bce87ae11e0de4f33f",
+      "date": "2026-12-21T05:42:28Z",
+      "message": "Update EIP-8141: Verify 40-byte leanSPHINCS messages without padding (#12932)",
+      "author": "soispoke",
+      "prNumber": 12932,
+      "additions": 23,
+      "deletions": 20
+    },
+    {
+      "sha": "1b3cfa3cafe50951fe03165a60aafb87542a345a",
+      "date": "2026-12-21T05:41:10Z",
+      "message": "Update EIP-8141: halt APPROVE in a static context outside VERIFY frames (#12827)",
+      "author": "tcoratger",
+      "prNumber": 12827,
+      "patch": "@@ -885,6 +885,7 @@ The `scope` operand is a bitmask. Define the following constants:\n The behavior of `APPROVE` is defined as follows:\n \n - If the current transaction is not a frame transaction, an exceptional halt occurs.\n+- If execution is in a static context ([EIP-214](./eip-214.md)) and `frame.mode` is not `VERIFY`, an exceptional halt occurs.\n - If `ADDRESS != resolved_target`, revert.\n - Ensure that `scope` is one of the caller's allowed scopes in `frame.flags`, otherwise revert.\n     - To check this, evaluate that `scope != 0` and `scope & ~(frame.flags & APPROVE_SCOPE_MASK) == 0`.",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "sha": "81a298b6250404cc50044a0650ac4190f9edc02c",
+      "date": "2026-12-21T05:40:14Z",
+      "message": "Update EIP-8141: Treat exceptional halts like reverts in rollback wording (#12776)",
+      "author": "Mannan-Goyal",
+      "prNumber": 12776,
+      "additions": 6,
+      "deletions": 6
+    },
+    {
+      "sha": "26793eea88681dac40149a5a2600603d26f4b09d",
+      "date": "2026-12-21T05:14:38Z",
+      "message": "Update EIP-8141: cap fee fields at 2**128 (#12863)",
+      "author": "soispoke",
+      "prNumber": 12863,
+      "patch": "@@ -159,8 +159,8 @@ Some validity constraints can be determined statically. They are outlined below:\n assert tx.chain_id < 2**256\n assert tx.nonce_keys == []\n assert tx.nonce < 2**64 - 1\n-assert tx.fees.max_fee < 2**256\n-assert tx.fees.max_priority_fee_per_gas < 2**256\n+assert tx.fees.max_fee < 2**128\n+assert tx.fees.max_priority_fee_per_gas < 2**128\n assert len(tx.frames) > 0 and len(tx.frames) <= MAX_FRAMES\n assert len(tx.sender) == 20\n ",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "sha": "46282a5a3f8cd688b069bcbb29f95c9b1bdfe290",
+      "date": "2026-12-21T05:11:34Z",
+      "message": "Update EIP-8141: check nonce overflow in APPROVE (#12864)",
+      "author": "soispoke",
+      "prNumber": 12864,
+      "patch": "@@ -897,12 +897,14 @@ The behavior of `APPROVE` is defined as follows:\n         - If `payer` was already set, revert the current call frame.\n         - If `resolved_target` has insufficient balance, revert the current call frame.\n         - If `sender_approved == false`, revert the current call frame.\n+        - If the sender's nonce is `2**64 - 1`, halt the current call frame exceptionally.\n         - Immediately before incrementing the sender's nonce, if `tx.sender` does not exist under the existence rule of [EIP-8037](./eip-8037.md), charge `STATE_BYTES_PER_NEW_ACCOUNT * CPSB` from the current frame's `state_gas_left`. If the pool cannot cover the charge, halt the current call frame exceptionally without applying any approval effects.\n         - Increment the sender's nonce, set `payer = resolved_target`, and collect the transaction's `max_cost` from `payer`.\n     - For `APPROVE_EXECUTION_AND_PAYMENT`:\n         - If `sender_approved` or `payer` was already set, revert the current call frame.\n         - If `resolved_target` != `tx.sender`, revert the current call frame.\n         - If `resolved_target` has insufficient balance, revert the current call frame.\n+        - If the sender's nonce is `2**64 - 1`, halt the current call frame exceptionally.\n         - Immediately before incrementing the sender's nonce, if `tx.sender` does not exist under the existence rule of [EIP-8037](./eip-8037.md), charge `STATE_BYTES_PER_NEW_ACCOUNT * CPSB` from the current frame's `state_gas_left`. If the pool cannot cover the charge, halt the current call frame exceptionally without applying any approval effects.\n         - Set `sender_approved = true`, increment the sender's nonce, set `payer = resolved_target`, and collect the transaction's `max_cost` from `payer`.\n ",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "sha": "992090a66ce687fc95d1cc4755745247205da8e3",
+      "date": "2026-12-21T05:06:32Z",
+      "message": "Update EIP-8141: restrict public propagation to self-paying senders (#12991)",
+      "author": "lightclient",
+      "prNumber": 12991,
+      "additions": 47,
+      "deletions": 269
+    },
+    {
+      "sha": "857e43433cb093af50900383e99692bada6222c5",
+      "date": "2026-12-21T05:03:23Z",
+      "message": "Update EIP-8141: update the gas constraints in EIP-8141",
+      "author": "rjl493456442",
+      "prNumber": null,
+      "additions": 15,
+      "deletions": 8
+    },
+    {
+      "sha": "70b153fe0fa9a472de8debaaa8e1b0cf83fc1c12",
+      "date": "2026-12-21T04:40:11Z",
+      "message": "Update EIP-7851: separate vouching from EIP-8151 (#12983)",
+      "author": "colinlyguo",
+      "prNumber": 12983,
+      "patch": "@@ -1879,9 +1879,9 @@ Custom validation contracts that grant `APPROVE_EXECUTION` should verify against\n \n A [set-delegate operation](#set-delegate-operation) cannot be undone. The ECDSA key can no longer send transactions of other types or sign [EIP-7702](./eip-7702.md) authorizations, and the default code no longer runs for the account, unless its wallet moves it back with `SETSELFDELEGATE` ([Keyed Accounts](#keyed-accounts)). The account is controlled through its wallet alone. The protocol does not check `delegate`: if it is a precompile or is itself delegated, the account can never act again, and if it holds no code, not until code is deployed there. Whoever can deploy code at `delegate` then controls the account. A wallet that cannot reach `SETSELFDELEGATE`, in its own code or in code it runs through `DELEGATECALL` or `CALLCODE`, keeps its delegate for good.\n \n-A delegation copies no storage, and the protocol does not check that the wallet is set up. The operation should be sent with `ATOMIC_BATCH_FLAG` and be followed by a `SENDER` frame that calls the wallet, so that a failed setup undoes the delegation. Without this, a failed or missing setup leaves the account ECDSA-disabled with a wallet that holds no key. A wallet that is meant to be delegated to should store the account's key in that call after testing a claim for it, should accept the call only from the account itself, and should fail every other call until the key is set. It should not rely on storage that an earlier delegation of the account left behind. It should also not require a secp256k1 signature of the account in that call, through `ecRecover` or through a claim: the account is ECDSA-disabled by then, and with [EIP-8151](./eip-8151.md) active `ecRecover` returns nothing for it unless the account vouches for that exact input.\n+A delegation copies no storage, and the protocol does not check that the wallet is set up. The operation should be sent with `ATOMIC_BATCH_FLAG` and be followed by a `SENDER` frame that calls the wallet, so that a failed setup undoes the delegation. Without this, a failed or missing setup leaves the account ECDSA-disabled with a wallet that holds no key. A wallet that is meant to be delegated to should store the account's key in that call after testing a claim for it, should accept the call only from the account itself, and should fail every other call until the key is set. It should not rely on storage that an earlier delegation of the account left behind. It should also not require a signature from the account's old secp256k1 key in that call, through `ecRecover` or through a claim.\n \n-The ECDSA key is not erased, but contracts may stop accepting it. With EIP-8151 active, `ecRecover` returns nothing for the account once the delegation is written, unless the account vouches for that exact input. A token's `permit`, and every other contract that checks the account's signature this way, rejects unvouched signatures. If the wallet cannot vouch, the owner should move assets accessible only through such signatures or arrange another authorization path before migration. Without EIP-8151, these signatures stay valid, also for anyone who breaks the key.\n+The ECDSA key is not erased, but contracts may stop accepting it. With [EIP-8151](./eip-8151.md#account-code-check) active, the account fails the `ecRecover` account code check once the delegation is written. The precompile returns empty output unless [EIP-8565](./eip-8565.md#ecrecover) is also active and the account vouches for that exact input. A token's `permit`, and every other contract that checks the account's signature this way, rejects unvouched signatures. If the wallet cannot vouch, the owner should move assets accessible only through such signatures or arrange another authorization path before migration. Without EIP-8151, these signatures stay valid, also for anyone who breaks the key.\n \n `HASCLAIM`, as specified here, does not look at the account's code. A contract that tests a secp256k1 claim for the account, such as a [canonical paymaster](#canonical-paymaster) instance it owns, keeps accepting the key. The owner should withdraw from such a paymaster before the operation.\n ",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "sha": "7b9b4acd4085f006500432e5e839712243ff7b1c",
+      "date": "2026-12-21T04:30:41Z",
+      "message": "Update EIP-8141: delegate to the default code with a key in state (#12975)",
+      "author": "lightclient",
+      "prNumber": 12975,
+      "additions": 164,
+      "deletions": 32
+    },
+    {
       "sha": "c1f411a6865502735085d31db56703b33103ff21",
       "date": "2026-12-19T21:53:09Z",
       "message": "Update EIP-8141: transaction hash without proofs",
@@ -922,20 +1045,20 @@
   ],
   "openPrs": [
     {
-      "number": 12984,
-      "title": "Update EIP-8141: add forward compatibility section",
-      "author": "CPSTL",
-      "updatedAt": "2026-12-19T02:16:09Z",
-      "additions": 29,
-      "deletions": 0
+      "number": 13016,
+      "title": "Update EIP-8141: keep tx.sender after SELFDESTRUCT",
+      "author": "milonite",
+      "updatedAt": "2026-12-22T21:20:16Z",
+      "additions": 11,
+      "deletions": 1
     },
     {
       "number": 12845,
       "title": "Update EIP-8141: Use SSZ tree hashes",
       "author": "etan-status",
-      "updatedAt": "2026-12-19T20:43:58Z",
-      "additions": 223,
-      "deletions": 82
+      "updatedAt": "2026-12-23T09:10:19Z",
+      "additions": 212,
+      "deletions": 92
     },
     {
       "number": 12905,
@@ -946,18 +1069,10 @@
       "deletions": 3
     },
     {
-      "number": 12983,
-      "title": "Update EIP-7851: separate vouching from EIP-8151",
-      "author": "colinlyguo",
-      "updatedAt": "2026-12-19T19:02:58Z",
-      "additions": 2,
-      "deletions": 2
-    },
-    {
       "number": 12907,
       "title": "Update EIP-8141: approve only in VERIFY frames",
       "author": "chfast",
-      "updatedAt": "2026-12-19T12:07:55Z",
+      "updatedAt": "2026-12-21T05:13:52Z",
       "additions": 16,
       "deletions": 8
     },
@@ -965,7 +1080,7 @@
       "number": 12981,
       "title": "Update EIP-8141: replace state gas with reservoir gas ",
       "author": "jochem-brouwer",
-      "updatedAt": "2026-12-18T15:10:44Z",
+      "updatedAt": "2026-12-23T08:48:02Z",
       "additions": 102,
       "deletions": 82
     },
@@ -978,14 +1093,6 @@
       "deletions": 0
     },
     {
-      "number": 12864,
-      "title": "Update EIP-8141: check nonce overflow in APPROVE",
-      "author": "soispoke",
-      "updatedAt": "2026-12-08T14:17:18Z",
-      "additions": 2,
-      "deletions": 0
-    },
-    {
       "number": 12820,
       "title": "Update EIP-8141: fix the data efficiency tables",
       "author": "tcoratger",
@@ -994,34 +1101,10 @@
       "deletions": 6
     },
     {
-      "number": 12991,
-      "title": "Update EIP-8141: restrict public propagation to self-paying senders",
-      "author": "lightclient",
-      "updatedAt": "2026-12-19T19:50:53Z",
-      "additions": 42,
-      "deletions": 264
-    },
-    {
-      "number": 12821,
-      "title": "Update EIP-8141: use the defined APPROVE_NONE constant",
-      "author": "tcoratger",
-      "updatedAt": "2026-12-15T16:18:20Z",
-      "additions": 17,
-      "deletions": 17
-    },
-    {
-      "number": 12932,
-      "title": "Update EIP-8141: Verify 40-byte leanSPHINCS messages without padding",
-      "author": "soispoke",
-      "updatedAt": "2026-12-18T08:55:53Z",
-      "additions": 23,
-      "deletions": 20
-    },
-    {
       "number": 12870,
       "title": "Update EIP-8141: advise against detecting a frame transaction",
       "author": "mf-pdobacz",
-      "updatedAt": "2026-12-08T16:18:35Z",
+      "updatedAt": "2026-12-22T15:12:45Z",
       "additions": 9,
       "deletions": 0
     },
@@ -1034,14 +1117,6 @@
       "deletions": 3
     },
     {
-      "number": 12863,
-      "title": "Update EIP-8141: cap fee fields at 2**128",
-      "author": "soispoke",
-      "updatedAt": "2026-12-08T17:07:44Z",
-      "additions": 2,
-      "deletions": 2
-    },
-    {
       "number": 12616,
       "title": "Update EIP-8141: add lean sphincs",
       "author": "lightclient",
@@ -1050,12 +1125,12 @@
       "deletions": 12
     },
     {
-      "number": 12909,
-      "title": "Update EIP-8141: name the zero scope APPROVE_SCOPE_NONE",
-      "author": "chfast",
-      "updatedAt": "2026-12-15T16:18:35Z",
-      "additions": 1,
-      "deletions": 1
+      "number": 12803,
+      "title": "Update EIP-8141: set a key for the default code",
+      "author": "nerolation",
+      "updatedAt": "2026-12-22T16:32:42Z",
+      "additions": 150,
+      "deletions": 10
     },
     {
       "number": 12938,
@@ -1066,12 +1141,12 @@
       "deletions": 18
     },
     {
-      "number": 12803,
-      "title": "Update EIP-8141: set a key for the default code",
-      "author": "nerolation",
-      "updatedAt": "2026-12-14T01:25:55Z",
-      "additions": 150,
-      "deletions": 10
+      "number": 12893,
+      "title": "Update EIP-8141: add the SELFDESTRUCT state gas refill to settlement",
+      "author": "milonite",
+      "updatedAt": "2026-12-21T21:03:47Z",
+      "additions": 12,
+      "deletions": 12
     },
     {
       "number": 12505,
@@ -1082,14 +1157,6 @@
       "deletions": 13
     },
     {
-      "number": 12893,
-      "title": "Update EIP-8141: add the SELFDESTRUCT state gas refill to settlement",
-      "author": "milonite",
-      "updatedAt": "2026-12-13T13:09:51Z",
-      "additions": 12,
-      "deletions": 12
-    },
-    {
       "number": 12668,
       "title": "Update EIP-8141: clarify SPHINCS signatures with frames",
       "author": "nerolation",
@@ -1098,20 +1165,12 @@
       "deletions": 1
     },
     {
-      "number": 12776,
-      "title": "Update EIP-8141: Treat exceptional halts like reverts in rollback wording",
-      "author": "Mannan-Goyal",
-      "updatedAt": "2026-12-19T13:53:23Z",
-      "additions": 8,
-      "deletions": 6
-    },
-    {
-      "number": 12839,
-      "title": "Update EIP-8141: allow approval scope on every mode but PROOF",
-      "author": "tcoratger",
-      "updatedAt": "2026-12-06T22:02:20Z",
-      "additions": 1,
-      "deletions": 1
+      "number": 13003,
+      "title": "Update EIP-8141: keep default code keys in the Keystore and answer calls",
+      "author": "nerolation",
+      "updatedAt": "2026-12-23T13:47:51Z",
+      "additions": 155,
+      "deletions": 77
     },
     {
       "number": 12898,
@@ -1122,36 +1181,12 @@
       "deletions": 1
     },
     {
-      "number": 12975,
-      "title": "Update EIP-8141: delegate to the default code with a key in state",
-      "author": "lightclient",
-      "updatedAt": "2026-12-19T06:32:05Z",
-      "additions": 131,
-      "deletions": 27
-    },
-    {
       "number": 12644,
       "title": "Update EIP-8141: raise MAX_VERIFY_GAS to 300_000",
       "author": "AnkushinDaniil",
       "updatedAt": "2026-12-16T13:49:48Z",
       "additions": 5,
       "deletions": 1
-    },
-    {
-      "number": 12775,
-      "title": "Update EIP-8141: Tighten static chain ID and fee-product bounds",
-      "author": "Mannan-Goyal",
-      "updatedAt": "2026-12-08T07:10:43Z",
-      "additions": 7,
-      "deletions": 1
-    },
-    {
-      "number": 12838,
-      "title": "Update EIP-8141: add a set-code operation to the default code",
-      "author": "nerolation",
-      "updatedAt": "2026-12-08T20:48:05Z",
-      "additions": 46,
-      "deletions": 3
     },
     {
       "number": 12596,
@@ -1162,12 +1197,12 @@
       "deletions": 0
     },
     {
-      "number": 12827,
-      "title": "Update EIP-8141: halt APPROVE in a static context outside VERIFY frames",
-      "author": "tcoratger",
-      "updatedAt": "2026-12-05T22:21:50Z",
-      "additions": 1,
-      "deletions": 0
+      "number": 12838,
+      "title": "Update EIP-8141: add a set-code operation to the default code",
+      "author": "nerolation",
+      "updatedAt": "2026-12-08T20:48:05Z",
+      "additions": 46,
+      "deletions": 3
     },
     {
       "number": 12819,

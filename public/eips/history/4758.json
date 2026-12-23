@@ -2,6 +2,36 @@
   "eipId": 4758,
   "commits": [
     {
+      "sha": "255a0b123e449404e1fa8c732cd14a5afda3ca2b",
+      "date": "2026-12-22T15:16:00Z",
+      "message": "Update EIP-4758: send to the beneficiary and halt",
+      "author": "tcoratger",
+      "prNumber": null,
+      "patch": "@@ -1,7 +1,7 @@\n ---\n eip: 4758\n title: Deactivate SELFDESTRUCT\n-description: Deactivate SELFDESTRUCT by changing it to SENDALL, which does recover all funds to the target but does not delete any code or storage.\n+description: Deactivate SELFDESTRUCT by changing it to SENDALL, which does recover all funds to the beneficiary but does not delete any code or storage.\n author: Guillaume Ballet (@gballet), Vitalik Buterin (@vbuterin), Dankrad Feist (@dankrad), Jochem Brouwer (@jochem-brouwer)\n discussions-to: https://ethereum-magicians.org/t/eip-4758-deactivate-selfdestruct/8710\n status: Draft\n@@ -12,7 +12,7 @@ created: 2022-02-03\n \n ## Abstract\n \n-This EIP renames the `SELFDESTRUCT` opcode to `SENDALL`, and replaces its functionality. The new functionality will be only to send all Ether in the account to the caller.\n+This EIP renames the `SELFDESTRUCT` opcode to `SENDALL`, and replaces its functionality. The new functionality will be only to send all Ether in the account to the beneficiary.\n \n ## Motivation\n \n@@ -22,7 +22,7 @@ This EIP implements this change. Applications that only use `SELFDESTRUCT` to re\n \n ## Specification\n \n- * The `SELFDESTRUCT` opcode is renamed to `SENDALL`, and now only immediately moves all ETH in the account to the target; it no longer destroys code or storage or alters the nonce\n+ * The `SELFDESTRUCT` opcode is renamed to `SENDALL`, and now only immediately moves all ETH in the account to the beneficiary taken from the stack, then halts execution as `SELFDESTRUCT` does; it no longer destroys code or storage or alters the nonce\n  * All refunds related to `SELFDESTRUCT` are removed\n \n ## Rationale\n@@ -39,7 +39,7 @@ Few applications are affected by this change. The only use that breaks is where\n \n The following applications of `SELFDESTRUCT` will be broken and applications that use it in this way are not safe anymore:\n \n-1. Any use where `SELFDESTRUCT` is used to burn non-ETH token balances, such as [ERC-20](./eip-20.md)), inside a contract. We do not know of any such use (since it can easily be done by sending to a burn address this seems an unlikely way to use `SELFDESTRUCT`)\n+1. Any use where `SELFDESTRUCT` is used to burn non-ETH token balances, such as [ERC-20](./eip-20.md), inside a contract. We do not know of any such use (since it can easily be done by sending to a burn address this seems an unlikely way to use `SELFDESTRUCT`)\n 2. Where `CREATE2` is used to redeploy a contract in the same place. There are two ways in which this can fail:\n     * The destruction prevents the contract from being used outside of a certain context. For example, the contract allows anyone to withdraw funds, but `SELFDESTRUCT` is used at the end of an operation to prevent others from doing this. This type of operation can easily be modified to not depend on `SELFDESTRUCT`.\n     * The `SELFDESTRUCT` operation is used in order to make a contract upgradable. This is not supported anymore and delegates should be used.",
+      "additions": 4,
+      "deletions": 4
+    },
+    {
+      "sha": "c1c88bc1fde8271b498843a6fc76b14d4694559e",
+      "date": "2026-12-22T14:44:58Z",
+      "message": "Update EIP-4758: clarify description",
+      "author": "jochem-brouwer",
+      "prNumber": null,
+      "patch": "@@ -1,7 +1,7 @@\n ---\n eip: 4758\n title: Deactivate SELFDESTRUCT\n-description: Deactivate SELFDESTRUCT by changing it to SENDALL, which does recover all funds to the caller but does not delete any code or storage.\n+description: Deactivate SELFDESTRUCT by changing it to SENDALL, which does recover all funds to the target but does not delete any code or storage.\n author: Guillaume Ballet (@gballet), Vitalik Buterin (@vbuterin), Dankrad Feist (@dankrad), Jochem Brouwer (@jochem-brouwer)\n discussions-to: https://ethereum-magicians.org/t/eip-4758-deactivate-selfdestruct/8710\n status: Draft",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "sha": "1465ee1f103cc00cf72896017ee3986598852044",
+      "date": "2026-12-22T00:41:55Z",
+      "message": "Update EIP-4758: Move to Draft",
+      "author": "jochem-brouwer",
+      "prNumber": null,
+      "patch": "@@ -2,9 +2,9 @@\n eip: 4758\n title: Deactivate SELFDESTRUCT\n description: Deactivate SELFDESTRUCT by changing it to SENDALL, which does recover all funds to the caller but does not delete any code or storage.\n-author: Guillaume Ballet (@gballet), Vitalik Buterin (@vbuterin), Dankrad Feist (@dankrad)\n+author: Guillaume Ballet (@gballet), Vitalik Buterin (@vbuterin), Dankrad Feist (@dankrad), Jochem Brouwer (@jochem-brouwer)\n discussions-to: https://ethereum-magicians.org/t/eip-4758-deactivate-selfdestruct/8710\n-status: Stagnant\n+status: Draft\n type: Standards Track\n category: Core\n created: 2022-02-03\n@@ -39,7 +39,7 @@ Few applications are affected by this change. The only use that breaks is where\n \n The following applications of `SELFDESTRUCT` will be broken and applications that use it in this way are not safe anymore:\n \n-1. Any use where `SELFDESTRUCT` is used to burn non-ETH token balances, such as [EIP-20](./eip-20.md)), inside a contract. We do not know of any such use (since it can easily be done by sending to a burn address this seems an unlikely way to use `SELFDESTRUCT`)\n+1. Any use where `SELFDESTRUCT` is used to burn non-ETH token balances, such as [ERC-20](./eip-20.md)), inside a contract. We do not know of any such use (since it can easily be done by sending to a burn address this seems an unlikely way to use `SELFDESTRUCT`)\n 2. Where `CREATE2` is used to redeploy a contract in the same place. There are two ways in which this can fail:\n     * The destruction prevents the contract from being used outside of a certain context. For example, the contract allows anyone to withdraw funds, but `SELFDESTRUCT` is used at the end of an operation to prevent others from doing this. This type of operation can easily be modified to not depend on `SELFDESTRUCT`.\n     * The `SELFDESTRUCT` operation is used in order to make a contract upgradable. This is not supported anymore and delegates should be used.",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
       "sha": "1a0895b7f5adb56df83ca27aa15381ef0705aa74",
       "date": "2023-09-12T21:50:46Z",
       "message": "EIP-4758 stagnant (2023-Sep-1st@15.40.6) (#7566)",
@@ -35,20 +65,12 @@
   ],
   "openPrs": [
     {
-      "number": 12823,
-      "title": "Update EIP-4758: send to the beneficiary and halt",
-      "author": "tcoratger",
-      "updatedAt": "2026-12-17T05:09:12Z",
-      "additions": 4,
-      "deletions": 4
-    },
-    {
-      "number": 12492,
-      "title": "Update EIP-4758: Move to Draft",
+      "number": 13014,
+      "title": "Update EIP-4758: update to recent changes to e.g. state tries",
       "author": "jochem-brouwer",
-      "updatedAt": "2026-10-12T16:26:22Z",
-      "additions": 3,
-      "deletions": 3
+      "updatedAt": "2026-12-22T20:48:02Z",
+      "additions": 10,
+      "deletions": 6
     }
   ]
 }

@@ -29,7 +29,7 @@
         {
           "type": "callout",
           "kind": "warning",
-          "text": ":boom: **Remaining before launch:**\n- **Client readiness:** Hive is running [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) at [`hive.ethpandaops.io/#/group/hegota`](https://hive.ethpandaops.io/#/group/hegota) for clients with a `hegota-devnet-1` branch; client teams are aligning `:hegota-devnet-1` images and clearing remaining `v1.0.0` failures.\n- **Launch ELs:** Geth, Nethermind, Reth, Nimbus and Ethrex (fewer than 250 failures in their latest Hive `consume-enginex` run on Dec 22). Besu and Erigon can join later.\n- **Tooling:** Release `ethereum-genesis-generator` with [`#367`](https://github.com/ethpandaops/ethereum-genesis-generator/pull/367) (`consensus-specs v1.7.0`, merged on `master`), and finish remaining updates in `ethereum-package`, `dora`, `spamoor`, and `assertoor`.",
+          "text": ":boom: **Remaining before launch:**\n- **Client readiness:** Hive is running [`tests-hegota-devnet@v1.0.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-hegota-devnet%40v1.0.0) at [`hive.ethpandaops.io/#/group/hegota`](https://hive.ethpandaops.io/#/group/hegota) for clients with a `hegota-devnet-1` branch; client teams are aligning `:hegota-devnet-1` images and clearing remaining `v1.0.0` failures.\n- **Launch ELs:** Geth, Nethermind, Reth, Nimbus and Ethrex (fewer than 250 failures in their latest Hive `consume-enginex` run on Dec 22). Besu and Erigon can join later.\n- **Tooling:** Release `ethereum-genesis-generator` with [`#367`](https://github.com/ethpandaops/ethereum-genesis-generator/pull/367) (`consensus-specs v1.7.0`, merged on `master`), and finish remaining updates in `ethereum-package`, `dora`, `spamoor`, and `assertoor`.\n- **Spec bump:** CLs move from `consensus-specs` `v1.7.0` to `v1.7.2`; recheck `ethereum-genesis-generator` against the `v1.7.2` config changes.",
           "blocks": [
             {
               "type": "prose",
@@ -47,6 +47,9 @@
                 },
                 {
                   "text": "**Tooling:** Release `ethereum-genesis-generator` with [`#367`](https://github.com/ethpandaops/ethereum-genesis-generator/pull/367) (`consensus-specs v1.7.0`, merged on `master`), and finish remaining updates in `ethereum-package`, `dora`, `spamoor`, and `assertoor`."
+                },
+                {
+                  "text": "**Spec bump:** CLs move from `consensus-specs` `v1.7.0` to `v1.7.2`; recheck `ethereum-genesis-generator` against the `v1.7.2` config changes."
                 }
               ]
             }
@@ -215,7 +218,7 @@
           "label": null,
           "items": [
             {
-              "text": "**CL:** [`consensus-specs@v1.7.0`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0) (published 2026-12-17; compliance tests passing)",
+              "text": "**CL:** [`consensus-specs@v1.7.2`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.2) (published 2026-12-23; compliance tests still running)",
               "checked": true
             },
             {
@@ -239,10 +242,13 @@
       "blocks": [
         {
           "type": "list",
-          "label": "Consensus Specs ([v1.7.0](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0))",
+          "label": "Consensus Specs ([v1.7.2](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.2))",
           "items": [
             {
               "text": "[PR-5987](https://github.com/ethereum/consensus-specs/pull/5987) (`af30c331`, PQ consolidations + `Bytes80`/`Bytes40` `pq_data` + `sweep_threshold`), [PR-5990](https://github.com/ethereum/consensus-specs/pull/5990) (`cc381baf`, latest-write slot), [PR-5999](https://github.com/ethereum/consensus-specs/pull/5999) (`e70430af`, Heze gossip topics), [PR-6001](https://github.com/ethereum/consensus-specs/pull/6001) (`48841585`, drop unused eth1/deposit types), [PR-6011](https://github.com/ethereum/consensus-specs/pull/6011) (`b0d3280f`), [PR-6015](https://github.com/ethereum/consensus-specs/pull/6015) (`a59b16b3`), [PR-6018](https://github.com/ethereum/consensus-specs/pull/6018) (`ad9a56b6`, remove EIP-8148): all **Merged** :heavy_check_mark:"
+            },
+            {
+              "text": "**New since `v1.7.0`:** [PR-6043](https://github.com/ethereum/consensus-specs/pull/6043) (`80ea799e`, EIP-8560: reject blocks with attester slashings from Gloas), [PR-6050](https://github.com/ethereum/consensus-specs/pull/6050) (`a2e9a122`, keep PQ registrations on exit and consolidation): **Merged** :heavy_check_mark:"
             }
           ]
         },
@@ -398,8 +404,12 @@
               "checked": true
             },
             {
-              "text": "`consensus-specs@v1.7.0` published (compliance tests passing)",
+              "text": "`consensus-specs@v1.7.2` published (compliance tests still running)",
               "checked": true
+            },
+            {
+              "text": "All CL `hegota-devnet-1` branches updated to `v1.7.2` and passing its spec tests, including Heze",
+              "checked": false
             },
             {
               "text": "`sys-asm#62`, `#63`, and `EIPs#12962` merged with canonical EIP-8483 `CREATE2` vanity addresses (`0a8483` / `0b8483` / `0c8483`)",

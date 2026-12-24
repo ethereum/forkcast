@@ -23,11 +23,11 @@
         "pqel/2026-12-08_001"
       ]
     },
-    "spec": "2026-12-23T06:33:06.342Z",
-    "discord": "2026-12-23T05:47:48.906000+00:00"
+    "spec": "2026-12-23T18:27:14.393Z",
+    "discord": "2026-12-24T01:25:37.220000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-23",
+    "generated": "2026-12-24",
     "standing": [
       "2026-12-08-01",
       "2026-12-08-02",
@@ -53,27 +53,32 @@
       "2026-12-22-03",
       "2026-12-22-04",
       "2026-12-22-05",
-      "2026-12-22-06"
+      "2026-12-22-06",
+      "2026-12-23-01",
+      "2026-12-23-02",
+      "2026-12-23-03",
+      "2026-12-23-04"
     ],
     "lines": [
       {
         "label": "timeline",
-        "text": "Launch is targeted for Dec 22–23 per the spec, after Mario Vega on ACDT #108 aimed to launch the week of Dec 21.",
+        "text": "Launch was targeted for Dec 22–23 per the spec, but parithosh says it is held until CLs reach consensus-specs v1.7.2.",
         "entries": [
           "2026-12-22-02",
-          "2026-12-21-08"
+          "2026-12-21-08",
+          "2026-12-23-02"
         ]
       },
       {
         "label": "timeline",
-        "text": "The tests-hegota-devnet@v1.0.0 test release was announced by spencer_tb on Dec 22.",
+        "text": "The tests-hegota-devnet@v1.0.0 test release was announced by spencer_tb on Discord.",
         "entries": [
           "2026-12-22-01"
         ]
       },
       {
         "label": "timeline",
-        "text": "Hegota-devnet-1 is frozen, according to jsign on Discord.",
+        "text": "Devnet-1 scope is frozen, per jsign on Discord.",
         "entries": [
           "2026-12-20-01",
           "2026-12-22-06"
@@ -81,21 +86,22 @@
       },
       {
         "label": "scope",
-        "text": "Base scope is everything in hegota-devnet-0 upgraded to 160-bit cryptography, breaking compatibility so all keys and genesis regenerate.",
+        "text": "The base is everything in hegota-devnet-0 upgraded to 160-bit cryptography via leanVM bindings-v0.25.0, breaking compatibility so all keys and genesis regenerate.",
         "entries": [
           "2026-12-18-03"
         ]
       },
       {
         "label": "scope",
-        "text": "Scope tracks the Berlin Interop (Eisblume decision log) and the EL test release tests-hegota-devnet@v1.0.0, per the spec.",
+        "text": "Client targets: CLs move to consensus-specs v1.7.2, while ELs stay on tests-hegota-devnet@v1.0.0, tracking the Berlin Interop decision log.",
         "entries": [
-          "2026-12-22-03"
+          "2026-12-22-03",
+          "2026-12-23-01"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8141 frame transactions are included, using RLP with a SHAKE256 40-byte sighash, a total gas cap and a 48 gas/byte verifier proof floor.",
+        "text": "EIP-8141 frame transactions are in, using RLP with a SHAKE256 40-byte sighash, a total gas cap and a 48 gas/byte proof floor.",
         "entries": [
           "2026-12-21-02",
           "2026-12-17-02"
@@ -110,7 +116,7 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8483 is included with 80B/40B pq_data, 0x01 validators and a constant 0.0005 ETH fee; jsign on Discord says it uses little-endian.",
+        "text": "EIP-8483 is in with 80B/40B pq_data, 0x01 validators and a 0.0005 ETH fee; jsign said on Discord it ships little-endian.",
         "entries": [
           "2026-12-21-05",
           "2026-12-20-01"
@@ -118,70 +124,77 @@
       },
       {
         "label": "scope",
-        "text": "EIP-7851 is included, with SETSELFDELEGATE in initcode and an ERC-7562 deployment frame mempool exception.",
+        "text": "EIP-7851 is in, with SETSELFDELEGATE in initcode and an ERC-7562 deployment frame mempool exception.",
         "entries": [
           "2026-12-21-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8151 is included at 2,800 gas with the TSTORE vouch removed.",
+        "text": "EIP-8151 (2,800 gas, TSTORE vouch removed) and EIP-8565 (VOUCH opcode) are in the draft spec scope.",
         "entries": [
           "2026-12-21-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8565 (VOUCH opcode) is included in the draft spec scope.",
-        "entries": [
-          "2026-12-21-04"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8015 (remove deposit and eth1data fields) is listed in the spec as unchanged.",
+        "text": "EIP-8015 (remove deposit and eth1data fields) is included, marked unchanged.",
         "entries": [
           "2026-12-18-07"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8365 (disallow new 0x00 validators) is listed in the spec as unchanged.",
+        "text": "EIP-8365 (disallow new 0x00 validators) is included, marked unchanged.",
         "entries": [
           "2026-12-18-07"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8148 is removed from Heze in the draft spec scope (consensus-specs#6018).",
+        "text": "EIP-8560, disabling attester slashings, arrives with the v1.7.2 bump, per parithosh on Discord.",
+        "entries": [
+          "2026-12-23-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "The v1.7.2 bump lets validators and builders keep PQ registration on exit or consolidation, a breaking Heze change, per parithosh on Discord.",
+        "entries": [
+          "2026-12-23-03"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8148 is removed from Heze, per the draft spec scope.",
         "entries": [
           "2026-12-17-10"
         ]
       },
       {
         "label": "scope",
-        "text": "Follow-ups on the 36B pubkey / keccak(pk) design go into devnet-1, per qu0b on Discord alone.",
+        "text": "Follow-ups on the 36B pubkey / keccak(pk) design were slated for devnet-1, per qu0b on Discord.",
         "entries": [
           "2026-12-11-01"
         ]
       },
       {
         "label": "deferred",
-        "text": "Frame base gas stays at 12,000; 9,000 is deferred to devnet-2 unless ACDT decides otherwise on Dec 28.",
+        "text": "Frame base gas stays at 12,000; 9,000 is deferred to devnet-2 unless ACDT on Dec 28 decides otherwise.",
         "entries": [
           "2026-12-21-03"
         ]
       },
       {
         "label": "deferred",
-        "text": "Frame gas as reservoir gas, proposed by jochem-brouwer, is tentatively planned for devnet 2 and will be analyzed for addition there.",
+        "text": "Frame gas as reservoir gas, proposed by jochem-brouwer, is tentatively planned for devnet 2 and will be analyzed for it.",
         "entries": [
           "2026-12-21-06"
         ]
       },
       {
         "label": "deferred",
-        "text": "The linear versus tree hash choice for signing is for devnet 2 at the earliest, with the decision at ACD the week of Dec 28.",
+        "text": "The linear versus tree hash for signing is for devnet 2 at earliest, with the decision at next week's ACD, per Etan.",
         "entries": [
           "2026-12-21-07"
         ]
@@ -195,7 +208,7 @@
       },
       {
         "label": "deferred",
-        "text": "An endianness change is proposed for hegota-devnet-2 by jsign on Discord, who calls it now or never and favors big-endian.",
+        "text": "The EIP-8483/8148 endianness change is \"now or never\" for devnet-2, where jsign proposes big-endian, on Discord.",
         "entries": [
           "2026-12-20-02"
         ]
@@ -209,35 +222,36 @@
       },
       {
         "label": "deferred",
-        "text": "The devnet-2 spec freeze / SSZ2 gate is set for ACDE on Tue Dec 29 at 14:00 UTC.",
+        "text": "The devnet-2 spec freeze and SSZ2 gate is set for ACDE on Tue 2026-12-29 at 14:00 UTC.",
         "entries": [
           "2026-12-18-02"
         ]
       },
       {
         "label": "open",
-        "text": "Tooling remains before launch: releasing ethereum-genesis-generator with #367 and finishing updates in ethereum-package, dora, spamoor and assertoor.",
+        "text": "Tooling remains before launch: releasing ethereum-genesis-generator with #367, rechecking it against v1.7.2, and updates to ethereum-package, dora, spamoor and assertoor.",
         "entries": [
-          "2026-12-22-04"
+          "2026-12-22-04",
+          "2026-12-23-02"
         ]
       },
       {
         "label": "open",
-        "text": "Launch clients remain to be brought up: Geth, Nethermind, Reth, Nimbus and Ethrex, with Besu and Erigon able to join later.",
+        "text": "Launch clients are planned as Geth, Nethermind, Reth, Nimbus and Ethrex, with Besu and Erigon able to join later.",
         "entries": [
           "2026-12-22-05"
         ]
       },
       {
         "label": "open",
-        "text": "Delegate call restrictions remain undecided; Ansgar Dietrichs recommended no restrictions, with a final ecosystem decision due between devnet 0 and devnet 1.",
+        "text": "Delegatecall restrictions remain open; Ansgar Dietrichs recommended none, with a final ecosystem decision due between devnet 0 and devnet 1.",
         "entries": [
           "2026-12-08-02"
         ]
       },
       {
         "label": "open",
-        "text": "Ansgar Dietrichs proposed flexibility for devnet 1 to serve as one round of incorporating app-layer feedback.",
+        "text": "App-layer feedback: Ansgar Dietrichs proposed devnet 1 keep flexibility for one round of incorporating app-layer feedback.",
         "entries": [
           "2026-12-08-01"
         ]
@@ -1420,6 +1434,100 @@
           "where": "#pq-el › EIP-8483 status_progress",
           "quote": "Updates reg last decisions, and hopefully final 8483 (targeting `hegota-devnet-2`):",
           "url": "https://github.com/ethereum/eth-rnd-archive/blob/7edb55728a42f901bbcd773a19604387ab0594a7/pq-el/_threads/EIP-8483%20status_progress/2026-12-22.json#L482-L489"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-01",
+      "date": "2026-12-23",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "The spec says hegota-devnet-1 CLs move from consensus-specs v1.7.0 to v1.7.2, and parithosh said nothing changes for ELs with this bump, whose target is still tests-hegota-devnet@v1.0.0.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-23",
+          "where": "devnet spec, announcement",
+          "quote": "**Spec bump:** CLs move from `consensus-specs` `v1.7.0` to `v1.7.2`; recheck `ethereum-genesis-generator` against the `v1.7.2` config changes.",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        },
+        {
+          "source": "discord",
+          "author": "parithosh",
+          "createdAt": "2026-12-23T13:02:20.614000+00:00",
+          "where": "#interop-_",
+          "quote": "ELs: nothing changes for you with this bump, the target is still tests-hegota-devnet@v1.0.0.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/00c6e9e8365009d5e378b83ab62b18edec7cce26/interop-_/2026-12-23.json#L2-L9"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-02",
+      "date": "2026-12-23",
+      "kind": "blocker",
+      "status": "stated",
+      "claim": "parithosh said the hegota-devnet-1 launch will be held until CLs have caught up to consensus-specs v1.7.2 so all clients start on the same rules, and the spec lists rechecking ethereum-genesis-generator against the v1.7.2 config changes as remaining before launch.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "spec",
+          "author": "ethPandaOps",
+          "createdAt": "2026-12-23",
+          "where": "devnet spec, announcement",
+          "quote": "**Spec bump:** CLs move from `consensus-specs` `v1.7.0` to `v1.7.2`; recheck `ethereum-genesis-generator` against the `v1.7.2` config changes.",
+          "url": "https://notes.ethereum.org/@ethpandaops/hegota-devnet-1"
+        },
+        {
+          "source": "discord",
+          "author": "parithosh",
+          "createdAt": "2026-12-23T13:02:20.614000+00:00",
+          "where": "#interop-_",
+          "quote": "We'll hold the launch until CLs have caught up, so all clients start on the same rules.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/00c6e9e8365009d5e378b83ab62b18edec7cce26/interop-_/2026-12-23.json#L2-L9"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-03",
+      "date": "2026-12-23",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "parithosh said the v1.7.2 bump brings a breaking Heze change in which validators and builders keep their PQ registration when they exit or consolidate (removed in v1.7.0) and a PQ consolidation is ignored if its target has already started exiting.",
+      "eips": [],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "parithosh",
+          "createdAt": "2026-12-23T13:02:20.614000+00:00",
+          "where": "#interop-_",
+          "quote": "Validators and builders now keep their PQ registration when they exit or consolidate. In v1.7.0 it was removed.\nA PQ consolidation is ignored if its target has already started exiting.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/00c6e9e8365009d5e378b83ab62b18edec7cce26/interop-_/2026-12-23.json#L2-L9"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-04",
+      "date": "2026-12-23",
+      "kind": "scope",
+      "status": "stated",
+      "claim": "parithosh said the v1.7.2 bump includes EIP-8560, disabling attester slashings from Gloas (#6043): blocks containing an attester slashing are rejected and attester slashings received outside blocks are ignored, with proposer slashings unchanged.",
+      "eips": [
+        8560
+      ],
+      "supersedes": [],
+      "evidence": [
+        {
+          "source": "discord",
+          "author": "parithosh",
+          "createdAt": "2026-12-23T13:02:20.614000+00:00",
+          "where": "#interop-_",
+          "quote": "EIP-8560: attester slashings disabled from Gloas (#6043) https://github.com/ethereum/consensus-specs/pull/6043\nReject blocks that contain an attester slashing, and ignore attester slashings received outside blocks. Proposer slashings are unchanged.",
+          "url": "https://github.com/ethereum/eth-rnd-archive/blob/00c6e9e8365009d5e378b83ab62b18edec7cce26/interop-_/2026-12-23.json#L2-L9"
         }
       ]
     }

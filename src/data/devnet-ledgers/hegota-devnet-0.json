@@ -24,10 +24,10 @@
       ]
     },
     "spec": "2026-12-17T16:52:05.205Z",
-    "discord": "2026-12-24T20:22:17.913000+00:00"
+    "discord": "2026-12-25T15:51:46.221000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-25",
+    "generated": "2026-12-26",
     "standing": [
       "2026-12-07-03",
       "2026-12-08-01",
@@ -56,7 +56,7 @@
     "lines": [
       {
         "label": "timeline",
-        "text": "hegota-devnet-0 launched on 2026-12-14, Barnabas said on ACDT #107, running consensus-specs v1.7.0-beta.6 with leanVM 0.23.0-beta3 and execution specs 0.1.0.",
+        "text": "Launch: hegota-devnet-0 launched 2026-12-14 per Barnabas on ACDT #107, on consensus-specs 1.7.0 Beta 6 with leanVM 0.23.0-beta3 and Hegota devnet 0.1.0 execution specs.",
         "entries": [
           "2026-12-14-01",
           "2026-12-10-04"
@@ -64,14 +64,14 @@
       },
       {
         "label": "timeline",
-        "text": "Spec freeze: qu0b said on Discord the devnet is frozen on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6, with no more spec changes.",
+        "text": "Freeze: qu0b said on Discord that devnet-0 froze on tests-hegota-devnet@v0.1.0 and consensus-specs v1.7.0-beta.6, with no more spec changes.",
         "entries": [
           "2026-12-11-04"
         ]
       },
       {
         "label": "scope",
-        "text": "Overall shape: replaces bogota-devnet-3, combining the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, FOCIL removed) with the PQ-only Bogota EL subset.",
+        "text": "Composition: the cross-layer devnet replacing bogota-devnet-3 combines the rescoped Heze CL fork (EIP-8483, EIP-8015, EIP-8365, FOCIL removed) with the PQ-only Bogota EL subset.",
         "entries": [
           "2026-12-15-02",
           "2026-12-08-01",
@@ -80,7 +80,7 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8141 Frame Transactions is frozen at 2a8d5a46 with unaggregated leanSPHINCS (5,646B signature, 36B public key, 21,200 gas) and P256_VERIFIER removed.",
+        "text": "EIP-8141 Frame Transactions is frozen at 2a8d5a46 with unaggregated leanSPHINCS (5,646B signature, 36B key, 21,200 gas) and P256_VERIFIER removed.",
         "entries": [
           "2026-12-15-01",
           "2026-12-15-02"
@@ -88,30 +88,30 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8141 pricing keeps MAX_VERIFY_GAS at 100,000, with all frame bytes and blob hashes priced at the floor, per the spec page.",
+        "text": "EIP-8141 pricing: MAX_VERIFY_GAS stays at 100,000, and all frame bytes and blob hashes are priced at the floor, per the spec page.",
         "entries": [
           "2026-12-11-06"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298 SETCODEFROM, with delegatecall behavior unrestricted after Ansgar Dietrichs rejected EIPs PR 12858.",
+        "text": "EIP-7851 SETSELFDELEGATE replaces EIP-8298, at provisional opcode 0xA7 costing 100 gas plus 9,000 when the indicator changes.",
         "entries": [
           "2026-12-08-03",
-          "2026-12-08-05",
-          "2026-12-15-03"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-7851 is specified at provisional opcode 0xA7, costing 100 gas plus 9,000 when the indicator changes, with prefix 0xef0101 and a deferred write.",
-        "entries": [
+          "2026-12-15-03",
           "2026-12-15-04"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8151 ecRecover restriction is included, along with the TSTORE-based ecRecover exception from EIPs PR 12862.",
+        "text": "EIP-7851 delegatecall behavior is not restricted for devnet 0; Ansgar Dietrichs' summary says EIPs PR 12858 adding that restriction is rejected.",
+        "entries": [
+          "2026-12-08-05"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8151 ecRecover restriction is included, with the TSTORE-based exception (EIPs PR 12862) accepted unless major Discord protest arose within 24 hours.",
         "entries": [
           "2026-12-15-03",
           "2026-12-08-07"
@@ -119,66 +119,66 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8483 uses 144-bit single-tree leanXMSS (36B pk, 1,894B sig) on both layers, with validator pq_data Bytes72 and builder pq_data Bytes36.",
+        "text": "EIP-8483 uses 144-bit single-tree leanXMSS (36B pk, 1,894B sig) on both layers, with EL system contracts at provisional predeploy addresses.",
         "entries": [
-          "2026-12-15-05"
+          "2026-12-15-05",
+          "2026-12-15-06",
+          "2026-12-15-03"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8483 EL system contracts sit at provisional predeploy addresses; barnabasbusa said on Discord sys-asm PR 60 is deployed, with PR 62 targeted for devnet-1.",
+        "text": "System contracts: barnabasbusa said on Discord that sys-asm PR 60 is deployed on hegota-devnet-0, with PR 62 targeted for hegota-devnet-1.",
         "entries": [
-          "2026-12-15-03",
-          "2026-12-15-06",
           "2026-12-16-01"
         ]
       },
       {
         "label": "scope",
-        "text": "Non-PQ EL companion EIPs from bogota-devnet-2 (EIP-7906, EIP-8250, EIP-8272) are excluded, per the spec page.",
+        "text": "Excluded: the non-PQ EL companion EIPs from bogota-devnet-2 (EIP-7906, EIP-8250, EIP-8272) are not in this devnet, per the spec page.",
         "entries": [
           "2026-12-15-03"
         ]
       },
       {
         "label": "deferred",
-        "text": "EIP-4758 SELFDESTRUCT removal stays out of devnet-0; Mario Vega said the current way forward is adding it to devnet-1, lifting the frame-transaction self-destruct ban.",
+        "text": "EIP-4758 SELFDESTRUCT removal stays out of devnet 0; Mario Vega said on ACDT #108 the current way forward is adding it to devnet 1.",
         "entries": [
-          "2026-12-09-01",
-          "2026-12-21-01"
+          "2026-12-21-01",
+          "2026-12-09-01"
         ]
       },
       {
         "label": "deferred",
-        "text": "SETSELFDELEGATE delegatecall restriction question is, per Ansgar Dietrichs, top of the list for a final ecosystem decision between devnet-0 and devnet-1.",
-        "entries": [
-          "2026-12-08-06"
-        ]
-      },
-      {
-        "label": "deferred",
-        "text": "Frames SSZ changes: devnet-0 keeps the old format, and a Discord summary says SSZ is planned for hegota-devnet-1.",
+        "text": "Frames SSZ changes: devnet 0 keeps the old format, and m0_ox's Discord summary says SSZ is for hegota-devnet-1.",
         "entries": [
           "2026-12-10-05"
         ]
       },
       {
         "label": "deferred",
-        "text": "EIP-8151 ecRecover gas changes stay as currently written in the EIP for this devnet and are to be revisited for a later devnet.",
+        "text": "EIP-7851 delegatecall restriction is a top question for the ecosystem to decide between devnet 0 and devnet 1, per Ansgar Dietrichs.",
+        "entries": [
+          "2026-12-08-06"
+        ]
+      },
+      {
+        "label": "deferred",
+        "text": "EIP-8151 ecRecover gas changes are kept as in the EIP for devnet 0 and revisited for a later devnet.",
         "entries": [
           "2026-12-08-08"
         ]
       },
       {
         "label": "deferred",
-        "text": "36B pubkey / keccak(pk) design follow-ups go to the week-of-2026-12-14 call and devnet-1, qu0b said on Discord.",
+        "text": "36B pubkey / keccak(pk) design follow-ups go to the week of 2026-12-14 call and devnet-1, per qu0b on Discord.",
         "entries": [
           "2026-12-11-05"
         ]
       },
       {
         "label": "open",
-        "text": "Closed consensus-specs PRs 5941 and 5945: tersec asked on Discord whether to remove them from the devnet-0 spec list; no answer recorded.",
+        "text": "Spec list: tersec asked on Discord whether to remove closed consensus-specs PRs 5941 and 5945 from the hegota-devnet-0 spec list.",
         "entries": [
           "2026-12-08-11"
         ]

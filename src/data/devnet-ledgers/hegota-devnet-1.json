@@ -24,10 +24,10 @@
       ]
     },
     "spec": "2026-12-24T18:26:11.278Z",
-    "discord": "2026-12-24T20:22:17.913000+00:00"
+    "discord": "2026-12-25T15:51:46.221000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-25",
+    "generated": "2026-12-26",
     "standing": [
       "2026-12-08-01",
       "2026-12-08-02",
@@ -62,7 +62,7 @@
     "lines": [
       {
         "label": "timeline",
-        "text": "Launch: spec targets Dec 22–23 in the week of Dec 21; Mario Vega aimed for this week; parithosh said on Discord it continues as scheduled.",
+        "text": "Launch was targeted by the spec for Dec 22–23, and parithosh said on Dec 24 that devnet-1 continues as scheduled.",
         "entries": [
           "2026-12-22-02",
           "2026-12-21-08",
@@ -71,14 +71,14 @@
       },
       {
         "label": "timeline",
-        "text": "EL test release tests-hegota-devnet@v1.0.0 was announced by spencer_tb on Dec 22.",
+        "text": "The EL test release tests-hegota-devnet@v1.0.0 was announced by spencer_tb on Dec 22.",
         "entries": [
           "2026-12-22-01"
         ]
       },
       {
         "label": "timeline",
-        "text": "Freeze: jsign said on Discord that hegota-devnet-1 is frozen.",
+        "text": "Devnet-1 is frozen, according to jsign on Discord.",
         "entries": [
           "2026-12-20-01",
           "2026-12-22-06"
@@ -86,14 +86,22 @@
       },
       {
         "label": "scope",
-        "text": "Base: everything in hegota-devnet-0 upgraded to 160-bit cryptography with leanVM bindings-v0.25.0, breaking devnet-0 compatibility so all keys and genesis regenerate.",
+        "text": "Base scope is everything in hegota-devnet-0 upgraded to 160-bit cryptography via leanVM bindings-v0.25.0, breaking compatibility so all keys and genesis regenerate.",
         "entries": [
           "2026-12-18-03"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8141 frame transactions use RLP with a SHAKE256 40-byte sighash, a total gas cap, APPROVE halts and a 48 gas/byte verifier proof floor.",
+        "text": "Clients target consensus-specs v1.7.3 and EL tests-hegota-devnet@v1.0.0, tracking the Berlin Interop; parithosh said they mostly want to test FOCIL.",
+        "entries": [
+          "2026-12-24-01",
+          "2026-12-22-03"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8141 frame transactions use RLP with a SHAKE256 40-byte sighash, a total gas cap, APPROVE halts and a 48 gas/byte proof floor.",
         "entries": [
           "2026-12-21-02",
           "2026-12-17-02"
@@ -108,7 +116,7 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8483 includes 80B/40B pq_data, 0x01 validators, a 0.0005 ETH fee and a standalone leanXMSS verifier; jsign said on Discord it stays little-endian.",
+        "text": "EIP-8483 is included with 80B/40B pq_data, 0x01 validators, a constant 0.0005 ETH fee and a standalone leanXMSS verifier, little-endian per jsign on Discord.",
         "entries": [
           "2026-12-21-05",
           "2026-12-20-01"
@@ -116,7 +124,7 @@
       },
       {
         "label": "scope",
-        "text": "EIP-7851 is included, with SETSELFDELEGATE in initcode and an ERC-7562 deployment frame mempool exception.",
+        "text": "EIP-7851 is included with SETSELFDELEGATE in initcode and an ERC-7562 deployment frame mempool exception.",
         "entries": [
           "2026-12-21-04"
         ]
@@ -137,58 +145,49 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8015 (remove deposit and eth1data fields) is listed in the spec, marked unchanged.",
+        "text": "EIP-8015 (remove deposit and eth1data fields) is listed in the spec as unchanged.",
         "entries": [
           "2026-12-18-07"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8365 (disallow new 0x00 validators) is listed in the spec, marked unchanged.",
+        "text": "EIP-8365 (disallow new 0x00 validators) is listed in the spec as unchanged.",
         "entries": [
           "2026-12-18-07"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8148 is removed from Heze according to the draft spec scope.",
+        "text": "EIP-8560 activates at ATTESTER_SLASHINGS_DISABLED_EPOCH, which the network config must set to 0 so v1.7.2 and v1.7.3 clients agree.",
         "entries": [
-          "2026-12-17-10"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "CL clients target consensus-specs v1.7.3, where EIP-8560 activates at ATTESTER_SLASHINGS_DISABLED_EPOCH, which the network config must set to 0.",
-        "entries": [
-          "2026-12-24-01",
           "2026-12-24-02"
         ]
       },
       {
         "label": "scope",
-        "text": "EL side sticks to tests-hegota-devnet@v1.0.0, tracking the Berlin Interop decision log; parithosh said they mostly want to test FOCIL.",
-        "entries": [
-          "2026-12-24-01",
-          "2026-12-22-03"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "PQ registration is kept on exit or consolidation since v1.7.2, and consolidations to exiting targets are ignored, per parithosh on Discord.",
+        "text": "PQ registration is kept when validators and builders exit or consolidate, a breaking Heze change from v1.7.2, per parithosh on Discord.",
         "entries": [
           "2026-12-23-03"
         ]
       },
       {
         "label": "scope",
-        "text": "36B pubkey / keccak(pk) design follow-ups go into devnet-1, per qu0b on Discord alone.",
+        "text": "EIP-8148 is removed from Heze, per the draft spec scope.",
+        "entries": [
+          "2026-12-17-10"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "Follow-ups on the 36B pubkey / keccak(pk) design were slated for devnet-1, per qu0b on Discord.",
         "entries": [
           "2026-12-11-01"
         ]
       },
       {
         "label": "deferred",
-        "text": "Frame base gas stays at 12,000; 9,000 is deferred to devnet-2 unless ACDT on 2026-12-28 decides otherwise.",
+        "text": "Frame base gas stays 12,000 in devnet-1, with 9,000 deferred to devnet-2 unless ACDT on Dec 28 decides otherwise.",
         "entries": [
           "2026-12-21-03"
         ]
@@ -202,58 +201,65 @@
       },
       {
         "label": "deferred",
-        "text": "Linear versus tree hash for signing is for devnet 2 at the earliest, with the decision at ACD in the week of 2026-12-28.",
+        "text": "The linear versus tree hash choice for signing is for devnet 2 at the earliest, to be decided at ACD the week of Dec 28.",
         "entries": [
           "2026-12-21-07"
         ]
       },
       {
         "label": "deferred",
-        "text": "Latest finalized EIP-8483 changes wait for hegota-devnet-2, per jsign on Discord.",
+        "text": "The latest finalized EIP-8483 changes wait for hegota-devnet-2, per jsign on Discord.",
         "entries": [
           "2026-12-22-06"
         ]
       },
       {
         "label": "deferred",
-        "text": "Endianness change: jsign proposed on Discord switching to big-endian for devnet-2, calling it \"now or never\".",
+        "text": "An endianness change is proposed by jsign on Discord as now-or-never for devnet-2, with him favoring big-endian.",
         "entries": [
           "2026-12-20-02"
         ]
       },
       {
         "label": "deferred",
-        "text": "Smaller nice-to-have changes are left for devnet 2 while security-critical big changes go in now, per Stefan Starflinger.",
+        "text": "Smaller nice-to-have changes are left for devnet 2, while big security changes go in now, per Stefan Starflinger.",
         "entries": [
           "2026-12-17-05"
         ]
       },
       {
         "label": "deferred",
-        "text": "Devnet-2 spec freeze and SSZ2 gate are set for ACDE on Tue 2026-12-29 at 14:00 UTC.",
+        "text": "The devnet-2 spec freeze and SSZ2 gate is at ACDE on Tue Dec 29, 14:00 UTC.",
         "entries": [
           "2026-12-18-02"
         ]
       },
       {
         "label": "open",
-        "text": "Genesis and tooling: ethereum-genesis-generator release with #367 and the new config value is pending, plus ethereum-package, dora, spamoor and assertoor updates.",
+        "text": "Ethereum-genesis-generator still needs a release with #367 and the new config value, plus updates to ethereum-package, dora, spamoor and assertoor, before launch.",
         "entries": [
           "2026-12-24-03"
         ]
       },
       {
         "label": "open",
-        "text": "Hive readiness is listed before launch: all seven ELs were under 250 consume-enginex failures on Dec 24, Besu highest at 53.",
+        "text": "Hive results are listed under remaining before launch: all seven ELs under 250 failures on Dec 24, from Ethrex and Nethermind 0 to Besu 53.",
         "entries": [
           "2026-12-24-04"
         ]
       },
       {
         "label": "open",
-        "text": "Delegate call restrictions: Ansgar Dietrichs recommended none, with a final ecosystem decision due between devnet 0 and devnet 1.",
+        "text": "Delegate call restrictions: Ansgar Dietrichs recommended none for now, with a final ecosystem decision due between devnet 0 and devnet 1.",
         "entries": [
           "2026-12-08-02"
+        ]
+      },
+      {
+        "label": "open",
+        "text": "App-layer feedback: Ansgar Dietrichs said devnet 1 must at least have flexibility for one round of incorporating it.",
+        "entries": [
+          "2026-12-08-01"
         ]
       }
     ]

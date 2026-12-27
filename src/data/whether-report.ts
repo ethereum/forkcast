@@ -73,7 +73,7 @@ export interface WhetherReport {
 }
 
 export const whetherReport: WhetherReport = {
-  date: '2026-12-18',
+  date: '2026-12-26',
   tagline: 'One half-baked take on the state of protocol development.',
   items: [
     {
@@ -90,12 +90,12 @@ export const whetherReport: WhetherReport = {
     {
       title: 'Rescoping Hegotá',
       fork: 'hegota',
-      body: 'Scope is mostly settled and refocused on the PQAI transition ([ACDE #251](/calls/acde/251)). A handful of smaller decisions remain, and a spec freeze is targeted for the next ACDE on December 29. The first cross-layer devnet is already running: [hegota-devnet-0](/networks/hegota-devnet-0). hegota-devnet-1 is targeting December 21.',
+      body: 'The scope for upcoming forks is pared down to prioritize the PQAI transition ([ACDE #251](/calls/acde/251)). The first cross-layer devnet has launched: [hegota-devnet-0](/networks/hegota-devnet-0). hegota-devnet-1 is up next.',
     },
     {
       title: 'PQAI',
       href: '/pqai',
-      body: 'The first [PQAI Community Call](/calls/pqai/001) had a huge turnout; more to come in 2027. The big CL question, [PQ-Orbit](/networks/orb-devnet-0) or PQ Gasper, is up for discussion at ACDC on December 22. For public comms, see: [pq.ethereum.org](https://pq.ethereum.org). For ACD details, Forkcast\'s [PQAI page](/pqai) lists the calls to attend, specs to watch, and devnets to join.',
+      body: '[PQ-Orbit](/eips/8558) will be a headliner on the Consensus Layer. The first [PQAI Community Call](/calls/pqai/001) had a huge turnout; more to come in 2027. For public announcements, see: [pq.ethereum.org](https://pq.ethereum.org). For governance details, Forkcast\'s [PQAI page](/pqai) lists the calls to attend, specs to watch, and devnets to join.',
       actions: [{ label: 'Watch the community call', href: '/calls/pqai/001' }],
     },
   ],

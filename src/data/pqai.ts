@@ -50,7 +50,7 @@ export const PQAI_FORK_LABEL = 'Hegotá';
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-22';
+export const PQAI_LAST_UPDATED = '2026-12-26';
 
 /**
  * `next` is scheduled for `PQAI_FORK`; `open` is proposed for it and not
@@ -154,7 +154,7 @@ const walletView: PqaiView = {
       title: 'Validation in account code, with a post-quantum signature',
       text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is what the devnets implement. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA.',
       eips: [8141],
-      note: 'The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes (ACDE #251). hegota-devnet-1 uses RLP with a linear hash; tree hash or linear hash is to be decided next week, for hegota-devnet-2 at the earliest (ACDT #108).',
+      note: 'The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes (ACDE #251). hegota-devnet-1 uses RLP with a linear hash; tree hash or linear hash is to be decided at the ACDE of 2026-12-29, for hegota-devnet-2 at the earliest (ACDT #108).',
     },
     {
       horizon: 'next',
@@ -167,7 +167,7 @@ const walletView: PqaiView = {
       title: 'Retired key stops working with ecrecover',
       text: 'ecrecover would no longer return the address of an account that has adopted regular code; a 7702 delegation alone does not count. Contracts that authorize through ecrecover would stop accepting the old key.',
       eips: [8151],
-      note: 'An account can still vouch for a specific signature during its own transaction (EIP-8565), and ecrecover then returns its address. ACDE #251 recorded notable wallet and app impact on flows that rely only on ecrecover, and asked affected wallets and apps to review and reach out early.',
+      note: 'If EIP-8565 is included, an account could still vouch for a specific signature, and ecrecover would return its address for the rest of that transaction. ACDE #251 recorded notable wallet and app impact on flows that rely only on ecrecover, and asked affected wallets and apps to review and reach out early.',
     },
     VOUCH,
     OTHER_VERIFIERS,
@@ -206,7 +206,7 @@ const stakersView: PqaiView = {
     {
       horizon: 'next',
       title: 'Register post-quantum material',
-      text: 'The execution address in a validator\'s withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession. A registration request carries a single 80-byte field, holding either the post-quantum data or a target public key (PQ-CL #10). The registration fee was set to zero at ACDC #194. The material would stay unused until a later fork.',
+      text: 'The execution address in a validator\'s withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession. A registration request carries a single 80-byte field, holding either the post-quantum data or a target public key (PQ-CL #10). The registration fee was set to zero at ACDC #194; hegota-devnet-1 still charges 0.0005 ETH. The material would stay unused until a later fork.',
       eips: [8483],
     },
     {
@@ -225,14 +225,14 @@ const stakersView: PqaiView = {
     {
       horizon: 'later',
       title: 'PQ-Orbit: a core votes every epoch, the rest are sampled',
-      text: 'A core of about 7,000 seats, assigned to the largest stakers, would vote every epoch; the other validators would be sampled into an orbit. Orbit votes would not count toward fork choice or finality. Block proposals and average rewards are unchanged.',
+      text: 'A core of about 7,000 seats (provisional), assigned to the largest stakers, would vote every epoch; the other validators would be sampled into an orbit. Orbit votes would not count toward fork choice or finality. Block proposals and average rewards are unchanged.',
       eips: [8558],
       note: 'Scheduled as the Izar headliner at ACDC #194, as an interim step until leanVM ships.',
     },
   ],
   steps: HEGOTA_DEVNETS,
   callTypes: ['pqcl', 'acdc', 'acdt'],
-  callNote: 'Attester slashings are to be temporarily disabled from Glamsterdam (EIP-8560, ACDC #194). The next ACDC is on 2027-01-07.',
+  callNote: 'Attester slashings are to be temporarily disabled on mainnet from 2027-01-07 until Izar (EIP-8560); proposer slashings are unaffected. The next ACDC is also on 2027-01-07.',
   resources: [
     {
       label: 'leanXMSS repository',
@@ -293,7 +293,7 @@ const appView: PqaiView = {
     {
       horizon: 'next',
       title: 'ecrecover is restricted for migrated accounts',
-      text: 'ecrecover would stop returning the address of an account that has adopted code, unless the account vouches for that specific signature during its own transaction (EIP-8565). A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account otherwise.',
+      text: 'ecrecover would stop returning the address of an account that has adopted code, unless, if EIP-8565 is included, the account has vouched for that specific signature earlier in the same transaction. A contract whose only authorisation path is ecrecover, an immutable permit implementation for example, would stop accepting that account otherwise.',
       eips: [8151],
       note: 'Scheduled at ACDE #251, which urged app developers to review it for breakage.',
     },

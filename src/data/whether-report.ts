@@ -73,9 +73,15 @@ export interface WhetherReport {
 }
 
 export const whetherReport: WhetherReport = {
-  date: '2026-12-26',
+  date: '2026-12-28',
   tagline: 'One half-baked take on the state of protocol development.',
   items: [
+    {
+      title: 'Pausing attester slashings',
+      href: '/eips/8560',
+      body: 'Node operators: update your Consensus Layer client before January 7 at 06:27 UTC. From then on, mainnet temporarily rejects attester slashings ([EIP-8560](/eips/8560)), so a break in today\'s signatures can\'t be used to slash honest validators. It\'s a stopgap for the PQAI transition, and ships ahead of Glamsterdam. Proposer slashings stay on, so don\'t run your keys in two places. Not an invitation to misbehave: this just disables *automatic* slashings ([ACDT #109](/calls/acdt/109)).',
+      actions: [{ label: 'Check client releases', href: 'https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727' }],
+    },
     {
       title: 'Shipping Glamsterdam',
       fork: 'glamsterdam',

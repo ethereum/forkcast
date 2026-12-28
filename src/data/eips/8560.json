@@ -7,6 +7,8 @@
   "type": "Standards Track",
   "createdDate": "2026-12-16",
   "discussionLink": "https://ethereum-magicians.org/t/eip-8560-temporarily-disable-attester-slashings/30800",
+  "reviewer": "bot",
+  "layer": "CL",
   "forkRelationships": [
     {
       "forkName": "Glamsterdam",
@@ -21,9 +23,50 @@
         {
           "name": "Nico Flaig"
         }
-      ]
+      ],
+      "notice": {
+        "title": "Activates before Glamsterdam",
+        "text": "Activates on mainnet January 7, 2027, ahead of the Glamsterdam fork. It is a temporary measure for the transition to post-quantum signatures. [Check client releases](https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727)."
+      }
     }
   ],
-  "tradeoffs": null,
+  "laymanDescription": "Validators normally lose part of their stake if caught casting conflicting votes. If today's signatures were ever broken, an attacker could forge that evidence against thousands of honest validators at once. As a short-term measure, this proposal pauses that penalty while validators transition to quantum-resistant signatures. Penalties for proposing conflicting blocks stay in place.",
+  "stakeholderImpacts": {
+    "endUsers": {
+      "description": "No direct impact."
+    },
+    "appDevs": {
+      "description": "No direct impact."
+    },
+    "walletDevs": {
+      "description": "No direct impact."
+    },
+    "toolingInfra": {
+      "description": "Slashing detection software can keep recording evidence, but enforcing nodes will not propagate or include the attester slashings it produces."
+    },
+    "layer2s": {
+      "description": "No direct impact."
+    },
+    "stakersNodes": {
+      "description": "Update consensus clients before mainnet activation on January 7, 2027, ahead of Glamsterdam. Keep slashing protection on; proposer slashings still apply."
+    },
+    "clClients": {
+      "description": "Must reject blocks containing attester slashings and ignore those received outside blocks, enabled by default. The state transition is unchanged."
+    },
+    "elClients": {
+      "description": "No changes for EL clients."
+    }
+  },
+  "benefits": [
+    "Prevents one recovered aggregate key from being used to slash many thousands of honest validators",
+    "Leaves the state transition and data structures unchanged",
+    "Keeps proposer slashings, which still deter validators from publishing conflicting blocks"
+  ],
+  "tradeoffs": [
+    "Conflicting attestations carry no automatic penalty, so the protocol no longer imposes a cost for attacking finality",
+    "Offenses committed during the pause can only be penalized through an irregular state change",
+    "Safe only if nodes holding a majority of stake enforce it, which cannot be measured beforehand",
+    "Forged proposer slashings remain possible, one validator key at a time"
+  ],
   "category": "Core"
 }

@@ -1,0 +1,49 @@
+{
+  "meeting": "ACDT #109 - 2026-12-28 (CL Breakout)",
+  "eips": [
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Referred to throughout as \"PQ registration\" / the \"PQ registration contract\" (never by number): the breakout weighed freezing pre-registrations before Izar against allowing late registrations after it (consensus-specs PR 6104), and Lido timed its operators' registrations to the contract's audit.",
+      "moments": [
+        {
+          "timestamp": "00:12:40",
+          "context": "Mikhail said that even with a \"PQ registration freeze\" before the fork, fixing the issue at the spec level would still be a hack or messy."
+        },
+        {
+          "timestamp": "00:41:08",
+          "context": "Potuz said a decision on late registrations is needed by the time the registration contract is deployed, because \"the semantics of that PQ registration would change according to what we decide here.\""
+        },
+        {
+          "timestamp": "00:43:37",
+          "context": "Dima (Lido) said the best path is to have the registration contract as soon as possible; Lido is timing its steps with Potuz so operators can start registering within a few days of the contract's audits finalizing, targeting January 20th."
+        },
+        {
+          "timestamp": "01:01:27",
+          "context": "Kevaundray contrasted re-entry for exited validators via late registration through \"the PQ registration contract\" with the new deposit contract, which is subject to a churn limit."
+        },
+        {
+          "timestamp": "01:08:51",
+          "context": "Ben argued late registrations mean Izar is no longer PQ-safe, since anyone who can break BLS keys could register, and asked why not simply delay Izar instead."
+        }
+      ]
+    },
+    {
+      "eip": 8205,
+      "title": "Withdrawal credentials preregistration",
+      "weight": "discussed",
+      "summary": "Kevaundray cited 8205 as the CL-side fix for deposit front-running, now leaning to be superseded by an EL registry in the new deposit contract.",
+      "moments": [
+        {
+          "timestamp": "00:45:12",
+          "context": "Kevaundray explained the front-running issue, mostly a concern for operators like Lido, \"which 8205 was solving\" by having the CL check whether credentials are already registered; the new deposit contract moves that check to the EL, which then needs a registry of all validators."
+        },
+        {
+          "timestamp": "00:46:13",
+          "context": "Kevaundray said \"we could do 8205, but I think some people don't want to do it,\" and that the group is leaning towards the EL version."
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ Parithosh Jayanthi: Okay, let's get started. I think we have a busy month ahead 
 
 3
 00:01:12.620 --> 00:01:22.839
-Parithosh Jayanthi: The first one is ESA upgrade, EPOC breaks the shuffling dependent route rule. Does someone have context, and what decision needs to be made there?
+Parithosh Jayanthi: The first one is Izar upgrade epoch breaks the shuffling dependent root rule. Does someone have context, and what decision needs to be made there?
 
 4
 00:01:30.330 --> 00:01:36.050
@@ -54,11 +54,11 @@ ethDreamer (Mark): Before the fork, and then you'll have to recheck,
 
 14
 00:02:29.770 --> 00:02:33.229
-ethDreamer (Mark): But yeah, in terms of the dependent route, I don't know that we've reached a decision there.
+ethDreamer (Mark): But yeah, in terms of the dependent root, I don't know that we've reached a decision there.
 
 15
 00:02:34.090 --> 00:02:35.180
-ethDreamer (Mark): Potus.
+ethDreamer (Mark): Potuz.
 
 16
 00:02:35.690 --> 00:02:42.209
@@ -74,7 +74,7 @@ Potuz: we… I was raising this on a chat, but this is a common problem that we 
 
 19
 00:02:55.340 --> 00:03:06.850
-Potuz: And we use the dependent route to check that our head state is good. Otherwise, we drop, we ignore, or we regenerate a state to validate the object.
+Potuz: And we use the dependent root to check that our head state is good. Otherwise, we drop, we ignore, or we regenerate a state to validate the object.
 
 20
 00:03:07.270 --> 00:03:10.880
@@ -82,7 +82,7 @@ Potuz: And we make… we can make that decision more or less freely now.
 
 21
 00:03:11.300 --> 00:03:24.060
-Potuz: But, with this problem is that, if we are… if we see a reorg across the fork, and then the dependent route is not good, then we either regenerate for anything that we get.
+Potuz: But, with this problem is that, if we are… if we see a reorg across the fork, and then the dependent root is not good, then we either regenerate for anything that we get.
 
 22
 00:03:24.670 --> 00:03:27.729
@@ -158,7 +158,7 @@ terence: But I thought this was fixed, that we changed the committee cache from 
 
 40
 00:05:31.910 --> 00:05:42.000
-Potuz: Yeah, so the problem is that the dependent route is no longer valid. It's no longer what pins the duties.
+Potuz: Yeah, so the problem is that the dependent root is no longer valid. It's no longer what pins the duties.
 
 41
 00:05:43.120 --> 00:05:45.249
@@ -214,7 +214,7 @@ Potuz: You can fix it on the spec by having an extra fork, which is what we were
 
 54
 00:07:01.630 --> 00:07:06.279
-Mikhail Kalinin: Oh, it's just basically, no, it's just, it's, it's, it's gonna be a two-step work.
+Mikhail Kalinin: Oh, it's just basically, no, it's just, it's, it's, it's gonna be a two-step fork.
 
 55
 00:07:07.250 --> 00:07:11.590
@@ -270,7 +270,7 @@ ethDreamer (Mark): You can, but would you get the same validator set, like, the 
 
 68
 00:08:04.500 --> 00:08:19.669
-Potuz: Oh, no, the way you do this is you just… as said before, instead of using the… instead of using the dependent route right after you cross the fork, you just use the… sort of like the analog of the dependent route, but for the fork epoch.
+Potuz: Oh, no, the way you do this is you just… as said before, instead of using the… instead of using the dependent root right after you cross the fork, you just use the… sort of like the analog of the dependent root, but for the fork epoch.
 
 69
 00:08:22.090 --> 00:08:25.280
@@ -286,7 +286,7 @@ ethDreamer (Mark): Not sure.
 
 72
 00:08:30.020 --> 00:08:39.470
-Mikhail Kalinin: Yeah, is this even gonna be fine? If you're in a client, change the dependent route just for the fork EBOC to be, like, basically
+Mikhail Kalinin: Yeah, is this even gonna be fine? If you're in a client, change the dependent root just for the fork epoch to be, like, basically
 
 73
 00:08:39.590 --> 00:08:46.690
@@ -302,7 +302,7 @@ Potuz: Just use at the fork, like, right before… the slot right before the for
 
 76
 00:09:06.610 --> 00:09:11.439
-Mikhail Kalinin: Okay, I see. Yeah, and about the PQ registration fees, we are not…
+Mikhail Kalinin: Okay, I see. Yeah, and about the PQ registration freeze, we are not…
 
 77
 00:09:12.080 --> 00:09:16.770
@@ -318,7 +318,7 @@ Potuz: Just use… just… you can validate with the head state.
 
 80
 00:09:28.090 --> 00:09:32.760
-Potuz: As long as the dependent route Not for the…
+Potuz: As long as the dependent root Not for the…
 
 81
 00:09:32.880 --> 00:09:37.470
@@ -330,11 +330,11 @@ Potuz: is… it agrees with your head. And otherwise, you need to regenerate.
 
 83
 00:09:56.780 --> 00:10:04.020
-Potuz: So, just to make it clear, Mark, I might not be in clear, and Nico can tell me if Loadstart does more or less the same.
+Potuz: So, just to make it clear, Mark, I might not be in clear, and Nico can tell me if Lodestar does more or less the same.
 
 84
 00:10:04.370 --> 00:10:17.750
-Potuz: But today, you get some object, you look at your head, and you could have computed duty, say, two epochs ago, so you check that the dependent route for the given object
+Potuz: But today, you get some object, you look at your head, and you could have computed duty, say, two epochs ago, so you check that the dependent root for the given object
 
 85
 00:10:17.970 --> 00:10:20.570
@@ -362,7 +362,7 @@ Potuz: And if there was a reorg across the last epoch, which is across the fork,
 
 91
 00:10:52.650 --> 00:10:58.900
-Potuz: Keyed by the last route of the previous fork.
+Potuz: Keyed by the last root of the previous fork.
 
 92
 00:10:59.180 --> 00:11:01.739
@@ -370,7 +370,7 @@ Potuz: Or, if you don't cache, just regenerate.
 
 93
 00:11:03.090 --> 00:11:07.879
-ethDreamer (Mark): I think we'd have to cash, but… Yeah, so you're saying that…
+ethDreamer (Mark): I think we'd have to cache, but… Yeah, so you're saying that…
 
 94
 00:11:09.230 --> 00:11:11.569
@@ -382,7 +382,7 @@ ethDreamer (Mark): usually it's two epochs back, I think, to avoid a lot of reca
 
 96
 00:11:16.540 --> 00:11:31.100
-Potuz: Right, and now you're gonna have to do it for… at the fork, you're gonna have to, like, cache at the last block of the e-book. So whenever you do a… whenever you do cross-boundary regeneration, because you imported a block.
+Potuz: Right, and now you're gonna have to do it for… at the fork, you're gonna have to, like, cache at the last block of the epoch. So whenever you do a… whenever you do cross-boundary regeneration, because you imported a block.
 
 97
 00:11:31.730 --> 00:11:35.690
@@ -410,11 +410,11 @@ Mikhail Kalinin: And another option, I don't think if it makes sense to do, but 
 
 103
 00:12:09.200 --> 00:12:16.889
-Mikhail Kalinin: then we will not need to recompute the dependent route and make it depend on the fork EBOC, so it will kind of, like, be…
+Mikhail Kalinin: then we will not need to recompute the dependent root and make it depend on the fork epoch, so it will kind of, like, be…
 
 104
 00:12:18.090 --> 00:12:25.670
-Mikhail Kalinin: unnatural in that respect, but I'm not sure if it's fine to have no attestations, no blocks, like, for any book.
+Mikhail Kalinin: unnatural in that respect, but I'm not sure if it's fine to have no attestations, no blocks, like, for an epoch.
 
 105
 00:12:40.090 --> 00:12:54.460
@@ -426,11 +426,11 @@ Mikhail Kalinin: I'm pretty much sure it's gonna be, like, a… Implementation e
 
 107
 00:13:05.000 --> 00:13:25.230
-terence: I think in general, I think the takeaway here is that, like, even more than this, like, a lot of cash may be broken at the fork because of this invariant. I look at the present code, for example, we also have this total active balance cache that's also broken in a similar way because of a consolidation request that's happening across the fork.
+terence: I think in general, I think the takeaway here is that, like, even more than this, like, a lot of caches may be broken at the fork because of this invariant. I look at the Prysm code, for example, we also have this total active balance cache that's also broken in a similar way because of a consolidation request that's happening across the fork.
 
 108
 00:13:25.310 --> 00:13:36.270
-terence: And because of that, we got a different state route at the first block, so it's really probably worth looking into more, like, caches, that's, like, yeah, and do some deep study on this.
+terence: And because of that, we got a different state root at the first block, so it's really probably worth looking into more, like, caches, that's, like, yeah, and do some deep study on this.
 
 109
 00:13:40.440 --> 00:13:44.120
@@ -494,7 +494,7 @@ Dustin: Absolutely.
 
 124
 00:15:49.750 --> 00:16:00.050
-Dustin: In a way, that's gonna be a little hard to predict. And these are edge cases, and especially, especially POTUS, if most Bjorcs don't do… don't,
+Dustin: In a way, that's gonna be a little hard to predict. And these are edge cases, and especially, especially Potuz, if most reorgs don't do… don't,
 
 125
 00:16:00.900 --> 00:16:07.099
@@ -506,7 +506,7 @@ Dustin: I guess we find out. So, I mean…
 
 127
 00:16:11.680 --> 00:16:24.650
-Dustin: this is the kind of thing where the… one of the reasons, so to say, for Solvit and Spec, which I understand as a slogan has its trade-offs, and as an implementation practice has its trade-offs.
+Dustin: this is the kind of thing where the… one of the reasons, so to say, for solve it in spec, which I understand as a slogan has its trade-offs, and as an implementation practice has its trade-offs.
 
 128
 00:16:24.800 --> 00:16:39.180
@@ -530,7 +530,7 @@ ethDreamer (Mark): I… can I just ask the dumb question of whether it's even po
 
 133
 00:17:30.950 --> 00:17:36.240
-ethDreamer (Mark): Could we still make it dependent… the dependent route on the…
+ethDreamer (Mark): Could we still make it dependent… the dependent root on the…
 
 134
 00:17:36.640 --> 00:17:42.939
@@ -538,7 +538,7 @@ ethDreamer (Mark): Epoch before the fork transition by running the epoch before,
 
 135
 00:17:43.470 --> 00:17:48.569
-ethDreamer (Mark): prematurely through the Azar fork transition to get the…
+ethDreamer (Mark): prematurely through the Izar fork transition to get the…
 
 136
 00:17:48.730 --> 00:17:53.099
@@ -550,7 +550,7 @@ ethDreamer (Mark): Totally broken and not even a possibility to give this any mo
 
 138
 00:18:40.280 --> 00:18:48.819
-Parithosh Jayanthi: Okay, I think if we're not gonna be doing this on the spec, we could have to write some Osato tests and, go with that.
+Parithosh Jayanthi: Okay, I think if we're not gonna be doing this on the spec, we could have to write some Assertoor tests and, go with that.
 
 139
 00:18:49.580 --> 00:18:54.470
@@ -574,7 +574,7 @@ Potuz: No, no, no, it's just that it's the same issue, the dapplion… it's on t
 
 144
 00:19:17.820 --> 00:19:22.259
-Potuz: Then there's the issue of a proposer boost, that the spec explicitly uses the dependent route.
+Potuz: Then there's the issue of a proposer boost, that the spec explicitly uses the dependent root.
 
 145
 00:19:23.100 --> 00:19:26.149
@@ -618,7 +618,7 @@ ethDreamer (Mark): Like, things like, for example, the…
 
 155
 00:20:32.910 --> 00:20:40.680
-ethDreamer (Mark): the proposed a look-ahead array would lie. It would, like, temporarily be incorrect.
+ethDreamer (Mark): the proposer lookahead array would lie. It would, like, temporarily be incorrect.
 
 156
 00:20:41.830 --> 00:20:44.319
@@ -634,7 +634,7 @@ ethDreamer (Mark): The only way around that is to, again, prematurely run the st
 
 159
 00:21:00.610 --> 00:21:09.049
-Potuz: calculated. I think, Mark, there's two issues there at once in dappliance issue. One is validity of objects.
+Potuz: calculated. I think, Mark, there's two issues there at once in dapplion's issue. One is validity of objects.
 
 160
 00:21:09.290 --> 00:21:18.079
@@ -646,7 +646,7 @@ Potuz: And we need to test.
 
 162
 00:21:19.760 --> 00:21:29.110
-Potuz: But then there's this other one, which is fork choice. Whether clients will be applying Proposal Booster on a dependent route, which might be relevant.
+Potuz: But then there's this other one, which is fork choice. Whether clients will be applying proposer boost on a dependent root, which might be relevant.
 
 163
 00:21:29.710 --> 00:21:36.900
@@ -654,7 +654,7 @@ Potuz: I don't know. I tend to think that we can just ignore this issue of the p
 
 164
 00:21:37.400 --> 00:21:40.070
-Potuz: Being applied or not by a dependent route?
+Potuz: Being applied or not by a dependent root?
 
 165
 00:21:59.290 --> 00:22:07.999
@@ -674,7 +674,7 @@ Parithosh Jayanthi: I guess… yeah, I guess this makes sense to meet in person 
 
 169
 00:22:32.730 --> 00:22:36.950
-Parithosh Jayanthi: In itself, it's not a blocker to launch any ESA.Net Zero, or…
+Parithosh Jayanthi: In itself, it's not a blocker to launch any Izar devnet zero, or…
 
 170
 00:22:37.370 --> 00:22:40.349
@@ -698,7 +698,7 @@ Francesco D'Amato: 5 days from now, or so, like, end next week. We maybe cannot 
 
 175
 00:23:11.720 --> 00:23:18.990
-ethDreamer (Mark): I don't know that the… Does late registrations, like, like, depend on this dependent route?
+ethDreamer (Mark): I don't know that the… Does late registrations, like, like, depend on this dependent root?
 
 176
 00:23:19.260 --> 00:23:20.380
@@ -782,11 +782,11 @@ Francesco D'Amato: Or, I guess, even more optimistically, just try to aim for th
 
 196
 00:25:39.640 --> 00:25:43.419
-Francesco D'Amato: ready for Izer, but I think that, I mean, ideally, we wouldn't do that.
+Francesco D'Amato: ready for Izar, but I think that, I mean, ideally, we wouldn't do that.
 
 197
 00:25:43.600 --> 00:25:52.640
-Francesco D'Amato: So that's one thing, and then the other thing is, yeah, the cutoff decision, like, if we have a cutoff, then we also then need to restart the registrations at ISAR.
+Francesco D'Amato: So that's one thing, and then the other thing is, yeah, the cutoff decision, like, if we have a cutoff, then we also then need to restart the registrations at Izar.
 
 198
 00:25:52.960 --> 00:25:56.390
@@ -822,7 +822,7 @@ Francesco D'Amato: like, details, I would say the main decision is just, do we w
 
 206
 00:27:05.940 --> 00:27:11.860
-Potuz: I think we're… Not going to avoid the general cash breakage at the fork.
+Potuz: I think we're… Not going to avoid the general cache breakage at the fork.
 
 207
 00:27:12.190 --> 00:27:17.629
@@ -918,7 +918,7 @@ Ben Edgington: Oh, yeah, yeah, kind of dumb question, because, I mean, I probabl
 
 230
 00:30:07.450 --> 00:30:16.540
-Ben Edgington: cut off registrations, processing, like, 4 days, 1,000 epochs before the ISAR upgrade.
+Ben Edgington: cut off registrations, processing, like, 4 days, 1,000 epochs before the Izar upgrade.
 
 231
 00:30:16.700 --> 00:30:23.419
@@ -986,7 +986,7 @@ Justin Traglia: That will observe an attack before.
 
 247
 00:31:32.510 --> 00:31:33.860
-Justin Traglia: We ship Iceland.
+Justin Traglia: We ship Izar.
 
 248
 00:31:37.890 --> 00:31:49.459
@@ -998,7 +998,7 @@ Potuz: Operators are going to be late. This is going to happen.
 
 250
 00:31:54.580 --> 00:32:02.510
-Potuz: So we're putting the stress on the happy kids. That's why my preferred method was the deposit contract, and just have it ready.
+Potuz: So we're putting the stress on the happy case. That's why my preferred method was the deposit contract, and just have it ready.
 
 251
 00:32:18.370 --> 00:32:19.819
@@ -1034,7 +1034,7 @@ Kevaundray Wedderburn: Yeah, I'm just reading Francesco's, points. It seems like
 
 259
 00:33:30.010 --> 00:33:34.440
-Kevaundray Wedderburn: And just having the slate registration mechanism seems…
+Kevaundray Wedderburn: And just having the late registration mechanism seems…
 
 260
 00:33:35.740 --> 00:33:41.370
@@ -1058,7 +1058,7 @@ ethDreamer (Mark): Like, all of this… yeah, this is to save them the hassle of
 
 265
 00:34:11.020 --> 00:34:19.130
-ethDreamer (Mark): Having to wait the withdrawal queue, and having to wait the… the, like, the week subjectivity deposit queue?
+ethDreamer (Mark): Having to wait the withdrawal queue, and having to wait the… the, like, the weak subjectivity deposit queue?
 
 266
 00:34:19.810 --> 00:34:26.780
@@ -1118,7 +1118,7 @@ ethDreamer (Mark): I mean, that's… That's a good thing, though.
 
 280
 00:35:54.490 --> 00:36:00.540
-ethDreamer (Mark): I mean, we're fine if the deposit key was long and validators are flooding in to add more security to the PQ side.
+ethDreamer (Mark): I mean, we're fine if the deposit queue was long and validators are flooding in to add more security to the PQ side.
 
 281
 00:36:01.910 --> 00:36:07.810
@@ -1182,7 +1182,7 @@ Dima Gusakov | Lido: Enabling deposit contract, but in a way that really works w
 
 296
 00:37:53.710 --> 00:38:06.440
-Dima Gusakov | Lido: like, deposit front run mitigations and stuff like that, I would rather vote for that, but definitely will not vote for the slate registrations, because, I mean, it breaks too much of a stuff, and the work on the
+Dima Gusakov | Lido: like, deposit front run mitigations and stuff like that, I would rather vote for that, but definitely will not vote for the late registrations, because, I mean, it breaks too much of a stuff, and the work on the
 
 297
 00:38:06.870 --> 00:38:20.909
@@ -1202,7 +1202,7 @@ Dima Gusakov | Lido: Before the fact, before the fork.
 
 301
 00:38:50.470 --> 00:38:55.759
-Dima Gusakov | Lido: So I'm against the slate registrations, because it's… it will be terrible to support on the protocol side.
+Dima Gusakov | Lido: So I'm against the late registrations, because it's… it will be terrible to support on the protocol side.
 
 302
 00:39:00.860 --> 00:39:01.739
@@ -1306,7 +1306,7 @@ ethDreamer (Mark): definitively, it would be more opinions from more operators, 
 
 327
 00:42:09.860 --> 00:42:19.209
-ethDreamer (Mark): And, like, what kind of Validator set are we looking at post the ISAR fork? Because that determines how badly we need people to do this roundabout way of
+ethDreamer (Mark): And, like, what kind of Validator set are we looking at post the Izar fork? Because that determines how badly we need people to do this roundabout way of
 
 328
 00:42:19.530 --> 00:42:23.460
@@ -1314,7 +1314,7 @@ ethDreamer (Mark): Getting back in versus waiting for the deposit.
 
 329
 00:42:24.320 --> 00:42:36.999
-Potuz: But Mark, it seems to me that the problem is even worse. Like, what I'm interpreting from what Jim is saying is that even people that don't expect to even use this system, they need to account for the fact that the system would exist.
+Potuz: But Mark, it seems to me that the problem is even worse. Like, what I'm interpreting from what Dima is saying is that even people that don't expect to even use this system, they need to account for the fact that the system would exist.
 
 330
 00:42:37.580 --> 00:42:38.210
@@ -1370,7 +1370,7 @@ Dima Gusakov | Lido: like, too limited time window for me to even figure out. I 
 
 343
 00:43:37.630 --> 00:43:49.839
-Dima Gusakov | Lido: So, the best way right now is to have the registration contract as soon as possible, and we are, like, in touch with Potus and trying to time all of our steps so that by January 20th.
+Dima Gusakov | Lido: So, the best way right now is to have the registration contract as soon as possible, and we are, like, in touch with Potuz and trying to time all of our steps so that by January 20th.
 
 344
 00:43:50.010 --> 00:43:56.890
@@ -1394,7 +1394,7 @@ Francesco D'Amato: his understanding is, like, this does not include the registr
 
 349
 00:44:47.250 --> 00:44:54.520
-Francesco D'Amato: give an update on, like, what is the thinking there, on, like, whether the registry is part… yeah, the HESA registry, like, whether that's part of that.
+Francesco D'Amato: give an update on, like, what is the thinking there, on, like, whether the registry is part… yeah, the Heze registry, like, whether that's part of that.
 
 350
 00:44:54.520 --> 00:45:04.999
@@ -1574,7 +1574,7 @@ ethDreamer (Mark): less validators at the actual transition, even if… even if 
 
 394
 00:50:31.680 --> 00:50:33.290
-Justin Traglia: Otis, you're gonna go first.
+Justin Traglia: Potuz, you're gonna go first.
 
 395
 00:50:34.740 --> 00:50:45.710
@@ -1582,11 +1582,11 @@ Potuz: Oh, I just wanted to add this clarification that already Francesco said, 
 
 396
 00:50:45.830 --> 00:51:02.090
-Potuz: even if we do it, like, I mean, I don't want to have it in HEZ, and if we deploy it after Izar, then I also don't want to have it at deployment time. That'll be putting that registry in the hot path. If it's easy to do, if it's cheap to do, okay, let's do it.
+Potuz: even if we do it, like, I mean, I don't want to have it in Heze, and if we deploy it after Izar, then I also don't want to have it at deployment time. That'll be putting that registry in the hot path. If it's easy to do, if it's cheap to do, okay, let's do it.
 
 397
 00:51:02.090 --> 00:51:12.739
-Potuz: But, if it's any sort of complexity, I would just remove… completely remove this, because it's not about front-running protection, and it can be added later. I think Barnabe said the same thing.
+Potuz: But, if it's any sort of complexity, I would just remove… completely remove this, because it's not about front-running protection, and it can be added later. I think Barnabé said the same thing.
 
 398
 00:51:12.740 --> 00:51:24.629
@@ -1634,7 +1634,7 @@ Potuz: I think we should keep the requests.
 
 409
 00:52:27.850 --> 00:52:35.779
-Potuz: And keep everything on the EL side as well. And if we have the contract ready by ISAR, great, and if we don't, we just ship it later.
+Potuz: And keep everything on the EL side as well. And if we have the contract ready by Izar, great, and if we don't, we just ship it later.
 
 410
 00:52:36.400 --> 00:52:41.450
@@ -1706,7 +1706,7 @@ ethDreamer (Mark): My understanding is that the whole deposit churn…
 
 427
 00:54:08.690 --> 00:54:12.910
-ethDreamer (Mark): And, like, the whole week's subjectivity… issue.
+ethDreamer (Mark): And, like, the whole weak subjectivity… issue.
 
 428
 00:54:14.110 --> 00:54:22.630
@@ -1718,7 +1718,7 @@ ethDreamer (Mark): Could we accelerate?
 
 430
 00:54:26.460 --> 00:54:36.159
-ethDreamer (Mark): like, this is… this, I guess, is for weak sensitivity security for new syncing nodes, essentially, and long-range attacks, if my understanding is correct. And we've already…
+ethDreamer (Mark): like, this is… this, I guess, is for weak subjectivity security for new syncing nodes, essentially, and long-range attacks, if my understanding is correct. And we've already…
 
 431
 00:54:36.700 --> 00:54:42.070
@@ -1738,7 +1738,7 @@ ethDreamer (Mark): And a deposit Or is that just unacceptable?
 
 435
 00:55:01.780 --> 00:55:06.350
-Justin Traglia: I mean, I'd prefer not to change the train limits just for simplicity, as it's just one…
+Justin Traglia: I mean, I'd prefer not to change the churn limits just for simplicity, as it's just one…
 
 436
 00:55:07.050 --> 00:55:10.450
@@ -1746,7 +1746,7 @@ Justin Traglia: more thing to think about. I would support
 
 437
 00:55:11.230 --> 00:55:18.520
-Justin Traglia: Getting rid of the unregistered withdrawal delay thing that we have of, like, 70 days, like Potus just alluded to.
+Justin Traglia: Getting rid of the unregistered withdrawal delay thing that we have of, like, 70 days, like Potuz just alluded to.
 
 438
 00:55:19.140 --> 00:55:20.200
@@ -1798,11 +1798,11 @@ Mikhail Kalinin: Reset the delay to a usual delay once we finalize after the for
 
 450
 00:56:31.310 --> 00:56:36.370
-Mikhail Kalinin: yet another routine in the process e-book, or something like that. I will just share that DV.
+Mikhail Kalinin: yet another routine in the process epoch, or something like that. I will just share that DV.
 
 451
 00:56:36.930 --> 00:56:44.360
-Mikhail Kalinin: The fork EPOC is finalized, and reset the delay of all Validators that has exited… have exited at the fork.
+Mikhail Kalinin: The fork epoch is finalized, and reset the delay of all Validators that has exited… have exited at the fork.
 
 452
 00:56:45.060 --> 00:56:49.949
@@ -1890,7 +1890,7 @@ ethDreamer (Mark): like, we finalized the API for the deposit contract.
 
 473
 00:58:45.920 --> 00:58:55.470
-ethDreamer (Mark): And then we have the execution layer operations defined in ISR and have the Consensus layer ready to process those, even if the contract isn't launched.
+ethDreamer (Mark): And then we have the execution layer operations defined in Izar and have the Consensus layer ready to process those, even if the contract isn't launched.
 
 474
 00:58:55.840 --> 00:59:03.040
@@ -1970,7 +1970,7 @@ ignacio: Or not.
 
 493
 01:01:09.510 --> 01:01:17.140
-ignacio: I think that's the main… reason why we wanted late per registration, because it has a higher EQ
+ignacio: I think that's the main… reason why we wanted late preregistration, because it has a higher EQ
 
 494
 01:01:17.280 --> 01:01:18.850
@@ -1978,7 +1978,7 @@ ignacio: Great, right?
 
 495
 01:01:19.880 --> 01:01:25.760
-ignacio: At least this was my understanding of the logic between labor registrations versus the new deposit contract.
+ignacio: At least this was my understanding of the logic between late preregistrations versus the new deposit contract.
 
 496
 01:01:27.560 --> 01:01:44.379
@@ -2002,7 +2002,7 @@ ethDreamer (Mark): The… the deposit contract? The original deposit con… are 
 
 501
 01:02:06.660 --> 01:02:12.940
-Kevaundray Wedderburn: No, the P2 registration contract versus the new deposit contract.
+Kevaundray Wedderburn: No, the PQ registration contract versus the new deposit contract.
 
 502
 01:02:14.580 --> 01:02:19.369
@@ -2146,7 +2146,7 @@ Fredrik: So I would be very surprised if they didn't. I think for me, the main c
 
 537
 01:05:47.470 --> 01:05:53.190
-Fredrik: Homestakers, like… small dapp node.
+Fredrik: Homestakers, like… small DAppNode.
 
 538
 01:05:53.730 --> 01:05:58.469
@@ -2194,7 +2194,7 @@ Dima Gusakov | Lido: even consider this as a blocker. What is a blocker is…
 
 549
 01:07:03.890 --> 01:07:08.930
-Dima Gusakov | Lido: as Kevin is mentioning in the chat, is how long would it take to generate keys
+Dima Gusakov | Lido: as Kev is mentioning in the chat, is how long would it take to generate keys
 
 550
 01:07:09.300 --> 01:07:16.710
@@ -2202,7 +2202,7 @@ Dima Gusakov | Lido: And, is the key generation process safe? Because you all mi
 
 551
 01:07:17.060 --> 01:07:22.890
-Dima Gusakov | Lido: during DAFCON in Thailand, and there was a bug in ETeposit CLI,
+Dima Gusakov | Lido: during Devcon in Thailand, and there was a bug in ETH deposit CLI,
 
 552
 01:07:23.060 --> 01:07:28.890
@@ -2230,7 +2230,7 @@ Dima Gusakov | Lido: node operators to actually generate keys. And yes, for… g
 
 558
 01:08:08.090 --> 01:08:16.149
-Dima Gusakov | Lido: Even I, myself, I don't have, like, 50, 90 to generate my wonderful 20 keys that I'm currently running in CSF.
+Dima Gusakov | Lido: Even I, myself, I don't have, like, 5090 to generate my wonderful 20 keys that I'm currently running in CSM.
 
 559
 01:08:22.020 --> 01:08:26.179
@@ -2242,7 +2242,7 @@ ethDreamer (Mark): Just in case you need another benchmark.
 
 561
 01:08:35.899 --> 01:08:51.309
-Ben Edgington: Yeah, I… I don't know whether this is being discussed elsewhere, so there seems to be a lot of shared context I'm missing. I thought I was across all of the things, but apparently not. Late registrations are registrations after the eyes are fork for people who are catching up.
+Ben Edgington: Yeah, I… I don't know whether this is being discussed elsewhere, so there seems to be a lot of shared context I'm missing. I thought I was across all of the things, but apparently not. Late registrations are registrations after the Izar fork for people who are catching up.
 
 562
 01:08:51.539 --> 01:09:01.679
@@ -2258,7 +2258,7 @@ Ben Edgington: It seems to be more or less equivalent. I mean, either Izar is PQ
 
 565
 01:09:14.260 --> 01:09:16.160
-Potuz: sent by an ACDXA execution address.
+Potuz: sent by an ECDSA execution address.
 
 566
 01:09:16.160 --> 01:09:16.709
@@ -2326,15 +2326,15 @@ Ben Edgington: Planning to fail in the registration process, Which seems to be�
 
 582
 01:10:44.920 --> 01:10:48.239
-Ben Edgington: We don't know we're gonna need it yet, so let's… let's Yanni it.
+Ben Edgington: We don't know we're gonna need it yet, so let's… let's YAGNI it.
 
 583
 01:10:54.540 --> 01:11:03.320
-Justin Traglia: Okay, who is championing… championing the, new registration contract stuff? Is that Ignacio and POTUS at this point?
+Justin Traglia: Okay, who is championing… championing the, new registration contract stuff? Is that Ignacio and Potuz at this point?
 
 584
 01:11:04.900 --> 01:11:09.049
-Potuz: the registration contract, I think, is, Tao, Tao Lepton.
+Potuz: the registration contract, I think, is, Tau, Taulepton.
 
 585
 01:11:10.400 --> 01:11:11.110
@@ -2386,7 +2386,7 @@ ethDreamer (Mark): Execution request, but if he already did it…
 
 597
 01:12:01.370 --> 01:12:11.499
-Potuz: Yeah, so the request, it's trivial to add. So the code that was removed was… was the… had the request for… with the classical pub key.
+Potuz: Yeah, so the request, it's trivial to add. So the code that was removed was… was the… had the request for… with the classical pubkey.
 
 598
 01:12:12.620 --> 01:12:14.120
@@ -2398,7 +2398,7 @@ Justin Traglia: I mean, I don't recall.
 
 600
 01:12:19.450 --> 01:12:28.640
-Potuz: I thought it was… I thought we moved this. We had… we had a branch, which was the… the PQ Gaspar branch, that had the request, and they were already the correct requests.
+Potuz: I thought it was… I thought we moved this. We had… we had a branch, which was the… the PQ Gasper branch, that had the request, and they were already the correct requests.
 
 601
 01:12:29.550 --> 01:12:32.699
@@ -2418,7 +2418,7 @@ Justin Traglia: I don't know, we haven't removed it.
 
 605
 01:12:37.920 --> 01:12:41.540
-ethDreamer (Mark): But I can make a period of Izar to do this if we want.
+ethDreamer (Mark): But I can make a PR to Izar to do this if we want.
 
 606
 01:12:43.630 --> 01:12:45.179
@@ -2426,7 +2426,7 @@ ethDreamer (Mark): Okay, I'll do that.
 
 607
 01:12:45.580 --> 01:12:52.650
-Francesco D'Amato: I mean, what I meant is, like, these were the requests for, like, the VRF route is packed into a signature, like, just reusing the old contract.
+Francesco D'Amato: I mean, what I meant is, like, these were the requests for, like, the VRF root is packed into a signature, like, just reusing the old contract.
 
 608
 01:12:52.940 --> 01:12:58.469
@@ -2442,7 +2442,7 @@ Justin Traglia: What you're saying is correct.
 
 611
 01:13:17.200 --> 01:13:29.379
-Kevaundray Wedderburn: But Potus, why does the new deposit contract need to be ready before I-Star? Couldn't you just have another fork after I-Star that adds it in with the request?
+Kevaundray Wedderburn: But Potuz, why does the new deposit contract need to be ready before I-Star? Couldn't you just have another fork after I-Star that adds it in with the request?
 
 612
 01:13:29.980 --> 01:13:32.679
@@ -2478,7 +2478,7 @@ Potuz: It requires a fork on the EL to… because we can't really, like, say wha
 
 620
 01:14:28.480 --> 01:14:33.140
-ethDreamer (Mark): Okay, but… so then we just need the ISAR fork of the EL.
+ethDreamer (Mark): Okay, but… so then we just need the Izar fork of the EL.
 
 621
 01:14:33.270 --> 01:14:40.009
@@ -2538,7 +2538,7 @@ ethDreamer (Mark): Yeah, so then it's not a CL fork, it's… yeah, we just… Wh
 
 635
 01:15:35.490 --> 01:15:48.350
-ethDreamer (Mark): Unless… unless… are we… I mean, are we… we should back up and just ask, like, are we buying anything here by… well, we are. We're buying all the fork boilerplate machinery for adding a small execution request by bundling this with Azar.
+ethDreamer (Mark): Unless… unless… are we… I mean, are we… we should back up and just ask, like, are we buying anything here by… well, we are. We're buying all the fork boilerplate machinery for adding a small execution request by bundling this with Izar.
 
 636
 01:15:49.550 --> 01:15:53.720
@@ -2558,7 +2558,7 @@ ethDreamer (Mark): It's kind of the equivalent of if we had… put…
 
 640
 01:16:08.710 --> 01:16:15.640
-ethDreamer (Mark): Heze, this has a changes for the… Just the PQ…
+ethDreamer (Mark): Heze, the Heze changes for the… Just the PQ…
 
 641
 01:16:16.260 --> 01:16:18.900
@@ -2578,7 +2578,7 @@ ethDreamer (Mark): It doesn't need to be…
 
 645
 01:16:48.340 --> 01:16:53.970
-ethDreamer (Mark): all that needs to be done is what gets passed on over to the CO.
+ethDreamer (Mark): all that needs to be done is what gets passed on over to the CL.
 
 646
 01:16:56.630 --> 01:17:01.170
@@ -2726,7 +2726,7 @@ ethDreamer (Mark): I hope that's clear. I don't know.
 
 682
 01:20:46.150 --> 01:20:47.490
-ethDreamer (Mark): Just sticking out loud.
+ethDreamer (Mark): Just thinking out loud.
 
 683
 01:20:54.190 --> 01:21:01.499
@@ -2766,7 +2766,7 @@ ethDreamer (Mark): Decoupling these things, or, like, freezing that interface is
 
 692
 01:21:58.920 --> 01:22:02.620
-ethDreamer (Mark): I agree with Potus that the request type is trivial. I can't think of, like…
+ethDreamer (Mark): I agree with Potuz that the request type is trivial. I can't think of, like…
 
 693
 01:22:02.740 --> 01:22:06.830
@@ -2786,7 +2786,7 @@ ethDreamer (Mark): does that even change what the request type is, based on what
 
 697
 01:22:30.820 --> 01:22:36.489
-Justin Traglia: So, POTUS, for the request type, I mean, do we still want withdrawal credentials, for example, or should we have.
+Justin Traglia: So, Potuz, for the request type, I mean, do we still want withdrawal credentials, for example, or should we have.
 
 698
 01:22:36.490 --> 01:22:38.040
@@ -2862,7 +2862,7 @@ Justin Traglia: deposit request and top-up request, for example. Like, why do yo
 
 716
 01:24:01.890 --> 01:24:08.629
-Justin Traglia: submit a VRF route, and a maximum effective balance, and whatnot for a top-up.
+Justin Traglia: submit a VRF root, and a maximum effective balance, and whatnot for a top-up.
 
 717
 01:24:08.630 --> 01:24:22.930
@@ -2890,7 +2890,7 @@ Justin Traglia: Is it fair to say that late registrations is not going to be a t
 
 723
 01:24:55.650 --> 01:24:59.180
-Justin Traglia: Maybe a question for Francesco and Ben and Potus.
+Justin Traglia: Maybe a question for Francesco and Ben and Potuz.
 
 724
 01:24:59.180 --> 01:25:00.919
@@ -2954,7 +2954,7 @@ ethDreamer (Mark): Call it whatever we want.
 
 739
 01:26:26.460 --> 01:26:31.390
-Justin Traglia: Not a UN16, personally, just because it makes things simpler not having to convert.
+Justin Traglia: Not a Uint16, personally, just because it makes things simpler not having to convert.
 
 740
 01:26:31.740 --> 01:26:32.739
@@ -2966,11 +2966,11 @@ ethDreamer (Mark): I'll make the PR with those changes then.
 
 742
 01:26:42.860 --> 01:26:44.050
-Justin Traglia: Sorry, Tima.
+Justin Traglia: Sorry, Dima.
 
 743
 01:26:48.750 --> 01:26:52.000
-Justin Traglia: Potus is saying that isTopUp is not needed also.
+Justin Traglia: Potuz is saying that isTopUp is not needed also.
 
 744
 01:26:54.370 --> 01:26:56.160

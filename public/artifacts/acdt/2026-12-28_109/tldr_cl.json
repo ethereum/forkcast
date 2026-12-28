@@ -7,69 +7,74 @@
         "highlight": "Dependent root invariant breaks at Izar fork boundary; risks peer-scoring splits if clients drop invalid attestations"
       },
       {
-        "timestamp": "00:06:04",
+        "timestamp": "00:05:52",
         "highlight": "Proposal: special-case the fork epoch's dependent root to use last slot of previous fork rather than two epochs back"
       },
       {
         "timestamp": "00:13:05",
-        "highlight": "Consensus: absorb complexity in client implementations, not spec; tests required to cover fork-boundary cache invalidation"
+        "highlight": "terence: other caches (e.g. total active balance) also break across the fork; Dustin warns implementation-level handling adds hard-to-test edge cases"
+      },
+      {
+        "timestamp": "00:18:40",
+        "highlight": "Leaning (dapplion, Justin in chat): absorb complexity in clients, not spec; tests requested (consensus-specs#6113, Assertoor); proposer-boost question tabled for Berlin"
       }
     ],
     "izar_late_registrations_vs_deposit_contract": [
       {
-        "timestamp": "00:29:26",
+        "timestamp": "00:30:31",
+        "highlight": "Justin confirmed moving away from the last ACDC's ~1,000-epoch registration cutoff (no mini-fork before Izar); this was tied to late registrations, and keeping the cutoff was reopened in chat later"
+      },
+      {
+        "timestamp": "00:36:26",
         "highlight": "Lido opposes late registrations: reviving exited validators breaks validator lifecycle assumptions across oracles and infra"
       },
       {
-        "timestamp": "00:40:35",
-        "highlight": "Preferred path: ship Izar without deposit contract; populate EL registry post-fork once validator set is fixed; deploy contract ~1 month later"
+        "timestamp": "00:47:53",
+        "highlight": "Dima (Lido) proposal, Mark agreeing: ship Izar without the deposit contract, populate the EL registry after Izar while the validator set is fixed, then deploy; Lido can live without deposits for 'a month or two'"
       },
       {
-        "timestamp": "01:09:54",
-        "highlight": "Leaning toward dropping late registrations (PR 6104); need Coinbase and other large operator input before final decision"
+        "timestamp": "00:55:07",
+        "highlight": "Justin would support dropping the ~70-day unregistered withdrawal delay so exited validators can queue for the new deposit contract immediately"
+      },
+      {
+        "timestamp": "01:09:53",
+        "highlight": "Leaning toward dropping late registrations (PR 6104) after Ben's 'safe and simple' push; need Coinbase and other large operator input before final decision"
+      }
+    ],
+    "operator_readiness": [
+      {
+        "timestamp": "01:06:52",
+        "highlight": "Dima: key generation time and safety are the real blockers, not the registration itself; Kev's chat benchmark: XMSS keygen ~3 h on a Ryzen 9 7950X3D, ~5 min on an RTX 5090"
       }
     ],
     "izar_deposit_contract_api": [
       {
-        "timestamp": "01:13:11",
-        "highlight": "CL request type for new deposit contract is trivial; freeze interface in Izar so post-fork contract deployment requires only an EL fork, not a full CL fork"
+        "timestamp": "01:13:17",
+        "highlight": "CL request type for new deposit contract is trivial; freeze interface in Izar so post-fork contract deployment requires only an EL fork, not a full CL fork; Justin finds freezing it in ~2 weeks rushed"
       },
       {
         "timestamp": "01:26:11",
-        "highlight": "Draft request struct: pubkey (XMSSPubkey), vrf_root, execution_address, sweep_threshold (not Uint16), amount; is_topup field dropped"
+        "highlight": "Draft request struct: pubkey (XMSSPubkey), vrf_root, execution_address, sweep_threshold, amount; Justin prefers naming it max effective balance and not a Uint16; is_topup field dropped"
       }
     ]
   },
   "action_items": [
     {
-      "timestamp": "00:16:13",
-      "action": "Add consensus-spec tests for fork-boundary cache/dependent-root edge cases",
-      "owner": "Justin Traglia / CL teams"
+      "timestamp": "00:18:40",
+      "action": "Add tests for the Izar upgrade-epoch dependent-root/cache edge cases (dapplion's consensus-specs#6113; Assertoor tests if no spec change)",
+      "owner": "Lion dapplion / Parithosh Jayanthi"
     },
     {
-      "timestamp": "01:12:45",
-      "action": "Open PR to Izar consensus-specs with CL deposit request type (no is_topup, correct sweep_threshold field)",
+      "timestamp": "00:53:34",
+      "action": "Review consensus-specs#6104 and confirm whether late registrations would delay Lido",
+      "owner": "Dima Gusakov (Lido)"
+    },
+    {
+      "timestamp": "01:12:43",
+      "action": "Open PR to Izar consensus-specs with CL deposit request type (no is_topup, revised sweep_threshold field)",
       "owner": "ethDreamer (Mark)"
     }
   ],
-  "decisions": [
-    {
-      "timestamp": "00:13:05",
-      "decision": "Dependent-root / cache breakage at Izar fork handled in client implementations, not spec"
-    },
-    {
-      "timestamp": "00:30:37",
-      "decision": "No pre-registration cutoff mini-fork before Izar; clients handle cache invalidation instead"
-    },
-    {
-      "timestamp": "01:09:54",
-      "decision": "Late registrations (PR 6104) will not be merged; deposit contract route preferred post-Izar"
-    }
-  ],
-  "targets": [
-    {
-      "timestamp": "01:04:40",
-      "target": "PQ deposit contract to launch ~1 month after Izar fork (Lido confirmed acceptable)"
-    }
-  ]
+  "decisions": [],
+  "targets": []
 }

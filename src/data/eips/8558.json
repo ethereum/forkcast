@@ -8,6 +8,8 @@
   "category": "Core",
   "createdDate": "2026-12-11",
   "discussionLink": "https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718",
+  "reviewer": "bot",
+  "layer": "CL",
   "requires": [
     7251,
     7732,
@@ -27,8 +29,65 @@
           "date": "2026-12-22"
         }
       ],
-      "isHeadliner": true
+      "isHeadliner": true,
+      "presentationHistory": [
+        {
+          "type": "presentation",
+          "call": "acdc/193",
+          "date": "2026-12-10",
+          "timestamp": 3709
+        },
+        {
+          "type": "headliner_presentation",
+          "call": "acdc/194",
+          "date": "2026-12-22",
+          "timestamp": 1512
+        }
+      ],
+      "champions": [
+        {
+          "name": "Francesco D'Amato",
+          "discord": "fradamt"
+        }
+      ]
     }
   ],
-  "tradeoffs": null
+  "laymanDescription": "Quantum-resistant signatures are much larger than today's and can't yet be combined, so blocks can't fit one from every validator. Under this proposal, the largest validators vote in every round while the rest take turns in a small rotating group. Everyone can still propose blocks and earns the same on average. It is meant as a temporary step.",
+  "stakeholderImpacts": {
+    "endUsers": {
+      "description": "No change to how transactions work. Finality is backed by less stake while only the largest validators' votes count toward it."
+    },
+    "appDevs": {
+      "description": "No contract changes. Applications relying on sync-committee light clients need an alternative, since sync committees are removed."
+    },
+    "walletDevs": {
+      "description": "No direct impact."
+    },
+    "toolingInfra": {
+      "description": "Monitoring must check whether a validator was selected before flagging a missed attestation. Reward estimates must handle infrequent, scaled payments."
+    },
+    "layer2s": {
+      "description": "No direct impact."
+    },
+    "stakersNodes": {
+      "description": "Validators must register post-quantum keys before the fork or be exited. Smaller validators attest less often; signers must never reuse a one-time key."
+    },
+    "clClients": {
+      "description": "Must implement core and orbit selection, scaled rewards, core-only finality and fork choice, unaggregated attestations, and the fork transition."
+    },
+    "elClients": {
+      "description": "Mostly a consensus-layer change. The EIP specifies system contracts for preregistrations and voluntary exits, though their removal has been proposed."
+    }
+  },
+  "benefits": [
+    "Moves consensus to post-quantum signatures without waiting for new proof-aggregation technology",
+    "Every active, unslashed validator can still propose blocks, preserving proposer-level censorship resistance",
+    "Keeps 32 ETH entry permissionless, with smaller validators earning the same attestation rewards on average"
+  ],
+  "tradeoffs": [
+    "Only the largest validators count toward finality and fork choice, so less stake secures the chain",
+    "Voting power becomes more concentrated, weakening censorship resistance at the fork-choice level",
+    "Smaller validators face more variable rewards, and each missed attestation costs them more",
+    "Signatures are carried individually rather than aggregated, increasing block size and bandwidth"
+  ]
 }

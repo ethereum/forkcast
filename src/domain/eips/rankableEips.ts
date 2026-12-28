@@ -6,6 +6,12 @@ import { getForkRelationship } from '../../utils/eip';
 export const RANK_FORK = 'hegota';
 
 /**
+ * Whether the fork is at the stage where scoping preferences are being gathered. While
+ * false, the rank page says so and shows a placeholder in place of its list of EIPs.
+ */
+export const RANKING_OPEN: boolean = false;
+
+/**
  * Only EIPs whose inclusion is still undecided. Once an EIP is SFI'd
  * (`Scheduled`) it is locked into the fork and there is nothing left to rank —
  * that applies to headliners (EIP-7805) and non-headliners (EIP-8141) alike.

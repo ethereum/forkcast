@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useNavigate } from "./navigation";
 import { EIP } from "../types/eip";
 import {
   getLaymanTitle,
@@ -8,7 +7,7 @@ import {
 } from "../utils/eip";
 import { useAnalytics } from "../hooks/useAnalytics";
 import { groupByCategory } from "../domain/eips/eipCategories";
-import { getRankableEips } from "../domain/eips/rankableEips";
+import { getRankableEips, RANKING_OPEN } from "../domain/eips/rankableEips";
 import { EipDrawer } from "./eip/EipDrawer";
 import { decodeRankingsHash, encodeRankingsHash } from "../utils/rankShare";
 
@@ -68,7 +67,7 @@ const TIER_IDS = TIERS.map((tier) => tier.id);
 
 const STORAGE_KEY = "hegota-rankings";
 
-// The unranked starting board: active Hegota EIPs, minus selected headliners
+// The unranked starting board: active EIPs, minus selected headliners
 const buildTierItems = (): TierItem[] =>
   getRankableEips().map((eip) => ({
     id: `eip-${eip.id}`,
@@ -117,7 +116,6 @@ const getItemDisplayId = (item: TierItem): string => {
 };
 
 const RankPage: React.FC = () => {
-  const navigate = useNavigate();
   const { trackEvent } = useAnalytics();
   const [items, setItems] = useState<TierItem[]>([]);
   const [draggedItem, setDraggedItem] = useState<string | null>(null);
@@ -145,7 +143,7 @@ const RankPage: React.FC = () => {
     typeof window !== "undefined" &&
     ("ontouchstart" in window || navigator.maxTouchPoints > 0);
 
-  // Initialize with active Hegota EIPs (excluding selected headliners)
+  // Initialize with active EIPs (excluding selected headliners)
   useEffect(() => {
     const allItems = buildTierItems();
 
@@ -497,7 +495,7 @@ const RankPage: React.FC = () => {
     ctx.textBaseline = "middle";
 
     // Title in the center with date
-    const titleText = "Hegot\u00e1 EIP Rankings";
+    const titleText = "EIP Rankings";
     const titleFont = `${13 * scale}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
     const dateFont = `${13 * scale}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
 
@@ -549,7 +547,7 @@ const RankPage: React.FC = () => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "hegota-rankings.png";
+        a.download = "eip-rankings.png";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -699,19 +697,27 @@ const RankPage: React.FC = () => {
       <div className="bg-white border-b border-slate-200 dark:bg-slate-800 dark:border-slate-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center h-auto py-3 sm:flex-row sm:justify-center sm:items-center sm:h-16 sm:py-0 relative">
-            <button
-              onClick={() => navigate("/upgrade/hegota")}
-              className="mb-2 sm:mb-0 sm:absolute sm:left-0 sm:top-1/2 sm:-translate-y-1/2 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 transition-colors"
-            >
-              ← Back to Hegotá
-            </button>
             <h1 className="font-semibold text-slate-900 dark:text-slate-100 text-center truncate max-w-full overflow-hidden text-base sm:text-xl">
-              Hegotá Tier Maker
+              EIP Tier Maker
             </h1>
           </div>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {!RANKING_OPEN && (
+          <div
+            role="note"
+            className="mb-8 rounded border border-amber-200 bg-amber-50 p-4 dark:border-amber-700/40 dark:bg-amber-900/10"
+          >
+            <p className="text-sm font-medium text-amber-900 dark:text-amber-100">
+              Rankings are currently closed
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-amber-800 dark:text-amber-200">
+              This tool is for gathering scoping preferences from client teams and the community.
+              It isn't in use right now, but will return for a future upgrade.
+            </p>
+          </div>
+        )}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Tiers */}
           <div className="flex flex-col gap-4">
@@ -765,10 +771,8 @@ const RankPage: React.FC = () => {
               {isInstructionsExpanded && (
                 <div className="px-4 pb-4">
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                    Users, node operators, app developers, core developers, and any other stakeholders
-                    are invited to voice their support for their preferred non-headliner EIPs for the Hegotá upgrade.
-                    The deadline for proposing non-headliner EIPs was{" "}
-                    <strong>August 6, 2026</strong>.
+                    When rankings are open for an upgrade, all stakeholders are invited to voice their support for
+                    their preferred EIPs.
                   </p>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                     Drag and drop (desktop) or tap-to-assign (mobile) the EIPs
@@ -777,14 +781,7 @@ const RankPage: React.FC = () => {
                   </p>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     Copy a link or download the image to share your rankings
-                    and start a conversation.{" "}
-                    <a
-                      href="https://forkcast.org/upgrade/hegota"
-                      className="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
-                    >
-                      Learn more about Hegotá
-                    </a>
-                    .
+                    and start a conversation.
                   </p>
                 </div>
               )}
@@ -968,9 +965,11 @@ const RankPage: React.FC = () => {
             <div className="flex items-center justify-between mb-4 flex-shrink-0">
               <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100">
                 EIPs
-                <span className="ml-2 text-sm text-slate-500 dark:text-slate-400">
-                  ({getUnassignedItems().length} unranked)
-                </span>
+                {RANKING_OPEN && (
+                  <span className="ml-2 text-sm text-slate-500 dark:text-slate-400">
+                    ({getUnassignedItems().length} unranked)
+                  </span>
+                )}
               </h3>
               {items.filter((item) => item.tier !== null).length > 0 && (
                 <div className="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded">
@@ -978,159 +977,160 @@ const RankPage: React.FC = () => {
                 </div>
               )}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 flex-shrink-0">
-              Excluded:{" "}
-              <a
-                href="/eips/7805/"
-                className="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
-              >
-                EIP-7805 (FOCIL)
-              </a>{" "}
-              and{" "}
-              <a
-                href="/eips/8141/"
-                className="text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
-              >
-                EIP-8141 (Frames)
-              </a>{" "}
-              are already SFI.
-            </p>
-            <div className="space-y-4 lg:overflow-y-auto lg:flex-1">
-              {getUnassignedItemsByLayer().filter(([, layerItems]) => layerItems.length > 0).map(([layer, layerItems]) => {
-                const isExpanded = expandedCollections.has(layer);
-                const layerLabel = layer === 'EL' ? 'Execution Layer' : layer === 'CL' ? 'Consensus Layer' : layer;
-                return (
-                  <div key={layer} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
-                    <button
-                      onClick={() => toggleCollection(layer)}
-                      className="flex items-center justify-between w-full text-left px-4 py-3 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-200 dark:border-slate-700 cursor-pointer"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className={`px-1.5 py-0.5 text-xs font-medium rounded ${
-                          layer === 'EL'
-                            ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300'
-                            : 'bg-teal-100 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300'
-                        }`}>
-                          {layer}
-                        </span>
-                        <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                          {layerLabel}
-                        </h4>
-                        <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-medium bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full">
-                          {getTotalItemsCountByLayer(layer)}
-                        </span>
-                      </div>
-                      <svg
-                        className={`w-4 h-4 text-slate-400 dark:text-slate-400 transition-transform ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </button>
-                    {isExpanded && (
-                      <div className="flex flex-col gap-4 p-3">
-                        {/* The board is for dragging, so it reads at the finest
-                            cut a category offers rather than nesting headings. */}
-                        {groupByCategory(layerItems, (item) => item.eip?.id)
-                          .flatMap((group) =>
-                            group.subgroups.length > 0 ? group.subgroups : [group]
-                          )
-                          .map(
-                          ({ name, items: categoryItems }) => (
-                            <div key={name} className="flex flex-col gap-2">
-                              <div className="flex items-center gap-2">
-                                <h5 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                                  {name}
-                                </h5>
-                                <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
-                                  {categoryItems.length}
-                                </span>
-                                <span className="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
-                              </div>
-                              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-                                {categoryItems.map((item) => (
-                                  <div
-                                    key={item.id}
-                                    draggable={!isTouchDevice}
-                                    onDragStart={
-                                      !isTouchDevice
-                                        ? (e) => handleDragStart(e, item.id)
-                                        : undefined
-                                    }
-                                    onDragEnd={
-                                      !isTouchDevice ? handleDragEnd : undefined
-                                    }
-                                    onTouchStart={
-                                      isTouchDevice
-                                        ? () => setSelectedMobileItem(item.id)
-                                        : undefined
-                                    }
-                                    onTouchEnd={
-                                      isTouchDevice
-                                        ? () => {
-                                            editItems((prev) =>
-                                              prev.map((item) =>
-                                                item.id === selectedMobileItem
-                                                  ? { ...item, tier: dragOverTier || null }
-                                                  : item
-                                              )
-                                            );
-                                            setSelectedMobileItem(null);
-                                          }
-                                        : undefined
-                                    }
-                                    onClick={
-                                      isTouchDevice
-                                        ? () => handleMobileItemClick(item.id)
-                                        : undefined
-                                    }
-                                    className={`relative p-2 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg cursor-move hover:shadow-md transition-all touch-manipulation ${
-                                      draggedItem === item.id ? "opacity-50" : ""
-                                    } ${
-                                      selectedMobileItem === item.id
-                                        ? "ring-2 ring-purple-400 bg-purple-50 dark:bg-purple-900/20"
-                                        : ""
-                                    }`}
-                                  >
-                                    <div className="flex items-center gap-2 flex-nowrap">
-                                      <span
-                                        className="text-xs font-mono text-purple-600 dark:text-purple-400 cursor-pointer inline-flex items-center flex-shrink-0 whitespace-nowrap hover:text-purple-800 dark:hover:text-purple-300 transition-colors"
-                                        style={{
-                                          borderBottom: '1px dotted currentColor',
-                                          marginBottom: '-2px'
-                                        }}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          if (item.eip) setDrawerEipId(item.eip.id);
-                                        }}
-                                      >
-                                        {getItemDisplayId(item)}
-                                      </span>
-                                      <span className="font-medium text-xs text-slate-900 dark:text-slate-100 truncate">
-                                        {getItemTitle(item)}
-                                      </span>
-                                    </div>
+            {RANKING_OPEN ? (
+              <>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 flex-shrink-0">
+                  Headliners and EIPs that are already scheduled or declined are left out.
+                </p>
+                <div className="space-y-4 lg:overflow-y-auto lg:flex-1">
+                  {getUnassignedItemsByLayer().filter(([, layerItems]) => layerItems.length > 0).map(([layer, layerItems]) => {
+                    const isExpanded = expandedCollections.has(layer);
+                    const layerLabel = layer === 'EL' ? 'Execution Layer' : layer === 'CL' ? 'Consensus Layer' : layer;
+                    return (
+                      <div key={layer} className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
+                        <button
+                          onClick={() => toggleCollection(layer)}
+                          className="flex items-center justify-between w-full text-left px-4 py-3 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors border-b border-slate-200 dark:border-slate-700 cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className={`px-1.5 py-0.5 text-xs font-medium rounded ${
+                              layer === 'EL'
+                                ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300'
+                                : 'bg-teal-100 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300'
+                            }`}>
+                              {layer}
+                            </span>
+                            <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                              {layerLabel}
+                            </h4>
+                            <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-medium bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full">
+                              {getTotalItemsCountByLayer(layer)}
+                            </span>
+                          </div>
+                          <svg
+                            className={`w-4 h-4 text-slate-400 dark:text-slate-400 transition-transform ${
+                              isExpanded ? "rotate-180" : ""
+                            }`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        </button>
+                        {isExpanded && (
+                          <div className="flex flex-col gap-4 p-3">
+                            {/* The board is for dragging, so it reads at the finest
+                                cut a category offers rather than nesting headings. */}
+                            {groupByCategory(layerItems, (item) => item.eip?.id)
+                              .flatMap((group) =>
+                                group.subgroups.length > 0 ? group.subgroups : [group]
+                              )
+                              .map(
+                              ({ name, items: categoryItems }) => (
+                                <div key={name} className="flex flex-col gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <h5 className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                      {name}
+                                    </h5>
+                                    <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
+                                      {categoryItems.length}
+                                    </span>
+                                    <span className="flex-1 h-px bg-slate-200 dark:bg-slate-700" />
                                   </div>
-                                ))}
-                              </div>
-                            </div>
-                          )
+                                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                                    {categoryItems.map((item) => (
+                                      <div
+                                        key={item.id}
+                                        draggable={!isTouchDevice}
+                                        onDragStart={
+                                          !isTouchDevice
+                                            ? (e) => handleDragStart(e, item.id)
+                                            : undefined
+                                        }
+                                        onDragEnd={
+                                          !isTouchDevice ? handleDragEnd : undefined
+                                        }
+                                        onTouchStart={
+                                          isTouchDevice
+                                            ? () => setSelectedMobileItem(item.id)
+                                            : undefined
+                                        }
+                                        onTouchEnd={
+                                          isTouchDevice
+                                            ? () => {
+                                                editItems((prev) =>
+                                                  prev.map((item) =>
+                                                    item.id === selectedMobileItem
+                                                      ? { ...item, tier: dragOverTier || null }
+                                                      : item
+                                                  )
+                                                );
+                                                setSelectedMobileItem(null);
+                                              }
+                                            : undefined
+                                        }
+                                        onClick={
+                                          isTouchDevice
+                                            ? () => handleMobileItemClick(item.id)
+                                            : undefined
+                                        }
+                                        className={`relative p-2 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg cursor-move hover:shadow-md transition-all touch-manipulation ${
+                                          draggedItem === item.id ? "opacity-50" : ""
+                                        } ${
+                                          selectedMobileItem === item.id
+                                            ? "ring-2 ring-purple-400 bg-purple-50 dark:bg-purple-900/20"
+                                            : ""
+                                        }`}
+                                      >
+                                        <div className="flex items-center gap-2 flex-nowrap">
+                                          <span
+                                            className="text-xs font-mono text-purple-600 dark:text-purple-400 cursor-pointer inline-flex items-center flex-shrink-0 whitespace-nowrap hover:text-purple-800 dark:hover:text-purple-300 transition-colors"
+                                            style={{
+                                              borderBottom: '1px dotted currentColor',
+                                              marginBottom: '-2px'
+                                            }}
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              if (item.eip) setDrawerEipId(item.eip.id);
+                                            }}
+                                          >
+                                            {getItemDisplayId(item)}
+                                          </span>
+                                          <span className="font-medium text-xs text-slate-900 dark:text-slate-100 truncate">
+                                            {getItemTitle(item)}
+                                          </span>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )
+                            )}
+                          </div>
                         )}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="rounded-lg border border-dashed border-slate-300 dark:border-slate-600 px-6 py-10 text-center">
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                  Nothing to rank right now
+                </p>
+                <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+                  When rankings open for a future upgrade, the EIPs under consideration will be
+                  listed here, grouped by layer and topic. Sort them into tiers to share which
+                  ones you think should ship.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

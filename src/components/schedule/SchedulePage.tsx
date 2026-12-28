@@ -6,6 +6,7 @@ import ActivationSlotPicker from './ActivationSlotPicker';
 import EditableDateCell from './EditableDateCell';
 import { CopyLinkButton, Tooltip } from '../ui';
 import { getUpgradeById } from '../../data/upgrades';
+import { mergeKnownProgress } from '../../domain/schedule/forkProgress';
 import type { ForkProgress } from '../../types/timeline';
 
 type MobileFork = 'fusaka' | 'glamsterdam' | 'hegota';
@@ -114,64 +115,7 @@ const SchedulePage: React.FC = () => {
       devnetCount: glamsterdamDevnetCount,
       durations: phaseDurations,
     });
-    // Use actual dates from GLAMSTERDAM_PROGRESS for completed milestones
-    const withStatic = {
-      ...generated,
-      phases: generated.phases.map((phase, idx) => {
-        const staticPhase = GLAMSTERDAM_PROGRESS.phases[idx];
-        let merged = phase;
-        if (staticPhase?.substeps) {
-          merged = {
-            ...merged,
-            substeps: merged.substeps?.map((substep, substepIdx) => {
-              const staticSubstep = staticPhase.substeps?.[substepIdx];
-              // Use actual date if it exists (completed milestone)
-              if (staticSubstep?.date) {
-                return {
-                  ...substep,
-                  status: staticSubstep.status,
-                  date: staticSubstep.date,
-                  projectedDate: staticSubstep.date
-                };
-              }
-              return substep;
-            })
-          };
-        }
-        if (staticPhase?.devnets) {
-          merged = {
-            ...merged,
-            devnets: merged.devnets?.map((devnet, devnetIdx) => {
-              const staticDevnet = staticPhase.devnets?.[devnetIdx];
-              if (staticDevnet?.date) {
-                return {
-                  ...devnet,
-                  status: staticDevnet.status,
-                  date: staticDevnet.date,
-                  projectedDate: staticDevnet.date
-                };
-              }
-              if (staticDevnet?.projectedDate) {
-                return {
-                  ...devnet,
-                  status: staticDevnet.status,
-                  projectedDate: staticDevnet.projectedDate
-                };
-              }
-              // The projection only infers status from whether the whole fork is
-              // historical, so a devnet we know the state of keeps its own — a
-              // dateless devnet that has already run would otherwise read as
-              // upcoming against a projected date.
-              if (staticDevnet) {
-                return { ...devnet, status: staticDevnet.status };
-              }
-              return devnet;
-            })
-          };
-        }
-        return merged;
-      })
-    };
+    const withStatic = mergeKnownProgress(generated, GLAMSTERDAM_PROGRESS);
 
     // Platåberget is a Glamsterdam-only public testnet standing in for the
     // deprecated Holešky. It is already live, so it carries its actual date from
@@ -220,47 +164,7 @@ const SchedulePage: React.FC = () => {
       devnetCount: hegotaDevnetCount,
       durations: phaseDurations,
     });
-    // Use actual dates from HEGOTA_PROGRESS for completed milestones
-    return {
-      ...generated,
-      phases: generated.phases.map((phase, idx) => {
-        const staticPhase = HEGOTA_PROGRESS.phases[idx];
-        if (staticPhase?.substeps) {
-          return {
-            ...phase,
-            substeps: phase.substeps?.map((substep, substepIdx) => {
-              const staticSubstep = staticPhase.substeps?.[substepIdx];
-              if (staticSubstep?.date) {
-                return {
-                  ...substep,
-                  status: staticSubstep.status,
-                  date: staticSubstep.date,
-                  projectedDate: staticSubstep.date
-                };
-              }
-              if (staticSubstep?.projectedDate) {
-                return {
-                  ...substep,
-                  status: staticSubstep.status,
-                  projectedDate: staticSubstep.projectedDate
-                };
-              }
-              // A proposed date beats the generated projection, but stays
-              // overridable in the sandbox.
-              if (staticSubstep?.proposedDate) {
-                return {
-                  ...substep,
-                  status: staticSubstep.status,
-                  proposedDate: staticSubstep.proposedDate
-                };
-              }
-              return substep;
-            })
-          };
-        }
-        return phase;
-      })
-    };
+    return mergeKnownProgress(generated, HEGOTA_PROGRESS);
   }, [hegotaMainnetDate, hegotaDevnetCount, phaseDurations]);
 
   // Get all milestones in chronological order for a fork
@@ -746,7 +650,7 @@ const SchedulePage: React.FC = () => {
                             const glamsterdamCalcDate = glamsterdamSubstep?.date || glamsterdamSubstep?.projectedDate || '';
                             const glamsterdamEffectiveDate = getEffectiveDate('glamsterdam', phase.id, substep.name, glamsterdamCalcDate);
                             const glamsterdamGap = glamsterdamSubstep ? calculateGap(glamsterdamEffectiveDate, 'glamsterdam') : { text: '', isNegative: false };
-                            const hegotaCalcDate = hegotaSubstep?.projectedDate || '';
+                            const hegotaCalcDate = hegotaSubstep?.date || hegotaSubstep?.proposedDate || hegotaSubstep?.projectedDate || '';
                             const hegotaEffectiveDate = getEffectiveDate('hegota', phase.id, substep.name, hegotaCalcDate);
                             const hegotaGap = hegotaSubstep ? calculateGap(hegotaEffectiveDate, 'hegota') : { text: '', isNegative: false };
 
@@ -826,7 +730,7 @@ const SchedulePage: React.FC = () => {
                                     fork="hegota"
                                     phaseId={phase.id}
                                     itemName={substep.name}
-                                    calculatedDate={hegotaSubstep.proposedDate || hegotaSubstep.projectedDate || ''}
+                                    calculatedDate={hegotaCalcDate}
                                     isCompleted={hegotaSubstep.status === 'completed'}
                                     isEditable={hegotaSubstep.status !== 'completed'}
                                     lockedDates={lockedDates}
@@ -887,7 +791,7 @@ const SchedulePage: React.FC = () => {
                                     )}
                                   </td>
                                   <td className={`px-3 py-1.5 ${mobileFork === 'glamsterdam' ? '' : 'hidden'} md:table-cell`}>
-                                    {glamDevnet ? (() => {
+                                    {glamDevnet?.date || glamDevnet?.projectedDate ? (() => {
                                       const glamDevnetDate = glamDevnet.date || glamDevnet.projectedDate || '';
                                       const effectiveGlamDevnetDate = getEffectiveDate('glamsterdam', 'development', devnetName, glamDevnetDate);
                                       const glamDevnetGap = calculateGap(effectiveGlamDevnetDate, 'glamsterdam');
@@ -914,7 +818,7 @@ const SchedulePage: React.FC = () => {
                                     )}
                                   </td>
                                   <td className={`px-3 py-1.5 ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}>
-                                    {hegotaDevnet ? (() => {
+                                    {hegotaDevnet?.date || hegotaDevnet?.projectedDate ? (() => {
                                       const hegotaDevnetDate = hegotaDevnet.date || hegotaDevnet.projectedDate || '';
                                       const effectiveHegotaDevnetDate = getEffectiveDate('hegota', 'development', devnetName, hegotaDevnetDate);
                                       const hegotaDevnetGap = calculateGap(effectiveHegotaDevnetDate, 'hegota');

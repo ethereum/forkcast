@@ -5,6 +5,7 @@ import type {
   MacroPhaseConfig
 } from '../types/timeline';
 import devnetLaunches from '../data/generated/devnet-launches.json';
+import { applyDevnetLaunches, type DevnetLaunch } from '../domain/schedule/forkProgress';
 
 export const GLAMSTERDAM_TIMELINE_PHASES: TimelinePhase[] = [
   {
@@ -249,7 +250,7 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
       actualEndDate: 'Oct 2026',
       progressNotes: 'Devnet-12 ran Oct 14 and has been shut down',
       // Only the planned devnets are declared here. Once one launches,
-      // enrichDevnetDates takes over its date and status from
+      // applyDevnetLaunches takes over its date and status from
       // devnet-launches.json. Devnet-8 doubles as the Platåberget public testnet.
       devnets: [
         { name: 'Devnet-0', status: 'upcoming' },
@@ -357,12 +358,12 @@ const RAW_HEGOTA_PROGRESS: ForkProgress = {
       projectedDate: 'Q3-Q4 2026',
       progressNotes: 'Timing depends on headliner selection date',
       devnets: [
-        { name: 'Devnet-0', status: 'upcoming', projectedDate: 'Q3 2026' },
-        { name: 'Devnet-1', status: 'upcoming', projectedDate: 'Q3 2026' },
-        { name: 'Devnet-2', status: 'upcoming', projectedDate: 'Q3 2026' },
-        { name: 'Devnet-3', status: 'upcoming', projectedDate: 'Q3-Q4 2026' },
-        { name: 'Devnet-4', status: 'upcoming', projectedDate: 'Q4 2026' },
-        { name: 'Devnet-5', status: 'upcoming', projectedDate: 'Q4 2026' }
+        { name: 'Devnet-0', status: 'upcoming' },
+        { name: 'Devnet-1', status: 'upcoming' },
+        { name: 'Devnet-2', status: 'upcoming' },
+        { name: 'Devnet-3', status: 'upcoming' },
+        { name: 'Devnet-4', status: 'upcoming' },
+        { name: 'Devnet-5', status: 'upcoming' }
       ]
     },
     {
@@ -385,35 +386,11 @@ const RAW_HEGOTA_PROGRESS: ForkProgress = {
   ]
 };
 
-type DevnetLaunch = { version: number; date: string; active: boolean };
+const launchesFor = (fork: string): DevnetLaunch[] =>
+  (devnetLaunches as Record<string, DevnetLaunch[]>)[fork] ?? [];
 
-function enrichDevnetDates(progress: ForkProgress, forkKey: string): ForkProgress {
-  const launches = (devnetLaunches as Record<string, DevnetLaunch[]>)[forkKey] ?? [];
-  if (!launches.length) return progress;
-
-  return {
-    ...progress,
-    phases: progress.phases.map(phase => {
-      if (phase.phaseId !== 'development' || !phase.devnets) return phase;
-      return {
-        ...phase,
-        devnets: phase.devnets.map(devnet => {
-          const version = parseInt(devnet.name.replace('Devnet-', ''), 10);
-          const launch = launches.find(l => l.version === version);
-          if (!launch) return devnet;
-          return {
-            ...devnet,
-            status: launch.active ? 'in-progress' : 'completed',
-            date: launch.date,
-          };
-        }),
-      };
-    }),
-  };
-}
-
-export const GLAMSTERDAM_PROGRESS = enrichDevnetDates(RAW_GLAMSTERDAM_PROGRESS, 'glamsterdam');
-export const HEGOTA_PROGRESS = enrichDevnetDates(RAW_HEGOTA_PROGRESS, 'hegota');
+export const GLAMSTERDAM_PROGRESS = applyDevnetLaunches(RAW_GLAMSTERDAM_PROGRESS, launchesFor('glamsterdam'));
+export const HEGOTA_PROGRESS = applyDevnetLaunches(RAW_HEGOTA_PROGRESS, launchesFor('hegota'));
 
 export const UPGRADE_PROCESS_PHASES: ProcessPhase[] = [
   {

@@ -8,7 +8,7 @@
       },
       {
         "timestamp": "00:08:58",
-        "highlight": "Lighthouse, Lodestar, Nimbus, Teku released; Prysm RC out; Grandine release pending"
+        "highlight": "Lighthouse, Lodestar, Nimbus, Teku released; Prysm RC out; Grandine and Caplin releases pending"
       },
       {
         "timestamp": "00:12:38",
@@ -16,21 +16,21 @@
       },
       {
         "timestamp": "00:14:36",
-        "highlight": "Vitalik: internal AI cryptanalysis corroborates BN254/pairing-curve vulnerability concerns; CL migration now being front-loaded"
+        "highlight": "Vitalik: internal AI cryptanalysis corroborates the hunch that elliptic curves will be significantly weakened, pairing-friendly curves even more; CL migration now being front-loaded"
       },
       {
-        "timestamp": "00:19:57",
-        "highlight": "Rough fork sequence: Fusaka soft fork \u2192 Glamsterdam \u2192 Hegota (CL pre-reg mini fork) \u2192 Izar A (PQ Orbit) \u2192 Izar B (deposit contract + DA) \u2192 Bogota/Bangkok (Frames)"
+        "timestamp": "00:32:35",
+        "highlight": "Kev's rough fork sequence: Fusaka soft fork (disable slashing) \u2192 Glamsterdam \u2192 Heze/Hegota (8483, 8015, 8365; CL pre-reg mini fork) \u2192 Izar A (PQ Orbit) \u2192 Izar B (deposit contract + DA, no consensus yet) \u2192 Bogota (frames); naming left to ACDE"
       }
     ],
     "testing_progress": [
       {
         "timestamp": "00:29:32",
-        "highlight": "hegota-devnet-1 live; EL tests v1.0.0 and CL specs v1.7.3 released; data collection focus, ~1 week lifespan"
+        "highlight": "hegota-devnet-1 just launched; EL tests v1.0.0 and CL specs v1.7.3 released"
       },
       {
-        "timestamp": "00:31:23",
-        "highlight": "orb-devnet-1 live for networking data; izar-devnet-0 (PQ pre-registrations) waiting on spec freeze"
+        "timestamp": "00:30:07",
+        "highlight": "orb-devnet-1 live (Izar at genesis) for Orbit/networking data, ~1 week lifespan; izar-devnet-0 (PQ pre-registrations) waiting on spec freeze"
       },
       {
         "timestamp": "00:41:50",
@@ -40,7 +40,7 @@
     "ssz_tree_hashes": [
       {
         "timestamp": "00:38:06",
-        "highlight": "Decision on SSZ tree hashes deferred to ACDE tomorrow; Kurtosis testnet already validating implementation"
+        "highlight": "SSZ tree hashes Q&A ahead of the decision at ACDE tomorrow; Kurtosis testnet already validating implementation"
       },
       {
         "timestamp": "00:44:02",
@@ -48,13 +48,13 @@
       },
       {
         "timestamp": "00:40:21",
-        "highlight": "Consensus: always require explicit frame target (map empty target to sender address)"
+        "highlight": "Etan's PR always requires an explicit frame target (no empty target mapping to sender); lightclient \"probably okay\", Jochem supportive in chat; settled with tomorrow's ACDE decision"
       }
     ],
     "frame_tx_spec_risks": [
       {
         "timestamp": "00:47:11",
-        "highlight": "EIP-4758 (disable SELFDESTRUCT) breaks ephemeral account use cases (Enso, Flashnet, BNBPay); EF/Labs collecting app-layer feedback for tomorrow"
+        "highlight": "EIP-4758 (deactivate SELFDESTRUCT) breaks ephemeral account use cases (Enso, ZeroDev, Flashnet, BNBPay); EF and Labs collecting app-layer feedback for tomorrow; milos's alternative PR #13016 (keep tx.sender) opposed by Toni"
       },
       {
         "timestamp": "00:59:43",
@@ -62,57 +62,54 @@
       },
       {
         "timestamp": "01:01:02",
-        "highlight": "Transient storage scoping across frames is contentious: clearing per-frame (current spec) vs. shared across transaction; frfrangio argues EIP-1153 intent was transaction-scoped; deferred for further discussion"
+        "highlight": "Transient storage scoping across frames is contentious: clearing per-frame (current spec, FSTORE later) vs. shared across transaction (Jochem's PR #13054); frangio argues EIP-1153 intent was transaction-scoped; left for a later discussion"
       },
       {
         "timestamp": "01:21:05",
-        "highlight": "Frame TX intrinsic cost 12K\u21929K to be included in hegota-devnet-2 (target Jan 14); benchmarking not yet started but rationale sound"
+        "highlight": "Frame TX intrinsic cost 12K\u21929K to be included in hegota-devnet-2 (loosely Jan 14, not yet scheduled); benchmarking not yet started but rationale sound"
       }
     ],
     "keystore_default_account": [
       {
         "timestamp": "01:26:27",
-        "highlight": "Default account key proposal (EIP-8571) now public; implements Berlin interop agreement including ECDSA backwards compat and vouching via EC Recover with R=0"
+        "highlight": "Default account code PR (EIPs#13025, lightclient; alternative to Toni's #13003) implements the Berlin interop agreement: ECDSA backwards compat and vouching via ecRecover with R=0; keystore spec is now EIP-8571 (Mislav)"
       },
       {
         "timestamp": "01:31:49",
-        "highlight": "Derek's PR (#13055) proposes collapsing authenticators into protocol verifiers; concern raised about losing stateful authenticator support and LeanPCS compatibility"
+        "highlight": "Derek's PR (#13055) proposes collapsing authenticators into protocol verifiers; concern raised about losing stateful authenticator support and leanPCS compatibility"
       }
     ]
   },
   "action_items": [
     {
       "timestamp": "00:13:04",
-      "action": "Approve and merge Glamsterdam meta EIP update PR #12986",
+      "action": "Approve and merge Glamsterdam meta EIP update PR #12986 (requested by Jochem)",
       "owner": "Ansgar Dietrichs"
     },
     {
-      "timestamp": "00:46:32",
+      "timestamp": "00:26:52",
+      "action": "Look into meta EIPs that make the new fork names and scopes clear",
+      "owner": "Ansgar Dietrichs"
+    },
+    {
+      "timestamp": "00:45:32",
       "action": "Relay wallet stakeholder feedback on SSZ to ACDE tomorrow",
       "owner": "Ansgar Dietrichs"
     },
     {
       "timestamp": "01:20:26",
       "action": "Share EF/Labs app-layer feedback on SELFDESTRUCT breakage at ACDE tomorrow",
-      "owner": "EF Labs"
+      "owner": "EF and Labs"
     }
   ],
   "decisions": [
     {
-      "timestamp": "00:40:21",
-      "decision": "Frame TX target field: always require explicit address; empty target (maps to sender) disallowed"
-    },
-    {
-      "timestamp": "00:59:43",
+      "timestamp": "01:20:50",
       "decision": "Reservoir gas accounting change (PR #12981) included in hegota-devnet-2"
     },
     {
-      "timestamp": "01:24:30",
+      "timestamp": "01:25:24",
       "decision": "Frame TX intrinsic cost change 12K\u21929K included in hegota-devnet-2; devnet-1 spec unchanged"
-    },
-    {
-      "timestamp": "01:04:51",
-      "decision": "Transient storage scoping deferred; no change to current per-frame clearing spec for now"
     }
   ],
   "targets": [
@@ -130,7 +127,7 @@
     },
     {
       "timestamp": "01:24:38",
-      "target": "Jan 14 \u2014 hegota-devnet-2 target launch (with reservoir gas + 12K\u21929K intrinsic cost)"
+      "target": "Jan 14 \u2014 hegota-devnet-2 loose target launch, not yet scheduled (with reservoir gas + 12K\u21929K intrinsic cost)"
     },
     {
       "timestamp": "01:39:28",

@@ -1,0 +1,219 @@
+{
+  "meeting": "ACDT #109 - 2026-12-28",
+  "eips": [
+    {
+      "eip": 8560,
+      "title": "Temporarily Disable Attester Slashings",
+      "weight": "discussed",
+      "summary": "Activation on mainnet January 7 confirmed; discussion of whether attester slashing re-enables automatically at Izar.",
+      "moments": [
+        {
+          "timestamp": "00:08:29",
+          "context": "Danceratopz announced EIP-8560 activating on mainnet January 7, with Hoodi and Sepolia activating same day. Client releases reviewed."
+        },
+        {
+          "timestamp": "00:09:21",
+          "context": "Julie B. asked whether disabling attester slashing changes validator operator incentives. Potuz: \"We're not giving any guarantees that we're not going to come back and slash you.\""
+        },
+        {
+          "timestamp": "00:11:39",
+          "context": "EthDreamer clarified that re-enabling at Izar is the intention but details are open: \"maybe it comes back with short penalties, maybe it waits a while.\""
+        }
+      ]
+    },
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Pre-registration EIP discussed as the core of the Heze/Hegota mini fork, to be decoupled from the frames EL fork.",
+      "moments": [
+        {
+          "timestamp": "00:20:21",
+          "context": "Ansgar previewed for tomorrow's ACD: pull the pre-registration EIP, the one EL-side EIP in the end-of-Q1 frames fork, into a separate EL-side hard fork so CL and EL can ship independently."
+        },
+        {
+          "timestamp": "00:28:00",
+          "context": "EthDreamer explained the goal is to get pre-registrations onto the CL as fast as possible while BLS is still functional, before PQ orbit in Izar."
+        },
+        {
+          "timestamp": "00:28:03",
+          "context": "Ignacio clarified that 8483 contract deployment doesn't need a fork, but the EL dequeuing and passing data to CL does require a hard fork."
+        }
+      ]
+    },
+    {
+      "eip": 8015,
+      "title": "Remove `deposit` and `eth1data` fields",
+      "weight": "mentioned",
+      "summary": "Listed as one of three EIPs included in the Heze/Hegota mini fork alongside 8483 and 8365.",
+      "moments": [
+        {
+          "timestamp": "00:32:01",
+          "context": "Kevaundray listed 8015 as part of the Heze/Hegota fork scope in the chat."
+        }
+      ]
+    },
+    {
+      "eip": 8365,
+      "title": "Disallow new 0x00 validators",
+      "weight": "mentioned",
+      "summary": "Listed as one of three EIPs included in the Heze/Hegota mini fork alongside 8483 and 8015.",
+      "moments": [
+        {
+          "timestamp": "00:32:01",
+          "context": "Kevaundray listed 8365 as part of the Heze/Hegota fork scope in the chat."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Frame transaction spec discussed extensively covering SSZ optional targets, SELFDESTRUCT interaction, and transient storage scoping.",
+      "moments": [
+        {
+          "timestamp": "00:38:06",
+          "context": "Etan raised a question about handling implicit frame targets in SSZ, proposing to always require an explicit target rather than using optionals."
+        },
+        {
+          "timestamp": "00:47:00",
+          "context": "Jochem introduced his document of spec considerations and risks for frame transactions, noting the spec is incredibly complex with many open issues."
+        },
+        {
+          "timestamp": "01:15:12",
+          "context": "Jochem shared the Eth Magicians thread for EIP-8141 where app-layer feedback on frame transaction behavior is being collected."
+        },
+        {
+          "timestamp": "01:25:24",
+          "context": "Danceratopz summarized that the frame TX intrinsic cost change (12,000 to 9,000, by spencer) will be included in hegota-devnet-2."
+        }
+      ]
+    },
+    {
+      "eip": 8526,
+      "title": "SSZ SHAKE256/320 Merkleization",
+      "weight": "mentioned",
+      "summary": "Referenced as the main SSZ Merkleization EIP with MetaMask performance measurements posted on Eth Magicians.",
+      "moments": [
+        {
+          "timestamp": "00:43:54",
+          "context": "Etan cited EIP-8526 as the main SSZ SHAKE256-320 EIP and noted MetaMask developer performance measurements in the Eth Magicians thread."
+        }
+      ]
+    },
+    {
+      "eip": 4758,
+      "title": "Deactivate SELFDESTRUCT",
+      "weight": "discussed",
+      "summary": "Deactivating SELFDESTRUCT debated due to breaking ephemeral account use cases; decision deferred pending feedback from EF and Labs.",
+      "moments": [
+        {
+          "timestamp": "00:48:14",
+          "context": "Jochem raised that shipping EIP-4758 breaks the ephemeral accounts use case and called on milos (Enso) to explain."
+        },
+        {
+          "timestamp": "00:49:03",
+          "context": "Milos from Enso explained their contracts would break since they rely on SELFDESTRUCT for signerless disposable accounts used for limit orders and cross-chain intents."
+        },
+        {
+          "timestamp": "00:55:47",
+          "context": "Ansgar (chat) called the trade-off genuinely tricky: breaking some existing systems versus keeping the frames fork simple to avoid delays to users moving to pqai-ready accounts."
+        },
+        {
+          "timestamp": "00:58:30",
+          "context": "Lightclient argued it's mostly a cost issue since affected contracts are upgradable and could redesign using proxies, so it's not truly breaking."
+        }
+      ]
+    },
+    {
+      "eip": 1153,
+      "title": "Transient storage opcodes",
+      "weight": "discussed",
+      "summary": "Transient storage scoping across frames debated; current spec clears per frame but app-layer expectations and Morpho's security model favor persistence across the full transaction.",
+      "moments": [
+        {
+          "timestamp": "01:01:02",
+          "context": "Jochem argued transient storage should persist across frames per the original EIP-1153 design intent, since developers already expect it to last the entire transaction."
+        },
+        {
+          "timestamp": "01:04:44",
+          "context": "Ben Adams raised that if TSTORE leaks between frames, contracts using reentrancy guards without clearing would break batching for those contracts."
+        },
+        {
+          "timestamp": "01:07:33",
+          "context": "Frangio countered that developers already know to clear transient storage due to Solidity compiler warnings, and Morpho relies on it persisting across atomic operations for flash loan attack mitigation."
+        },
+        {
+          "timestamp": "01:16:30",
+          "context": "Lightclient leaned toward not introducing TSTORE across frames now, suggesting FSTORE could be added later with more careful design for cross-frame storage."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "mentioned",
+      "summary": "Referenced as the existing mechanism for batching multiple calls from an EOA that already shares transient storage.",
+      "moments": [
+        {
+          "timestamp": "01:02:05",
+          "context": "Jochem noted that EIP-7702 delegations already allow grouping transactions from an EOA with shared transient storage, and frames clearing TSTORE would push developers back to this pattern."
+        }
+      ]
+    },
+    {
+      "eip": 4337,
+      "weight": "mentioned",
+      "summary": "Cited as the reference behavior for account-level batching in the transient-storage-across-frames debate.",
+      "moments": [
+        {
+          "timestamp": "01:11:54",
+          "context": "Mislav (chat): \"Ideally batching acts identical to common 4337 implementations since those have most real world testing\"; Toni and Ben Adams replied questioning that, since frames can improve on it and transient storage \"bleeds between users\"."
+        },
+        {
+          "timestamp": "01:16:11",
+          "context": "Mislav (chat): \"we have lindyness on the 4337-esque behavior for account level batching and can reason about it being good/correct\"."
+        }
+      ]
+    },
+    {
+      "eip": 8211,
+      "weight": "mentioned",
+      "summary": "ERC-8211 smart batching linked as a starting point for native batching in frames.",
+      "moments": [
+        {
+          "timestamp": "01:12:41",
+          "context": "Replying to milos's wish for native weiroll in frames, Mislav linked the ERC-8211 smart batching thread as \"something like this\" to extend; milos added it \"needs some fixes\"."
+        }
+      ]
+    },
+    {
+      "eip": 8571,
+      "title": "Minimal Ethereum Keystore",
+      "weight": "discussed",
+      "summary": "Minimal Ethereum Keystore EIP introduced; discussions on default account keys, vouch via ecRecover, and authenticator vs verifier design.",
+      "moments": [
+        {
+          "timestamp": "01:26:27",
+          "context": "Toni explained the default account keys proposal (EIPs#13025, building on #13003), which implements the Berlin interop agreement: ECDSA backwards compatibility, isValidSignature hooks, and vouching; precompile vs bytecode still open."
+        },
+        {
+          "timestamp": "01:30:22",
+          "context": "Mislav noted EIP-8571 is now published and discussions are ongoing, with some things being removed and added to the spec."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Vitalik mentioned it in the chat as another reason ecRecover-becomes-vouch works well with upcoming leanPCS-based signatures.",
+      "moments": [
+        {
+          "timestamp": "01:30:25",
+          "context": "Vitalik commented in chat that the vouch approach works well with other things soon to come, including EIP-8288 leanPCS-based signatures and proofs."
+        }
+      ]
+    }
+  ]
+}

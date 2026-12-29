@@ -1,0 +1,217 @@
+{
+  "meeting": "ACDE #252 - 2026-12-29",
+  "eips": [
+    {
+      "eip": 8483,
+      "title": "Post-Quantum Material Registration",
+      "weight": "discussed",
+      "summary": "Decided to pull EIP-8483 out of the frames fork into a separate earlier EL companion fork to support the CL timeline change.",
+      "moments": [
+        {
+          "timestamp": "00:17:04",
+          "context": "Ansgar explained that EIP-8483, the PQ key registration EIP, is a cross-layer EIP that must follow the CL pull-forward and needs its own small EL fork."
+        },
+        {
+          "timestamp": "00:19:24",
+          "context": "Ansgar asked EL teams whether anyone saw issues with pulling 8483 forward into a separate EL fork ahead of the frames fork."
+        },
+        {
+          "timestamp": "00:19:50",
+          "context": "Justin from Besu said he saw no reason this would be a problem."
+        },
+        {
+          "timestamp": "00:21:27",
+          "context": "Ansgar locked in the decision: the EL gets a separate fork for 8483, with the name to be discussed next."
+        }
+      ]
+    },
+    {
+      "eip": 8560,
+      "title": "Temporarily Disable Attester Slashings",
+      "weight": "mentioned",
+      "summary": "Given in chat as the answer to what the Fusaka soft fork is.",
+      "moments": [
+        {
+          "timestamp": "00:24:27",
+          "context": "Potuz asked in chat \"What is the Fusaka soft fork?\" and Barnabé replied \"8560\"."
+        }
+      ]
+    },
+    {
+      "eip": 8015,
+      "title": "Remove `deposit` and `eth1data` fields",
+      "weight": "mentioned",
+      "summary": "Listed as one of three EIPs in the re-scoped Hegotar CL companion fork alongside 8483 and 8365.",
+      "moments": [
+        {
+          "timestamp": "00:24:34",
+          "context": "Kevaundray listed the re-scoped Hegotar as containing EIPs 8483, 8015, and 8365 with tentative Sepolia and Hoodi dates."
+        }
+      ]
+    },
+    {
+      "eip": 8365,
+      "title": "Disallow new 0x00 validators",
+      "weight": "mentioned",
+      "summary": "Listed as one of three EIPs in the re-scoped Hegotar CL companion fork alongside 8483 and 8015.",
+      "moments": [
+        {
+          "timestamp": "00:24:34",
+          "context": "Kevaundray listed the re-scoped Hegotar as containing EIPs 8483, 8015, and 8365."
+        }
+      ]
+    },
+    {
+      "eip": 8517,
+      "weight": "discussed",
+      "summary": "Mark flagged that ERC-8517 for PQ key derivation from the mnemonic needs to be finalized as soon as possible, since key-generation tools depend on it.",
+      "moments": [
+        {
+          "timestamp": "00:57:22",
+          "context": "ethDreamer listed ERC-8517 for PQ key derivation from the mnemonic as one of two standards that still need finalizing."
+        },
+        {
+          "timestamp": "00:58:17",
+          "context": "Kevaundray said the ERCs don't depend on audits, and Mark urged finalizing them as soon as possible because the key-generation tools depend on them."
+        }
+      ]
+    },
+    {
+      "eip": 8519,
+      "weight": "discussed",
+      "summary": "Mark flagged that ERC-8519 for the PQ encrypted keystore needs to be finalized as soon as possible, noting it changed mid-December.",
+      "moments": [
+        {
+          "timestamp": "00:57:22",
+          "context": "ethDreamer listed ERC-8519, the PQ encrypted keystore, as needing finalization so generated keys can move to clients in a standardized way."
+        },
+        {
+          "timestamp": "00:57:56",
+          "context": "ethDreamer noted the encrypted keystore ERC changed mid-December in a way that broke a previous version."
+        },
+        {
+          "timestamp": "00:58:17",
+          "context": "Kevaundray said the ERCs don't depend on audits, and Mark urged finalizing them as soon as possible."
+        }
+      ]
+    },
+    {
+      "eip": 4758,
+      "title": "Deactivate SELFDESTRUCT",
+      "weight": "discussed",
+      "summary": "An exchange reported that full SELFDESTRUCT removal would strand funds; the call adopted a PR that leaves SELFDESTRUCT in place and only stops a frame transaction from deleting its own sender.",
+      "moments": [
+        {
+          "timestamp": "01:10:28",
+          "context": "Ansgar recapped that the plan had shifted from full SELFDESTRUCT removal to only banning it in frames, then back to full removal, and now concerns about breaking use cases arose."
+        },
+        {
+          "timestamp": "01:11:54",
+          "context": "Jochem described an exchange using CREATE2 sweep addresses that would lose funds under EIP-4758, citing 87,000 sweeps in 90 days with about 40% repeats."
+        },
+        {
+          "timestamp": "01:15:46",
+          "context": "Toni said that with funds at risk and accelerated timelines he now supports the PR, under which a self-destructed frame-transaction sender gets its nonce bumped instead of being deleted."
+        },
+        {
+          "timestamp": "01:18:56",
+          "context": "With four voices in favor and no objections, Ansgar locked it in: SELFDESTRUCT will not be fully removed in this fork, and the PR's behavior is adopted."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "mentioned",
+      "summary": "Referenced as an analogy when discussing why SELFDESTRUCT of the transaction sender is already disallowed for 7702 authorized accounts.",
+      "moments": [
+        {
+          "timestamp": "01:13:26",
+          "context": "Jochem noted the SELFDESTRUCT behavior parallels EIP-7702, where an authorized fresh account also cannot self-destruct itself."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Discussed SSZ tree hashing for the frame transaction signing and TX hashes; the call decided to adopt it after polling EL clients, most of whom were in favor or ambivalent.",
+      "moments": [
+        {
+          "timestamp": "01:19:54",
+          "context": "Etan summarized SSZ readiness: a working Kurtosis setup with five clients interoperating, a 150-line standalone hash implementation, and Trezor saying it is not a big deal for them."
+        },
+        {
+          "timestamp": "01:25:20",
+          "context": "Ansgar polled clients: Besu ambivalent, Nethermind, ethrex and Erigon for; from Geth, Marius weakly against and lightclient weakly for."
+        },
+        {
+          "timestamp": "01:28:22",
+          "context": "Nico noted in chat that SSZ tree hash lets a proof open just one frame instead of hashing up to 262 KB of calldata, and urged adopting it before 8141 ships."
+        },
+        {
+          "timestamp": "01:28:55",
+          "context": "Ansgar locked in yes on SSZ tree hashing despite calling the support a weak decision basis."
+        },
+        {
+          "timestamp": "01:36:48",
+          "context": "Jan Camenisch cited frame transactions (8141) as the new transaction type that post-quantum account approaches require."
+        }
+      ]
+    },
+    {
+      "eip": 8585,
+      "weight": "discussed",
+      "summary": "Jan Camenisch presented EIP-8585 as a PQ account proposal that replaces ECDSA with any signature scheme while keeping delegation in app logic.",
+      "moments": [
+        {
+          "timestamp": "01:37:23",
+          "context": "Jan introduced EIP-8585 and 8586 as two proposals taking different approaches to separating authentication from delegation."
+        },
+        {
+          "timestamp": "01:37:33",
+          "context": "Jan explained EIP-8585 proposes replacing ECDSA with any signature scheme encoded in a smart contract or enshrined, deriving accounts the same way, keeping delegation in app logic."
+        }
+      ]
+    },
+    {
+      "eip": 8586,
+      "weight": "discussed",
+      "summary": "Jan Camenisch presented EIP-8586 as the alternative to 8585: delegate to application logic while flagging that the default account handles authentication.",
+      "moments": [
+        {
+          "timestamp": "01:37:23",
+          "context": "Jan introduced EIP-8585 and 8586 as two proposals taking different approaches to separating authentication from delegation."
+        },
+        {
+          "timestamp": "01:38:12",
+          "context": "Jan described 8586 as letting an account still delegate to application logic while indicating it uses the default account for authentication, separating the two."
+        }
+      ]
+    },
+    {
+      "eip": 8571,
+      "title": "Minimal Ethereum Keystore",
+      "weight": "mentioned",
+      "summary": "Referenced by Jan Camenisch as one of the existing proposals for key management alongside PR 13025 in his comparison slide.",
+      "moments": [
+        {
+          "timestamp": "01:38:31",
+          "context": "Jan mentioned EIP-8571 and PR 13025 as representing the keystore approach where keys are stored and managed separately with additional functionality."
+        }
+      ]
+    },
+    {
+      "eip": 7997,
+      "title": "Deterministic Factory Contract",
+      "weight": "mentioned",
+      "summary": "Derek Chiang noted in chat that EIP-7997 combined with canonical initcode and SETSELFDELEGATE approaches the benefits of codeless PQ EOAs.",
+      "moments": [
+        {
+          "timestamp": "01:42:45",
+          "context": "Derek argued in chat that 7997 plus canonical initcode plus SETSELFDELEGATE gets close to codeless PQ EOA benefits without enshrining another account type."
+        }
+      ]
+    }
+  ]
+}

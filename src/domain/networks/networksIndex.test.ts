@@ -29,7 +29,7 @@ const specs: IndexSpec[] = [
 
 describe('forkGroupOf', () => {
   it('puts a headliner series with its fork and the rest under Other', () => {
-    expect(forkGroupOf('heze')).toBe('Hegotá');
+    expect(forkGroupOf('heze')).toBe('Heze');
     expect(forkGroupOf('bal')).toBe('Glamsterdam');
     expect(forkGroupOf('pq')).toBe('Other');
   });

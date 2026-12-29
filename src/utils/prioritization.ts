@@ -72,9 +72,18 @@ export interface ScoreLevel {
   label: string;
 }
 
+/** The scale teams rated Heze and Bogotá on, in one round. Its bottom rung asks for rejection. */
+const REJECTABLE_SCALE: ScoreLevel[] = [
+  { score: 4, label: 'Strong Support' },
+  { score: 3, label: 'Support' },
+  { score: 2, label: 'Stretch Goal' },
+  { score: 1, label: 'Low Priority' },
+  { score: 0, label: 'DFI' },
+];
+
 /**
  * What each normalized score means, per fork. Client teams have redefined their tiers
- * between upgrades — most notably Hegotá's bottom tier, which asks for rejection rather
+ * between upgrades — most notably the bottom tier after Glamsterdam, which asks for rejection rather
  * than describing a low priority — so each fork declares its own scale rather than
  * sharing one. This is the single source of truth for the legend, the badge colors and
  * the support/oppose thresholds.
@@ -87,13 +96,8 @@ const FORK_SCORE_SCALE: Record<string, ScoreLevel[]> = {
     { score: 2, label: 'Low Priority' },
     { score: 1, label: 'Oppose' },
   ],
-  hegota: [
-    { score: 4, label: 'Strong Support' },
-    { score: 3, label: 'Support' },
-    { score: 2, label: 'Stretch Goal' },
-    { score: 1, label: 'Low Priority' },
-    { score: 0, label: 'DFI' },
-  ],
+  heze: REJECTABLE_SCALE,
+  bogota: REJECTABLE_SCALE,
 };
 
 const DEFAULT_MAX_SCORE = 5;

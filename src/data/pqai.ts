@@ -42,18 +42,13 @@ export const pqaiStakeholders: PqaiStakeholder[] = [
   { key: 'toolingInfra', label: 'Tooling & Infrastructure', covers: 'Custodians, HSM vendors, MPC providers' },
 ];
 
-export const PQAI_FORK = 'Hegota';
-
-/** `PQAI_FORK` as written in prose. */
-export const PQAI_FORK_LABEL = 'Hegotá';
-
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-26';
+export const PQAI_LAST_UPDATED = '2026-12-29';
 
 /**
- * `next` is scheduled for `PQAI_FORK`; `open` is proposed for it and not
+ * `next` is scheduled for the view's `fork`; `open` is proposed for it and not
  * decided; `later` is expected in a follow-on upgrade.
  */
 export type PqaiHorizon = 'next' | 'open' | 'later';
@@ -82,6 +77,10 @@ export interface PqaiEip {
 }
 
 export interface PqaiView {
+  /** The upgrade this stakeholder's nearest changes ship in, as a `forkName` in the EIP data. */
+  fork: string;
+  /** `fork` as written in prose. */
+  forkLabel: string;
   goals: string[];
   /** What the EIPs in scope would change, for this stakeholder. */
   direction: PqaiDirectionItem[];
@@ -102,7 +101,7 @@ export interface PqaiView {
 
 const HEGOTA_DEVNETS = ['hegota-devnet-0', 'hegota-devnet-1'];
 
-const SPEC_FREEZE_NOTE = 'A Hegotá spec freeze is targeted for the next ACDE, on 2026-12-29; it is not guaranteed (ACDE #251).';
+const SPEC_FREEZE_NOTE = 'The Bogotá spec freeze is targeted for the interop on 2027-01-16 to 18; bigger features were to be settled by 2026-12-29 (ACDE #252).';
 
 const LEAN_SPHINCS_RESOURCE: PqaiResource = {
   label: 'leanSPHINCS repository',
@@ -113,7 +112,7 @@ const LEAN_SPHINCS_RESOURCE: PqaiResource = {
 const OTHER_VERIFIERS: PqaiDirectionItem = {
   horizon: 'open',
   title: 'Native verifiers for other signature schemes',
-  text: 'A PROOF frame can name either a contract or a native verifier, built into the protocol at a reserved address, to check a signature. Native verifiers for schemes other than leanSPHINCS are proposed: SLH-DSA (EIP-8562), with ML-DSA-44 and P-384/P-521 as drafts. They are proposed for Hegotá and out by default.',
+  text: 'A PROOF frame can name either a contract or a native verifier, built into the protocol at a reserved address, to check a signature. Native verifiers for schemes other than leanSPHINCS are proposed: SLH-DSA (EIP-8562), with ML-DSA-44 and P-384/P-521 as drafts. They are proposed for Bogotá and out by default.',
   eips: [8562],
   note: 'A final round of decisions was announced for the following week (ACDE #251).',
 };
@@ -143,18 +142,20 @@ const AGGREGATION: PqaiDirectionItem = {
 };
 
 const walletView: PqaiView = {
+  fork: 'Bogota',
+  forkLabel: 'Bogotá',
   goals: [
     'Prepare a path for users to switch from an existing EOA to a frame account.',
     'Prepare for frame accounts that sign with a post-quantum signature algorithm.',
   ],
-  directionSub: 'What the Hegotá EIPs make possible for an account.',
+  directionSub: 'What the Bogotá EIPs make possible for an account.',
   direction: [
     {
       horizon: 'next',
       title: 'Validation in account code, with a post-quantum signature',
       text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is what the devnets implement. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA.',
       eips: [8141],
-      note: 'The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes (ACDE #251). hegota-devnet-1 uses RLP with a linear hash; tree hash or linear hash is to be decided at the ACDE of 2026-12-29, for hegota-devnet-2 at the earliest (ACDT #108).',
+      note: 'The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes (ACDE #251). The signature hash and transaction hash will use SSZ tree hashing, with the RLP encoding unchanged (ACDE #252); hegota-devnet-1 still uses a linear hash.',
     },
     {
       horizon: 'next',
@@ -197,11 +198,13 @@ const walletView: PqaiView = {
 };
 
 const stakersView: PqaiView = {
+  fork: 'Heze',
+  forkLabel: 'Heze',
   goals: [
     'Replace the BLS signatures validators sign with by hash-based ones (XMSS).',
     'Let validators register their post-quantum material before the switch.',
   ],
-  directionSub: 'What the Hegotá EIPs would change for a validator.',
+  directionSub: 'What the Heze EIPs would change for a validator.',
   direction: [
     {
       horizon: 'next',
@@ -214,7 +217,7 @@ const stakersView: PqaiView = {
       title: 'No new 0x00 validators',
       text: 'Deposits to 0x00 withdrawal credentials would no longer be processed after the fork; ETH deposited that way is burnt (ACDC #193).',
       eips: [8365],
-      note: 'Validators still on 0x00 withdrawal credentials should change to 0x01 now. The change will not be possible after Izar, so they could not register post-quantum keys. Whether they are exited at Hegotá or Izar is still being discussed, and no rescue path is promised (#pq-cl, Eth R&D Discord).',
+      note: 'Validators still on 0x00 withdrawal credentials should change to 0x01 now. The change will not be possible after Izar, so they could not register post-quantum keys. Whether they are exited at Heze or Izar is still being discussed, and no rescue path is promised (#pq-cl, Eth R&D Discord).',
     },
     {
       horizon: 'later',
@@ -249,16 +252,18 @@ const stakersView: PqaiView = {
 };
 
 const toolingView: PqaiView = {
+  fork: 'Bogota',
+  forkLabel: 'Bogotá',
   goals: [
     'Prepare tooling for frame transactions: preparing, reading and signing them.',
     'Support a new post-quantum signature algorithm.',
   ],
-  directionSub: 'What the Hegotá EIPs would change for signers, libraries, explorers and indexers.',
+  directionSub: 'What the Bogotá EIPs would change for signers, libraries, explorers and indexers.',
   direction: [
     {
       horizon: 'next',
       title: 'A new transaction format, with larger signatures',
-      text: 'Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both. Each transaction would carry its full leanSPHINCS signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA. The transaction signature hash becomes 40 bytes; the RPC transaction hash is its 32-byte prefix (ACDE #251).',
+      text: 'Frame transactions would be a new transaction type with per-frame receipts. Block explorers and indexers would need to parse both. Each transaction would carry its full leanSPHINCS signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA. The transaction signature hash becomes 40 bytes; the RPC transaction hash is its 32-byte prefix (ACDE #251). Both will use SSZ tree hashing, with the RLP encoding unchanged (ACDE #252).',
       eips: [8141],
       note: 'PQTS #19 noted a transaction service whose signature limit is under 5 KB.',
     },
@@ -278,11 +283,13 @@ const toolingView: PqaiView = {
 };
 
 const appView: PqaiView = {
+  fork: 'Bogota',
+  forkLabel: 'Bogotá',
   goals: [
     'Keep contracts usable by accounts that have retired their ECDSA key.',
     'Find an upgrade path for contracts that have ecrecover hardcoded.',
   ],
-  directionSub: 'What the Hegotá EIPs would change for contracts.',
+  directionSub: 'What the Bogotá EIPs would change for contracts.',
   direction: [
     {
       horizon: 'next',
@@ -299,10 +306,10 @@ const appView: PqaiView = {
     },
     {
       horizon: 'next',
-      title: 'SELFDESTRUCT only sends the balance',
-      text: 'SELFDESTRUCT would become SENDALL everywhere: it would send the full balance to the beneficiary without running the recipient\'s code, and no longer delete code and storage or reset the nonce. Contracts created and destroyed within one transaction, known as ephemeral contracts, would stop working.',
-      eips: [4758],
-      note: 'Scheduled for Hegotá at ACDC #194; the app-layer breakage is still being investigated.',
+      title: 'SELFDESTRUCT spares the sender',
+      text: 'SELFDESTRUCT would keep its current behaviour, with one exception: a frame transaction could not delete its own sender. The sender\'s nonce would be increased instead.',
+      eips: [8141],
+      note: 'ACDE #252 chose this over removing SELFDESTRUCT everywhere (EIP-4758), which risked stranding funds at an exchange that reuses deposit addresses.',
     },
     VOUCH,
   ],
@@ -321,16 +328,17 @@ const appView: PqaiView = {
     { id: 8151, role: 'Restrict ecrecover for accounts that adopted code' },
     { id: 8565, role: 'Vouch for single signatures for ecrecover' },
     { id: 7851, role: 'How an account moves to wallet code' },
-    { id: 4758, role: 'Turn SELFDESTRUCT into SENDALL' },
   ],
 };
 
 const layer2View: PqaiView = {
+  fork: 'Bogota',
+  forkLabel: 'Bogotá',
   goals: [
     'Move blob commitments away from KZG.',
     'Keep accounts interoperable between L1 and L2 for users.',
   ],
-  directionSub: 'What the Hegotá EIPs would change for a rollup.',
+  directionSub: 'What the Bogotá EIPs would change for a rollup.',
   direction: [
     {
       horizon: 'next',

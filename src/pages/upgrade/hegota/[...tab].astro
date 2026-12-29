@@ -1,0 +1,37 @@
+---
+/**
+ * Hegotá was split into Heze and Bogotá. Its URLs forward to Heze, keeping the query and
+ * hash, which hold shared table views and EIP anchors. An anchor to an EIP that is now in
+ * Bogotá forwards there instead. A page rather than an `astro.config.mjs` redirect because
+ * those drop both.
+ */
+import { eipsData } from '../../../data/eips';
+
+export function getStaticPaths() {
+  return [{ params: { tab: undefined } }, { params: { tab: 'client-priority' } }, { params: { tab: 'test-complexity' } }];
+}
+
+const { tab } = Astro.params;
+const target = tab ? `/upgrade/heze/${tab}/` : '/upgrade/heze/';
+const bogotaAnchors = eipsData
+  .filter((eip) => eip.forkRelationships.some((fork) => fork.forkName === 'Bogota'))
+  .map((eip) => `#eip-${eip.id}`);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to Heze - Forkcast</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <script is:inline define:vars={{ target, bogotaAnchors }}>
+      const page = bogotaAnchors.includes(location.hash) ? target.replace('/heze/', '/bogota/') : target;
+      location.replace(page + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
+  </head>
+  <body>
+    <a href={target}>Hegotá is now Heze</a>
+  </body>
+</html>

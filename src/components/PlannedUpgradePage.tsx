@@ -1,45 +1,31 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { getUpgradeById } from '../data/upgrades';
+import { getUpgradeById, shortUpgradeName } from '../data/upgrades';
 import { getUpgradeStatusColor } from '../utils/colors';
 import { canonicalHref } from '../utils/path';
 import ClientPriorityTab from './glamsterdam/ClientPriorityTab';
 import TestComplexityTab from './glamsterdam/TestComplexityTab';
-import OverviewTab from './hegota/OverviewTab';
+import PublicNetworkUpgradePage from './PublicNetworkUpgradePage';
 import { UpgradeMascot } from './ui';
 
-const upgrade = getUpgradeById('hegota')!;
+/** Upgrades in planning that carry client preferences and test complexity beside their overview. */
+export type PlannedUpgradeId = 'heze' | 'bogota';
 
-export type HegotaTab = 'overview' | 'client-priority' | 'test-complexity';
+export type PlannedUpgradeTab = 'overview' | 'client-priority' | 'test-complexity';
 
-interface TabItem {
-  key: HegotaTab;
-  path: string;
-  label: string;
-}
-
-const tabs: TabItem[] = [
-  { key: 'overview', path: '/upgrade/hegota', label: 'Overview' },
-  { key: 'client-priority', path: '/upgrade/hegota/client-priority', label: 'Client Preferences' },
-  { key: 'test-complexity', path: '/upgrade/hegota/test-complexity', label: 'Test Complexity' },
+const TABS: { key: PlannedUpgradeTab; subpath: string; label: string }[] = [
+  { key: 'overview', subpath: '', label: 'Overview' },
+  { key: 'client-priority', subpath: '/client-priority', label: 'Client Preferences' },
+  { key: 'test-complexity', subpath: '/test-complexity', label: 'Test Complexity' },
 ];
 
-function renderTab(tab: HegotaTab) {
-  switch (tab) {
-    case 'overview':
-      return <OverviewTab />;
-    case 'client-priority':
-      return <ClientPriorityTab fork="hegota" />;
-    case 'test-complexity':
-      return <TestComplexityTab fork="hegota" />;
-  }
-}
-
-interface HegotaUpgradePageProps {
+interface PlannedUpgradePageProps {
+  upgradeId: PlannedUpgradeId;
   /** Which tab this Astro route renders. Each tab is its own page. */
-  activeTab: HegotaTab;
+  activeTab: PlannedUpgradeTab;
 }
 
-const HegotaUpgradePage: React.FC<HegotaUpgradePageProps> = ({ activeTab }) => {
+const PlannedUpgradePage: React.FC<PlannedUpgradePageProps> = ({ upgradeId, activeTab }) => {
+  const upgrade = getUpgradeById(upgradeId)!;
   const activeTabRef = useRef<HTMLAnchorElement>(null);
 
   useLayoutEffect(() => {
@@ -60,9 +46,9 @@ const HegotaUpgradePage: React.FC<HegotaUpgradePageProps> = ({ activeTab }) => {
               <div className="flex-1">
                 <div className="flex items-center justify-between lg:justify-start gap-3 mb-3">
                   <h1 className="text-3xl font-light text-slate-900 dark:text-slate-100 tracking-tight">
-                    <span className="lg:hidden">Hegotá</span>
+                    <span className="lg:hidden">{shortUpgradeName(upgrade.name)}</span>
                     <span className="hidden lg:inline">{upgrade.name}</span>
-                    <UpgradeMascot upgradeId="hegota" className="ml-2" />
+                    <UpgradeMascot upgradeId={upgradeId} className="ml-2" />
                   </h1>
                   <span className={`lg:hidden px-3 py-1 text-xs font-medium rounded ${getUpgradeStatusColor(upgrade.status)}`}>
                     {upgrade.status}
@@ -96,12 +82,12 @@ const HegotaUpgradePage: React.FC<HegotaUpgradePageProps> = ({ activeTab }) => {
           <div className="-mx-6 mt-4">
             <div className="overflow-x-auto px-6 pb-3">
               <div className="flex gap-6 border-b border-slate-200 dark:border-slate-700 min-w-max">
-                {tabs.map((tab) => {
+                {TABS.map((tab) => {
                   const active = tab.key === activeTab;
                   return (
                     <a
                       key={tab.key}
-                      href={canonicalHref(tab.path)}
+                      href={canonicalHref(`${upgrade.path}${tab.subpath}`)}
                       ref={active ? activeTabRef : undefined}
                       className={`pb-2 text-sm font-medium transition-colors border-b-2 -mb-px whitespace-nowrap ${
                         active
@@ -119,10 +105,23 @@ const HegotaUpgradePage: React.FC<HegotaUpgradePageProps> = ({ activeTab }) => {
         </div>
 
         {/* Tab content */}
-        {renderTab(activeTab)}
+        {activeTab === 'overview' && (
+          <PublicNetworkUpgradePage
+            forkName={upgradeId}
+            displayName={upgrade.name}
+            description={upgrade.description}
+            status={upgrade.status}
+            activationDate={upgrade.activationDate}
+            metaEipLink={upgrade.metaEipLink}
+            embedded
+            skipHeader
+          />
+        )}
+        {activeTab === 'client-priority' && <ClientPriorityTab fork={upgradeId} />}
+        {activeTab === 'test-complexity' && <TestComplexityTab fork={upgradeId} />}
       </div>
     </div>
   );
 };
 
-export default HegotaUpgradePage;
+export default PlannedUpgradePage;

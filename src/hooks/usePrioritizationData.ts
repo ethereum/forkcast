@@ -6,7 +6,7 @@ import { formatISODate } from '../utils/date';
 
 // Import the JSON data directly
 import glamsterdamData from '../data/prioritization/glamsterdam.json';
-import hegotaData from '../data/prioritization/hegota.json';
+import hezeData from '../data/prioritization/heze.json';
 
 interface UsePrioritizationDataResult {
   data: PrioritizationData;
@@ -20,7 +20,9 @@ interface UsePrioritizationDataResult {
 
 const FORK_DATA: Record<string, PrioritizationData> = {
   glamsterdam: glamsterdamData as PrioritizationData,
-  hegota: hegotaData as PrioritizationData,
+  // One round of ratings covered both, from when they were planned as a single upgrade.
+  heze: hezeData as PrioritizationData,
+  bogota: hezeData as PrioritizationData,
 };
 
 /**
@@ -29,7 +31,7 @@ const FORK_DATA: Record<string, PrioritizationData> = {
  * than changing it and so has no inclusion decision of its own. Glamsterdam's board is
  * published against that older rule and stays as it was.
  */
-const LISTS_UNRATED_NON_STANDARDS_TRACK = new Set(['hegota']);
+const LISTS_UNRATED_NON_STANDARDS_TRACK = new Set(['heze', 'bogota']);
 
 /** The roster alone, for callers that need it before the hook's arguments can be built. */
 export const forkTeams = (fork: string): TeamEntry[] =>

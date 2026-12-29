@@ -22,7 +22,7 @@ export const pendingProposals: PendingProposal[] = [
     forumLink: 'https://ethereum-magicians.org/t/hegota-headliner-partial-reconstruction-and-2d-peerdas/27652',
     layer: 'CL',
     champions: [],
-    forkName: 'Hegota'
+    forkName: 'Heze'
   }
 ];
 

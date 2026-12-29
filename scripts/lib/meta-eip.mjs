@@ -1,3 +1,5 @@
+import { coversFork } from './fork-names.mjs';
+
 const META_EIP_BASE_URL = 'https://raw.githubusercontent.com/ethereum/EIPs/refs/heads/master/EIPS/eip-';
 
 /** Fork name -> its Hardfork Meta EIP number. */
@@ -88,7 +90,7 @@ export function reconcileMetaEip(metaEntries, eips, forkName) {
     }
 
     const fr = (eip.forkRelationships || []).find(
-      (r) => r.forkName.toLowerCase() === forkName.toLowerCase(),
+      (r) => coversFork(forkName, r.forkName),
     );
     if (!fr) {
       issues.push({

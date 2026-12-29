@@ -57,6 +57,22 @@ describe('buildForkRows', () => {
     expect(rows[0].consensus).toEqual({ name: 'deneb', epoch: 0 });
   });
 
+  it('names the layer fork on a genesis row whose upgrade shares its name', () => {
+    const rows = buildForkRows(
+      {
+        consensus: {
+          fulu: { epoch: 0, timestamp: 1_000 },
+          gloas: { epoch: 0, timestamp: 1_000 },
+          heze: { epoch: 0, timestamp: 1_000 },
+        },
+      },
+      NOW,
+    );
+
+    expect(rows[0].upgradeName).toBe('heze');
+    expect(rows[0].consensus).toEqual({ name: 'heze', epoch: 0 });
+  });
+
   it('names Dencun but does not link it — the upgrade has no public page', () => {
     const rows = buildForkRows({ consensus: { deneb: { epoch: 0, timestamp: 1_000 } } }, NOW);
 

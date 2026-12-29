@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { FUSAKA_PROGRESS, GLAMSTERDAM_PROGRESS, HEGOTA_PROGRESS, UPGRADE_PROCESS_PHASES } from '../../constants/timeline-phases';
+import { FUSAKA_PROGRESS, GLAMSTERDAM_PROGRESS, HEZE_PROGRESS, UPGRADE_PROCESS_PHASES } from '../../constants/timeline-phases';
 import { generateForkProgress, parseLocalDate, parseShortDate, daysBetween, DEFAULT_PHASE_DURATIONS, PhaseDurations } from './forkDateCalculator';
 import ForkGanttChart from './ForkGanttChart';
 import ActivationSlotPicker from './ActivationSlotPicker';
@@ -9,13 +9,13 @@ import { getUpgradeById } from '../../data/upgrades';
 import { mergeKnownProgress } from '../../domain/schedule/forkProgress';
 import type { ForkProgress } from '../../types/timeline';
 
-type MobileFork = 'fusaka' | 'glamsterdam' | 'hegota';
+type MobileFork = 'fusaka' | 'glamsterdam' | 'heze';
 
 interface PlanningTableState {
   glamsterdamMainnetDate: string;
-  hegotaMainnetDate: string;
+  hezeMainnetDate: string;
   glamsterdamDevnetCount: number;
-  hegotaDevnetCount: number;
+  hezeDevnetCount: number;
   lockedDates: Record<string, string>;
   phaseDurations: PhaseDurations;
 }
@@ -26,6 +26,7 @@ const PROTOCOL_UPGRADE_DOC =
 
 // Seeded from the shared upgrade data so this sandbox and /cadence can't
 // disagree about the working estimate.
+// Empty for an upgrade whose target is only a quarter.
 const projectedActivation = (id: string): string =>
   getUpgradeById(id)?.projectedActivation ?? '';
 
@@ -36,11 +37,15 @@ const declaredDevnetCount = (progress: ForkProgress): number =>
   progress.phases.find(phase => phase.phaseId === 'development')?.devnets?.length ??
   DEFAULT_PHASE_DURATIONS.DEVNET_COUNT;
 
+// Projecting back from a day needs a plan that fits it, so Heze's controls wait until the
+// upgrade declares a projected day.
+const HEZE_IS_PROJECTED = projectedActivation('heze') !== '';
+
 const DEFAULT_STATE: PlanningTableState = {
   glamsterdamMainnetDate: projectedActivation('glamsterdam'),
-  hegotaMainnetDate: projectedActivation('hegota'),
+  hezeMainnetDate: projectedActivation('heze'),
   glamsterdamDevnetCount: declaredDevnetCount(GLAMSTERDAM_PROGRESS),
-  hegotaDevnetCount: declaredDevnetCount(HEGOTA_PROGRESS),
+  hezeDevnetCount: declaredDevnetCount(HEZE_PROGRESS),
   lockedDates: {},
   phaseDurations: DEFAULT_PHASE_DURATIONS,
 };
@@ -60,9 +65,9 @@ const DURATION_LABELS: Record<keyof PhaseDurations, { label: string; description
 
 const SchedulePage: React.FC = () => {
   const [glamsterdamMainnetDate, setGlamsterdamMainnetDate] = useState<string>(DEFAULT_STATE.glamsterdamMainnetDate);
-  const [hegotaMainnetDate, setHegotaMainnetDate] = useState<string>(DEFAULT_STATE.hegotaMainnetDate);
+  const [hezeMainnetDate, setHezeMainnetDate] = useState<string>(DEFAULT_STATE.hezeMainnetDate);
   const [glamsterdamDevnetCount, setGlamsterdamDevnetCount] = useState<number>(DEFAULT_STATE.glamsterdamDevnetCount);
-  const [hegotaDevnetCount, setHegotaDevnetCount] = useState<number>(DEFAULT_STATE.hegotaDevnetCount);
+  const [hezeDevnetCount, setHezeDevnetCount] = useState<number>(DEFAULT_STATE.hezeDevnetCount);
   const [lockedDates, setLockedDates] = useState<Record<string, string>>(DEFAULT_STATE.lockedDates);
   const [phaseDurations, setPhaseDurations] = useState<PhaseDurations>(DEFAULT_STATE.phaseDurations);
   const [showSettings, setShowSettings] = useState(false);
@@ -80,9 +85,9 @@ const SchedulePage: React.FC = () => {
 
   const resetPlanningTable = () => {
     setGlamsterdamMainnetDate(DEFAULT_STATE.glamsterdamMainnetDate);
-    setHegotaMainnetDate(DEFAULT_STATE.hegotaMainnetDate);
+    setHezeMainnetDate(DEFAULT_STATE.hezeMainnetDate);
     setGlamsterdamDevnetCount(DEFAULT_STATE.glamsterdamDevnetCount);
-    setHegotaDevnetCount(DEFAULT_STATE.hegotaDevnetCount);
+    setHezeDevnetCount(DEFAULT_STATE.hezeDevnetCount);
     setLockedDates(DEFAULT_STATE.lockedDates);
     setPhaseDurations(DEFAULT_STATE.phaseDurations);
   };
@@ -157,20 +162,22 @@ const SchedulePage: React.FC = () => {
     };
   }, [glamsterdamMainnetDate, glamsterdamDevnetCount, phaseDurations]);
 
-  const dynamicHegotaProjection = useMemo(() => {
-    const generated = generateForkProgress('Hegota', parseLocalDate(hegotaMainnetDate), {
+  const dynamicHezeProjection = useMemo(() => {
+    // With no day to project back from, the column shows only what is known.
+    if (!hezeMainnetDate) return HEZE_PROGRESS;
+    const generated = generateForkProgress('Heze', parseLocalDate(hezeMainnetDate), {
       headlinerProposalDeadlineOverride: new Date(2026, 1, 4), // February 4, 2026
       headlinerSelectionDeadlineOverride: new Date(2026, 2, 26), // March 26, 2026
-      devnetCount: hegotaDevnetCount,
+      devnetCount: hezeDevnetCount,
       durations: phaseDurations,
     });
-    return mergeKnownProgress(generated, HEGOTA_PROGRESS);
-  }, [hegotaMainnetDate, hegotaDevnetCount, phaseDurations]);
+    return mergeKnownProgress(generated, HEZE_PROGRESS);
+  }, [hezeMainnetDate, hezeDevnetCount, phaseDurations]);
 
   // Get all milestones in chronological order for a fork
   const getMilestoneOrder = (fork: string): Array<{ phaseId: string; itemName: string }> => {
-    const projection = fork === 'glamsterdam' ? dynamicGlamsterdamProjection : dynamicHegotaProjection;
-    const devnetCount = fork === 'glamsterdam' ? glamsterdamDevnetCount : hegotaDevnetCount;
+    const projection = fork === 'glamsterdam' ? dynamicGlamsterdamProjection : dynamicHezeProjection;
+    const devnetCount = fork === 'glamsterdam' ? glamsterdamDevnetCount : hezeDevnetCount;
 
     const milestones: Array<{ phaseId: string; itemName: string }> = [
       { phaseId: 'headliner-selection', itemName: 'Proposal Deadline' },
@@ -197,7 +204,7 @@ const SchedulePage: React.FC = () => {
 
   // Get calculated date for a milestone from projections
   const getCalculatedDateForMilestone = (fork: string, phaseId: string, itemName: string): string => {
-    const projection = fork === 'glamsterdam' ? dynamicGlamsterdamProjection : dynamicHegotaProjection;
+    const projection = fork === 'glamsterdam' ? dynamicGlamsterdamProjection : dynamicHezeProjection;
     const phase = projection.phases.find(p => p.phaseId === phaseId);
 
     if (phaseId === 'headliner-selection' || phaseId === 'eip-selection') {
@@ -242,7 +249,8 @@ const SchedulePage: React.FC = () => {
         if (!(key in newLocked)) {
           const calcDate = getCalculatedDateForMilestone(fork, milestone.phaseId, milestone.itemName);
           const effectiveDate = prev[key] ?? calcDate;
-          newLocked[key] = effectiveDate;
+          // An undated milestone stays unlocked, so a later projection can still fill it in.
+          if (effectiveDate) newLocked[key] = effectiveDate;
         }
       }
       // Always set the target date to the specified value
@@ -298,7 +306,7 @@ const SchedulePage: React.FC = () => {
         <div className="md:hidden mb-4 flex items-center gap-2">
           <span className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-wider">View:</span>
           <div className="flex rounded-lg border border-slate-300 dark:border-slate-600 overflow-hidden">
-            {(['fusaka', 'glamsterdam', 'hegota'] as MobileFork[]).map((fork) => (
+            {(['fusaka', 'glamsterdam', 'heze'] as MobileFork[]).map((fork) => (
               <button
                 key={fork}
                 onClick={() => setMobileFork(fork)}
@@ -320,11 +328,11 @@ const SchedulePage: React.FC = () => {
           const previousDates = {
             fusaka: null as Date | null,
             glamsterdam: null as Date | null,
-            hegota: null as Date | null
+            heze: null as Date | null
           };
 
           // Helper to calculate and format gap
-          const calculateGap = (dateString: string | undefined, forkKey: 'fusaka' | 'glamsterdam' | 'hegota'): { text: string; isNegative: boolean; days: number | null } => {
+          const calculateGap = (dateString: string | undefined, forkKey: 'fusaka' | 'glamsterdam' | 'heze'): { text: string; isNegative: boolean; days: number | null } => {
             if (!dateString) return { text: '', isNegative: false, days: null };
             const currentDate = parseShortDate(dateString);
             if (!currentDate) return { text: '', isNegative: false, days: null };
@@ -372,7 +380,7 @@ const SchedulePage: React.FC = () => {
           const pectraMainnet = parseShortDate('May 7, 2025')!;
           const fusakaMainnet = parseShortDate('Dec 3, 2025')!;
           const glamsterdamMainnet = parseLocalDate(glamsterdamMainnetDate);
-          const hegotaMainnet = parseLocalDate(hegotaMainnetDate);
+          const hezeMainnet = hezeMainnetDate ? parseLocalDate(hezeMainnetDate) : null;
 
           return (
             <div className="mb-10">
@@ -507,15 +515,15 @@ const SchedulePage: React.FC = () => {
                             </svg>
                           </a>
                         </th>
-                        <th className={`px-3 py-2 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}>
+                        <th className={`px-3 py-2 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider ${mobileFork === 'heze' ? '' : 'hidden'} md:table-cell`}>
                           <a
                             href="https://ethereum-magicians.org/t/eip-8081-heka-bogota-network-upgrade-meta-thread/26876"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 hover:text-purple-600 dark:hover:text-purple-400"
-                            title="Hegotá upgrade meta thread"
+                            title="Heze upgrade meta thread"
                           >
-                            Hegotá
+                            Heze
                             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
@@ -531,7 +539,7 @@ const SchedulePage: React.FC = () => {
                     ).map((phase) => {
                       const fusakaPhase = FUSAKA_PROGRESS.phases.find(p => p.phaseId === phase.id);
                       const glamsterdamPhase = dynamicGlamsterdamProjection.phases.find(p => p.phaseId === phase.id);
-                      const hegotaPhase = dynamicHegotaProjection.phases.find(p => p.phaseId === phase.id);
+                      const hezePhase = dynamicHezeProjection.phases.find(p => p.phaseId === phase.id);
 
                       return (
                         <React.Fragment key={phase.id}>
@@ -600,36 +608,36 @@ const SchedulePage: React.FC = () => {
                                 </div>
                               )}
                             </td>
-                            <td className={`px-3 py-1.5 ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}>
-                              {hegotaPhase && phase.id !== 'development' && phase.id !== 'headliner-selection' && phase.id !== 'eip-selection' && (
+                            <td className={`px-3 py-1.5 ${mobileFork === 'heze' ? '' : 'hidden'} md:table-cell`}>
+                              {hezePhase && phase.id !== 'development' && phase.id !== 'headliner-selection' && phase.id !== 'eip-selection' && (
                                 <div className="flex items-center gap-2">
                                   <div className={`inline-flex items-center justify-center w-4 py-0.5 rounded text-xs font-medium ${
-                                    hegotaPhase.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300' :
-                                    hegotaPhase.status === 'in-progress' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300' :
+                                    hezePhase.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300' :
+                                    hezePhase.status === 'in-progress' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300' :
                                     'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
                                   }`}>
-                                    {hegotaPhase.status === 'completed' ? '✓' : hegotaPhase.status === 'in-progress' ? '→' : '?'}
+                                    {hezePhase.status === 'completed' ? '✓' : hezePhase.status === 'in-progress' ? '→' : '?'}
                                   </div>
                                   <div className="text-slate-700 dark:text-slate-300 text-sm">
-                                    {hegotaPhase.projectedDate}
+                                    {hezePhase.projectedDate}
                                   </div>
                                 </div>
                               )}
-                              {phase.id === 'development' && (
+                              {phase.id === 'development' && HEZE_IS_PROJECTED && (
                                 <div className="flex items-center gap-2">
                                   <Tooltip text="The number of devnets varies per fork and depends on the complexity of the features being implemented">
-                                    <span className="text-slate-500 dark:text-slate-400 text-sm inline-flex items-center gap-0.5">{hegotaDevnetCount} devnets <span className="hidden md:inline text-slate-400 dark:text-slate-400 text-[10px]">ⓘ</span></span>
+                                    <span className="text-slate-500 dark:text-slate-400 text-sm inline-flex items-center gap-0.5">{hezeDevnetCount} devnets <span className="hidden md:inline text-slate-400 dark:text-slate-400 text-[10px]">ⓘ</span></span>
                                   </Tooltip>
                                   <div className="flex items-center">
                                     <button
-                                      onClick={() => setHegotaDevnetCount(Math.max(1, hegotaDevnetCount - 1))}
+                                      onClick={() => setHezeDevnetCount(Math.max(1, hezeDevnetCount - 1))}
                                       className="px-1.5 py-0.5 text-sm bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 dark:hover:bg-slate-500 rounded-l border border-slate-300 dark:border-slate-500"
                                       title="Remove devnet"
                                     >
                                       −
                                     </button>
                                     <button
-                                      onClick={() => setHegotaDevnetCount(hegotaDevnetCount + 1)}
+                                      onClick={() => setHezeDevnetCount(hezeDevnetCount + 1)}
                                       className="px-1.5 py-0.5 text-sm bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 dark:hover:bg-slate-500 rounded-r border border-l-0 border-slate-300 dark:border-slate-500"
                                       title="Add devnet"
                                     >
@@ -642,17 +650,17 @@ const SchedulePage: React.FC = () => {
                           </tr>
 
                           {/* Substep detail rows (for headliner-selection and eip-selection) */}
-                          {(phase.id === 'headliner-selection' || phase.id === 'eip-selection') && (glamsterdamPhase?.substeps || hegotaPhase?.substeps || fusakaPhase?.substeps) && (glamsterdamPhase?.substeps || hegotaPhase?.substeps || fusakaPhase?.substeps)!.map((substep, idx) => {
+                          {(phase.id === 'headliner-selection' || phase.id === 'eip-selection') && (glamsterdamPhase?.substeps || hezePhase?.substeps || fusakaPhase?.substeps) && (glamsterdamPhase?.substeps || hezePhase?.substeps || fusakaPhase?.substeps)!.map((substep, idx) => {
                             const fusakaSubstep = fusakaPhase?.substeps?.[idx];
                             const glamsterdamSubstep = glamsterdamPhase?.substeps?.[idx];
-                            const hegotaSubstep = hegotaPhase?.substeps?.[idx];
+                            const hezeSubstep = hezePhase?.substeps?.[idx];
                             const fusakaGap = fusakaSubstep ? calculateGap(fusakaSubstep.date || fusakaSubstep.projectedDate, 'fusaka') : { text: '', isNegative: false };
                             const glamsterdamCalcDate = glamsterdamSubstep?.date || glamsterdamSubstep?.projectedDate || '';
                             const glamsterdamEffectiveDate = getEffectiveDate('glamsterdam', phase.id, substep.name, glamsterdamCalcDate);
                             const glamsterdamGap = glamsterdamSubstep ? calculateGap(glamsterdamEffectiveDate, 'glamsterdam') : { text: '', isNegative: false };
-                            const hegotaCalcDate = hegotaSubstep?.date || hegotaSubstep?.proposedDate || hegotaSubstep?.projectedDate || '';
-                            const hegotaEffectiveDate = getEffectiveDate('hegota', phase.id, substep.name, hegotaCalcDate);
-                            const hegotaGap = hegotaSubstep ? calculateGap(hegotaEffectiveDate, 'hegota') : { text: '', isNegative: false };
+                            const hezeCalcDate = hezeSubstep?.date || hezeSubstep?.proposedDate || hezeSubstep?.projectedDate || '';
+                            const hezeEffectiveDate = getEffectiveDate('heze', phase.id, substep.name, hezeCalcDate);
+                            const hezeGap = hezeSubstep ? calculateGap(hezeEffectiveDate, 'heze') : { text: '', isNegative: false };
 
                             // Calculate duration warnings based on substep transitions
                             // Selection Date: from Proposal Deadline (HEADLINER_SELECTION_DURATION)
@@ -669,7 +677,7 @@ const SchedulePage: React.FC = () => {
                             const getPhaseProgress = (fork: string) => {
                               if (fork === 'fusaka') return FUSAKA_PROGRESS;
                               if (fork === 'glamsterdam') return dynamicGlamsterdamProjection;
-                              return dynamicHegotaProjection;
+                              return dynamicHezeProjection;
                             };
                             const calcDurationWarning = (fork: string, currentDate: string) => {
                               if (!durationConfig || !currentDate) return null;
@@ -682,7 +690,7 @@ const SchedulePage: React.FC = () => {
                             };
 
                             const glamsterdamDuration = calcDurationWarning('glamsterdam', glamsterdamEffectiveDate);
-                            const hegotaDuration = calcDurationWarning('hegota', hegotaEffectiveDate);
+                            const hezeDuration = calcDurationWarning('heze', hezeEffectiveDate);
 
                             return (
                             <tr key={`${phase.id}-substep-${idx}`} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 bg-slate-50/50 dark:bg-slate-800/50">
@@ -724,24 +732,24 @@ const SchedulePage: React.FC = () => {
                                   />
                                 ) : null}
                               </td>
-                              <td className={`px-3 py-1.5 ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}>
-                                {hegotaSubstep ? (
+                              <td className={`px-3 py-1.5 ${mobileFork === 'heze' ? '' : 'hidden'} md:table-cell`}>
+                                {hezeSubstep ? (
                                   <EditableDateCell
-                                    fork="hegota"
+                                    fork="heze"
                                     phaseId={phase.id}
                                     itemName={substep.name}
-                                    calculatedDate={hegotaCalcDate}
-                                    isCompleted={hegotaSubstep.status === 'completed'}
-                                    isEditable={hegotaSubstep.status !== 'completed'}
+                                    calculatedDate={hezeCalcDate}
+                                    isCompleted={hezeSubstep.status === 'completed'}
+                                    isEditable={hezeSubstep.status !== 'completed'}
                                     lockedDates={lockedDates}
                                     onLock={lockDate}
                                     onUnlock={unlockDate}
-                                    gapText={hegotaDuration ? `(${hegotaDuration.days >= 0 ? '+' : ''}${hegotaDuration.days}d)` : hegotaGap.text}
-                                    gapIsNegative={hegotaDuration ? hegotaDuration.days < 0 : hegotaGap.isNegative}
-                                    gapIsWarning={hegotaDuration?.isUnderExpected && hegotaDuration.days >= 0}
+                                    gapText={hezeDuration ? `(${hezeDuration.days >= 0 ? '+' : ''}${hezeDuration.days}d)` : hezeGap.text}
+                                    gapIsNegative={hezeDuration ? hezeDuration.days < 0 : hezeGap.isNegative}
+                                    gapIsWarning={hezeDuration?.isUnderExpected && hezeDuration.days >= 0}
                                     gapType="variable"
-                                    isSourceLocked={hegotaSubstep.status !== 'completed' && !!hegotaSubstep.date}
-                                    isProposed={hegotaSubstep.status !== 'completed' && !hegotaSubstep.date && !!hegotaSubstep.proposedDate}
+                                    isSourceLocked={hezeSubstep.status !== 'completed' && !!hezeSubstep.date}
+                                    isProposed={hezeSubstep.status !== 'completed' && !hezeSubstep.date && !!hezeSubstep.proposedDate}
                                   />
                                 ) : null}
                               </td>
@@ -753,13 +761,13 @@ const SchedulePage: React.FC = () => {
                           {phase.id === 'development' && (() => {
                             const fusakaDevnetCount = fusakaPhase?.devnets?.length || 0;
                             const glamDevnetCount = glamsterdamPhase?.devnets?.length || 0;
-                            const hegotaDevnetCount = hegotaPhase?.devnets?.length || 0;
-                            const maxDevnets = Math.max(fusakaDevnetCount, glamDevnetCount, hegotaDevnetCount);
+                            const hezeDevnetCount = hezePhase?.devnets?.length || 0;
+                            const maxDevnets = Math.max(fusakaDevnetCount, glamDevnetCount, hezeDevnetCount);
 
                             return Array.from({ length: maxDevnets }, (_, idx) => {
                               const fusakaDevnet = fusakaPhase?.devnets?.[idx];
                               const glamDevnet = glamsterdamPhase?.devnets?.[idx];
-                              const hegotaDevnet = hegotaPhase?.devnets?.[idx];
+                              const hezeDevnet = hezePhase?.devnets?.[idx];
                               const devnetName = `Devnet-${idx}`;
 
                               return (
@@ -817,26 +825,26 @@ const SchedulePage: React.FC = () => {
                                       <span className="text-slate-300 dark:text-slate-600 text-sm">—</span>
                                     )}
                                   </td>
-                                  <td className={`px-3 py-1.5 ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}>
-                                    {hegotaDevnet?.date || hegotaDevnet?.projectedDate ? (() => {
-                                      const hegotaDevnetDate = hegotaDevnet.date || hegotaDevnet.projectedDate || '';
-                                      const effectiveHegotaDevnetDate = getEffectiveDate('hegota', 'development', devnetName, hegotaDevnetDate);
-                                      const hegotaDevnetGap = calculateGap(effectiveHegotaDevnetDate, 'hegota');
+                                  <td className={`px-3 py-1.5 ${mobileFork === 'heze' ? '' : 'hidden'} md:table-cell`}>
+                                    {hezeDevnet?.date || hezeDevnet?.projectedDate ? (() => {
+                                      const hezeDevnetDate = hezeDevnet.date || hezeDevnet.projectedDate || '';
+                                      const effectiveHezeDevnetDate = getEffectiveDate('heze', 'development', devnetName, hezeDevnetDate);
+                                      const hezeDevnetGap = calculateGap(effectiveHezeDevnetDate, 'heze');
                                       return (
                                         <EditableDateCell
-                                          fork="hegota"
+                                          fork="heze"
                                           phaseId="development"
                                           itemName={devnetName}
-                                          calculatedDate={hegotaDevnetDate}
-                                          isCompleted={hegotaDevnet.status === 'completed'}
+                                          calculatedDate={hezeDevnetDate}
+                                          isCompleted={hezeDevnet.status === 'completed'}
                                           isEditable={true}
                                           lockedDates={lockedDates}
                                           onLock={lockDate}
                                           onUnlock={unlockDate}
-                                          gapText={hegotaDevnetGap.text}
-                                          gapIsNegative={hegotaDevnetGap.isNegative}
+                                          gapText={hezeDevnetGap.text}
+                                          gapIsNegative={hezeDevnetGap.isNegative}
                                           gapType="variable"
-                                          isLive={hegotaDevnet.status === 'in-progress'}
+                                          isLive={hezeDevnet.status === 'in-progress'}
                                           liveHref={`/networks/hegota-devnet-${idx}`}
                                         />
                                       );
@@ -859,20 +867,20 @@ const SchedulePage: React.FC = () => {
                       </td>
                       <td className={`px-3 py-1.5 ${mobileFork === 'fusaka' ? '' : 'hidden'} md:table-cell`}></td>
                       <td className={`px-3 py-1.5 ${mobileFork === 'glamsterdam' ? '' : 'hidden'} md:table-cell`}></td>
-                      <td className={`px-3 py-1.5 ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}></td>
+                      <td className={`px-3 py-1.5 ${mobileFork === 'heze' ? '' : 'hidden'} md:table-cell`}></td>
                     </tr>
 
                     {/* Testnet detail rows */}
                     {(() => {
                       const fusakaTestnetPhase = FUSAKA_PROGRESS.phases.find(p => p.phaseId === 'public-testnets');
                       const glamsterdamTestnetPhase = dynamicGlamsterdamProjection.phases.find(p => p.phaseId === 'public-testnets');
-                      const hegotaTestnetPhase = dynamicHegotaProjection.phases.find(p => p.phaseId === 'public-testnets');
+                      const hezeTestnetPhase = dynamicHezeProjection.phases.find(p => p.phaseId === 'public-testnets');
 
                       // Build an ordered union of testnet names across forks. Glamsterdam
                       // adds "Plataberget" before Sepolia, so rows can't be indexed off
                       // Fusaka's list alone.
                       const testnetOrder: string[] = [];
-                      [fusakaTestnetPhase?.testnets, glamsterdamTestnetPhase?.testnets, hegotaTestnetPhase?.testnets].forEach(list => {
+                      [fusakaTestnetPhase?.testnets, glamsterdamTestnetPhase?.testnets, hezeTestnetPhase?.testnets].forEach(list => {
                         list?.forEach((t, i) => {
                           if (testnetOrder.includes(t.name)) return;
                           const prevName = i > 0 ? list[i - 1].name : null;
@@ -909,7 +917,7 @@ const SchedulePage: React.FC = () => {
                         const gapSource = testnetGapSource[testnetName];
                         const fusakaTestnet = fusakaTestnetPhase?.testnets?.find(t => t.name === testnetName);
                         const glamTestnet = glamsterdamTestnetPhase?.testnets?.find(t => t.name === testnetName);
-                        const hegotaTestnet = hegotaTestnetPhase?.testnets?.find(t => t.name === testnetName);
+                        const hezeTestnet = hezeTestnetPhase?.testnets?.find(t => t.name === testnetName);
 
                         return (
                           <tr key={`testnet-${testnetName}`} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 bg-slate-50/50 dark:bg-slate-800/50">
@@ -977,28 +985,28 @@ const SchedulePage: React.FC = () => {
                                 <span title="Not scheduled for this fork" className="text-slate-300 dark:text-slate-600 text-sm">—</span>
                               )}
                             </td>
-                            <td className={`px-3 py-1.5 ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}>
-                              {hegotaTestnet ? (
-                                hegotaTestnet.status === 'deprecated' ? (
+                            <td className={`px-3 py-1.5 ${mobileFork === 'heze' ? '' : 'hidden'} md:table-cell`}>
+                              {hezeTestnet && (hezeTestnet.status === 'deprecated' || hezeTestnet.date || hezeTestnet.projectedDate) ? (
+                                hezeTestnet.status === 'deprecated' ? (
                                   <div className="text-slate-400 dark:text-slate-400 text-sm italic">Deprecated</div>
                                 ) : (() => {
-                                  const hegotaTestnetDate = hegotaTestnet.date || hegotaTestnet.projectedDate || '';
-                                  const effectiveHegotaTestnetDate = getEffectiveDate('hegota', 'public-testnets', testnetName, hegotaTestnetDate);
-                                  const hegotaTestnetGap = calculateGap(effectiveHegotaTestnetDate, 'hegota');
+                                  const hezeTestnetDate = hezeTestnet.date || hezeTestnet.projectedDate || '';
+                                  const effectiveHezeTestnetDate = getEffectiveDate('heze', 'public-testnets', testnetName, hezeTestnetDate);
+                                  const hezeTestnetGap = calculateGap(effectiveHezeTestnetDate, 'heze');
                                   return (
                                     <EditableDateCell
-                                      fork="hegota"
+                                      fork="heze"
                                       phaseId="public-testnets"
                                       itemName={testnetName}
-                                      calculatedDate={hegotaTestnetDate}
-                                      isCompleted={hegotaTestnet.status === 'completed'}
+                                      calculatedDate={hezeTestnetDate}
+                                      isCompleted={hezeTestnet.status === 'completed'}
                                       isEditable={true}
                                       lockedDates={lockedDates}
                                       onLock={lockDate}
                                       onUnlock={unlockDate}
-                                      gapText={hegotaTestnetGap.text}
-                                      gapIsNegative={hegotaTestnetGap.isNegative}
-                                      gapIsWarning={minGap != null && hegotaTestnetGap.days != null && hegotaTestnetGap.days < minGap}
+                                      gapText={hezeTestnetGap.text}
+                                      gapIsNegative={hezeTestnetGap.isNegative}
+                                      gapIsWarning={minGap != null && hezeTestnetGap.days != null && hezeTestnetGap.days < minGap}
                                       gapTooltip={currentGapTooltip}
                                       gapTooltipHref={gapSource}
                                       gapType="fixed"
@@ -1006,7 +1014,7 @@ const SchedulePage: React.FC = () => {
                                   );
                                 })()
                               ) : (
-                                <span title="Not scheduled for this fork" className="text-slate-300 dark:text-slate-600 text-sm">—</span>
+                                <span title={hezeTestnet ? 'No date yet' : 'Not scheduled for this fork'} className="text-slate-300 dark:text-slate-600 text-sm">—</span>
                               )}
                             </td>
                           </tr>
@@ -1083,19 +1091,22 @@ const SchedulePage: React.FC = () => {
                           </span>
                         </div>
                       </td>
-                      <td className={`px-3 py-1.5 ${mobileFork === 'hegota' ? '' : 'hidden'} md:table-cell`}>
+                      <td className={`px-3 py-1.5 ${mobileFork === 'heze' ? '' : 'hidden'} md:table-cell`}>
                         <div className="flex flex-col gap-1">
-                          <input
-                            type="date"
-                            value={hegotaMainnetDate}
-                            onChange={(e) => setHegotaMainnetDate(e.target.value)}
-                            className="px-1.5 py-0.5 text-sm border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-purple-500 cursor-pointer"
-                            title="Click to adjust Hegota mainnet date"
-                          />
+                          {HEZE_IS_PROJECTED && (
+                            <input
+                              type="date"
+                              value={hezeMainnetDate}
+                              onChange={(e) => setHezeMainnetDate(e.target.value)}
+                              className="px-1.5 py-0.5 text-sm border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-purple-500 cursor-pointer"
+                              title="Click to adjust Heze mainnet date"
+                            />
+                          )}
                           {(() => {
-                            const hegotaDate = parseLocalDate(hegotaMainnetDate);
-                            const dateStr = hegotaDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                            const gap = calculateGap(dateStr, 'hegota');
+                            if (!hezeMainnetDate) return null;
+                            const hezeDate = parseLocalDate(hezeMainnetDate);
+                            const dateStr = hezeDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                            const gap = calculateGap(dateStr, 'heze');
                             return gap.text && (
                               <Tooltip text="Mainnet must not upgrade less than 30 days after the final testnet, so L2s and DAOs have time to produce proposals and organize their own upgrades. Click to read the Protocol Upgrade Process." position="top">
                                 <span className="inline-flex items-center gap-0.5">
@@ -1116,7 +1127,9 @@ const SchedulePage: React.FC = () => {
                             );
                           })()}
                           <span className="text-xs text-purple-600 dark:text-purple-400 font-medium">
-                            {formatMonthsDays(glamsterdamMainnet, hegotaMainnet)} after Glamsterdam
+                            {hezeMainnet
+                              ? `${formatMonthsDays(glamsterdamMainnet, hezeMainnet)} after Glamsterdam`
+                              : `Target: ${getUpgradeById('heze')?.activationDate}`}
                           </span>
                         </div>
                       </td>
@@ -1135,15 +1148,15 @@ const SchedulePage: React.FC = () => {
             forks={[
               { name: 'Fusaka', progress: FUSAKA_PROGRESS, color: '#10b981' },
               { name: 'Glamsterdam', progress: dynamicGlamsterdamProjection, color: '#6366f1' },
-              { name: 'Hegota', progress: dynamicHegotaProjection, color: '#f59e0b' },
+              { name: 'Heze', progress: dynamicHezeProjection, color: '#f59e0b' },
             ]}
             startDate={new Date(2025, 4, 1)} // May 2025
             monthsToShow={(() => {
-              // Calculate months from May 2025 to Hegota mainnet + 1 month buffer
+              // Calculate months from May 2025 to the last dated mainnet + 1 month buffer
               const start = new Date(2025, 4, 1);
-              const hegotaDate = parseLocalDate(hegotaMainnetDate);
-              const months = (hegotaDate.getFullYear() - start.getFullYear()) * 12
-                + (hegotaDate.getMonth() - start.getMonth()) + 2; // +2 for buffer
+              const last = parseLocalDate(hezeMainnetDate || glamsterdamMainnetDate);
+              const months = (last.getFullYear() - start.getFullYear()) * 12
+                + (last.getMonth() - start.getMonth()) + 2; // +2 for buffer
               return Math.max(months, 12); // At least 12 months
             })()}
           />
@@ -1153,7 +1166,7 @@ const SchedulePage: React.FC = () => {
         <ActivationSlotPicker
           presets={[
             { label: 'Glamsterdam', date: glamsterdamMainnetDate },
-            { label: 'Hegota', date: hegotaMainnetDate },
+            ...(hezeMainnetDate ? [{ label: 'Heze', date: hezeMainnetDate }] : []),
           ]}
         />
       </div>

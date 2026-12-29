@@ -21,12 +21,12 @@ describe('getCurrentPhaseIndex', () => {
 
 describe('summary availability', () => {
   it('knows which forks have a timeline', () => {
-    expect(getUpgradeTimeline('Hegota')).toBeDefined();
+    expect(getUpgradeTimeline('Heze')).toBeDefined();
     expect(getUpgradeTimeline('Dencun')).toBeUndefined();
   });
 
   it('shows an overview for a noted fork or a live upgrade with activation details', () => {
-    expect(hasOverview('Hegota', 'Planning')).toBe(true);
+    expect(hasOverview('Heze', 'Planning')).toBe(true);
     expect(hasOverview('Dencun', 'Live')).toBe(false);
     expect(hasOverview('Dencun', 'Live', { blockNumber: 1, epochNumber: 1, slotNumber: 1 } as never)).toBe(true);
   });

@@ -19,8 +19,6 @@ import { formatDate, parseDate } from '../utils/date';
 import { useAnalytics } from '../hooks/useAnalytics';
 import {
   PQAI_DEFAULT_VIEW,
-  PQAI_FORK,
-  PQAI_FORK_LABEL,
   PQAI_LAST_UPDATED,
   PqaiHorizon,
   PqaiStakeholderKey,
@@ -47,7 +45,7 @@ const ForkBadges: React.FC<{ eip: EIP }> = ({ eip }) => {
           muted={index > 0}
         />
       ))}
-      {isHeadliner(eip, PQAI_FORK) && (
+      {isHeadliner(eip, eip.forkRelationships.at(-1)?.forkName) && (
         <span className="text-xs text-slate-500 dark:text-slate-400">headliner</span>
       )}
     </>
@@ -65,10 +63,10 @@ const DEVNET_EIP_LAYERS: { label: string; matches: (layer: EIP['layer']) => bool
   { label: 'Other', matches: (layer) => layer !== 'EL' && layer !== 'CL' },
 ];
 
-/** An EIP link with its stage for `PQAI_FORK`, when it has one. */
-const EipStageChip: React.FC<{ id: number }> = ({ id }) => {
+/** An EIP link with its stage for the view's upgrade, when it has one. */
+const EipStageChip: React.FC<{ id: number; fork: string }> = ({ id, fork }) => {
   const eip = eipById.get(id);
-  const stage = eip ? getInclusionStage(eip, PQAI_FORK) : 'Unknown';
+  const stage = eip ? getInclusionStage(eip, fork) : 'Unknown';
   return (
     <span className="inline-flex items-center overflow-hidden rounded text-xs font-medium ring-1 ring-slate-200 dark:ring-slate-600">
       <span className="bg-white px-2 py-0.5 dark:bg-slate-800">
@@ -81,9 +79,9 @@ const EipStageChip: React.FC<{ id: number }> = ({ id }) => {
   );
 };
 
-const HORIZONS: { horizon: PqaiHorizon; label: string }[] = [
-  { horizon: 'next', label: `Scheduled for ${PQAI_FORK_LABEL}` },
-  { horizon: 'open', label: `Proposed for ${PQAI_FORK_LABEL}, not decided` },
+const horizons = (forkLabel: string): { horizon: PqaiHorizon; label: string }[] => [
+  { horizon: 'next', label: `Scheduled for ${forkLabel}` },
+  { horizon: 'open', label: `Proposed for ${forkLabel}, not decided` },
   { horizon: 'later', label: 'Expected in a later upgrade' },
 ];
 
@@ -193,8 +191,8 @@ const PqaiPageInner: React.FC = () => {
           <h1 className="mb-2 text-xl font-semibold text-slate-900 dark:text-slate-100">PQAI Transition</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Ethereum is moving to cryptography that holds against quantum computers and AI-assisted breaks. This view
-            covers what is scheduled for {PQAI_FORK_LABEL}, what comes later, and how to prepare. More on the
-            transition at{' '}
+            covers what is scheduled for the next upgrades, what comes later, and how to prepare. Hegotá has been split
+            into Heze and Bogotá; notes from earlier calls still use its old name. More on the transition at{' '}
             <ExternalLink href="https://pq.ethereum.org" linkType="pq_ethereum_org" className={linkClass}>
               pq.ethereum.org
             </ExternalLink>
@@ -246,7 +244,7 @@ const PqaiPageInner: React.FC = () => {
         {/* Current direction */}
         <SectionHeading sub={view.directionSub}>Current direction</SectionHeading>
         <div className="space-y-5">
-          {HORIZONS.map(({ horizon, label }) => {
+          {horizons(view.forkLabel).map(({ horizon, label }) => {
             const items = view.direction.filter((item) => item.horizon === horizon);
             if (items.length === 0) return null;
             return (
@@ -262,7 +260,7 @@ const PqaiPageInner: React.FC = () => {
                         <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{item.title}</h4>
                         <span className="flex flex-wrap gap-1.5">
                           {item.eips.map((id) => (
-                            <EipStageChip key={id} id={id} />
+                            <EipStageChip key={id} id={id} fork={view.fork} />
                           ))}
                         </span>
                       </div>

@@ -7,7 +7,7 @@
  * twice under different names — hoodi and sepolia carry both `fulu` and `fusaka`
  * at one timestamp. Merging by timestamp collapses both cases into a single row.
  */
-import { getCombinedUpgradeName, getUpgradePagePath } from '../../data/upgrades';
+import { getCombinedUpgradeName, getUpgradePagePath, isLayerFork } from '../../data/upgrades';
 import type { ForkActivation, NetworkForks } from '../../types/networks';
 
 export interface ForkRow {
@@ -47,12 +47,17 @@ function pickLast<T>(values: T[], predicate: (value: T) => boolean): T | undefin
 
 /**
  * The name to show for a layer: the layer-specific one, so a row reads
- * "fusaka / fulu" rather than repeating the combined name. Falls back to the
- * combined name when that's all the layer reports.
+ * "fusaka / fulu" rather than repeating the combined name. An upgrade can share its
+ * layer fork's name (heze), so the row's own layer fork is looked for first. Falls back
+ * to the combined name when that's all the layer reports.
  */
 function layerName(layer: Layer, upgradeName: string | null): string | null {
   if (layer.names.length === 0) return null;
   return (
+    pickLast(
+      layer.names,
+      (name) => isLayerFork(name) && getCombinedUpgradeName(name) === upgradeName,
+    ) ??
     pickLast(layer.names, (name) => name !== upgradeName) ?? layer.names[layer.names.length - 1]
   );
 }

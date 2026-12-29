@@ -14,7 +14,7 @@ const BATCH_DELAY = 500;
 const MAX_PATCH_SIZE = 5000; // bytes — patches larger than this are dropped
 
 // Only fetch history for EIPs that are actively under consideration for these forks
-const TARGET_FORKS = new Set(['Glamsterdam', 'Hegota']);
+const TARGET_FORKS = new Set(['Glamsterdam', 'Heze', 'Izar', 'Bogota']);
 const ACTIVE_STATUSES = new Set(['Proposed', 'Considered', 'Scheduled']);
 
 function parseArgs() {
@@ -71,7 +71,7 @@ function truncateMessage(message) {
 }
 
 /**
- * Get EIP IDs that are PFI, CFI, or SFI in Glamsterdam or Hegota.
+ * Get EIP IDs that are PFI, CFI, or SFI in a fork in TARGET_FORKS.
  */
 function getActiveEipIds() {
   const ids = new Set();
@@ -249,7 +249,7 @@ Fetch EIP Spec History
 ======================
 
 Fetches commit history for EIP spec files from the ethereum/EIPs GitHub repo.
-Only fetches for EIPs that are PFI, CFI, or SFI in Glamsterdam or Hegota.
+Only fetches for EIPs that are PFI, CFI, or SFI in a fork in TARGET_FORKS.
 
 Usage:
   node scripts/fetch-eip-history.mjs [options]

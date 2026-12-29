@@ -29,6 +29,8 @@ export interface NetworkUpgrade {
   path: string;
   name: string;
   description: string;
+  /** Earlier names people still search for, in every spelling: search doesn't fold accents. */
+  formerNames?: string[];
   tagline: string;
   status: 'Live' | 'Upcoming' | 'Planning' | 'Research';
   activationDate?: string;
@@ -218,17 +220,39 @@ export const networkUpgrades: NetworkUpgrade[] = [
     ]
   },
   {
-    id: 'hegota',
-    path: '/upgrade/hegota',
-    name: 'Hegotá Upgrade',
-    description: 'Future network upgrade currently in early planning stages. Named after the combination of "Heze" (consensus layer upgrade, named after a star) and "Bogotá" (execution layer upgrade, named after a Devcon location).',
-    tagline: 'Rescoping underway: FOCIL out, Frame Tx sole headliner',
+    id: 'heze',
+    path: '/upgrade/heze',
+    name: 'Heze Upgrade',
+    description: 'Future network upgrade, formerly planned as Hegotá, that lets validators register post-quantum keys ahead of the switch to post-quantum consensus. Named after its consensus layer upgrade, a star. A small execution layer upgrade, not yet named, ships with it for key registration (EIP-8483).',
+    formerNames: ['Hegotá', 'Hegota'],
+    tagline: 'Post-quantum key registration for validators (EIP-8483)',
     status: 'Planning',
-    activationDate: '2027',
-    projectedActivation: '2027-06-16',
+    activationDate: 'Q1 2027',
     disabled: false,
-    macroPhaseOverride: 'scoping',
     metaEipLink: 'https://ethereum-magicians.org/t/eip-8081-hegota-network-upgrade-meta-thread/26876'
+  },
+  {
+    id: 'izar',
+    path: '/upgrade/izar',
+    name: 'Izar Upgrade',
+    description: 'Future network upgrade that follows Heze and moves Ethereum consensus to post-quantum signatures with PQ-Orbit (EIP-8558). Named after its consensus layer upgrade, a star.',
+    tagline: 'Post-quantum consensus with PQ-Orbit (EIP-8558)',
+    status: 'Planning',
+    activationDate: 'Q1 2027',
+    disabled: false,
+    macroPhaseOverride: 'scoping'
+  },
+  {
+    id: 'bogota',
+    path: '/upgrade/bogota',
+    name: 'Bogotá Upgrade',
+    description: 'Future network upgrade that follows Izar, featuring Frame Transactions (EIP-8141). Named for now after its execution layer upgrade, itself named after a Devcon location. Its consensus layer upgrade will take the name of a star starting with J, not yet chosen.',
+    formerNames: ['Hegotá', 'Hegota'],
+    tagline: 'Frame Transactions (EIP-8141)',
+    status: 'Planning',
+    activationDate: 'Q2 2027',
+    disabled: false,
+    macroPhaseOverride: 'scoping'
   }
 ];
 
@@ -280,7 +304,7 @@ export const shortUpgradeName = (name: string): string => name.replace(/ Upgrade
 // Forks that have a public `/upgrade/{id}` page. Historical forks (e.g. Dencun,
 // Shapella) have no page, so link sites should render them as plain text rather
 // than linking to a route the static build doesn't emit (which would 404).
-const FORKS_WITH_PUBLIC_PAGE = new Set(['pectra', 'fusaka', 'hegota', 'glamsterdam']);
+const FORKS_WITH_PUBLIC_PAGE = new Set(['pectra', 'fusaka', 'glamsterdam', 'heze', 'izar', 'bogota']);
 
 // Client-facing data (cartographoor fork schedules, client release notes) names
 // forks per layer. Forkcast talks in combined upgrade names, so each layer fork
@@ -298,8 +322,11 @@ const FORK_NAME_ALIASES: Record<string, string> = {
   osaka: 'fusaka',
   gloas: 'glamsterdam',
   amsterdam: 'glamsterdam',
-  heze: 'hegota',
-  bogota: 'hegota',
+  heze: 'heze',
+  izar: 'izar',
+  bogota: 'bogota',
+  // The name Heze and Bogotá were planned under as one upgrade.
+  hegota: 'heze',
 };
 
 const COMBINED_UPGRADE_IDS = new Set(Object.values(FORK_NAME_ALIASES));
@@ -312,6 +339,12 @@ export const getCombinedUpgradeName = (forkName: string): string | null => {
   const id = forkName.toLowerCase();
   if (COMBINED_UPGRADE_IDS.has(id)) return id;
   return FORK_NAME_ALIASES[id] ?? null;
+};
+
+/** Whether a name is one layer's fork ("fulu", "heze") rather than only a combined upgrade ("fusaka"). */
+export const isLayerFork = (forkName: string): boolean => {
+  const id = forkName.toLowerCase();
+  return id in FORK_NAME_ALIASES && id !== 'hegota';
 };
 
 /** Returns the `/upgrade/{id}` path for a fork, or null when it has no public page. */

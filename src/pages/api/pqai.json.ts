@@ -1,7 +1,5 @@
 import type { APIRoute } from 'astro';
 import {
-  PQAI_FORK,
-  PQAI_FORK_LABEL,
   PQAI_LAST_UPDATED,
   pqaiStakeholders,
   pqaiViews,
@@ -12,7 +10,7 @@ import {
 // which renders client-side only.
 //
 // Each stakeholder carries its own view inline, so one entry answers "what does
-// the PQAI transition mean for X". EIPs appear as ids only; their titles and
+// the PQAI transition mean for X", including the upgrade (`fork`) it centres on. EIPs appear as ids only; their titles and
 // statuses live in /api/eips.json.
 export const prerender = true;
 
@@ -21,8 +19,6 @@ export const GET: APIRoute = () => {
     generatedAt: new Date().toISOString(),
     /** When the curation was last brought up to date with the calls, YYYY-MM-DD. */
     lastUpdated: PQAI_LAST_UPDATED,
-    fork: PQAI_FORK,
-    forkLabel: PQAI_FORK_LABEL,
     url: '/pqai/',
     stakeholders: pqaiStakeholders.map((s) => ({
       ...s,

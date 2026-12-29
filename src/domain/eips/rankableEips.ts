@@ -3,7 +3,7 @@ import { eipsData } from '../../data/eips';
 import { getForkRelationship } from '../../utils/eip';
 
 /** The fork whose proposals the rank page ranks. */
-export const RANK_FORK = 'hegota';
+export const RANK_FORK = 'bogota';
 
 /**
  * Whether the fork is at the stage where scoping preferences are being gathered. While

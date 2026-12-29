@@ -34,6 +34,8 @@ From `key_decisions.json`, select every entry where **all** of these hold:
 
 Each such entry yields one or more `(eip, forkName, status)` tuples (an entry usually has a single EIP). Ignore `type: "other"` entries and any with an empty `eips` array — those aren't per-EIP status changes.
 
+A call held before ACDE #252 (2026-12-29) may name `Hegota`, which has since been split. File the decision under whichever of `Heze` or `Bogota` the EIP already has a relationship with; if it has neither, ask the user.
+
 List the tuples back to the user before editing so they can spot anything off.
 
 ### Step 3: Update each EIP's forkRelationships

@@ -43,7 +43,7 @@ export const SEARCH_WEIGHTS = {
 };
 
 // Active forks in reverse chronological order
-export const ACTIVE_FORKS = ['Hegota', 'Glamsterdam', 'Fusaka', 'Pectra'] as const;
+export const ACTIVE_FORKS = ['Bogota', 'Izar', 'Heze', 'Glamsterdam', 'Fusaka', 'Pectra'] as const;
 
 // Fork statuses
 export const FORK_STATUSES = ['Included', 'Scheduled', 'Proposed', 'Considered', 'Declined'] as const;
@@ -278,7 +278,7 @@ export function toEipResults(results: EipSearchResult[], queryTerms: string[]): 
 
 export function getForkDisplayName(forkName: string): string {
   const displayMap: Record<string, string> = {
-    'Hegota': 'Hegotá'
+    'Bogota': 'Bogotá'
   };
   return displayMap[forkName] || forkName;
 }

@@ -15,7 +15,7 @@ Everything the site renders is available as JSON. One fetch each, no auth, no pa
 ### `/api/eips.json`
 The full EIP dataset — every EIP Forkcast tracks, unfiltered. Each record carries:
 - `id`, `title`, `status`, `description`, `author`, `type`, `createdDate`
-- `forkRelationships[]` — one per tracked upgrade (empty array when the EIP is not tracked for any), each with `forkName` and a `statusHistory[]` of `{ status, call, date }`, where `status` is the inclusion stage (`Proposed`, `Considered`, `Scheduled`, `Included`, `Declined`, `Informational`, `Networking`, `Withdrawn`). `champions[]` (who is driving it in that upgrade) and `isHeadliner` appear on the relationship when set. This is the answer to "is EIP X in upgrade Y" — match on `forkName`, which is unaccented (`Hegota`, not `Hegotá`).
+- `forkRelationships[]` — one per tracked upgrade (empty array when the EIP is not tracked for any), each with `forkName` and a `statusHistory[]` of `{ status, call, date }`, where `status` is the inclusion stage (`Proposed`, `Considered`, `Scheduled`, `Included`, `Declined`, `Informational`, `Networking`, `Withdrawn`). `champions[]` (who is driving it in that upgrade) and `isHeadliner` appear on the relationship when set. This is the answer to "is EIP X in upgrade Y" — match on `forkName`, which is unaccented (`Bogota`, not `Bogotá`). The upgrade once planned as Hegotá is now split into `Heze` and `Bogota`.
 - `laymanDescription`, `benefits`, `tradeoffs`, `faq`, `stakeholderImpacts` — plain-language prose written for exactly this purpose. Quote it rather than paraphrasing the spec.
 - `reviewer` (`bot` | `expert` | `staff`) — provenance of that prose. `bot` means no human has vetted it yet.
 - `requires[]` — EIP dependencies. `category`, `layer` (`EL` | `CL`) — optional, present when available.
@@ -29,14 +29,14 @@ Every protocol call, with `type`, `date`, `number`, and `path`. Append `path` to
 ### `/api/upgrades.json`
 Network upgrades with `status`, activation details (block/epoch/slot, once shipped), meta-EIP links, and client team perspectives. Two things to note:
 - `projectedActivation` (`YYYY-MM-DD`) is Forkcast's working *estimate* of mainnet activation for upgrades that haven't shipped — a planning assumption, never an announced date. Say so when you quote it.
-- `activationDateLabel` is display text, not a parseable date (`"Sep 15, 2022"` for shipped upgrades, `"2027"` for future ones).
+- `activationDateLabel` is display text, not a parseable date (`"Sep 15, 2022"` for shipped upgrades, `"Q1 2027"` for future ones).
 
 ### `/api/eip-stage-changes.json`
 Every EIP with a dated inclusion-stage change, newest first, one row each: `lastStageChange`, `lastStageChangeFork`, `currentStage`. `/api/eips.json` has the same history nested per EIP — this is the flat chronology, so use it to answer "what changed lately" or "what moved in this window" without walking the whole dataset.
 
 ### `/api/pqai.json`
-The curated content of the `/pqai` page: the plan for Ethereum's post-quantum transition (PQAI — making the protocol's cryptography resilient to quantum computers and math breakthroughs). `fork`/`forkLabel` name the upgrade the near-term proposals target.
-- `stakeholders[]` — one per group (wallet devs, app devs, L2s, stakers & node operators, tooling & infra), each with its `view`: `goals`, `direction[]` (what the proposals would change, `horizon` `next` = scheduled for `fork`, `open` = proposed for it and not decided, `later` = a follow-on upgrade), `steps[]` (ids of the nearest devnets to act on, as on `/networks`), `callTypes` to join, `resources[]` (specifications and repositories to build against), and the relevant `eips[]` with each one's role.
+The curated content of the `/pqai` page: the plan for Ethereum's post-quantum transition (PQAI — making the protocol's cryptography resilient to quantum computers and math breakthroughs).
+- `stakeholders[]` — one per group (wallet devs, app devs, L2s, stakers & node operators, tooling & infra), each with its `view`: `fork`/`forkLabel` (the upgrade its near-term proposals target, which differs between groups), `goals`, `direction[]` (what the proposals would change, `horizon` `next` = scheduled for the view's `fork`, `open` = proposed for it and not decided, `later` = a follow-on upgrade), `steps[]` (ids of the nearest devnets to act on, as on `/networks`), `callTypes` to join, `resources[]` (specifications and repositories to build against), and the relevant `eips[]` with each one's role.
 - `lastUpdated` is when the curation was last synced with the calls. The transition moves call by call, so quote that date alongside anything you take from it. EIPs are ids only; resolve titles and stages via `/api/eips/{id}.json`.
 
 ### `/search-light.json`

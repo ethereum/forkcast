@@ -80,17 +80,33 @@ export const staticPageMetadata = {
     description:
       'PeerDAS enables nodes to specialize in storing subsets of data while maintaining security, dramatically increasing data capacity for Layer 2 networks. Live on mainnet Dec 3, 2025.',
   },
-  hegota: {
-    title: 'Hegotá Upgrade - Forkcast',
-    description: 'Hegotá network upgrade: overview, EIP proposals, and test complexity.',
+  heze: {
+    title: 'Heze Upgrade - Forkcast',
+    description: 'Heze network upgrade, formerly Hegotá: overview, EIP proposals, and test complexity.',
   },
-  hegotaClientPriority: {
-    title: 'Hegotá Client Preferences - Forkcast',
-    description: 'Aggregate view of Ethereum client team stances on EIPs proposed for Hegotá.',
+  hezeClientPriority: {
+    title: 'Heze Client Preferences - Forkcast',
+    description: 'Aggregate view of Ethereum client team stances on EIPs proposed for Heze.',
   },
-  hegotaTestComplexity: {
-    title: 'Hegotá Test Complexity - Forkcast',
-    description: 'Analyze STEEL test complexity assessments for EIPs proposed for Hegotá.',
+  hezeTestComplexity: {
+    title: 'Heze Test Complexity - Forkcast',
+    description: 'Analyze STEEL test complexity assessments for EIPs proposed for Heze.',
+  },
+  izar: {
+    title: 'Izar Upgrade - Forkcast',
+    description: 'Izar network upgrade: post-quantum consensus with PQ-Orbit (EIP-8558).',
+  },
+  bogota: {
+    title: 'Bogotá Upgrade - Forkcast',
+    description: 'Bogotá network upgrade: overview, Frame Transactions and other EIP proposals, and test complexity.',
+  },
+  bogotaClientPriority: {
+    title: 'Bogotá Client Preferences - Forkcast',
+    description: 'Aggregate view of Ethereum client team stances on EIPs proposed for Bogotá.',
+  },
+  bogotaTestComplexity: {
+    title: 'Bogotá Test Complexity - Forkcast',
+    description: 'Analyze STEEL test complexity assessments for EIPs proposed for Bogotá.',
   },
   glamsterdam: {
     title: 'Glamsterdam Upgrade - Forkcast',
@@ -136,9 +152,13 @@ export const staticPageRoutes = {
   networksIndex: '/networks',
   pectra: '/upgrade/pectra',
   fusaka: '/upgrade/fusaka',
-  hegota: '/upgrade/hegota',
-  hegotaClientPriority: '/upgrade/hegota/client-priority',
-  hegotaTestComplexity: '/upgrade/hegota/test-complexity',
+  heze: '/upgrade/heze',
+  hezeClientPriority: '/upgrade/heze/client-priority',
+  hezeTestComplexity: '/upgrade/heze/test-complexity',
+  izar: '/upgrade/izar',
+  bogota: '/upgrade/bogota',
+  bogotaClientPriority: '/upgrade/bogota/client-priority',
+  bogotaTestComplexity: '/upgrade/bogota/test-complexity',
   glamsterdam: '/upgrade/glamsterdam',
   glamsterdamStakeholders: '/upgrade/glamsterdam/stakeholders',
   glamsterdamDevnetInclusion: '/upgrade/glamsterdam/devnet-inclusion',

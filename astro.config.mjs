@@ -85,7 +85,7 @@ const legacyRedirects = {
   '/upgrade/glamsterdam/devnets/priority': '/upgrade/glamsterdam/client-priority/',
   '/upgrade/glamsterdam/devnets/complexity': '/upgrade/glamsterdam/test-complexity/',
   '/devnets': '/networks/',
-  '/upgrade/hegota/priority-order': '/upgrade/hegota/',
+  '/upgrade/hegota/priority-order': '/upgrade/heze/',
   // No trailing slash here: Astro matches a dynamic destination against the route
   // itself, and resolves the emitted stub to the canonical URL on its own.
   '/devnets/[id]': '/networks/[id]',
@@ -154,7 +154,11 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !retiredRoutes.has(new URL(page).pathname),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        // /upgrade/hegota/* only forwards to the upgrades it was split into.
+        return !retiredRoutes.has(pathname) && !pathname.startsWith('/upgrade/hegota/');
+      },
       serialize: withLastmod(),
     }),
   ],

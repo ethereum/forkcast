@@ -38,16 +38,35 @@ const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activati
   const { trackLinkClick } = useAnalytics();
   const fork = forkName.toLowerCase();
 
-  if (fork === 'hegota') {
+  if (fork === 'heze') {
     return (
-      <Lede headline="Rescoping underway">
-        Scope has been cut back sharply to prioritize the{' '}
-        <Link to="/pqai" className={linkClass}>post-quantum (PQAI) transition</Link>.{' '}
-        <a href="#eip-7805" className={linkClass}>FOCIL</a> was DFI'd on{' '}
-        <Link to="/calls/acdc/193" className={linkClass}>ACDC 193</Link>, leaving{' '}
-        <a href="#eip-8141" className={linkClass}>Frame Transaction</a> as the sole headliner.{' '}
-        <Link to="/calls/acde/251" className={linkClass}>ACDE 251</Link> settled most of the execution-layer
-        scope.
+      <Lede headline="Formerly Hegotá">
+        Hegotá was split on <Link to="/calls/acde/252" className={linkClass}>ACDE 252</Link> (December 29). Heze keeps{' '}
+        <a href="#eip-8483" className={linkClass}>post-quantum key registration</a>, a step in the{' '}
+        <Link to="/pqai" className={linkClass}>PQAI transition</Link>, and two smaller consensus-layer
+        changes. <Link to="/upgrade/izar" className={linkClass}>Izar</Link> follows, then{' '}
+        <Link to="/upgrade/bogota" className={linkClass}>Bogotá</Link> with Frame Transactions.
+      </Lede>
+    );
+  }
+
+  if (fork === 'izar') {
+    return (
+      <Lede headline="Post-quantum consensus">
+        <a href="#eip-8558" className={linkClass}>PQ-Orbit</a> is the headliner, an interim step until leanVM is
+        ready. Izar follows <Link to="/upgrade/heze" className={linkClass}>Heze</Link>, where validators register
+        their post-quantum keys.
+      </Lede>
+    );
+  }
+
+  if (fork === 'bogota') {
+    return (
+      <Lede headline="Split from Hegotá">
+        <Link to="/calls/acde/252" className={linkClass}>ACDE 252</Link> moved <a href="#eip-8141" className={linkClass}>Frame Transaction</a> and the other
+        execution-layer EIPs here, after <Link to="/upgrade/heze" className={linkClass}>Heze</Link> and{' '}
+        <Link to="/upgrade/izar" className={linkClass}>Izar</Link>. The consensus-layer half of the upgrade has not
+        been named yet.
       </Lede>
     );
   }

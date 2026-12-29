@@ -29,7 +29,7 @@ interface PresentationEntry {
 
 const getForkDisplayName = (forkName: string): string => {
   const displayMap: Record<string, string> = {
-    'Hegota': 'Hegotá'
+    'Bogota': 'Bogotá'
   };
   return displayMap[forkName] || forkName;
 };

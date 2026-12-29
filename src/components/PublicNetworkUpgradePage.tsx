@@ -36,6 +36,9 @@ type LayerFilter = 'all' | 'EL' | 'CL';
 // headlinerSelection hides the EIP table and treats headliner candidates as still undecided.
 type UpgradePageMode = 'default' | 'headlinerSelection';
 
+/** Upgrades still in planning, whose pages show champions and headliner proposals. */
+const PLANNED_FORKS = new Set(['heze', 'izar', 'bogota']);
+
 const getUpgradePageMode = (forkName: string): UpgradePageMode => {
   // Keep per-fork mode overrides as data so future forks can opt into a mode in one place.
   const upgradePageModeByFork: Partial<Record<string, UpgradePageMode>> = {};
@@ -91,8 +94,8 @@ const PublicNetworkUpgradePage: React.FC<PublicNetworkUpgradePageProps> = ({
   // Determine display mode for this upgrade page
   const pageMode = getUpgradePageMode(forkName);
   const isGlamsterdam = forkName.toLowerCase() === 'glamsterdam';
-  const isHegota = forkName.toLowerCase() === 'hegota';
-  const showLayerFilter = isGlamsterdam || isHegota;
+  const isPlanned = PLANNED_FORKS.has(forkName.toLowerCase());
+  const showLayerFilter = isGlamsterdam || forkName.toLowerCase() === 'heze';
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -308,7 +311,7 @@ const PublicNetworkUpgradePage: React.FC<PublicNetworkUpgradePageProps> = ({
                 selectedStages={selectedStages}
                 onStagesChange={stages => handleStagesChange(stages)}
                 onReset={resetFilters}
-                showChampions={isGlamsterdam || isHegota}
+                showChampions={isGlamsterdam || isPlanned}
                 onOpenDrawer={openDrawer}
                 handleExternalLinkClick={handleExternalLinkClick}
                 targetEipId={getEipIdFromHash(location.hash)}
@@ -316,7 +319,7 @@ const PublicNetworkUpgradePage: React.FC<PublicNetworkUpgradePageProps> = ({
             </section>
           )}
 
-          {(pageMode === 'headlinerSelection' || isGlamsterdam || isHegota) && (
+          {(pageMode === 'headlinerSelection' || isGlamsterdam || isPlanned) && (
             <HeadlinerProposals
               forkName={forkName}
               candidates={headlinerCandidates}
@@ -332,7 +335,7 @@ const PublicNetworkUpgradePage: React.FC<PublicNetworkUpgradePageProps> = ({
             />
           )}
 
-          {eips.length === 0 && !isHegota && (
+          {eips.length === 0 && !isPlanned && (
             <div className="text-center py-16">
               <p className="text-slate-500 dark:text-slate-400 text-sm">No improvements found for this network upgrade.</p>
             </div>

@@ -18,9 +18,9 @@ const stance = (
   lastUpdated: '2026-09-07',
 });
 
-// Hegotá's 0-4 scale, so score 0 is a rejection request rather than a low priority.
+// Heze's 0-4 scale, so score 0 is a rejection request rather than a low priority.
 const aggregate = (stances: ClientStance[], counted?: ReadonlySet<string>) =>
-  calculateEipAggregate(1234, stances, undefined, 'hegota', counted);
+  calculateEipAggregate(1234, stances, undefined, 'heze', counted);
 
 describe('calculateEipAggregate', () => {
   const geth = stance('Geth', 'EL', 'S', 4);
@@ -101,7 +101,7 @@ describe('spread', () => {
       1234,
       [geth, stance('Reth', 'EL', 'C', 1), teku],
       undefined,
-      'hegota',
+      'heze',
       undefined,
       new Set(['Geth', 'Teku'])
     );
@@ -159,18 +159,18 @@ describe('calculateEipAggregate — Informational EIPs', () => {
     ({ id: 8369, title: 'EIP-8369', type, forkRelationships: [] }) as unknown as EIP;
 
   it('flags an Informational EIP', () => {
-    expect(calculateEipAggregate(8369, [], eip('Informational'), 'hegota').isInformational).toBe(
+    expect(calculateEipAggregate(8369, [], eip('Informational'), 'heze').isInformational).toBe(
       true
     );
   });
 
   it('does not flag a Standards Track EIP', () => {
-    expect(calculateEipAggregate(8369, [], eip('Standards Track'), 'hegota').isInformational).toBe(
+    expect(calculateEipAggregate(8369, [], eip('Standards Track'), 'heze').isInformational).toBe(
       false
     );
   });
 
   it('does not flag an EIP it has no record for', () => {
-    expect(calculateEipAggregate(8369, [], undefined, 'hegota').isInformational).toBe(false);
+    expect(calculateEipAggregate(8369, [], undefined, 'heze').isInformational).toBe(false);
   });
 });

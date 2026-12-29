@@ -47,6 +47,11 @@ describe('ranking against real data', () => {
     }
   });
 
+  it.each(['hegota', 'Hegotá'])('%j finds the upgrades it was split into', (query) => {
+    const ids = searchSiteEntities(query, entities).map((r) => r.entity.id);
+    expect(ids).toEqual(expect.arrayContaining(['heze', 'bogota']));
+  });
+
   it('every site entity maps to a scope', () => {
     for (const entity of entities) {
       expect(SECTION_SCOPE[entity.group]).toBe('site');

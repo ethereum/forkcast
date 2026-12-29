@@ -73,7 +73,7 @@ export interface WhetherReport {
 }
 
 export const whetherReport: WhetherReport = {
-  date: '2026-12-28',
+  date: '2026-12-29',
   tagline: 'One half-baked take on the state of protocol development.',
   items: [
     {
@@ -94,15 +94,9 @@ export const whetherReport: WhetherReport = {
       ],
     },
     {
-      title: 'Rescoping Hegotá',
-      fork: 'hegota',
-      body: 'The scope for upcoming forks is pared down to prioritize the PQAI transition ([ACDE #251](/calls/acde/251)). The first cross-layer devnet has launched: [hegota-devnet-0](/networks/hegota-devnet-0). hegota-devnet-1 is up next.',
-    },
-    {
-      title: 'PQAI',
-      href: '/pqai',
-      body: '[PQ-Orbit](/eips/8558) will be a headliner on the Consensus Layer. The first [PQAI Community Call](/calls/pqai/001) had a huge turnout; more to come in 2027. For public announcements, see: [pq.ethereum.org](https://pq.ethereum.org). For governance details, Forkcast\'s [PQAI page](/pqai) lists the calls to attend, specs to watch, and devnets to join.',
-      actions: [{ label: 'Watch the community call', href: '/calls/pqai/001' }],
+      title: 'Splitting up Hegotá',
+      fork: 'heze',
+      body: '[ACDE #252](/calls/acde/252) moved the Consensus Layer work ahead of Frame Transactions. Heze goes first with post-quantum key registration ([EIP-8483](/eips/8483)) and two small Consensus Layer changes. [Izar](/upgrade/izar) follows with [PQ-Orbit](/eips/8558). [Bogotá](/upgrade/bogota) comes after that with [Frame Transactions](/eips/8141) and most of the Execution Layer work. The targets are Q1 2027 for Heze and Izar, and Q2 for Bogotá.',
     },
   ],
 };

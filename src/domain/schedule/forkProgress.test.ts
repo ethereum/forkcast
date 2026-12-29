@@ -52,7 +52,8 @@ describe('mergeKnownProgress', () => {
   it.each(Object.entries(devnetLaunches as Record<string, DevnetLaunch[]>))(
     'shows every recorded %s launch over its projection',
     (fork, launches) => {
-      const known = FORK_PROGRESS_MAP[fork];
+      // Heze's devnets run under the name it was planned as.
+      const known = FORK_PROGRESS_MAP[fork === 'hegota' ? 'heze' : fork];
       const projected = generateForkProgress(fork, new Date(2030, 0, 1), {
         devnetCount: development(known).devnets?.length,
       });
@@ -82,5 +83,18 @@ describe('mergeKnownProgress', () => {
     const projected = generateForkProgress('Test', new Date(2030, 0, 1), { devnetCount: 2 });
     const merged = development(mergeKnownProgress(projected, plan)).devnets;
     expect(merged).toEqual(development(projected).devnets);
+  });
+});
+
+describe('Heze progress', () => {
+  it('names the milestones a projection would, so its column can stand without a mainnet day', () => {
+    const projected = generateForkProgress('Heze', new Date(2030, 0, 1));
+    const names = (progress: ForkProgress) =>
+      progress.phases.flatMap(phase => [...(phase.devnets ?? []), ...(phase.testnets ?? [])].map(item => item.name));
+    expect(names(FORK_PROGRESS_MAP.heze)).toEqual(names(projected));
+  });
+
+  it('declares no projected dates', () => {
+    expect(JSON.stringify(FORK_PROGRESS_MAP.heze)).not.toContain('projectedDate');
   });
 });

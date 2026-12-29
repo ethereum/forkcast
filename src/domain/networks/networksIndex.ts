@@ -9,7 +9,8 @@ import { parseNetworkKey, shadowForkLabel } from './networkKeys';
  * fork claims falls under "Other".
  */
 export const FORK_GROUPS: readonly { label: string; series: readonly string[] }[] = [
-  { label: 'Hegotá', series: ['hegota', 'heze', 'bogota'] },
+  { label: 'Bogotá', series: ['bogota'] },
+  { label: 'Heze', series: ['hegota', 'heze'] },
   { label: 'Glamsterdam', series: ['glamsterdam', 'bal', 'epbs'] },
   { label: 'Fusaka', series: ['fusaka', 'peerdas', 'eof', 'berlinterop'] },
   { label: 'Pectra', series: ['pectra', 'mekong'] },

@@ -114,12 +114,12 @@ export const FUSAKA_TIMELINE_PHASES: TimelinePhase[] = [
   }
 ];
 
-export const HEGOTA_TIMELINE_PHASES: TimelinePhase[] = [
+export const HEZE_TIMELINE_PHASES: TimelinePhase[] = [
   {
     id: 'fork-focus',
     title: 'Fork Focus & Headliner Proposals',
     dateRange: 'Jan 8 - Feb 4',
-    description: 'ACD calls focus on discussing Hegotá\'s high-level goals. Headliner champions present proposals.',
+    description: 'ACD calls discussed high-level goals for Hegotá, which then covered both Heze and Bogotá. Headliner champions present proposals.',
     status: 'completed'
   },
   {
@@ -133,21 +133,21 @@ export const HEGOTA_TIMELINE_PHASES: TimelinePhase[] = [
     id: 'non-headliner-proposals',
     title: 'Non-Headliner EIP Proposals',
     dateRange: 'Apr 9 - Aug 6',
-    description: 'Non-headliner EIPs can be proposed for inclusion in Hegotá. Window opens April 9th, deadline August 6th.',
+    description: 'Non-headliner EIPs were proposed for inclusion in Hegotá from April 9 to August 6.',
     status: 'completed'
   },
   {
     id: 'scoping',
     title: 'CFI & SFI Decisions',
-    dateRange: 'Since Aug',
-    description: 'For Hegotá, ACDC and ACDE calls are deciding what to consider and what to schedule together rather than in two rounds, while devnets run alongside.',
-    status: 'in-progress'
+    dateRange: 'Aug - Dec 29',
+    description: 'ACDC and ACDE calls settled what to consider and what to schedule. ACDE 252 on December 29 then split Hegotá into Heze and Bogotá, with Izar between them.',
+    status: 'completed'
   },
   {
     id: 'devnets',
     title: 'Devnets',
     dateRange: 'Since Dec 14',
-    description: 'hegota-devnet-0, the first devnet with both layers, launched December 14 and runs while scope is still being settled.',
+    description: 'hegota-devnet-0, launched December 14 before the split, is the first devnet to test both layers. It carries EIPs from both Heze and Bogotá.',
     status: 'in-progress'
   }
 ];
@@ -309,15 +309,17 @@ const RAW_GLAMSTERDAM_PROGRESS: ForkProgress = {
   ]
 };
 
-const RAW_HEGOTA_PROGRESS: ForkProgress = {
-  forkName: 'Hegota',
+// The headliner and proposal rounds ran for Hegotá, before it was split into Heze and
+// Bogotá. No projected dates are declared: Heze has a target quarter, not a day.
+const RAW_HEZE_PROGRESS: ForkProgress = {
+  forkName: 'Heze',
   phases: [
     {
       phaseId: 'headliner-selection',
       status: 'completed',
       actualStartDate: 'Jan 8, 2026',
       actualEndDate: 'Mar 26, 2026',
-      progressNotes: 'FOCIL (EIP-7805) and Frame Transaction (EIP-8141) both SFI\'d as headliners',
+      progressNotes: 'Selected for Hegotá: FOCIL (EIP-7805), since declined, and Frame Transaction (EIP-8141), now in Bogotá',
       substeps: [
         {
           name: 'Proposal Deadline',
@@ -333,9 +335,8 @@ const RAW_HEGOTA_PROGRESS: ForkProgress = {
     },
     {
       phaseId: 'eip-selection',
-      status: 'in-progress',
-      projectedDate: 'Q2-Q3 2026',
-      progressNotes: 'Non-headliner EIP proposal window: April 9th – August 6th',
+      status: 'completed',
+      progressNotes: 'Three EIPs scheduled',
       substeps: [
         {
           name: 'PFI Deadline',
@@ -344,19 +345,15 @@ const RAW_HEGOTA_PROGRESS: ForkProgress = {
         },
         {
           name: 'CFI Deadline',
-          status: 'upcoming',
-          // No specific date was put forward — the stated goal is to CFI before
-          // Devcon (first week of November), and this is the last ACDC/ACDE call
-          // that fits.
-          proposedDate: 'Oct 29, 2026'
+          status: 'completed',
+          // ACDC #193, where the last of Heze's EIPs were scheduled.
+          date: 'Dec 10, 2026'
         }
       ]
     },
     {
       phaseId: 'development',
       status: 'upcoming',
-      projectedDate: 'Q3-Q4 2026',
-      progressNotes: 'Timing depends on headliner selection date',
       devnets: [
         { name: 'Devnet-0', status: 'upcoming' },
         { name: 'Devnet-1', status: 'upcoming' },
@@ -369,19 +366,16 @@ const RAW_HEGOTA_PROGRESS: ForkProgress = {
     {
       phaseId: 'public-testnets',
       status: 'upcoming',
-      projectedDate: 'Q1-Q2 2027',
-      progressNotes: 'Sequential testnet deployments',
       testnets: [
-        { name: 'Holešký', status: 'deprecated' },
-        { name: 'Sepolia', status: 'upcoming', projectedDate: 'Q1-Q2 2027' },
-        { name: 'Hoodi', status: 'upcoming', projectedDate: 'Q1-Q2 2027' }
+        { name: 'Holešky', status: 'deprecated' },
+        { name: 'Sepolia', status: 'upcoming' },
+        { name: 'Hoodi', status: 'upcoming' }
       ]
     },
     {
       phaseId: 'mainnet-deployment',
       status: 'upcoming',
-      projectedDate: 'Q2 2027',
-      progressNotes: 'Target mainnet activation Q2 2027'
+      progressNotes: 'Targeted for Q1 2027'
     }
   ]
 };
@@ -390,7 +384,8 @@ const launchesFor = (fork: string): DevnetLaunch[] =>
   (devnetLaunches as Record<string, DevnetLaunch[]>)[fork] ?? [];
 
 export const GLAMSTERDAM_PROGRESS = applyDevnetLaunches(RAW_GLAMSTERDAM_PROGRESS, launchesFor('glamsterdam'));
-export const HEGOTA_PROGRESS = applyDevnetLaunches(RAW_HEGOTA_PROGRESS, launchesFor('hegota'));
+// Heze's devnets keep the series name they started under.
+export const HEZE_PROGRESS = applyDevnetLaunches(RAW_HEZE_PROGRESS, launchesFor('hegota'));
 
 export const UPGRADE_PROCESS_PHASES: ProcessPhase[] = [
   {
@@ -525,5 +520,5 @@ export const MACRO_PHASES: MacroPhaseConfig[] = [
 export const FORK_PROGRESS_MAP: Record<string, ForkProgress> = {
   fusaka: FUSAKA_PROGRESS,
   glamsterdam: GLAMSTERDAM_PROGRESS,
-  hegota: HEGOTA_PROGRESS,
+  heze: HEZE_PROGRESS,
 };

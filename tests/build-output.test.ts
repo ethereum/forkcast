@@ -65,8 +65,13 @@ const CORE_PAGES = [
   'upgrade/glamsterdam/test-complexity/index.html',
   'upgrade/glamsterdam/stakeholders/index.html',
   'upgrade/glamsterdam/devnet-inclusion/index.html',
-  'upgrade/hegota/index.html',
-  'upgrade/hegota/client-priority/index.html',
+  'upgrade/heze/index.html',
+  'upgrade/heze/client-priority/index.html',
+  'upgrade/heze/test-complexity/index.html',
+  'upgrade/izar/index.html',
+  'upgrade/bogota/index.html',
+  'upgrade/bogota/client-priority/index.html',
+  'upgrade/bogota/test-complexity/index.html',
   'upgrade/pectra/index.html',
   'upgrade/fusaka/index.html',
   'rank/index.html',
@@ -83,6 +88,10 @@ const EXPECTED_REDIRECTS: Record<string, string> = {
   'complexity/index.html': '/upgrade/glamsterdam/test-complexity/',
   'feedback/index.html': 'ethereum-magicians.org',
   'devnets/index.html': '/networks/',
+  'upgrade/hegota/index.html': '/upgrade/heze/',
+  'upgrade/hegota/client-priority/index.html': '/upgrade/heze/client-priority/',
+  'upgrade/hegota/test-complexity/index.html': '/upgrade/heze/test-complexity/',
+  'upgrade/hegota/priority-order/index.html': '/upgrade/heze/',
   // Every devnet whose series was renamed keeps its old URL; astro.config.mjs
   // derives these from the rename map, so one of each series is asserted here.
   'networks/frames-devnet-1/index.html': '/networks/bogota-devnet-1/',
@@ -162,7 +171,7 @@ describe('build output', () => {
     const pagesWithExpectedContent = [
       { page: 'upgrade/glamsterdam/index.html', marker: 'Glamsterdam' },
       { page: 'upgrade/pectra/index.html', marker: 'Pectra' },
-      { page: 'upgrade/hegota/index.html', marker: 'Hegota' },
+      { page: 'upgrade/heze/index.html', marker: 'Heze' },
     ];
 
     for (const { page, marker } of pagesWithExpectedContent) {
@@ -337,8 +346,8 @@ describe('build output', () => {
         expect(keys.has(uiOnly), `${uiOnly} should not be published`).toBe(false);
       }
       // ...but the substantive fields have to survive the projection.
-      const hegota = payload.upgrades.find((u: { id: string }) => u.id === 'hegota');
-      expect(hegota?.projectedActivation).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const glamsterdam = payload.upgrades.find((u: { id: string }) => u.id === 'glamsterdam');
+      expect(glamsterdam?.projectedActivation).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(payload.upgrades.some((u: { id: string }) => u.id === 'previous-upgrades')).toBe(
         false,
       );

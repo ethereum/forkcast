@@ -4,11 +4,11 @@ import { getRankableEips } from './rankableEips';
 
 type StatusEntry = ForkRelationship['statusHistory'][number];
 
-const hegota = (
+const bogota = (
   status: StatusEntry['status'],
   extras: Partial<ForkRelationship> = {}
 ): ForkRelationship => ({
-  forkName: 'Hegota',
+  forkName: 'Bogota',
   statusHistory: [{ status, call: null, date: null }],
   ...extras,
 });
@@ -20,14 +20,14 @@ const makeEip = (overrides: Partial<EIP> & Pick<EIP, 'id'>): EIP => ({
   author: 'someone',
   type: 'Standards Track',
   createdDate: '2026-01-01',
-  forkRelationships: [hegota('Proposed')],
+  forkRelationships: [bogota('Proposed')],
   ...overrides,
 });
 
 describe('getRankableEips', () => {
   it('keeps Proposed and Considered Standards Track EIPs', () => {
     const proposed = makeEip({ id: 1 });
-    const considered = makeEip({ id: 2, forkRelationships: [hegota('Considered')] });
+    const considered = makeEip({ id: 2, forkRelationships: [bogota('Considered')] });
 
     expect(getRankableEips([proposed, considered]).map(e => e.id)).toEqual([1, 2]);
   });
@@ -40,8 +40,8 @@ describe('getRankableEips', () => {
   });
 
   it('omits headliners, Scheduled EIPs, and other forks', () => {
-    const headliner = makeEip({ id: 3, forkRelationships: [hegota('Proposed', { isHeadliner: true })] });
-    const scheduled = makeEip({ id: 4, forkRelationships: [hegota('Scheduled')] });
+    const headliner = makeEip({ id: 3, forkRelationships: [bogota('Proposed', { isHeadliner: true })] });
+    const scheduled = makeEip({ id: 4, forkRelationships: [bogota('Scheduled')] });
     const otherFork = makeEip({
       id: 5,
       forkRelationships: [{ forkName: 'Glamsterdam', statusHistory: [{ status: 'Proposed', call: null, date: null }] }],

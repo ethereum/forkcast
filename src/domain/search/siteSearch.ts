@@ -30,7 +30,7 @@ function upgradeEntities(): SiteEntity[] {
       title: upgrade.name,
       description: upgrade.tagline || upgrade.description,
       href: upgrade.path,
-      keywords: [upgrade.id, upgrade.status, 'upgrade', 'fork'],
+      keywords: [upgrade.id, ...(upgrade.formerNames ?? []), upgrade.status, 'upgrade', 'fork'],
     }));
 
   const subPages: SiteEntity[] = Object.entries(staticPageRoutes)

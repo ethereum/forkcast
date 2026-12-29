@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { coversFork } from './lib/fork-names.mjs';
 import { loadDecisions } from './lib/key-decisions.mjs';
 import {
   META_EIP_BY_FORK,
@@ -23,7 +24,7 @@ const EIPS_DIR = path.join(__dirname, '../src/data/eips');
 const ACTIVE_STATUSES = new Set(['Proposed', 'Considered', 'Scheduled', 'Included']);
 
 // Mirrors src/domain/eips/rankableEips.ts, which the audit cannot import (TS).
-const RANK_FORK = 'hegota';
+const RANK_FORK = 'bogota';
 const RANKABLE_STATUSES = new Set(['Proposed', 'Considered']);
 
 // Priority order for current fork status (higher index = more advanced)
@@ -137,7 +138,7 @@ function auditDecisions(eips, decisions) {
     }
 
     const fr = (eip.forkRelationships || []).find(
-      r => r.forkName.toLowerCase() === d.fork.toLowerCase()
+      r => coversFork(d.fork, r.forkName)
     );
     if (!fr) {
       issues.push({ ...d, reason: `no "${d.fork}" fork relationship` });
@@ -165,7 +166,7 @@ function auditDecisions(eips, decisions) {
 // canonical record, so anything it lists that we do not know about is a gap.
 async function auditMetaEips(eips, forkFilter) {
   const forks = Object.keys(META_EIP_BY_FORK).filter(
-    (f) => !forkFilter || f === forkFilter.toLowerCase()
+    (f) => !forkFilter || coversFork(f, forkFilter)
   );
 
   const results = [];
@@ -286,7 +287,7 @@ async function main() {
   if (options.fork) {
     const forkLower = options.fork.toLowerCase();
     results = results.filter(r => r.fork.toLowerCase() === forkLower);
-    decisionIssues = decisionIssues.filter(r => r.fork.toLowerCase() === forkLower);
+    decisionIssues = decisionIssues.filter(r => coversFork(r.fork, options.fork));
   }
 
   console.log('EIP Audit');

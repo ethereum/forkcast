@@ -38,14 +38,22 @@ const STAGE_BY_SHORT_NAME: Record<string, string> = Object.fromEntries(
 const FILTER_PARAMS = ['upgrade', 'stage', 'status', 'type', 'layer', 'headliner'] as const;
 type FilterParam = (typeof FILTER_PARAMS)[number];
 
+/** Fork names that links may still filter on, and the forks that now hold their EIPs. */
+const FORMER_FORKS: Record<string, string[]> = { Hegota: ['Heze', 'Bogota'] };
+
 const encodeFilterValue = (key: FilterParam, value: string): string =>
   key === 'stage' ? STAGE_SHORT_NAMES[value] ?? value : value;
 
 const decodeFilterValue = (key: FilterParam, value: string): string =>
-  key === 'stage' ? STAGE_BY_SHORT_NAME[value] ?? value : value;
+  key === 'stage'
+    ? STAGE_BY_SHORT_NAME[value] ?? value
+    : value;
 
 const readParamValues = (params: URLSearchParams, key: FilterParam): string[] =>
-  (params.get(key) ?? '').split(',').filter(Boolean);
+  (params.get(key) ?? '')
+    .split(',')
+    .filter(Boolean)
+    .flatMap(value => (key === 'upgrade' ? FORMER_FORKS[value] : undefined) ?? [value]);
 
 const readFilter = (params: URLSearchParams, key: FilterParam): Set<string> =>
   new Set(readParamValues(params, key).map(value => decodeFilterValue(key, value)));
@@ -102,7 +110,7 @@ const EipsIndexPage: React.FC = () => {
     });
 
     // Define chronological order for forks (reverse chronological - latest first)
-    const forkOrder = ['Hegota', 'Glamsterdam', 'Fusaka', 'Pectra', 'Dencun', 'Shapella'];
+    const forkOrder = ['Bogota', 'Izar', 'Heze', 'Glamsterdam', 'Fusaka', 'Pectra', 'Dencun', 'Shapella'];
     const sortedForks = Array.from(forkSet).sort((a, b) => {
       const indexA = forkOrder.indexOf(a);
       const indexB = forkOrder.indexOf(b);
@@ -305,7 +313,7 @@ const EipsIndexPage: React.FC = () => {
   // Helper to get proper fork display name with accents
   const getForkDisplayName = (forkName: string): string => {
     const displayMap: Record<string, string> = {
-      'Hegota': 'Hegotá'
+      'Bogota': 'Bogotá'
     };
     return displayMap[forkName] || forkName;
   };

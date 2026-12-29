@@ -3,7 +3,7 @@ import type { ActivationDetails, NetworkUpgrade } from '../../data/upgrades';
 import {
   FUSAKA_TIMELINE_PHASES,
   GLAMSTERDAM_TIMELINE_PHASES,
-  HEGOTA_TIMELINE_PHASES,
+  HEZE_TIMELINE_PHASES,
   PECTRA_TIMELINE_PHASES,
 } from '../../constants/timeline-phases';
 
@@ -16,8 +16,8 @@ export interface UpgradeTimelineConfig {
 }
 
 const UPGRADE_TIMELINES: Record<string, UpgradeTimelineConfig> = {
-  hegota: {
-    phases: HEGOTA_TIMELINE_PHASES,
+  heze: {
+    phases: HEZE_TIMELINE_PHASES,
     sourceUrl: 'https://ethereum-magicians.org/t/eip-8081-hegota-network-upgrade-meta-thread/26876',
     sourceLabel: 'Meta thread',
     tentative: true,
@@ -80,7 +80,7 @@ export const shareElapsed = (from: number | null, to: number | null, now: number
 };
 
 /** Forks whose overview carries a hand-written status note. */
-const NOTICE_FORKS = ['hegota', 'glamsterdam'];
+const NOTICE_FORKS = ['heze', 'izar', 'bogota', 'glamsterdam'];
 
 /** Whether the upgrade page's overview has anything to show. */
 export const hasOverview = (forkName: string, status: string, activationDetails?: ActivationDetails): boolean =>

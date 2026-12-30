@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bpoUpgrades, historicalForks, networkUpgrades, softForks } from '../../data/upgrades';
 import { eipsData } from '../../data/eips';
-import { chunkRows, getForkStops, getIncludedEips } from './forkStops';
+import { chunkRows, getForkStops, getIncludedEips, getUpcomingStops } from './forkStops';
 
 describe('getForkStops', () => {
   const ids = getForkStops(Date.UTC(2026, 11, 30)).map(s => s.id);
@@ -27,6 +27,17 @@ describe('getForkStops', () => {
     ]);
     expect(ids.indexOf('heze')).toBeLessThan(ids.indexOf('izar'));
     expect(ids.indexOf('izar')).toBeLessThan(ids.indexOf('bogota'));
+  });
+});
+
+describe('getUpcomingStops', () => {
+  const idsAt = (iso: string) => getUpcomingStops(Date.parse(iso)).map(s => s.id);
+
+  it('starts at the latest live upgrade and skips the smaller forks already live', () => {
+    const live = networkUpgrades.filter(u => u.status === 'Live').at(-1)!.id;
+    const pending = networkUpgrades.filter(u => u.status !== 'Live').map(u => u.id);
+    expect(idsAt('2027-01-07T06:26:59Z')).toEqual([live, 'slashing-pause', ...pending]);
+    expect(idsAt('2027-01-07T06:27:00Z')).toEqual([live, ...pending]);
   });
 });
 

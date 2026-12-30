@@ -8,7 +8,7 @@ import { EipLink } from '../eip/EipLink';
 import { UpgradeMascot } from '../ui';
 import { UpgradePhaseMarks } from '../ui/UpgradePhaseMarks';
 import { OverviewSection } from './OverviewSection';
-import { HereDot, stopDotClass, UpgradeStop, type StopTone } from './UpgradeStop';
+import { HereDot, stopDotClass, stopTone, UpgradeStop } from './UpgradeStop';
 import { PanelHeader } from './UpgradeTimeline';
 import { ZoomConnector } from './ZoomConnector';
 import { ZoomPanel } from './ZoomPanel';
@@ -231,8 +231,6 @@ const UpgradePanel: React.FC<{ upgrade: NetworkUpgrade; counts: UpgradeEipCounts
 const COLUMNS = 5;
 
 const LINE = 'border-indigo-200 dark:border-indigo-800';
-
-const stopTone = (stop: ForkStop): StopTone => (stop.kind === 'bpo' || stop.kind === 'soft' ? stop.kind : 'major');
 
 const phaseMarks = (stop: ForkStop, className: string) =>
   stop.kind === 'upgrade' && stop.status !== 'Live' && <UpgradePhaseMarks upgrade={stop.upgrade} className={className} />;

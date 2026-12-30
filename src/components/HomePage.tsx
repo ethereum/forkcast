@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from './navigation';
-import { networkUpgrades, NetworkUpgrade } from '../data/upgrades';
 import { getRecentCalls, getCallTypeBadgeLabel, isOneOffCall, callTypeNames, protocolCalls, type Call, type CallType } from '../data/calls';
 import { eipsData, eipById } from '../data/eips';
 import { useAnalytics } from '../hooks/useAnalytics';
 import { getProposalPrefix, getLaymanTitle } from '../utils/eip';
 import { getInclusionStageColor } from '../utils/colors';
-import UpgradeCard from './ui/UpgradeCard';
+import { getForkDisplayName } from '../domain/search/eipSearch';
 import { StructuredDecisionContent, DecisionTextWithEipLinks } from './call/KeyDecisionsSection';
 import { EIP, InclusionStage, KeyDecision } from '../types/eip';
 import { EipDrawerProvider } from './eip/EipDrawerProvider';
 import WhetherReport from './home/WhetherReport';
 import ForkRule from './home/ForkRule';
+import UpgradeStrip from './home/UpgradeStrip';
 
 const ACD_TYPES: CallType[] = ['acdc', 'acde', 'acdt'];
 
@@ -65,14 +65,6 @@ const fetchLatestMeetingDecisions = async (): Promise<RecentMeetingDecisions | n
 
   return null;
 };
-
-const quickLinks: NetworkUpgrade[] = (() => {
-  const active = networkUpgrades.filter((u) => !u.disabled);
-  const previous = [...active].reverse().find((u) => u.status === 'Live');
-  const current = active.find((u) => u.status === 'Upcoming');
-  const future = active.find((u) => u.status === 'Planning' || u.status === 'Research');
-  return [previous, current, future].filter((u): u is NetworkUpgrade => u !== undefined);
-})();
 
 /** Map raw statusHistory status to the full InclusionStage name. */
 const STATUS_TO_STAGE: Record<string, InclusionStage> = {
@@ -129,10 +121,25 @@ const recentStageTransitions: StageTransition[] = (() => {
   return transitions.slice(0, 5);
 })();
 
+/** "2026-12-29" → "Dec 29". */
+const formatShortDate = (date: string) =>
+  new Date(`${date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+const RowChevron = () => (
+  <svg className="w-5 h-5 text-slate-400 group-hover:text-purple-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+  </svg>
+);
+
 const HomePageInner = () => {
-  const recentCalls = getRecentCalls(5);
   const [recentMeetingDecisions, setRecentMeetingDecisions] = useState<RecentMeetingDecisions | null>(null);
   const { trackLinkClick } = useAnalytics();
+
+  // The call carrying the decisions always has a row, even once newer calls have filled the list.
+  const recentCalls = getRecentCalls(5);
+  const decisionCall = recentMeetingDecisions?.call;
+  const callRows =
+    decisionCall && !recentCalls.some((c) => c.path === decisionCall.path) ? [...recentCalls, decisionCall] : recentCalls;
 
   useEffect(() => {
     let cancelled = false;
@@ -199,7 +206,7 @@ const HomePageInner = () => {
 
         <WhetherReport />
 
-        {/* PQAI spans forks, so it sits above the per-upgrade cards rather than among them. */}
+        {/* PQAI spans forks, so it sits above the timeline rather than on it. */}
         <Link
           to="/pqai"
           className="group mb-10 flex items-center gap-3 rounded-lg border border-purple-200 bg-gradient-to-r from-purple-50 to-white px-4 py-3 shadow-sm transition-all hover:border-purple-400 hover:shadow-md dark:border-purple-800 dark:from-purple-950/40 dark:to-slate-800 dark:hover:border-purple-500 dark:hover:shadow-slate-700/20"
@@ -231,11 +238,7 @@ const HomePageInner = () => {
               View all upgrades →
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {quickLinks.map((upgrade) => (
-              <UpgradeCard key={upgrade.id} upgrade={upgrade} />
-            ))}
-          </div>
+          <UpgradeStrip />
         </div>
 
         {/* Recent Stage Changes Section */}
@@ -254,160 +257,117 @@ const HomePageInner = () => {
 
           <div className="space-y-2">
             {recentStageTransitions.map(({ eip, forkName, fromLabel, fromStage, toLabel, toStage, changeDate }) => {
-              const dateLabel = new Date(changeDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-
               return (
                 <Link
                   key={`${eip.id}-${forkName}`}
                   to={`/eips/${eip.id}`}
-                  className="group flex items-center justify-between gap-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 hover:shadow-md dark:hover:shadow-slate-700/20 hover:border-purple-300 dark:hover:border-purple-600"
+                  className="group flex items-center gap-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 hover:shadow-md dark:hover:shadow-slate-700/20 hover:border-purple-300 dark:hover:border-purple-600"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-sm font-mono font-medium text-purple-600 dark:text-purple-400 flex-shrink-0">
-                      {getProposalPrefix(eip)}-{eip.id}
-                    </span>
-                    <span className="text-sm text-slate-900 dark:text-slate-100 truncate">
-                      {getLaymanTitle(eip)}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 flex-shrink-0">
-                    <div className="flex items-center gap-1.5 text-xs">
-                      <span className="hidden sm:inline text-slate-500 dark:text-slate-400">{forkName}:</span>
-                      {fromLabel && fromStage && (
-                        <>
-                          <span className={`px-1.5 py-0.5 rounded opacity-50 ${getInclusionStageColor(fromStage)}`}>
-                            {fromLabel}
-                          </span>
-                          <span className="text-slate-400 dark:text-slate-400">→</span>
-                        </>
-                      )}
-                      <span className={`font-medium px-1.5 py-0.5 rounded ${getInclusionStageColor(toStage)}`}>
-                        {toLabel}
+                  {/* One line where there is room; on phones the title gets a line of its own. */}
+                  <div className="flex-1 min-w-0 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                    <div className="flex items-baseline gap-3 min-w-0">
+                      <span className="text-sm font-mono font-medium text-purple-600 dark:text-purple-400 flex-shrink-0">
+                        {getProposalPrefix(eip)}-{eip.id}
+                      </span>
+                      <span className="text-sm text-slate-900 dark:text-slate-100 sm:truncate">
+                        {getLaymanTitle(eip)}
                       </span>
                     </div>
-                    <span className="text-sm text-slate-600 dark:text-slate-400">
-                      {dateLabel}
-                    </span>
-                    <svg className="w-5 h-5 text-slate-400 group-hover:text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
+                    <div className="flex items-center justify-between gap-3 flex-shrink-0">
+                      <div className="flex items-center gap-1.5 text-xs">
+                        <span className="text-slate-500 dark:text-slate-400">{getForkDisplayName(forkName)}:</span>
+                        {fromLabel && fromStage && (
+                          <>
+                            <span className={`px-1.5 py-0.5 rounded opacity-50 ${getInclusionStageColor(fromStage)}`}>
+                              {fromLabel}
+                            </span>
+                            <span className="text-slate-400 dark:text-slate-400">→</span>
+                          </>
+                        )}
+                        <span className={`font-medium px-1.5 py-0.5 rounded ${getInclusionStageColor(toStage)}`}>
+                          {toLabel}
+                        </span>
+                      </div>
+                      <span className="text-sm text-slate-600 dark:text-slate-400">
+                        {formatShortDate(changeDate)}
+                      </span>
+                    </div>
                   </div>
+                  <RowChevron />
                 </Link>
               );
             })}
           </div>
         </div>
 
-        {/* Recent Protocol Calls Section */}
+        {/* Recent Calls Section: the latest call with key decisions lists them under its row. */}
         <div className="mt-12">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between gap-4 mb-4">
             <h2 className="text-xl font-medium text-slate-900 dark:text-slate-100">
-              Recent Protocol Calls
+              Recent Calls
             </h2>
-            <Link
-              to="/calls"
-              className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-            >
-              View all calls →
-            </Link>
+            <div className="flex items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
+              <Link to="/decisions" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
+                All decisions →
+              </Link>
+              <Link to="/calls" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors">
+                All calls →
+              </Link>
+            </div>
           </div>
 
           <div className="space-y-2">
-            {recentCalls.map((call) => {
+            {callRows.map((call) => {
               const oneOff = isOneOffCall(call.type);
               const fallbackBadgeColor = 'bg-slate-100 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300';
+              const decisions = call.path === decisionCall?.path ? recentMeetingDecisions?.decisions : undefined;
               return (
-                <Link
+                <div
                   key={call.path}
-                  to={`/calls/${call.path}`}
-                  className="group flex items-center justify-between gap-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4 hover:shadow-md dark:hover:shadow-slate-700/20 hover:border-purple-300 dark:hover:border-purple-600"
+                  className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:shadow-md dark:hover:shadow-slate-700/20 hover:border-purple-300 dark:hover:border-purple-600"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded min-w-[3.5rem] text-center flex-shrink-0 ${callTypeBadgeColors[call.type as CallType] || fallbackBadgeColor}`}>
-                      {oneOff ? '1-OFF' : getCallTypeBadgeLabel(call.type)}
-                    </span>
-                    <span className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-                      {oneOff
-                        ? call.name || call.type
-                        : <><span className="sm:hidden">Call #{call.number}</span><span className="hidden sm:inline">{callTypeNames[call.type as CallType] || call.type} #{call.number}</span></>
-                      }
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 flex-shrink-0">
-                    <span className="text-sm text-slate-600 dark:text-slate-400">
-                      {call.date}
-                    </span>
-                    <svg className="w-5 h-5 text-slate-400 group-hover:text-purple-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </div>
-                </Link>
+                  <Link to={`/calls/${call.path}`} className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded min-w-[3.5rem] text-center flex-shrink-0 ${callTypeBadgeColors[call.type as CallType] || fallbackBadgeColor}`}>
+                        {oneOff ? '1-OFF' : getCallTypeBadgeLabel(call.type)}
+                      </span>
+                      <span className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                        {oneOff
+                          ? call.name || call.type
+                          : <><span className="sm:hidden">Call #{call.number}</span><span className="hidden sm:inline">{callTypeNames[call.type as CallType] || call.type} #{call.number}</span></>
+                        }
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 flex-shrink-0">
+                      <span className="text-sm text-slate-600 dark:text-slate-400">
+                        {formatShortDate(call.date)}
+                      </span>
+                      <RowChevron />
+                    </div>
+                  </Link>
+
+                  {decisions && (
+                    <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-700">
+                      <h3 className="mb-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">Key decisions</h3>
+                      <ul className="space-y-1.5 list-none">
+                        {decisions.map((decision, i) => (
+                          <li
+                            key={i}
+                            className="text-sm before:content-['→'] before:mr-2 before:text-slate-400 dark:before:text-slate-500 text-slate-600 dark:text-slate-400"
+                          >
+                            {decision.type !== 'other'
+                              ? <StructuredDecisionContent decision={decision} eipMap={eipById} />
+                              : <DecisionTextWithEipLinks decision={decision} eipMap={eipById} />}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
         </div>
-
-        {recentMeetingDecisions && (() => {
-          const { call, decisions } = recentMeetingDecisions;
-          const callType = call.type as CallType;
-          const callBadgeColor = callTypeBadgeColors[callType];
-          const callName = callTypeNames[callType];
-          return (
-            <div className="mt-12">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-medium text-slate-900 dark:text-slate-100">
-                  Recent Decisions
-                </h2>
-                <Link
-                  to="/decisions"
-                  className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors"
-                >
-                  View all decisions →
-                </Link>
-              </div>
-
-              <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden">
-                <Link
-                  to={`/calls/${call.path}`}
-                  className="group flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded min-w-[3.5rem] text-center flex-shrink-0 ${callBadgeColor}`}>
-                      {call.type.toUpperCase()}
-                    </span>
-                    <span className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-                      {callName} #{call.number}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3 flex-shrink-0">
-                    <span className="hidden sm:inline text-sm text-slate-600 dark:text-slate-400">
-                      {call.date}
-                    </span>
-                    <svg className="w-5 h-5 text-slate-400 group-hover:text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </div>
-                </Link>
-
-                <ul className="px-4 py-3 space-y-1.5 list-none">
-                  {decisions.map((decision, i) => {
-                    const isStructured = decision.type !== 'other';
-                    return (
-                      <li
-                        key={i}
-                        className="text-sm before:content-['→'] before:mr-2 before:text-slate-400 dark:before:text-slate-500 text-slate-600 dark:text-slate-400"
-                      >
-                        {isStructured
-                          ? <StructuredDecisionContent decision={decision} eipMap={eipById} />
-                          : <DecisionTextWithEipLinks decision={decision} eipMap={eipById} />}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </div>
-          );
-        })()}
 
         <div className="mt-12">
           <div className="flex items-center justify-between mb-4">

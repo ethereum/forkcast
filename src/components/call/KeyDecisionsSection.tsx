@@ -4,6 +4,7 @@ import { KeyDecision, EIP } from '../../types/eip';
 import { getKeyDecisionTagColor } from '../../utils/colors';
 import { PRE_RECORDING_LABEL } from '../../utils/timestamp';
 import { eipById } from '../../data/eips';
+import { getForkDisplayName } from '../../domain/search/eipSearch';
 import { preloadEipDrawer, useOpenEipOnClick } from '../eip/EipDrawerProvider';
 
 interface SyncConfig {
@@ -254,7 +255,7 @@ export const StructuredDecisionContent: React.FC<{
             <span className="inline-flex items-center px-1.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300">
               SFI
             </span>
-            {' for '}{decision.fork}
+            {' for '}{getForkDisplayName(decision.fork)}
           </>
         )}
         {contextSuffix}
@@ -283,7 +284,7 @@ export const StructuredDecisionContent: React.FC<{
       <span className={`inline-flex items-center px-1.5 rounded text-xs font-medium ${tagColor}`}>
         {tagLabel}
       </span>
-      {decision.fork && <>{' for '}{decision.fork}</>}
+      {decision.fork && <>{' for '}{getForkDisplayName(decision.fork)}</>}
       {contextSuffix}
     </>
   );

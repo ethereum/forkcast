@@ -71,6 +71,13 @@ export const getForkStops = (now: number): ForkStop[] => {
   return stops.sort((a, b) => time(a) - time(b));
 };
 
+/** The latest major upgrade to go live, then every fork still to come. */
+export const getUpcomingStops = (now: number): ForkStop[] => {
+  const stops = getForkStops(now);
+  const latest = stops.filter(s => s.kind === 'upgrade' && s.status === 'Live').at(-1);
+  return stops.filter(s => s === latest || s.status !== 'Live');
+};
+
 /** Splits a path into rows of `size`, first row first. */
 export const chunkRows = <T>(items: T[], size: number): T[][] =>
   Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size));

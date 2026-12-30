@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- the stop and its dot colours belong together */
 import React from 'react';
+import type { ForkStop } from '../../domain/upgrades/forkStops';
 
 /** Height of the row each stop's dot sits in; the timeline runs through its middle. */
 export const StopDotRow: React.FC<{ className?: string; children: React.ReactNode }> = ({ className = '', children }) => (
@@ -8,6 +9,8 @@ export const StopDotRow: React.FC<{ className?: string; children: React.ReactNod
 
 /** `bpo` and `soft` mark the smaller forks between major upgrades, each in its own colour. */
 export type StopTone = 'major' | 'bpo' | 'soft';
+
+export const stopTone = (stop: ForkStop): StopTone => (stop.kind === 'bpo' || stop.kind === 'soft' ? stop.kind : 'major');
 
 /** Dot (filled once live, else an outline) and box colours. */
 const TONES: Record<StopTone, { live: string; upcoming: string; box: string }> = {

@@ -8,16 +8,27 @@ const MARK_CLASSES = {
   upcoming: 'bg-slate-200 dark:bg-slate-600',
 };
 
-/** How far along an upgrade is, as one small mark per broad phase. */
-export const UpgradePhaseMarks: React.FC<{ upgrade: NetworkUpgrade; className?: string }> = ({ upgrade, className = '' }) => {
+/** How far along an upgrade is, as one small mark per broad phase, optionally with the current phase's name. */
+export const UpgradePhaseMarks: React.FC<{ upgrade: NetworkUpgrade; className?: string; showLabel?: boolean }> = ({
+  upgrade,
+  className = '',
+  showLabel = false,
+}) => {
   const phases = getMacroTimeline(upgrade);
   const current = phases.find(p => p.status === 'in-progress');
   return (
-    <span className={`flex gap-0.5 ${className}`}>
-      {current && <span className="sr-only">Phase: {current.title}</span>}
-      {phases.map(phase => (
-        <span key={phase.id} aria-hidden="true" className={`h-[3px] flex-1 rounded-full ${MARK_CLASSES[phase.status]}`} />
-      ))}
+    <span className={`block ${className}`}>
+      <span aria-hidden="true" className="flex gap-0.5">
+        {phases.map(phase => (
+          <span key={phase.id} className={`h-[3px] flex-1 rounded-full ${MARK_CLASSES[phase.status]}`} />
+        ))}
+      </span>
+      {current && (
+        <span className={showLabel ? 'mt-1 block text-center text-[11px] text-slate-600 dark:text-slate-300' : 'sr-only'}>
+          <span className="sr-only">Phase: </span>
+          {current.title}
+        </span>
+      )}
     </span>
   );
 };

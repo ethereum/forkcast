@@ -45,7 +45,7 @@ export const pqaiStakeholders: PqaiStakeholder[] = [
 export const PQAI_DEFAULT_VIEW: PqaiStakeholderKey = 'walletDevs';
 
 /** When the curation below was last brought up to date with the calls, as YYYY-MM-DD. Bump it with every content update. */
-export const PQAI_LAST_UPDATED = '2026-12-29';
+export const PQAI_LAST_UPDATED = '2026-12-30';
 
 /**
  * `next` is scheduled for the view's `fork`; `open` is proposed for it and not
@@ -106,7 +106,7 @@ const SPEC_FREEZE_NOTE = 'The Bogotá spec freeze is targeted for the interop on
 const LEAN_SPHINCS_RESOURCE: PqaiResource = {
   label: 'leanSPHINCS repository',
   href: 'https://github.com/ethereum/lean-sphincs',
-  note: 'The current parameters, at 160-bit security; signing can already be benchmarked against them, though they may still change before they are locked down. hegota-devnet-0 runs the earlier 144-bit parameters; the 160-bit upgrade comes with hegota-devnet-1.',
+  note: 'The current parameters, at 160-bit security; signing can already be benchmarked against them, though they may still change before they are locked down. hegota-devnet-1 runs them; hegota-devnet-0 runs the earlier 144-bit parameters.',
 };
 
 const OTHER_VERIFIERS: PqaiDirectionItem = {
@@ -114,7 +114,7 @@ const OTHER_VERIFIERS: PqaiDirectionItem = {
   title: 'Native verifiers for other signature schemes',
   text: 'A PROOF frame can name either a contract or a native verifier, built into the protocol at a reserved address, to check a signature. Native verifiers for schemes other than leanSPHINCS are proposed: SLH-DSA (EIP-8562), with ML-DSA-44 and P-384/P-521 as drafts. They are proposed for Bogotá and out by default.',
   eips: [8562],
-  note: 'A final round of decisions was announced for the following week (ACDE #251).',
+  note: 'ACDE #251 left the final decision to a later call; ACDE #252 did not take it up.',
 };
 
 const KECCAK_OPCODE: PqaiDirectionItem = {
@@ -155,7 +155,7 @@ const walletView: PqaiView = {
       title: 'Validation in account code, with a post-quantum signature',
       text: 'An account\'s own code would decide what makes its transaction valid, so the account could change its validation logic as threats change. leanSPHINCS, a hash-based scheme, is what the devnets implement. The signature would ride in its own frame and be verified outside the EVM. Each transaction would carry its full signature: 6,772 bytes at 160-bit security, against 65 bytes for ECDSA.',
       eips: [8141],
-      note: 'The default account is to be a simple account any user can delegate to, with ERC-1271 support. The transaction signature hash becomes 40 bytes (ACDE #251). The signature hash and transaction hash will use SSZ tree hashing, with the RLP encoding unchanged (ACDE #252); hegota-devnet-1 still uses a linear hash.',
+      note: 'The design of the default account, a simple account any user can delegate to, is still open (ACDE #252). In the current EIP-8141 text it does not answer ERC-1271 calls; a proposed change would add that and move its keys into a keystore (EIP-8571). The transaction signature hash becomes 40 bytes (ACDE #251). The signature hash and transaction hash will use SSZ tree hashing, with the RLP encoding unchanged (ACDE #252); hegota-devnet-1 still uses a linear hash.',
     },
     {
       horizon: 'next',
@@ -211,19 +211,28 @@ const stakersView: PqaiView = {
       title: 'Register post-quantum material',
       text: 'The execution address in a validator\'s withdrawal credentials would commit post-quantum material for that validator: a leanXMSS public key, with a proof of possession. A registration request carries a single 80-byte field, holding either the post-quantum data or a target public key (PQ-CL #10). The registration fee was set to zero at ACDC #194; hegota-devnet-1 still charges 0.0005 ETH. The material would stay unused until a later fork.',
       eips: [8483],
+      note: 'Tentative dates from ACDE #252: registration contract on 2027-01-07, Heze around 2027-01-27, with operators updating their software around 2027-01-17 to 18. Only the withdrawal address can register. An operator who does not control it can generate the key and proof, and hand over the transaction data to submit (#pq-stakers, Eth R&D Discord).',
+    },
+    {
+      horizon: 'next',
+      title: 'Generating a key takes time',
+      text: 'A leanXMSS key takes about 3 hours to generate on a NUC and 4 to 5 minutes on a GPU, against milliseconds for BLS. Consolidating validators first means fewer keys to generate. Consolidations can also be requested through the registration contract, and need no post-quantum key for the validator being merged.',
+      eips: [8483],
+      note: 'Timings and advice from ACDE #252.',
     },
     {
       horizon: 'next',
       title: 'No new 0x00 validators',
       text: 'Deposits to 0x00 withdrawal credentials would no longer be processed after the fork; ETH deposited that way is burnt (ACDC #193).',
       eips: [8365],
-      note: 'Validators still on 0x00 withdrawal credentials should change to 0x01 now. The change will not be possible after Izar, so they could not register post-quantum keys. Whether they are exited at Heze or Izar is still being discussed, and no rescue path is promised (#pq-cl, Eth R&D Discord).',
+      note: 'Validators still on 0x00 withdrawal credentials should change to 0x01 now. The change will not be possible after Izar, so they could not register post-quantum keys. Izar is to support every other validator, 0x01 included (ACDE #252). No rescue path is promised for 0x00 (#pq-cl, Eth R&D Discord).',
     },
     {
       horizon: 'later',
       title: 'Consensus signatures move to XMSS',
-      text: 'Validators that registered would switch to their XMSS keys; those that did not would be exited.',
+      text: 'Validators that registered would switch to their XMSS keys; those that did not would be exited. They would keep their funds, and could return once a post-quantum deposit contract ships, expected with Bogotá.',
       eips: [8530],
+      note: 'The fastest target for Izar is the end of January or early February 2027; Lido called mid-February its realistic minimum (ACDE #252). Between Izar and the new deposit contract, expect no new stake to enter, including top-ups to registered validators. That plan is not final (#pq-stakers, Eth R&D Discord).',
     },
     {
       horizon: 'later',
@@ -235,12 +244,17 @@ const stakersView: PqaiView = {
   ],
   steps: HEGOTA_DEVNETS,
   callTypes: ['pqcl', 'acdc', 'acdt'],
-  callNote: 'Attester slashings are to be temporarily disabled on mainnet from 2027-01-07 until Izar (EIP-8560); proposer slashings are unaffected. The next ACDC is also on 2027-01-07.',
+  callNote: 'Attester slashings are to be temporarily disabled on mainnet from 2027-01-07 until Izar (EIP-8560); proposer slashings are unaffected. Client developers said they may return later than Izar, or with reduced penalties at first (ACDT #109). The next ACDC is also on 2027-01-07.',
   resources: [
+    {
+      label: 'ethstaker-deposit-cli repository',
+      href: 'https://github.com/ethstaker/ethstaker-deposit-cli',
+      note: 'The key generation and registration tool. Post-quantum support is coming in the release after v1.4.0, expected in early January (ACDE #252).',
+    },
     {
       label: 'leanXMSS repository',
       href: 'https://github.com/ethereum/lean-xmss',
-      note: 'At 160-bit security: 2,264-byte signatures and 40-byte public keys. leanXMSS is considered frozen absent audit findings (ACDC #194). hegota-devnet-0 runs the earlier 144-bit parameters; the 160-bit upgrade comes with hegota-devnet-1.',
+      note: 'At 160-bit security: 2,264-byte signatures and 40-byte public keys. leanXMSS is considered frozen absent audit findings (ACDC #194). hegota-devnet-1 runs these parameters; hegota-devnet-0 runs the earlier 144-bit ones.',
     },
   ],
   eips: [
@@ -309,7 +323,14 @@ const appView: PqaiView = {
       title: 'SELFDESTRUCT spares the sender',
       text: 'SELFDESTRUCT would keep its current behaviour, with one exception: a frame transaction could not delete its own sender. The sender\'s nonce would be increased instead.',
       eips: [8141],
-      note: 'ACDE #252 chose this over removing SELFDESTRUCT everywhere (EIP-4758), which risked stranding funds at an exchange that reuses deposit addresses.',
+      note: 'ACDE #252 chose this over removing SELFDESTRUCT everywhere (EIP-4758), which risked stranding funds at an exchange that reuses deposit addresses. hegota-devnet-1 still runs EIP-4758, so SELFDESTRUCT behaves differently there.',
+    },
+    {
+      horizon: 'next',
+      title: 'Transient storage is cleared between frames',
+      text: 'Values written with TSTORE would not carry over from one frame to the next, so a contract could not rely on them across a whole frame transaction.',
+      eips: [8141],
+      note: 'Not settled: a proposal would keep transient storage for the whole transaction (ACDT #109).',
     },
     VOUCH,
   ],

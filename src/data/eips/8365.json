@@ -41,15 +41,14 @@
       ]
     }
   ],
-  "laymanDescription": "About 9,000 validators still use the original genesis-era withdrawal format, which has no execution address, so nobody can exit them if the key is lost. This proposal exits every one of them and stops new ones being created, while leaving the path to convert credentials open.",
+  "laymanDescription": "About 9,000 validators still use the original genesis-era withdrawal format, which has no execution address, so nobody can exit them if the key is lost. This proposal stops new ones being created. Existing validators are not affected and can still convert their credentials.",
   "benefits": [
-    "Every future fork stops carrying the credential-change operation, its gossip topic, and pool",
-    "Balances stay recoverable in full at any time by rotating to execution credentials",
-    "Post-quantum key registry designs no longer need a path for validators with no execution address"
+    "The number of validators without an execution address can no longer grow",
+    "Existing validators keep running unchanged and can still convert to execution credentials",
+    "Fewer validators are left to handle when the old format is retired in a later fork"
   ],
   "tradeoffs": [
-    "Holders of only a signing key can exit but cannot rotate, so they stay stranded",
-    "Retirement shares the exit queue with ordinary voluntary exits during the drain window",
+    "Existing validators of this type remain until a separate proposal retires them",
     "Deposits creating new validators of this type are silently skipped and the ether is unrecoverable"
   ]
 }

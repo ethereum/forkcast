@@ -1,0 +1,214 @@
+{
+  "meeting": "ONE-OFF-2361 #001 - 2026-12-30",
+  "eips": [
+    {
+      "eip": 8571,
+      "title": "Minimal Ethereum Keystore",
+      "weight": "discussed",
+      "summary": "Central topic of the call; discussed its design as a minimal shared Keystore, ID construction, 12-byte config, authenticator interface, and EIP-vs-ERC status.",
+      "moments": [
+        {
+          "timestamp": "00:12:10",
+          "context": "Mislav introduced EIP-8571 as the minimal Ethereum Keystore, explaining its structure of ID, configuration bytes, and authenticator, and why a shared Keystore was chosen over per-account storage."
+        },
+        {
+          "timestamp": "00:14:55",
+          "context": "Discussion on whether the Keystore should be an EIP (system contract) or an ERC; Mislav argued for EIP to set a strong Schelling point, while others like Vitalik and Yoav had suggested ERC."
+        },
+        {
+          "timestamp": "00:37:08",
+          "context": "Ernesto explained his concern that different authenticators could return different IDs for the same key, and proposed that the EIP itself define how the ID is constructed, using a structure OpenZeppelin Contracts already uses."
+        },
+        {
+          "timestamp": "00:39:35",
+          "context": "Discussion of the 12 free config bytes: kept intentionally ambiguous for future compound authenticator use cases, with ERCs to define parsing later."
+        },
+        {
+          "timestamp": "00:53:10",
+          "context": "Discussion of mempool rules: preference for general associated storage rules over a Keystore-specific exemption, to allow authenticators to read storage safely."
+        },
+        {
+          "timestamp": "01:22:43",
+          "context": "Toni asked what is left to freeze the Keystore; Mislav listed remaining open items including mempool rules, atomic key replacement, proof of possession, and single vs dual authenticate interface."
+        }
+      ]
+    },
+    {
+      "eip": 8130,
+      "title": "Keystore Accounts",
+      "weight": "discussed",
+      "summary": "Referenced as the predecessor design that EIP-8571 reduced in scope; Chris explained how 8130's flags and expiry informed the current 12-byte config.",
+      "moments": [
+        {
+          "timestamp": "00:13:00",
+          "context": "Mislav said EIP-8571 is heavily inspired by EIP-8130 but reduces scope to be a minimal general-purpose Keystore."
+        },
+        {
+          "timestamp": "00:28:29",
+          "context": "Mislav noted that having both authenticate and authenticateTransaction interfaces is one of the key differences from EIP-8130."
+        },
+        {
+          "timestamp": "00:46:33",
+          "context": "Chris provided historical context on how EIP-8130 originally had general authenticator plus 12 bytes, evolving to include expiry and admin/operator/payer flags, most of which were now dropped."
+        },
+        {
+          "timestamp": "01:14:01",
+          "context": "Mislav recalled that EIP-8130 had admin keys and operator keys separation, which informed thinking about recovery keys but was dropped from 8571 for simplicity."
+        }
+      ]
+    },
+    {
+      "eip": 8288,
+      "title": "In-mempool signature and proof aggregation",
+      "weight": "mentioned",
+      "summary": "Listed as one of the innovations compatible with the Keystore's general authenticator model.",
+      "moments": [
+        {
+          "timestamp": "00:15:26",
+          "context": "Mislav listed 8288 aggregation, alongside leanPCS and the privacy proposal from Nico and Vitalik, among the future-facing account models compatible with the Keystore as it stands."
+        }
+      ]
+    },
+    {
+      "eip": 8141,
+      "title": "Frame Transaction",
+      "weight": "discussed",
+      "summary": "Discussed as the frame transaction EIP whose protocol verifiers and HASCLAIM opcode the Keystore authenticators wrap and depend on.",
+      "moments": [
+        {
+          "timestamp": "00:28:09",
+          "context": "Frangio asked about non-protocol verifiers in EIP-8141; Mislav confirmed authenticators can wrap both protocol and EVM contract verifiers."
+        },
+        {
+          "timestamp": "00:29:24",
+          "context": "Lightclient argued that eth_call and eth_simulate should support HASCLAIM, eliminating the need for a separate EVM verification path in the authenticator."
+        },
+        {
+          "timestamp": "00:49:03",
+          "context": "Chat discussion about whether the Keystore is part of EIP-8141 since the default account depends on it, with Kassandra suggesting the Keystore contract could just be referenced by 8141."
+        }
+      ]
+    },
+    {
+      "eip": 1271,
+      "weight": "discussed",
+      "summary": "Discussed regarding how the default account should respond to ERC-1271 isValidSignature calls and its interaction with the authenticator model.",
+      "moments": [
+        {
+          "timestamp": "00:31:17",
+          "context": "Mislav explained that the authenticate function's design goal was to support ERC-1271 responses and non-frames execution environments."
+        },
+        {
+          "timestamp": "00:51:53",
+          "context": "Ernesto explained in chat that SignatureChecker branches on code length, and the default account with code takes the 1271 path, working the same on L1 and L2."
+        },
+        {
+          "timestamp": "00:56:03",
+          "context": "Mislav raised the question of whether the default account should implement ERC-1271 isValidSignature and other hooks, or respond with EXTCODESIZE 0."
+        }
+      ]
+    },
+    {
+      "eip": 20,
+      "weight": "mentioned",
+      "summary": "Referenced in chat as an example of an ERC that achieved massive de facto standard adoption without being an EIP.",
+      "moments": [
+        {
+          "timestamp": "00:45:04",
+          "context": "Kassandra argued in chat that the Keystore is technically an ERC since it doesn't bear on protocol rules, noting ERC-20 achieved massive buy-in as a de facto standard."
+        }
+      ]
+    },
+    {
+      "eip": 8593,
+      "weight": "mentioned",
+      "summary": "Mentioned in chat by Artem regarding per-chain key derivation for one-time keys to avoid key reuse across chains.",
+      "moments": [
+        {
+          "timestamp": "00:52:40",
+          "context": "Artem noted in chat that they hit the key reuse problem in ERC-8593 and now derive keys per chain."
+        }
+      ]
+    },
+    {
+      "eip": 7562,
+      "weight": "discussed",
+      "summary": "Discussed as the associated storage rule for mempools that should apply generally to frame authenticators instead of a Keystore-specific exemption.",
+      "moments": [
+        {
+          "timestamp": "00:53:10",
+          "context": "Mislav advocated for applying ERC-7562 associated storage rules to frames rather than giving the Keystore a blanket mempool exemption, noting a new EIP is being developed to apply these rules to frames."
+        }
+      ]
+    },
+    {
+      "eip": 7964,
+      "weight": "mentioned",
+      "summary": "Linked in chat by Ernesto as a primitive worth examining for cross-chain concerns, though acknowledged it does not solve cross-chain sync.",
+      "moments": [
+        {
+          "timestamp": "00:54:14",
+          "context": "Ernesto shared a link to EIP-7964 in chat in response to Ambire's comments about cross-chain sync difficulties."
+        }
+      ]
+    },
+    {
+      "eip": 7913,
+      "weight": "mentioned",
+      "summary": "Referenced as an existing ERC verifier standard that differs from the Keystore authenticator interface in its capabilities.",
+      "moments": [
+        {
+          "timestamp": "00:55:12",
+          "context": "Mislav compared the authenticator interface against the ERC-7913 verifier standard, noting differences in state access and return values."
+        }
+      ]
+    },
+    {
+      "eip": 4337,
+      "weight": "mentioned",
+      "summary": "Referenced as context for bundler mempool tracing rules and as the non-frames account abstraction transport that the Keystore should remain compatible with.",
+      "moments": [
+        {
+          "timestamp": "00:57:34",
+          "context": "Artem explained in chat how 4337 bundlers trace keccak inputs during validation to enforce associated storage rules without a global table."
+        },
+        {
+          "timestamp": "01:05:14",
+          "context": "Mislav mentioned supporting 4337 and chains with differing transports as motivation for the dual authenticate interface."
+        },
+        {
+          "timestamp": "01:15:01",
+          "context": "Kassandra described a universal factory that deploys a default account on frames chains or a 4337 account on non-frames chains, giving both the same address from the same initial keys and authenticator."
+        }
+      ]
+    },
+    {
+      "eip": 7702,
+      "title": "Set Code for EOAs",
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as context for Ambire's wallet history and in relation to checking whether an account was upgraded via 7702.",
+      "moments": [
+        {
+          "timestamp": "01:02:25",
+          "context": "Ivo said in chat that Ambire gave users EOA-like smart accounts before 7702, which became redundant after it."
+        },
+        {
+          "timestamp": "01:13:22",
+          "context": "Ryan noted in chat that wallets could check whether an account started as ECDSA and was upgraded via 7702, or is a PQ default account."
+        }
+      ]
+    },
+    {
+      "eip": 7997,
+      "title": "Deterministic Factory Contract",
+      "weight": "mentioned",
+      "summary": "Mentioned in chat as the assumed factory contract for account deployment.",
+      "moments": [
+        {
+          "timestamp": "01:12:48",
+          "context": "Frangio said in chat that for the factory they can assume EIP-7997, receiving agreement from multiple participants."
+        }
+      ]
+    }
+  ]
+}

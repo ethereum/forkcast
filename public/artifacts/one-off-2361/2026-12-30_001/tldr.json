@@ -11,6 +11,14 @@
         "highlight": "Strong bias toward shared Keystore over per-account storage; Mislav wants to close that debate"
       },
       {
+        "timestamp": "00:35:12",
+        "highlight": "Mislav: in-place key changes dropped in favor of delete+add, to keep each ID tied to its keys; still open for input on Ethereum Magicians"
+      },
+      {
+        "timestamp": "00:36:16",
+        "highlight": "Mislav agrees with lightclient's request to move setDelegate out of the Keystore into a separate standard"
+      },
+      {
         "timestamp": "00:40:16",
         "highlight": "12 config bytes left intentionally undefined; compound authenticators parse them, avoiding N\u00d7M authenticator explosion"
       },
@@ -25,8 +33,8 @@
         "highlight": "Mislav favors EIP (system contract); others argue Keystore touches no protocol rules and should be an ERC with EIP-8141 referencing it"
       },
       {
-        "timestamp": "00:44:29",
-        "highlight": "Chat consensus: Keystore is technically an ERC; EIP-8141 default account is what mandates its deployment"
+        "timestamp": "00:45:04",
+        "highlight": "Chat split: Kassandra and Nico see the Keystore as an ERC that EIP-8141 can reference; Derek and Mislav say it must be an EIP because the default account depends on it"
       }
     ],
     "authenticator_verifier_relationship": [
@@ -35,8 +43,8 @@
         "highlight": "Authenticator wraps one or more verifiers and adds composable logic (multisig, threshold); verifier is more constrained"
       },
       {
-        "timestamp": "00:28:21",
-        "highlight": "lightclient: no need for separate EVM authenticate path\u2014add proof frames to eth_call/eth_simulate instead"
+        "timestamp": "00:29:11",
+        "highlight": "lightclient: no need for a separate EVM authenticate path; eth_call/eth_simulate should support HASCLAIM (frangio in chat: add proof frames to them)"
       },
       {
         "timestamp": "00:37:08",
@@ -59,14 +67,24 @@
         "highlight": "Kassandra proposes standardized init pipeline: always deploy default account first with simple key, then rotate\u2014enables key-based account discovery across chains"
       },
       {
-        "timestamp": "01:12:49",
-        "highlight": "Universal factory (EIP-7997) could deploy default account on frames chains and 4337 account on non-frames chains at same address"
+        "timestamp": "01:14:39",
+        "highlight": "Kassandra: a universal factory could deploy the default account on frames chains and a 4337 account on non-frames chains at the same address; frangio (chat): factory can assume EIP-7997"
       }
     ],
     "open_keystore_items": [
       {
-        "timestamp": "01:22:50",
-        "highlight": "Remaining open items: mempool rules, optional atomic remove+add, optional proof-of-possession, single vs dual authenticate interface"
+        "timestamp": "01:22:43",
+        "highlight": "Asked what's left to freeze, Mislav: mempool rules first; Keystore open items are optional atomic remove+add, optional proof-of-possession, single vs dual authenticate interface"
+      }
+    ],
+    "account_policies": [
+      {
+        "timestamp": "01:15:04",
+        "highlight": "Vitalik (chat): the Keystore should not become a full-on DSL for complex account policies; Mislav sees broad agreement"
+      },
+      {
+        "timestamp": "01:18:05",
+        "highlight": "Vitalik: provably non-upgradeable accounts are niche; better a separate ERC-standardized account than the default account"
       }
     ]
   },
@@ -77,37 +95,21 @@
       "owner": "Jan Camenisch"
     },
     {
-      "timestamp": "01:10:12",
-      "action": "Kassandra to write up standardized account initialization pipeline and universal factory workflow",
+      "timestamp": "00:51:30",
+      "action": "Mislav to open a PR by end of week (context: optional proof of possession); others welcome to PR the EIP or default account",
+      "owner": "Mislav Javor"
+    },
+    {
+      "timestamp": "01:18:13",
+      "action": "Kassandra to write up the standardized account initialization workflow (universal factory) in more depth",
       "owner": "Kassandra"
     },
     {
       "timestamp": "01:26:06",
-      "action": "Artem Martiukhin to follow up on associated storage mempool rules in Ethereum Magicians thread",
+      "action": "Artem Martiukhin to follow up in the Ethereum Magicians thread",
       "owner": "Artem Martiukhin"
     }
   ],
-  "decisions": [
-    {
-      "timestamp": "00:14:02",
-      "decision": "Shared Keystore preferred over per-account storage; debate considered closed"
-    },
-    {
-      "timestamp": "00:35:38",
-      "decision": "Key-in-place mutation removed; delete+add required to preserve ID\u2192key invariant"
-    },
-    {
-      "timestamp": "00:36:29",
-      "decision": "setDelegate removed from Keystore spec; belongs in a separate standard"
-    },
-    {
-      "timestamp": "01:15:04",
-      "decision": "Keystore should not become a DSL for complex account policies (Vitalik); policy logic belongs in authenticators or separate ERCs"
-    },
-    {
-      "timestamp": "01:18:05",
-      "decision": "Provably non-upgradeable accounts are niche; handle via a separate ERC-standardized account, not the default account"
-    }
-  ],
+  "decisions": [],
   "targets": []
 }

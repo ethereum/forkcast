@@ -2,14 +2,25 @@ import React from 'react';
 import { Link } from '../navigation';
 import { ActivationDetails } from '../../data/upgrades';
 import { getUpgradeTimeline, hasOverview } from '../../domain/upgrades/summary';
+import type { TimelinePhase } from '../../types/timeline';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { PanelHeader, UpgradeTimeline } from './UpgradeTimeline';
+import { EipLink } from '../eip/EipLink';
+import { PanelHeader, PhaseList, UpgradeTimeline } from './UpgradeTimeline';
+import { ZoomPanel } from './ZoomPanel';
 
 interface OverviewSectionProps {
   forkName: string;
   status: string;
   activationDate?: string;
   activationDetails?: ActivationDetails;
+  /** The upgrade's page, for the note's links into it; empty on that page itself. */
+  pageHref?: string;
+  /** Phases to list when the upgrade has no dated timeline of its own. */
+  fallbackPhases?: TimelinePhase[];
+  /** Above the status and timeline, for a page that doesn't already introduce the upgrade. */
+  header?: React.ReactNode;
+  /** Below the status and timeline. */
+  footer?: React.ReactNode;
 }
 
 /** In running text: reads as text first, link second. */
@@ -34,7 +45,7 @@ const HeadsUp: React.FC<{ items: { audience: string; note: React.ReactNode }[] }
   </div>
 );
 
-const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activationDate, activationDetails }) => {
+const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activationDate, activationDetails, pageHref = '' }) => {
   const { trackLinkClick } = useAnalytics();
   const fork = forkName.toLowerCase();
 
@@ -42,7 +53,7 @@ const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activati
     return (
       <Lede headline="Formerly Hegotá">
         Hegotá was split on <Link to="/calls/acde/252" className={linkClass}>ACDE 252</Link> (December 29). Heze keeps{' '}
-        <a href="#eip-8483" className={linkClass}>post-quantum key registration</a>, a step in the{' '}
+        <EipLink eipId={8483} href={`${pageHref}#eip-8483`} className={linkClass}>post-quantum key registration</EipLink>, a step in the{' '}
         <Link to="/pqai" className={linkClass}>PQAI transition</Link>, and two smaller consensus-layer
         changes. <Link to="/upgrade/izar" className={linkClass}>Izar</Link> follows, then{' '}
         <Link to="/upgrade/bogota" className={linkClass}>Bogotá</Link> with Frame Transactions.
@@ -53,7 +64,7 @@ const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activati
   if (fork === 'izar') {
     return (
       <Lede headline="Post-quantum consensus">
-        <a href="#eip-8558" className={linkClass}>PQ-Orbit</a> is the headliner, an interim step until leanVM is
+        <EipLink eipId={8558} href={`${pageHref}#eip-8558`} className={linkClass}>PQ-Orbit</EipLink> is the headliner, an interim step until leanVM is
         ready. Izar follows <Link to="/upgrade/heze" className={linkClass}>Heze</Link>, where validators register
         their post-quantum keys.
       </Lede>
@@ -63,7 +74,7 @@ const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activati
   if (fork === 'bogota') {
     return (
       <Lede headline="Split from Hegotá">
-        <Link to="/calls/acde/252" className={linkClass}>ACDE 252</Link> moved <a href="#eip-8141" className={linkClass}>Frame Transaction</a> and the other
+        <Link to="/calls/acde/252" className={linkClass}>ACDE 252</Link> moved <EipLink eipId={8141} href={`${pageHref}#eip-8141`} className={linkClass}>Frame Transaction</EipLink> and the other
         execution-layer EIPs here, after <Link to="/upgrade/heze" className={linkClass}>Heze</Link> and{' '}
         <Link to="/upgrade/izar" className={linkClass}>Izar</Link>. The consensus-layer half of the upgrade has not
         been named yet.
@@ -101,7 +112,7 @@ const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activati
               note: (
                 <>
                   a first transfer to a new address costs 204,600 gas under{' '}
-                  <Link to="/eips/2780" className={linkClass}>EIP-2780</Link>; estimate gas per transfer.
+                  <EipLink eipId={2780} className={linkClass}>EIP-2780</EipLink>; estimate gas per transfer.
                 </>
               ),
             },
@@ -147,24 +158,19 @@ const StatusText: React.FC<OverviewSectionProps> = ({ forkName, status, activati
 /**
  * Where the upgrade stands: the editorial note (or where a live upgrade activated) beside
  * its phase timeline from `lg` up, the note taking the wider share, and above it below
- * that. Tinted because it is the page's one dated, changing block, set apart from the
- * reference material below; purple is the page's "now" colour. The tint is
- * mixed into the page colour rather than laid over it, so the panel is opaque and hides
- * the `ZoomConnector` lines that run behind it.
+ * that.
  */
 export const OverviewSection: React.FC<OverviewSectionProps> = props => {
   const showStatus = hasOverview(props.forkName, props.status, props.activationDetails);
   const showTimeline = !!getUpgradeTimeline(props.forkName);
-  if (!showStatus && !showTimeline) return null;
+  const fallbackPhases = showTimeline ? undefined : props.fallbackPhases;
+  const showPhases = showTimeline || !!fallbackPhases;
+  if (!showStatus && !showPhases) return null;
 
   return (
-    <section
-      id="overview"
-      aria-label="Status"
-      data-zoom-target=""
-      className="rounded-lg border border-purple-300 dark:border-purple-800 shadow-sm dark:shadow-none bg-[color-mix(in_oklab,var(--color-purple-50)_60%,var(--color-slate-50))] dark:bg-[color-mix(in_oklab,var(--color-purple-950)_20%,var(--color-slate-900))] px-4 py-3.5 sm:px-5"
-    >
-      <div className={showStatus && showTimeline ? 'grid gap-3.5 lg:grid-cols-[3fr_2fr] lg:gap-0' : undefined}>
+    <ZoomPanel>
+      {props.header}
+      <div className={showStatus && showPhases ? 'grid gap-3.5 lg:grid-cols-[3fr_2fr] lg:gap-0' : undefined}>
         {showStatus && (
           <div role="group" aria-labelledby="overview-status-label" className="lg:pr-6">
             <PanelHeader id="overview-status-label" label="Status" />
@@ -173,12 +179,20 @@ export const OverviewSection: React.FC<OverviewSectionProps> = props => {
             </div>
           </div>
         )}
-        {showTimeline && (
+        {showPhases && (
           <div className={showStatus ? 'lg:border-l lg:border-purple-200/60 lg:dark:border-purple-900/50 lg:pl-6' : undefined}>
-            <UpgradeTimeline forkName={props.forkName} column={showStatus} />
+            {fallbackPhases ? (
+              <div role="group" aria-labelledby="overview-phases-label">
+                <PanelHeader id="overview-phases-label" label="Phases" />
+                <PhaseList phases={fallbackPhases} />
+              </div>
+            ) : (
+              <UpgradeTimeline forkName={props.forkName} column={showStatus} />
+            )}
           </div>
         )}
       </div>
-    </section>
+      {props.footer}
+    </ZoomPanel>
   );
 };

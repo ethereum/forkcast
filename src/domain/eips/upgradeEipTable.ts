@@ -107,6 +107,22 @@ export const getTableEips = (eips: EIP[], forkName: string, upgradeStatus: strin
     });
 };
 
+/** How many of the table's EIPs are at each stage, in display order, skipping empty stages. */
+export const getStageCounts = (
+  eips: EIP[],
+  forkName: string,
+  upgradeStatus: string
+): { label: string; param: string; count: number }[] => {
+  const tableEips = getTableEips(eips, forkName, upgradeStatus);
+  return getTableStages(upgradeStatus)
+    .map(({ stage, label, param }) => ({
+      label,
+      param,
+      count: tableEips.filter(eip => getInclusionStage(eip, forkName) === stage).length,
+    }))
+    .filter(({ count }) => count > 0);
+};
+
 /** Every stage with EIPs except Declined; all of them when Declined is the only one. */
 export const getDefaultStages = (available: InclusionStage[]): Set<InclusionStage> => {
   const undecided = available.filter(stage => stage !== 'Declined for Inclusion');

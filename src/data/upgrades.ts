@@ -48,28 +48,19 @@ export interface NetworkUpgrade {
   macroPhaseOverride?: MacroPhase;
   highlights?: string;
   externalLink?: string;
-  hideProgressBar?: boolean;
   mascot?: UpgradeMascot;
+  /** The EIPs it shipped, for an upgrade without a page; the EIP data has the rest. */
+  includedEips?: number[];
 }
 
 export const networkUpgrades: NetworkUpgrade[] = [
-  {
-    id: 'previous-upgrades',
-    path: '/upgrade/previous-upgrades',
-    name: 'Previous Upgrades',
-    description: 'A complete history of all Ethereum network upgrades from the early days to the present.',
-    tagline: 'Explore the full history of Ethereum network upgrades.',
-    status: 'Live',
-    disabled: true,
-    externalLink: 'https://ethereum.org/history',
-    hideProgressBar: true
-  },
   {
     id: 'the-merge',
     path: '/upgrade/the-merge',
     name: 'The Merge',
     description: 'Transition to Proof of Stake, replacing energy-intensive proof-of-work mining with a more sustainable consensus mechanism.',
     tagline: 'Transition to Proof of Stake.',
+    includedEips: [3675, 4399],
     status: 'Live',
     activationDate: 'Sep 15, 2022',
     disabled: true,
@@ -82,6 +73,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
     name: 'Shapella Upgrade',
     description: 'Major upgrade enabling staking withdrawals, allowing validators to withdraw their staked ETH for the first time since the Beacon Chain launch. Named after the combination of "Shanghai" (execution layer upgrade, named after Devcon II location) and "Capella" (consensus layer upgrade, named after a star).',
     tagline: 'Enabling staking withdrawals and completing the transition to proof-of-stake.',
+    includedEips: [3651, 3855, 3860, 4895, 6049],
     status: 'Live',
     activationDate: 'Apr 12, 2023',
     disabled: true,
@@ -95,6 +87,7 @@ export const networkUpgrades: NetworkUpgrade[] = [
     name: 'Dencun Upgrade',
     description: 'Major upgrade introducing proto-danksharding (EIP-4844) for Layer 2 scaling via blob transactions. Named after the combination of "Deneb" (consensus layer upgrade, named after a star) and "Cancun" (execution layer upgrade, named after Devcon III location).',
     tagline: 'Proto-danksharding brings cheaper Layer 2 transactions through blob data.',
+    includedEips: [1153, 4788, 4844, 5656, 6780, 7044, 7045, 7514, 7516],
     status: 'Live',
     activationDate: 'Mar 13, 2024',
     disabled: true,
@@ -271,6 +264,9 @@ export interface BpoUpgrade {
   /** Display text, in the same shape as `NetworkUpgrade.activationDate`. */
   activationDate: string;
   tagline: string;
+  /** Blobs per block, before and after. */
+  blobTarget: [number, number];
+  blobMax: [number, number];
 }
 
 export const bpoUpgrades: BpoUpgrade[] = [
@@ -279,15 +275,209 @@ export const bpoUpgrades: BpoUpgrade[] = [
     name: 'BPO1',
     metaEipId: 8134,
     activationDate: 'Dec 9, 2025',
-    tagline: 'First blob-parameter-only fork: blob target 6 → 10, max 9 → 15.'
+    tagline: 'The first increase in blob capacity outside a major upgrade',
+    blobTarget: [6, 10],
+    blobMax: [9, 15]
   },
   {
     id: 'bpo2',
     name: 'BPO2',
     metaEipId: 8135,
     activationDate: 'Jan 7, 2026',
-    tagline: 'Blob target 10 → 14, max 15 → 21.'
+    tagline: 'The second increase in blob capacity outside a major upgrade',
+    blobTarget: [10, 14],
+    blobMax: [15, 21]
   }
+];
+
+/**
+ * A coordinated client release that makes mainnet stricter about which blocks it accepts,
+ * shipped on its own between major upgrades. Like a BPO it has no `/upgrade/{id}` page and
+ * stays out of `networkUpgrades`; its EIP is the page it links to.
+ */
+export interface SoftFork {
+  id: string;
+  name: string;
+  eipId: number;
+  /** Display text, in the same shape as `NetworkUpgrade.activationDate`. */
+  activationDate: string;
+  /** When it takes effect, as an ISO timestamp. It counts as live from then on. */
+  activatesAt: string;
+  tagline: string;
+  description: string;
+  /** What to do about it, shown until it activates. */
+  beforehand: string;
+  releasesUrl: string;
+}
+
+export const softForks: SoftFork[] = [
+  {
+    id: 'slashing-pause',
+    name: 'Slashing pause',
+    eipId: 8560,
+    activationDate: 'Jan 7, 2027',
+    activatesAt: '2027-01-07T06:27:00Z',
+    tagline: 'Temporarily disables attester slashings during the move to post-quantum signatures (EIP-8560)',
+    description:
+      "Mainnet rejects blocks that contain an attester slashing, so a break in today's signatures can't be used to slash honest validators. Proposer slashings still apply. The pause is expected to last at least until Izar.",
+    beforehand: 'Node operators: update your consensus layer client before then.',
+    releasesUrl: 'https://blog.ethereum.org/2026/12/29/cl-upgrade-jan727',
+  },
+];
+
+/** ethereum.org's record of every past fork, one anchor each. */
+export const FORK_HISTORY_URL = 'https://ethereum.org/ethereum-forks/';
+
+/**
+ * A fork from before The Merge, or the launch of one of the two chains. History only, and
+ * kept out of `networkUpgrades` for the same reason as the BPOs. Dates and summaries are
+ * from `FORK_HISTORY_URL`, where each `id` is the fork's anchor.
+ */
+export interface HistoricalFork {
+  id: string;
+  name: string;
+  /** UTC, in the same shape as `NetworkUpgrade.activationDate`. */
+  activationDate: string;
+  tagline: string;
+  description: string;
+  /**
+   * From the fork's meta EIP where it has one, less EIP-1283, which Petersburg removed from
+   * Constantinople as it activated. Absent for a fork with no EIPs.
+   */
+  includedEips?: number[];
+}
+
+export const historicalForks: HistoricalFork[] = [
+  {
+    id: 'frontier',
+    name: 'Frontier',
+    activationDate: 'Jul 30, 2015',
+    tagline: "Ethereum's launch",
+    description: 'A live but barebones release, meant for technical users. Blocks had a gas limit of 5,000, which gave miners and early adopters time to get set up.',
+  },
+  {
+    id: 'frontier-thawing',
+    name: 'Frontier Thawing',
+    activationDate: 'Sep 7, 2015',
+    tagline: 'The first fork, which made transactions possible',
+    description: 'It lifted the 5,000 gas limit on blocks and set a default gas price. It also introduced the difficulty bomb, to ensure a later hard fork to proof of stake.',
+  },
+  {
+    id: 'homestead',
+    name: 'Homestead',
+    activationDate: 'Mar 14, 2016',
+    tagline: 'Protocol changes that made room for later upgrades',
+    includedEips: [2, 7, 8],
+    description: 'It brought several protocol changes, including DELEGATECALL (EIP-7), and a networking change that made further network upgrades possible.',
+  },
+  {
+    id: 'dao-fork',
+    name: 'DAO Fork',
+    activationDate: 'Jul 20, 2016',
+    tagline: 'Returned the funds drained in the DAO attack',
+    description: 'It moved the drained ETH to a contract its owners could withdraw from. Some miners refused to fork, and their chain became Ethereum Classic.',
+  },
+  {
+    id: 'tangerine-whistle',
+    name: 'Tangerine Whistle',
+    activationDate: 'Oct 18, 2016',
+    tagline: 'First response to the 2016 denial-of-service attacks',
+    includedEips: [150],
+    description: 'It raised the gas cost of underpriced opcodes that were being used to spam the network (EIP-150).',
+  },
+  {
+    id: 'spurious-dragon',
+    name: 'Spurious Dragon',
+    activationDate: 'Nov 22, 2016',
+    tagline: 'Second response to the 2016 denial-of-service attacks',
+    includedEips: [155, 160, 161, 170],
+    description: 'It tuned opcode pricing further, allowed empty accounts to be cleared from the state, and added replay protection (EIP-155).',
+  },
+  {
+    id: 'byzantium',
+    name: 'Byzantium',
+    activationDate: 'Oct 16, 2017',
+    tagline: 'Lower mining rewards and new cryptography',
+    includedEips: [100, 140, 196, 197, 198, 211, 214, 649, 658],
+    description: 'It cut block rewards from 5 to 3 ETH, delayed the difficulty bomb by a year, and added cryptography that allows for layer 2 scaling.',
+  },
+  {
+    id: 'constantinople',
+    name: 'Constantinople',
+    activationDate: 'Feb 28, 2019',
+    tagline: 'Lower mining rewards and cheaper operations',
+    includedEips: [145, 1014, 1052, 1234],
+    description: 'It cut block rewards from 3 to 2 ETH, optimized some gas costs, and allowed interacting with addresses that have not been created yet (EIP-1014).',
+  },
+  {
+    id: 'istanbul',
+    name: 'Istanbul',
+    activationDate: 'Dec 8, 2019',
+    tagline: 'Cheaper proofs and calldata',
+    includedEips: [152, 1108, 1344, 1884, 2028, 2200],
+    description: 'It made layer 2s based on SNARKs and STARKs more performant, improved resilience to denial-of-service attacks, and added the CHAINID opcode (EIP-1344).',
+  },
+  {
+    id: 'muir-glacier',
+    name: 'Muir Glacier',
+    activationDate: 'Jan 2, 2020',
+    tagline: 'Delayed the difficulty bomb',
+    includedEips: [2384],
+    description: 'It pushed the bomb back by another 4,000,000 blocks, about 611 days (EIP-2384).',
+  },
+  {
+    id: 'beacon-chain-genesis',
+    name: 'Beacon Chain',
+    activationDate: 'Dec 1, 2020',
+    tagline: 'Launch of the proof-of-stake chain',
+    description: 'The Beacon Chain began producing blocks once 16,384 deposits of 32 ETH had been made. It ran alongside the proof-of-work chain until The Merge.',
+  },
+  {
+    id: 'berlin',
+    name: 'Berlin',
+    activationDate: 'Apr 15, 2021',
+    tagline: 'Gas cost changes and new transaction types',
+    includedEips: [2565, 2718, 2929, 2930],
+    description: 'It optimized the gas cost of certain EVM actions, and added support for multiple transaction types (EIP-2718).',
+  },
+  {
+    id: 'london',
+    name: 'London',
+    activationDate: 'Aug 5, 2021',
+    tagline: 'Reformed the fee market with EIP-1559',
+    includedEips: [1559, 3198, 3529, 3541, 3554],
+    description: 'It split fees into a base fee and a priority fee and introduced variable-sized blocks, which made gas fees more predictable. It also changed how gas refunds work.',
+  },
+  {
+    id: 'altair',
+    name: 'Altair',
+    activationDate: 'Oct 27, 2021',
+    tagline: 'First scheduled upgrade of the Beacon Chain',
+    description: 'It added sync committees, which enable light clients, and increased the penalties for inactivity and slashing.',
+  },
+  {
+    id: 'arrow-glacier',
+    name: 'Arrow Glacier',
+    activationDate: 'Dec 9, 2021',
+    tagline: 'Delayed the difficulty bomb',
+    includedEips: [4345],
+    description: 'It pushed the bomb back to June 2022, and changed nothing else (EIP-4345).',
+  },
+  {
+    id: 'gray-glacier',
+    name: 'Gray Glacier',
+    activationDate: 'Jun 30, 2022',
+    tagline: 'Delayed the difficulty bomb',
+    includedEips: [5133],
+    description: 'It pushed the bomb back to September 2022, and changed nothing else (EIP-5133).',
+  },
+  {
+    id: 'bellatrix',
+    name: 'Bellatrix',
+    activationDate: 'Sep 6, 2022',
+    tagline: 'Prepared the Beacon Chain for The Merge',
+    description: 'It updated the fork choice rules for the move from proof-of-work to proof-of-stake blocks, and brought validator penalties to their full values.',
+  },
 ];
 
 export const getUpgradeById = (id: string): NetworkUpgrade | undefined => {

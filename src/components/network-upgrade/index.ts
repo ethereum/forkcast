@@ -8,3 +8,4 @@ export * from './UpgradeTimeline';
 export * from './HeadlinerProposals';
 export * from './EipTableParts';
 export * from './ZoomConnector';
+export * from './UpgradeExplorer';

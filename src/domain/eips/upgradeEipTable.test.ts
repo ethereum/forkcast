@@ -4,6 +4,7 @@ import {
   getDefaultStages,
   getHeadlinerCandidates,
   getHeadlinerOutcome,
+  getStageCounts,
   getStageFromSectionHash,
   getTableEips,
   parseStageParam,
@@ -43,6 +44,16 @@ describe('getTableEips', () => {
   it('shows only Included and Declined for a live upgrade', () => {
     const eips = [makeEip(1, 'Included'), makeEip(2, 'Scheduled'), makeEip(3, 'Declined')];
     expect(getTableEips(eips, 'Hegota', 'Live').map(e => e.id)).toEqual([1, 3]);
+  });
+});
+
+describe('getStageCounts', () => {
+  it('counts in display order, skipping empty stages and withdrawn EIPs', () => {
+    const eips = [makeEip(1, 'Declined'), makeEip(2, 'Scheduled'), makeEip(3, 'Scheduled'), makeEip(4, 'Withdrawn')];
+    expect(getStageCounts(eips, 'Hegota', 'Planning')).toEqual([
+      { label: 'Scheduled', param: 'sfi', count: 2 },
+      { label: 'Declined', param: 'dfi', count: 1 },
+    ]);
   });
 });
 

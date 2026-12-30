@@ -37,11 +37,9 @@ const UpgradeCard: React.FC<UpgradeCardProps> = ({ upgrade, className = '' }) =>
         )}
       </div>
 
-      {!upgrade.hideProgressBar && (
-        <div className="mb-4">
-          <MacroPhaseBar currentPhase={macroPhase} shipped={isLive} />
-        </div>
-      )}
+      <div className="mb-4">
+        <MacroPhaseBar currentPhase={macroPhase} shipped={isLive} />
+      </div>
 
       <p
         className={`text-sm leading-relaxed flex-grow ${

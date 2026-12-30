@@ -41,6 +41,42 @@ export const PanelHeader: React.FC<{ id: string; label: string; children?: React
   </div>
 );
 
+const describePhases = (phases: TimelinePhase[]) => {
+  const currentIndex = getCurrentPhaseIndex(phases);
+  const isNext = (phase: TimelinePhase, i: number) => i === currentIndex && phase.status === 'upcoming';
+  const status = (phase: TimelinePhase, i: number) => (
+    <span className="sr-only"> — {isNext(phase, i) ? 'up next' : phase.status.replace('-', ' ')}</span>
+  );
+  return { currentIndex, isNext, status };
+};
+
+/** Phases as a vertical list, dates at the right edge. */
+export const PhaseList: React.FC<{ phases: TimelinePhase[]; className?: string }> = ({ phases, className }) => {
+  const { currentIndex, isNext, status } = describePhases(phases);
+  return (
+    <ol className={className}>
+      {phases.map((phase, i) => (
+        <li key={phase.id} className="relative flex items-start gap-3 pb-2.5 last:pb-0">
+          {/* From this dot's centre (mt-1 + half its 10px) to the next one's, 9px into the next item. */}
+          {i < phases.length - 1 && (
+            <span aria-hidden="true" className={`absolute left-[4.5px] top-[9px] -bottom-[9px] w-px ${segmentClass(phase)}`} />
+          )}
+          <Dot phase={phase} isNext={isNext(phase, i)} className="mt-1" />
+          <span className="flex-1 min-w-0 flex items-baseline justify-between gap-3">
+            <Tooltip text={phase.description} className="text-xs leading-snug">
+              <span className={`cursor-help text-xs leading-snug ${titleClass(phase, i === currentIndex || phase.status === 'in-progress')}`}>
+                {phase.title}
+                {status(phase, i)}
+              </span>
+            </Tooltip>
+            <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap tabular-nums">{phase.dateRange}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+};
+
 /**
  * The upgrade's phases, without a frame of its own: a horizontal stepper from `sm` up,
  * a vertical list below it, where five labels side by side would not fit. `column` is
@@ -53,11 +89,7 @@ export const UpgradeTimeline: React.FC<{ forkName: string; column?: boolean }> =
   if (!config) return null;
 
   const { phases, sourceUrl, sourceLabel, tentative } = config;
-  const currentIndex = getCurrentPhaseIndex(phases);
-  const isNext = (phase: TimelinePhase, i: number) => i === currentIndex && phase.status === 'upcoming';
-  const status = (phase: TimelinePhase, i: number) => (
-    <span className="sr-only"> — {isNext(phase, i) ? 'up next' : phase.status.replace('-', ' ')}</span>
-  );
+  const { currentIndex, isNext, status } = describePhases(phases);
 
   return (
     <div id={`${forkName.toLowerCase()}-timeline`} role="group" aria-labelledby={`${forkName.toLowerCase()}-timeline-label`}>
@@ -95,26 +127,7 @@ export const UpgradeTimeline: React.FC<{ forkName: string; column?: boolean }> =
         ))}
       </ol>
 
-      <ol className={column ? 'sm:hidden lg:block' : 'sm:hidden'}>
-        {phases.map((phase, i) => (
-          <li key={phase.id} className="relative flex items-start gap-3 pb-2.5 last:pb-0">
-            {/* From this dot's centre (mt-1 + half its 10px) to the next one's, 9px into the next item. */}
-            {i < phases.length - 1 && (
-              <span aria-hidden="true" className={`absolute left-[4.5px] top-[9px] -bottom-[9px] w-px ${segmentClass(phase)}`} />
-            )}
-            <Dot phase={phase} isNext={isNext(phase, i)} className="mt-1" />
-            <span className="flex-1 min-w-0 flex items-baseline justify-between gap-3">
-              <Tooltip text={phase.description} className="text-xs leading-snug">
-                <span className={`cursor-help text-xs leading-snug ${titleClass(phase, i === currentIndex || phase.status === 'in-progress')}`}>
-                  {phase.title}
-                  {status(phase, i)}
-                </span>
-              </Tooltip>
-              <span className="text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap tabular-nums">{phase.dateRange}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <PhaseList phases={phases} className={column ? 'sm:hidden lg:block' : 'sm:hidden'} />
     </div>
   );
 };

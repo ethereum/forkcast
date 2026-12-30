@@ -44,6 +44,27 @@ const cornersOf = ({ left, top, right, bottom, radius }: Box): Point[] => {
   ];
 };
 
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+const mixBox = (a: Box, b: Box, t: number): Box => ({
+  left: mix(a.left, b.left, t),
+  top: mix(a.top, b.top, t),
+  right: mix(a.right, b.right, t),
+  bottom: mix(a.bottom, b.bottom, t),
+  radius: mix(a.radius, b.radius, t),
+});
+
+const sameBox = (a: Box, b: Box) =>
+  a.left === b.left && a.top === b.top && a.right === b.right && a.bottom === b.bottom && a.radius === b.radius;
+
+const sameFrustum = (a: Frustum | null, b: Frustum) =>
+  !!a && a.width === b.width && a.height === b.height && sameBox(a.source, b.source) && sameBox(a.target, b.target);
+
+const easeOut = (t: number) => 1 - (1 - t) ** 3;
+
+/** How long the lines take to slide from one source to the next, in ms. */
+const SLIDE_MS = 350;
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -55,10 +76,21 @@ const prefersReducedMotion = () =>
  * volume opening toward the reader. The lines and faces run
  * behind `children`, so both elements need opaque backgrounds to hide the stretches that
  * pass behind them. Nothing is drawn while either is missing or hidden.
+ *
+ * The target can be below the source or above it.
+ *
+ * Where the source can change, pass a `sourceKey` that changes with it: the lines slide
+ * from the old source to the new one.
  */
-export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => {
+export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: string; sourceKey?: string }> = ({
+  children,
+  className = '',
+  sourceKey,
+}) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [frustum, setFrustum] = useState<Frustum | null>(null);
+  /** The source box as last drawn, which is where a slide to a new source starts. */
+  const drawnSource = useRef<Box | null>(null);
   // Lines reveal downward from the source once, on the first measurement.
   const [drawn, setDrawn] = useState(prefersReducedMotion);
   // useId's colons are awkward inside url(#…), so keep only safe characters.
@@ -72,18 +104,28 @@ export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: st
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
 
+    const slideFrom = prefersReducedMotion() ? null : drawnSource.current;
+    let slideStart: number | null = null;
     let frame = 0;
-    const measure = () => {
+    const measure = (now: number) => {
       frame = 0;
       const source = wrapper.querySelector<HTMLElement>('[data-zoom-source]');
       const target = wrapper.querySelector<HTMLElement>('[data-zoom-target]');
       const visible = (el: HTMLElement | null): el is HTMLElement => !!el && el.getClientRects().length > 0;
       if (!visible(source) || !visible(target)) {
+        drawnSource.current = null;
         setFrustum(null);
         return;
       }
       const box = wrapper.getBoundingClientRect();
-      setFrustum({ source: boxOf(source, box), target: boxOf(target, box), width: box.width, height: box.height });
+      slideStart ??= now;
+      const progress = slideFrom ? Math.min((now - slideStart) / SLIDE_MS, 1) : 1;
+      const settled = boxOf(source, box);
+      const from = slideFrom && progress < 1 ? mixBox(slideFrom, settled, easeOut(progress)) : settled;
+      drawnSource.current = from;
+      const next = { source: from, target: boxOf(target, box), width: box.width, height: box.height };
+      setFrustum(prev => (sameFrustum(prev, next) ? prev : next));
+      if (progress < 1) schedule();
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
@@ -93,14 +135,17 @@ export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: st
     const observer = new ResizeObserver(schedule);
     observer.observe(wrapper);
     window.addEventListener('resize', schedule);
+    // A sticky source or target moves within the wrapper as the page scrolls.
+    window.addEventListener('scroll', schedule, { passive: true });
     document.fonts?.ready.then(schedule);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener('resize', schedule);
+      window.removeEventListener('scroll', schedule);
     };
-  }, []);
+  }, [sourceKey]);
 
   // Start the draw a frame after the lines first mount, so the transition has a start.
   useEffect(() => {
@@ -108,6 +153,11 @@ export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: st
     const frame = requestAnimationFrame(() => setDrawn(true));
     return () => cancelAnimationFrame(frame);
   }, [frustum, drawn]);
+
+  // The gradients run from the source's far edge to the edge of the target facing it.
+  const upward = !!frustum && frustum.source.top > frustum.target.top;
+  const farY = frustum ? (upward ? frustum.source.bottom : frustum.source.top) : 0;
+  const nearY = frustum ? (upward ? frustum.target.bottom : frustum.target.top) : 0;
 
   return (
     <div ref={wrapperRef} className={`group/zoom relative ${className}`}>
@@ -126,9 +176,9 @@ export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: st
               id={gradientId}
               gradientUnits="userSpaceOnUse"
               x1="0"
-              y1={frustum.source.top}
+              y1={farY}
               x2="0"
-              y2={frustum.target.top}
+              y2={nearY}
             >
               <stop offset="0%" stopColor="currentColor" stopOpacity="0.1" />
               <stop offset="100%" stopColor="currentColor" stopOpacity="0.5" />
@@ -144,9 +194,9 @@ export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: st
                 id={gid}
                 gradientUnits="userSpaceOnUse"
                 x1="0"
-                y1={frustum.source.top}
+                y1={farY}
                 x2="0"
-                y2={frustum.target.top}
+                y2={nearY}
               >
                 <stop offset="0%" stopColor="currentColor" stopOpacity={far} />
                 <stop offset="100%" stopColor="currentColor" stopOpacity={near} />
@@ -155,10 +205,10 @@ export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: st
             <clipPath id={revealId}>
               <rect
                 x={-frustum.width}
-                y={frustum.source.top}
+                y={upward ? 0 : farY}
                 width={frustum.width * 3}
-                height={frustum.height - frustum.source.top}
-                className="origin-top [transform-box:fill-box] transition-transform duration-700 ease-out motion-reduce:transition-none"
+                height={upward ? farY : frustum.height - farY}
+                className={`${upward ? 'origin-bottom' : 'origin-top'} [transform-box:fill-box] transition-transform duration-700 ease-out motion-reduce:transition-none`}
                 style={{ transform: drawn ? 'scaleY(1)' : 'scaleY(0)' }}
               />
             </clipPath>
@@ -175,7 +225,7 @@ export const ZoomConnector: React.FC<{ children: React.ReactNode; className?: st
                     {(
                       [
                         [0, 3, wallId],
-                        [3, 2, floorId],
+                        upward ? ([0, 1, floorId] as const) : ([3, 2, floorId] as const),
                         [2, 1, wallId],
                       ] as const
                     ).map(([a, b, fill]) => (

@@ -1,9 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import UpgradesIndexPage from '../components/UpgradesIndexPage';
+import { eipById, eipsData } from '../data/eips';
+import { getStageCounts } from '../domain/eips/upgradeEipTable';
+import { getForkStops, getIncludedEips } from '../domain/upgrades/forkStops';
+import { getUpgradesWithPages } from '../domain/upgrades/summary';
 import { staticPageMetadata } from '../domain/routes/pageMetadata';
+import { getLaymanTitle } from '../utils/eip';
+
+// Both worked out here so the page doesn't ship the EIP dataset to the browser.
+const eipCounts = Object.fromEntries(
+  getUpgradesWithPages().map(({ id, status }) => [id, getStageCounts(eipsData, id, status)])
+);
+const eipTitles = Object.fromEntries(
+  getForkStops(Date.now())
+    .flatMap(getIncludedEips)
+    // Some titles carry their source's quotes and code marks.
+    .map((id) => [id, getLaymanTitle(eipById.get(id)!).replace(/^"|"$|`/g, '')])
+);
 ---
 
 <Layout {...staticPageMetadata.upgrades}>
-  <UpgradesIndexPage client:only="react" />
+  <UpgradesIndexPage client:only="react" eipCounts={eipCounts} eipTitles={eipTitles} />
 </Layout>

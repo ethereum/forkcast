@@ -1,6 +1,8 @@
 import type { TimelinePhase } from '../../types/timeline';
-import type { ActivationDetails, NetworkUpgrade } from '../../data/upgrades';
+import { networkUpgrades, type ActivationDetails, type NetworkUpgrade } from '../../data/upgrades';
+import { getMacroPhaseForUpgrade } from '../../utils/macroPhase';
 import {
+  MACRO_PHASES,
   FUSAKA_TIMELINE_PHASES,
   GLAMSTERDAM_TIMELINE_PHASES,
   HEZE_TIMELINE_PHASES,
@@ -77,6 +79,44 @@ export const activationTime = (upgrade: Pick<NetworkUpgrade, 'activationDate' | 
 export const shareElapsed = (from: number | null, to: number | null, now: number): number | null => {
   if (from === null || to === null || to <= from) return null;
   return Math.min(Math.max((now - from) / (to - from), 0), 1);
+};
+
+/** The upgrades with a page of their own, oldest first. */
+export const getUpgradesWithPages = (): NetworkUpgrade[] => networkUpgrades.filter(u => !u.disabled);
+
+/**
+ * The stretch of the timeline today falls in: the last live upgrade's index, and how much
+ * of the time to the next one has passed (half when either date is unknown). `elapsed` is
+ * null when there is no such stretch.
+ */
+export const getCurrentStretch = (
+  upgrades: Pick<NetworkUpgrade, 'status' | 'activationDate' | 'projectedActivation'>[],
+  now: number
+): { lastLiveIndex: number; elapsed: number | null } => {
+  const lastLiveIndex = upgrades.map(u => u.status).lastIndexOf('Live');
+  const next = upgrades[lastLiveIndex + 1];
+  const elapsed =
+    lastLiveIndex >= 0 && next
+      ? (shareElapsed(activationTime(upgrades[lastLiveIndex]), activationTime(next), now) ?? 0.5)
+      : null;
+  return { lastLiveIndex, elapsed };
+};
+
+/**
+ * The broad phases every upgrade goes through, marked with where this one is. Stands in
+ * for a dated timeline while an upgrade is too early to have one; only mainnet carries a
+ * date, the upgrade's target.
+ */
+export const getMacroTimeline = (upgrade: NetworkUpgrade): TimelinePhase[] => {
+  const current = MACRO_PHASES.findIndex(p => p.id === getMacroPhaseForUpgrade(upgrade));
+  const isLive = upgrade.status === 'Live';
+  return MACRO_PHASES.map(({ id, label, description }, i) => ({
+    id,
+    title: label,
+    description,
+    dateRange: id === 'mainnet' ? (upgrade.activationDate ?? '') : '',
+    status: isLive || i < current ? 'completed' : i === current ? 'in-progress' : 'upcoming',
+  }));
 };
 
 /** Forks whose overview carries a hand-written status note. */

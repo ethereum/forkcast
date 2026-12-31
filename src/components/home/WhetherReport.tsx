@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link } from '../navigation';
+import { eipById } from '../../data/eips';
+import { EipLink } from '../eip/EipLink';
 import { getUpgradePagePath, networkUpgrades, shortUpgradeName } from '../../data/upgrades';
 import {
   whetherReport,
@@ -14,12 +16,26 @@ const upgradeById = new Map(networkUpgrades.map((upgrade) => [upgrade.id, upgrad
 const LINK_CLASS =
   'underline decoration-1 underline-offset-2 hover:text-slate-900 dark:hover:text-slate-200 transition-colors';
 
+/** The EIP a site path is the page of, when it is one the drawer can show. */
+const eipIdOf = (href: string): number | undefined => {
+  const id = Number(/^\/eips\/(\d+)\/?$/.exec(href)?.[1]);
+  return eipById.has(id) ? id : undefined;
+};
+
 /** A heading that links where it has somewhere to go, and is plain text where it doesn't. */
 const Heading: React.FC<{ href?: string; children: React.ReactNode }> = ({ href, children }) => {
   const className = 'text-sm font-medium text-slate-900 dark:text-slate-100';
   if (!href) return <span className={className}>{children}</span>;
 
   const hover = `${className} hover:text-purple-600 dark:hover:text-purple-400 transition-colors`;
+  const eipId = eipIdOf(href);
+  if (eipId !== undefined) {
+    return (
+      <EipLink eipId={eipId} className={hover}>
+        {children}
+      </EipLink>
+    );
+  }
   return href.startsWith('/') ? (
     <Link to={href} className={hover}>
       {children}
@@ -45,11 +61,20 @@ const Byline = () => (
   />
 );
 
-/** The brief's prose: a site path stays in the app, an http URL opens away from it. */
+/** The brief's prose: an EIP opens in the drawer, any other site path stays in the app, an http URL opens away from it. */
 const Body: React.FC<{ text: string }> = ({ text }) => (
   <>
     {parseBriefText(text).map((segment, index) => {
+      if (segment.emphasis) return <em key={index}>{segment.text}</em>;
       if (!segment.href) return <React.Fragment key={index}>{segment.text}</React.Fragment>;
+      const eipId = eipIdOf(segment.href);
+      if (eipId !== undefined) {
+        return (
+          <EipLink key={index} eipId={eipId} className={LINK_CLASS}>
+            {segment.text}
+          </EipLink>
+        );
+      }
       return segment.external ? (
         <a
           key={index}

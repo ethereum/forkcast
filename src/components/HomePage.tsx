@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from './navigation';
-import { getRecentCalls, getCallTypeBadgeLabel, isOneOffCall, callTypeNames, protocolCalls, type Call, type CallType } from '../data/calls';
+import { getRecentCalls, isOneOffCall, callTypeNames, protocolCalls, type Call, type CallType } from '../data/calls';
 import { eipsData, eipById } from '../data/eips';
 import { useAnalytics } from '../hooks/useAnalytics';
 import { getProposalPrefix, getLaymanTitle } from '../utils/eip';
 import { getInclusionStageColor } from '../utils/colors';
 import { getForkDisplayName } from '../domain/search/eipSearch';
+import { CallBreakoutRows, CallSeriesBadge } from './call/CallSessions';
 import { StructuredDecisionContent, DecisionTextWithEipLinks } from './call/KeyDecisionsSection';
 import { EIP, InclusionStage, KeyDecision } from '../types/eip';
 import { EipDrawerProvider } from './eip/EipDrawerProvider';
@@ -50,12 +51,16 @@ const fetchLatestMeetingDecisions = async (): Promise<RecentMeetingDecisions | n
   for (const call of acdCalls) {
     try {
       const artifactPath = `${call.type}/${call.date}_${call.number}`;
-      const response = await fetch(`/artifacts/${artifactPath}/key_decisions.json`);
-      if (!response.ok) continue;
-
-      const data = await response.json();
-      const decisions: KeyDecision[] = data?.key_decisions;
-      if (Array.isArray(decisions) && decisions.length > 0) {
+      // A bundled breakout records its decisions in a file of its own beside the main session's.
+      const files = ['key_decisions.json', ...(call.breakouts ?? []).map((kind) => `key_decisions_${kind}.json`)];
+      const sessions = await Promise.all(
+        files.map(async (file): Promise<KeyDecision[]> => {
+          const response = await fetch(`/artifacts/${artifactPath}/${file}`);
+          return response.ok ? ((await response.json())?.key_decisions ?? []) : [];
+        })
+      );
+      const decisions = sessions.flat();
+      if (decisions.length > 0) {
         return { call, decisions };
       }
     } catch {
@@ -319,18 +324,16 @@ const HomePageInner = () => {
           <div className="space-y-2">
             {callRows.map((call) => {
               const oneOff = isOneOffCall(call.type);
-              const fallbackBadgeColor = 'bg-slate-100 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300';
+              const badgeColors = callTypeBadgeColors[call.type as CallType] || 'bg-slate-100 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300';
               const decisions = call.path === decisionCall?.path ? recentMeetingDecisions?.decisions : undefined;
               return (
                 <div
                   key={call.path}
-                  className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:shadow-md dark:hover:shadow-slate-700/20 hover:border-purple-300 dark:hover:border-purple-600"
+                  className="overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:shadow-md dark:hover:shadow-slate-700/20 hover:border-purple-300 dark:hover:border-purple-600"
                 >
                   <Link to={`/calls/${call.path}`} className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded min-w-[3.5rem] text-center flex-shrink-0 ${callTypeBadgeColors[call.type as CallType] || fallbackBadgeColor}`}>
-                        {oneOff ? '1-OFF' : getCallTypeBadgeLabel(call.type)}
-                      </span>
+                      <CallSeriesBadge call={call} colors={badgeColors} />
                       <span className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                         {oneOff
                           ? call.name || call.type
@@ -345,6 +348,8 @@ const HomePageInner = () => {
                       <RowChevron />
                     </div>
                   </Link>
+
+                  <CallBreakoutRows call={call} colors={badgeColors} inset="px-4" arrow={<RowChevron />} />
 
                   {decisions && (
                     <div className="px-4 py-3 border-t border-slate-100 dark:border-slate-700">

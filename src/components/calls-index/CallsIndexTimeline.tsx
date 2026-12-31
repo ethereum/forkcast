@@ -1,6 +1,6 @@
 import { Link } from '../navigation';
-import { callTypeNames, getCallBreakoutKinds, getCallTypeBadgeLabel, isOneOffCall, type Call, type CallType } from '../../data/calls';
-import { breakoutLabels, mainSessionIncludesElBreakout, type BreakoutKind } from '../../data/breakouts';
+import { callTypeNames, getCallTypeBadgeLabel, isOneOffCall, type Call, type CallType } from '../../data/calls';
+import { CallBreakoutRows, CallSeriesBadge } from '../call/CallSessions';
 import { hasUpcomingWatchPage, UNNAMED_ONE_OFF_LABEL } from '../../domain/calls/upcomingCalls';
 import { type TimelineEvent } from '../../data/events';
 import {
@@ -212,11 +212,6 @@ const TimelineItemCard = ({ item, sectionId }: { item: TimelineItem; sectionId: 
   const call = item as Call;
   const oneOff = isOneOffCall(call.type);
   const badgeColors = CALL_TYPE_BADGE_COLORS[call.type as CallType] || FALLBACK_BADGE_COLOR;
-  const breakoutKinds = getCallBreakoutKinds(call);
-  const includesElBreakout = mainSessionIncludesElBreakout(call.breakouts ?? [], breakoutKinds);
-  // Every session pill on a card shares one width, so a breakout's pill sits directly under the
-  // main row's EL segment and each label starts where the call title does.
-  const sessionWidth = breakoutKinds.some(kind => (breakoutLabels[kind as BreakoutKind] ?? kind).length > 2) ? 'w-12' : 'w-8';
 
   return (
     <div
@@ -225,19 +220,7 @@ const TimelineItemCard = ({ item, sectionId }: { item: TimelineItem; sectionId: 
       <Link to={`/calls/${call.path}`} className="group block p-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className={`inline-flex flex-shrink-0 overflow-hidden rounded-full text-xs font-medium ${badgeColors}`}>
-              <span className="min-w-[3.5rem] px-2 py-0.5 text-center">
-                {oneOff ? '1-OFF' : getCallTypeBadgeLabel(call.type)}
-              </span>
-              {includesElBreakout && (
-                <span
-                  className={`hidden ${sessionWidth} border-l border-white py-0.5 text-center sm:block dark:border-slate-800`}
-                  title="Includes the EL breakout"
-                >
-                  EL
-                </span>
-              )}
-            </span>
+            <CallSeriesBadge call={call} colors={badgeColors} />
             <div className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
               {oneOff ? (
                 call.name || call.type
@@ -258,41 +241,16 @@ const TimelineItemCard = ({ item, sectionId }: { item: TimelineItem; sectionId: 
           </div>
         </div>
       </Link>
-      {breakoutKinds.map((kind, index) => {
-        const label = breakoutLabels[kind as BreakoutKind] ?? kind.toUpperCase();
-        const isFirst = index === 0;
-        const isLast = index === breakoutKinds.length - 1;
-        return (
-          <Link
-            key={kind}
-            to={`/calls/${call.path}?breakout=${kind}`}
-            className={`group flex items-center justify-between gap-3 px-3 py-2 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700/40 ${isFirst ? '-mt-1' : ''} ${isLast ? 'pb-3' : ''}`}
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex flex-shrink-0 items-center self-stretch">
-                {/* Tree line from the series badge down to each breakout. */}
-                <span aria-hidden="true" className="relative -my-2 w-[3.5rem] self-stretch">
-                  <span
-                    className={`absolute left-7 right-1.5 bottom-1/2 rounded-bl-md border-b border-l border-slate-300 dark:border-slate-600 ${isFirst ? '-top-2' : 'top-0'}`}
-                  />
-                  {!isLast && (
-                    <span className="absolute left-7 top-1/2 bottom-0 border-l border-slate-300 dark:border-slate-600" />
-                  )}
-                </span>
-                <span className={`${sessionWidth} rounded-full py-0.5 text-center text-xs font-medium ${badgeColors}`}>
-                  {label}
-                </span>
-              </span>
-              <div className="truncate text-sm font-medium text-slate-700 dark:text-slate-300">
-                {label} breakout
-              </div>
-            </div>
-            <div className="flex-shrink-0 text-slate-400 transition-colors group-hover:text-slate-600 dark:text-slate-400 dark:group-hover:text-slate-300">
-              →
-            </div>
-          </Link>
-        );
-      })}
+      <CallBreakoutRows
+        call={call}
+        colors={badgeColors}
+        inset="px-3"
+        arrow={
+          <div className="flex-shrink-0 text-slate-400 transition-colors group-hover:text-slate-600 dark:text-slate-400 dark:group-hover:text-slate-300">
+            →
+          </div>
+        }
+      />
     </div>
   );
 };

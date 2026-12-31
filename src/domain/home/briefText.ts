@@ -1,13 +1,16 @@
-/** A chunk of a brief's prose: plain text, or text that links somewhere. */
+/** A chunk of a brief's prose: plain text, text that links somewhere, or emphasised text. */
 export interface BriefSegment {
   text: string;
   /** Absent on plain prose. */
   href?: string;
   /** Whether the link leaves the site, and so should open in a new tab. */
   external?: boolean;
+  /** Set on text written `*like this*`. */
+  emphasis?: true;
 }
 
-const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+/** `[label](url)`, or `*emphasis*` with no space just inside the asterisks. */
+const MARKUP = /\[([^\]]+)\]\(([^)]+)\)|\*([^\s*](?:[^*]*[^\s*])?)\*/g;
 
 /** How the page opens a link: in the app, in a new tab, or in a mail client. */
 export type LinkKind = 'internal' | 'external' | 'mail';
@@ -37,7 +40,7 @@ function classify(url: string): { external: boolean } | null {
 }
 
 /**
- * Split a brief's prose into text and links.
+ * Split a brief's prose into text, links and emphasis.
  *
  * A link the page won't render keeps its text and loses its href, so a mistyped URL — or a
  * scheme like `javascript:` — degrades to prose rather than to something clickable.
@@ -50,13 +53,17 @@ export function parseBriefText(text: string): BriefSegment[] {
   const segments: BriefSegment[] = [];
   let last = 0;
 
-  LINK.lastIndex = 0;
-  for (let match = LINK.exec(text); match !== null; match = LINK.exec(text)) {
-    const [whole, label, url] = match;
+  MARKUP.lastIndex = 0;
+  for (let match = MARKUP.exec(text); match !== null; match = MARKUP.exec(text)) {
+    const [whole, label, url, emphasised] = match;
     if (match.index > last) segments.push({ text: text.slice(last, match.index) });
 
-    const kind = classify(url.trim());
-    segments.push(kind ? { text: label, href: url.trim(), external: kind.external } : { text: label });
+    if (emphasised) {
+      segments.push({ text: emphasised, emphasis: true });
+    } else {
+      const kind = classify(url.trim());
+      segments.push(kind ? { text: label, href: url.trim(), external: kind.external } : { text: label });
+    }
     last = match.index + whole.length;
   }
 

@@ -56,6 +56,17 @@ describe('parseBriefText', () => {
     expect(once.filter((segment) => segment.href)).toHaveLength(2);
   });
 
+  it('emphasises words between asterisks, and leaves a loose asterisk alone', () => {
+    expect(parseBriefText('just *automatic* ones ([call](/calls))')).toEqual([
+      { text: 'just ' },
+      { text: 'automatic', emphasis: true },
+      { text: ' ones (' },
+      { text: 'call', href: '/calls', external: false },
+      { text: ')' },
+    ]);
+    expect(parseBriefText('2 * 3 * 4')).toEqual([{ text: '2 * 3 * 4' }]);
+  });
+
   it('returns nothing for empty prose', () => {
     expect(parseBriefText('')).toEqual([]);
   });

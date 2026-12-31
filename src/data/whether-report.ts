@@ -49,7 +49,7 @@ export interface WhetherReportItem {
   title?: string;
   /** Where the heading links on an item with no `fork`. A fork's own page always wins. */
   href?: string;
-  /** One or two sentences. `[text](/path)` and `[text](https://…)` are rendered as links. */
+  /** One or two sentences. `[text](/path)` and `[text](https://…)` are rendered as links, `*text*` as italics. */
   body: string;
   /**
    * What to do about it, if anything. Most items are news and have none; one or two is as

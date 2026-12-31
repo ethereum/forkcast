@@ -75,23 +75,23 @@
       "description": "Can adopt same transaction type for cross-layer AA consistency."
     },
     "stakersNodes": {
-      "description": "Mempool implementations need validation rules per ERC-7562 to prevent DoS."
+      "description": "Mempool implementations must follow the EIP's public mempool rules to prevent DoS."
     },
     "clClients": {
-      "description": "No direct changes required."
+      "description": "Clients that verify a payload's block hash must handle frame transactions separately, since the transaction trie holds their SSZ tree hashes."
     },
     "elClients": {
-      "description": "Significant implementation: new tx type, APPROVE opcode, TXPARAM opcodes, frame execution loop, and receipt changes."
+      "description": "Significant implementation: new tx type, APPROVE opcode, introspection opcodes, frame execution loop, and receipt changes."
     }
   },
   "benefits": [
     "Provides off-ramp from ECDSA to post-quantum secure signature schemes",
-    "Enables native account abstraction without separate mempool or bundlers",
+    "Enables native account abstraction without bundlers, using the public mempool when senders pay their own gas",
     "Allows gas sponsorship where third parties pay transaction fees",
     "Supports flexible wallet features like social recovery and multi-sig"
   ],
   "tradeoffs": [
-    "Introduces new DoS vectors requiring ERC-7562 style mempool restrictions",
+    "Introduces new DoS vectors requiring public mempool restrictions",
     "Changes ORIGIN opcode behavior for frame transactions"
   ],
   "requires": [

@@ -39,7 +39,7 @@
               "[`consensus-specs@v1.7.5`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.5)"
             ],
             [
-              "EL (Heze)",
+              "EL (Bogota)",
               "Amsterdam + EIP-8483 only. No frame transactions",
               "[`tests-heze-devnet@v4.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-heze-devnet%40v4.1.0)"
             ]
@@ -47,7 +47,7 @@
         },
         {
           "type": "prose",
-          "text": "The EL fork activates on **`hezeTime`**, not `bogotaTime`."
+          "text": "The EL fork activates on **`bogotaTime`**, not `hezeTime`. The Engine API stays at Amsterdam's versions: `engine_newPayloadV5` and `engine_forkchoiceUpdatedV4`."
         }
       ]
     },
@@ -145,35 +145,123 @@
       ]
     },
     {
-      "heading": "Client status (Dec 31)",
+      "heading": "Client status (Jan 1)",
       "blocks": [
         {
+          "type": "prose",
+          "text": "\"Tested\" means a local network finalized after Heze with the same registrations on every node."
+        },
+        {
           "type": "table",
-          "label": null,
+          "label": "Execution layer",
           "header": [
             "Client",
-            "Status"
+            "Use",
+            "Status",
+            "Still needed"
           ],
           "rows": [
             [
-              "Geth",
-              "Ready on `master`. The `heze-devnet-0` branch is outdated: old contracts, no `hezeTime`"
-            ],
-            [
-              "Reth, Ethrex",
-              "`heze-devnet-0` branches have the new contracts and `hezeTime`. No images yet"
-            ],
-            [
               "Nethermind",
-              "New contracts on `master`, but no `hezeTime`"
+              "[#17365](https://github.com/NethermindEth/nethermind/pull/17365)",
+              "Tested",
+              "Merge, image"
             ],
             [
-              "Besu, Erigon, Nimbus EL",
-              "No Heze-only branch found"
+              "Ethrex",
+              "`heze-devnet-0`",
+              "Tested",
+              "Image"
             ],
             [
-              "All 8 CLs",
-              "No current `heze-devnet-0` branch. Start from `hegota-devnet-1` and update to `v1.7.5`"
+              "Geth",
+              "[#36582](https://github.com/ethereum/go-ethereum/pull/36582) (draft)",
+              "Tested",
+              "Merge, or push to `heze-devnet-0`, which is outdated. Image"
+            ],
+            [
+              "Reth",
+              "`heze-devnet-0`",
+              "Not ready",
+              "Activate on `bogotaTime` instead of `hezeTime`"
+            ],
+            [
+              "Nimbus EL",
+              "`heze-devnet-0`",
+              "Not ready",
+              "Activate on `bogotaTime` instead of `hezeTime`"
+            ],
+            [
+              "Besu",
+              "[#12426](https://github.com/besu-eth/besu/pull/12426)",
+              "Not ready",
+              "`bogotaTime` and the new contract addresses"
+            ],
+            [
+              "Erigon",
+              "`main`",
+              "Not ready",
+              "The new contract addresses"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "label": "Consensus layer",
+          "header": [
+            "Client",
+            "Use",
+            "Status",
+            "Still needed"
+          ],
+          "rows": [
+            [
+              "Lodestar",
+              "`heze-devnet-0`",
+              "Tested",
+              "Nothing"
+            ],
+            [
+              "Prysm",
+              "`heze-devnet-0`",
+              "Tested",
+              "Image"
+            ],
+            [
+              "ethlambda",
+              "`heze-devnet-0`",
+              "Tested",
+              "Image"
+            ],
+            [
+              "Lighthouse",
+              "`unstable`",
+              "Tested",
+              "`heze-devnet-0` branch"
+            ],
+            [
+              "Teku",
+              "`master`",
+              "Tested",
+              "Update the old `heze-devnet-0` branch"
+            ],
+            [
+              "Nimbus",
+              "`unstable`",
+              "Tested",
+              "`heze-devnet-0` branch"
+            ],
+            [
+              "Grandine",
+              "none",
+              "Not ready",
+              "Branch on `v1.7.5`. `hegota-devnet-1` has the old `0x00` deposit rule"
+            ],
+            [
+              "Silver",
+              "none",
+              "Not ready",
+              "Branch on `v1.7.5`. `hegota-devnet-1` has the old `0x00` deposit rule"
             ]
           ]
         }
@@ -187,19 +275,19 @@
           "label": null,
           "items": [
             {
-              "text": "`heze-devnet-0` branches and images: at least 3 CLs and 3 ELs",
+              "text": "`heze-devnet-0` images: at least 3 CLs and 3 ELs (only Lodestar has one)",
               "checked": false
             },
             {
-              "text": "`ethereum-genesis-generator`: write `hezeTime` (it only writes `bogotaTime`) and move to `v1.7.5`",
+              "text": "`ethereum-genesis-generator`: writes `bogotaTime` at the Heze epoch",
+              "checked": true
+            },
+            {
+              "text": "`eth2-val-tools`: merge the registrations for the new contracts ([#10](https://github.com/ethpandaops/eth2-val-tools/pull/10)), which work locally",
               "checked": false
             },
             {
-              "text": "`eth2-val-tools`: registrations for the new contracts ([#10](https://github.com/ethpandaops/eth2-val-tools/pull/10))",
-              "checked": false
-            },
-            {
-              "text": "Load tool: `spamoor` plugin ([#342](https://github.com/ethpandaops/spamoor/pull/342)) updated for the new contracts",
+              "text": "Load tool: `spamoor` plugin ([#342](https://github.com/ethpandaops/spamoor/pull/342)) still has the old contract addresses",
               "checked": false
             },
             {
@@ -207,7 +295,11 @@
               "checked": false
             },
             {
-              "text": "Local Kurtosis run through the Heze fork with a queued backlog",
+              "text": "Local Kurtosis run through the Heze fork with a small queue (127 registrations)",
+              "checked": true
+            },
+            {
+              "text": "Local Kurtosis run through the Heze fork with a large backlog",
               "checked": false
             }
           ]

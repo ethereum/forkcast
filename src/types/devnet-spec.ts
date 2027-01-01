@@ -45,7 +45,8 @@ export interface SpecReference {
 export interface DevnetSpec {
   id: string;
   title: string;
-  sourceUrl: string;
+  /** The upstream spec page; absent when that page now describes another devnet. */
+  sourceUrl?: string;
   /** When the scraped content last changed (not bumped by no-op re-scrapes). */
   scrapedAt: string;
   /** When the spec page itself was last edited, as HackMD reports it. */

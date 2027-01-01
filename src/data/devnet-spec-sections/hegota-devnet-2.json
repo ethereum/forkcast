@@ -1,0 +1,310 @@
+{
+  "id": "hegota-devnet-2",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": "**Goal:** test the Heze fork on production code, with tens of thousands of PQ registrations already queued when it activates. Gloas at genesis, Heze one day later, no Izar.\n\n**Launch:** once 3 CLs and 3 ELs have `heze-devnet-0` images that pass the tests below.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "**Goal:** test the Heze fork on production code, with tens of thousands of PQ registrations already queued when it activates. Gloas at genesis, Heze one day later, no Izar."
+            },
+            {
+              "type": "prose",
+              "text": "**Launch:** once 3 CLs and 3 ELs have `heze-devnet-0` images that pass the tests below."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Scope",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Layer",
+            "EIPs",
+            "Target"
+          ],
+          "rows": [
+            [
+              "CL (Heze)",
+              "[EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) PQ registrations, [EIP-8365](https://eips.ethereum.org/EIPS/eip-8365) no new `0x00` validators, [EIP-8015](https://eips.ethereum.org/EIPS/eip-8015) remove `eth1data` and `deposit` fields",
+              "[`consensus-specs@v1.7.5`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.5)"
+            ],
+            [
+              "EL (Bogota)",
+              "Amsterdam + EIP-8483 only. No frame transactions",
+              "[`tests-heze-devnet@v4.1.0`](https://github.com/ethereum/execution-specs/releases/tag/tests-heze-devnet%40v4.1.0)"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "The EL fork activates on **`bogotaTime`**, not `hezeTime`. The Engine API stays at Amsterdam's versions: `engine_newPayloadV5` and `engine_forkchoiceUpdatedV4`."
+        }
+      ]
+    },
+    {
+      "heading": "Network",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Setting",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Gloas",
+              "Epoch 0"
+            ],
+            [
+              "Heze",
+              "Epoch 225 (24 hours after genesis)"
+            ],
+            [
+              "Gas limit",
+              "200M"
+            ],
+            [
+              "`ATTESTER_SLASHINGS_DISABLED_EPOCH`",
+              "0"
+            ],
+            [
+              "Nodes",
+              "24: each of the 8 CLs with Geth, Reth and Ethrex. Other ELs join when ready"
+            ],
+            [
+              "Validators",
+              "48,000 (2,000 per node): 46,000 with `0x01` or `0x02` credentials we control, 2,000 with `0x00`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Contracts",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "No registration fee. These addresses are not final; the final ones follow the audits."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Contract",
+            "Address"
+          ],
+          "rows": [
+            [
+              "Validator registrations",
+              "`0x8b60B223EedAaffD3d87794C0233a8cB540a8483`"
+            ],
+            [
+              "Builder registrations",
+              "`0xfdA7E1f25B9142e1E4E3e2B01cF8Be40620b8483`"
+            ],
+            [
+              "leanXMSS verifier",
+              "`0xF6CC809047689a1aDf3cee4F53D6F1aA980c8483`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Test plan",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**During Gloas:** send all 46,000 registrations within a few hours. They queue in the contract and nothing reaches the CL yet."
+            },
+            {
+              "text": "**At Heze:** the queue drains at up to 1,024 per block, so about 45 full blocks (9 minutes). Watch block processing time, missed slots and finality."
+            },
+            {
+              "text": "**After the drain:** every CL has the same 46,000 registrations in its state."
+            },
+            {
+              "text": "**Then:** re-registrations, consolidations, and requests the CL must ignore (`0x00` validator, wrong sender, unknown validator, PQ key already in use)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Client status (Jan 1)",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "\"Tested\" means a local network finalized after Heze with the same registrations on every node."
+        },
+        {
+          "type": "table",
+          "label": "Execution layer",
+          "header": [
+            "Client",
+            "Use",
+            "Status",
+            "Still needed"
+          ],
+          "rows": [
+            [
+              "Nethermind",
+              "[#17365](https://github.com/NethermindEth/nethermind/pull/17365)",
+              "Tested",
+              "Merge, image"
+            ],
+            [
+              "Ethrex",
+              "`heze-devnet-0`",
+              "Tested",
+              "Image"
+            ],
+            [
+              "Geth",
+              "[#36582](https://github.com/ethereum/go-ethereum/pull/36582) (draft)",
+              "Tested",
+              "Merge, or push to `heze-devnet-0`, which is outdated. Image"
+            ],
+            [
+              "Reth",
+              "`heze-devnet-0`",
+              "Not ready",
+              "Activate on `bogotaTime` instead of `hezeTime`"
+            ],
+            [
+              "Nimbus EL",
+              "`heze-devnet-0`",
+              "Not ready",
+              "Activate on `bogotaTime` instead of `hezeTime`"
+            ],
+            [
+              "Besu",
+              "[#12426](https://github.com/besu-eth/besu/pull/12426)",
+              "Not ready",
+              "`bogotaTime` and the new contract addresses"
+            ],
+            [
+              "Erigon",
+              "`main`",
+              "Not ready",
+              "The new contract addresses"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "label": "Consensus layer",
+          "header": [
+            "Client",
+            "Use",
+            "Status",
+            "Still needed"
+          ],
+          "rows": [
+            [
+              "Lodestar",
+              "`heze-devnet-0`",
+              "Tested",
+              "Nothing"
+            ],
+            [
+              "Prysm",
+              "`heze-devnet-0`",
+              "Tested",
+              "Image"
+            ],
+            [
+              "ethlambda",
+              "`heze-devnet-0`",
+              "Tested",
+              "Image"
+            ],
+            [
+              "Lighthouse",
+              "`unstable`",
+              "Tested",
+              "`heze-devnet-0` branch"
+            ],
+            [
+              "Teku",
+              "`master`",
+              "Tested",
+              "Update the old `heze-devnet-0` branch"
+            ],
+            [
+              "Nimbus",
+              "`unstable`",
+              "Tested",
+              "`heze-devnet-0` branch"
+            ],
+            [
+              "Grandine",
+              "none",
+              "Not ready",
+              "Branch on `v1.7.5`. `hegota-devnet-1` has the old `0x00` deposit rule"
+            ],
+            [
+              "Silver",
+              "none",
+              "Not ready",
+              "Branch on `v1.7.5`. `hegota-devnet-1` has the old `0x00` deposit rule"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Blockers",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "`heze-devnet-0` images: at least 3 CLs and 3 ELs (only Lodestar has one)",
+              "checked": false
+            },
+            {
+              "text": "`ethereum-genesis-generator`: writes `bogotaTime` at the Heze epoch",
+              "checked": true
+            },
+            {
+              "text": "`eth2-val-tools`: merge the registrations for the new contracts ([#10](https://github.com/ethpandaops/eth2-val-tools/pull/10)), which work locally",
+              "checked": false
+            },
+            {
+              "text": "Load tool: `spamoor` plugin ([#342](https://github.com/ethpandaops/spamoor/pull/342)) still has the old contract addresses",
+              "checked": false
+            },
+            {
+              "text": "46,000 unique PQ keys, and withdrawal addresses spread over many wallets so registrations can be sent in parallel",
+              "checked": false
+            },
+            {
+              "text": "Local Kurtosis run through the Heze fork with a small queue (127 registrations)",
+              "checked": true
+            },
+            {
+              "text": "Local Kurtosis run through the Heze fork with a large backlog",
+              "checked": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,14 @@ import {
 } from './lib/devnet-renames.mjs';
 import { keepTimestampIfUnchanged } from './lib/stable-timestamp.mjs';
 import { parseGoals } from './lib/devnet-goals.mjs';
-import { eipTableDetails, parseSpecSections } from './lib/devnet-spec-sections.mjs';
+import {
+  componentTableEips,
+  eipTableDetails,
+  parseSpecSections,
+  scopeTableEips,
+  withoutSummaryTables,
+} from './lib/devnet-spec-sections.mjs';
+import { devnetOnPage, isFrozenSpec, isOtherDevnetsSpec, specSlugs } from './lib/devnet-spec-pages.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -37,22 +44,61 @@ if (!/^[a-z0-9-]+$/.test(id)) {
   console.error(`Invalid devnet id: ${id}`);
   process.exit(1);
 }
+if (isFrozenSpec(id)) {
+  console.error(`${id} has finished and its stored spec is final; see lib/devnet-spec-pages.mjs`);
+  process.exit(1);
+}
 
-const SOURCE_URL = `https://notes.ethereum.org/@ethpandaops/${id}`;
-const DOWNLOAD_URL = `${SOURCE_URL}/download`;
 const NETWORKS_URL =
   'https://ethpandaops-platform-production-cartographoor.ams3.digitaloceanspaces.com/networks.json';
 
 /**
- * The spec's markdown, and when it was last edited: HackMD sends the note's own
+ * Whether a page holds a spec. A page someone reserved but has not written is
+ * not one: turning it down keeps it out of the data, and stops the series probe
+ * in scrape-all-devnet-specs.mjs from counting it as a discovered devnet.
+ */
+const isWritten = (md) =>
+  parseSameSpecAs(md) !== null ||
+  parseSpecSections(md).some(
+    (section) => section.heading !== '' || section.blocks.some((block) => block.type !== 'prose'),
+  );
+
+/**
+ * The spec's markdown from the first of its pages that has it, and when it was last edited: HackMD sends the note's own
  * edit time as Last-Modified, which does not move on a re-fetch.
  */
 async function fetchMarkdown() {
-  console.log(`Fetching ${DOWNLOAD_URL}`);
-  const res = await fetch(DOWNLOAD_URL);
-  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${DOWNLOAD_URL}`);
-  const modified = Date.parse(res.headers.get('last-modified') ?? '');
-  return { md: await res.text(), editedAt: Number.isNaN(modified) ? null : new Date(modified).toISOString() };
+  const problems = [];
+  for (const slug of specSlugs(id)) {
+    const sourceUrl = `https://notes.ethereum.org/@ethpandaops/${slug}`;
+    const downloadUrl = `${sourceUrl}/download`;
+    console.log(`Fetching ${downloadUrl}`);
+    const res = await fetch(downloadUrl);
+    if (res.status === 404) {
+      problems.push(`HTTP 404 fetching ${downloadUrl}`);
+      continue;
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${downloadUrl}`);
+    const md = await res.text();
+    if (!isWritten(md)) {
+      problems.push(`${sourceUrl} has no content yet`);
+      continue;
+    }
+    const eipNumbers = parseEips(md, parseSpecSections(md)).map((eip) => eip.number);
+    if (isOtherDevnetsSpec(id, slug, eipNumbers)) {
+      problems.push(`${sourceUrl} describes another devnet`);
+      continue;
+    }
+    const modified = Date.parse(res.headers.get('last-modified') ?? '');
+    return {
+      md,
+      sourceUrl,
+      // A page under another devnet's name is headed with that name.
+      title: slug === id ? null : id,
+      editedAt: Number.isNaN(modified) ? null : new Date(modified).toISOString(),
+    };
+  }
+  throw new Error(`${id}: ${problems.join('; ')}`);
 }
 
 /**
@@ -176,17 +222,51 @@ function withTableDetails(eips, sections) {
         ...(extra.pin ? { pin: extra.pin } : {}),
       };
     }
-    const fullTitle = extra.title ? cleanEipTitle(extra.title) : eip.title;
+    const named = extra.title ? cleanEipTitle(extra.title) : eip.title;
+    // The regex stops at the backslash of an escaped bar, so compare without it.
+    const title = named.startsWith(eip.title.replace(/\\$/, '').trimEnd()) ? named : eip.title;
     return {
       ...eip,
-      // The regex stops at the backslash of an escaped bar, so compare without it.
-      title: fullTitle.startsWith(eip.title.replace(/\\$/, '').trimEnd()) ? fullTitle : eip.title,
+      title,
       status:
         (extra.statusCell !== undefined ? parseStatusCell(extra.statusCell) : null) ?? eip.status,
       ...(extra.layer ? { layer: extra.layer } : {}),
       ...(extra.pin ? { pin: extra.pin } : {}),
     };
   });
+}
+
+/**
+ * The spec's EIP list: the table with a row per EIP, plus what only a per-layer
+ * scope table or a component table says. Those two do not give titles, so their
+ * EIPs are named from Forkcast's data where it has them.
+ */
+function parseEips(md, sections) {
+  const scoped = scopeTableEips(sections);
+  const components = componentTableEips(sections).filter(
+    ({ number }) => !scoped.some((eip) => eip.number === number),
+  );
+  const summarized = [...scoped, ...components];
+  if (summarized.length === 0) return withTableDetails(parseEipTable(md), sections);
+
+  const rest = withoutSummaryTables(md);
+  const listed = withTableDetails(parseEipTable(rest), parseSpecSections(rest));
+  const layerOf = new Map(scoped.map((eip) => [eip.number, eip.layer]));
+  const isListed = new Set(listed.map((eip) => eip.number));
+  return [
+    ...listed.map((eip) =>
+      !eip.layer && layerOf.get(eip.number) ? { ...eip, layer: layerOf.get(eip.number) } : eip,
+    ),
+    ...summarized
+      .filter((eip) => !isListed.has(eip.number))
+      .map(({ number, url, label, layer }) => ({
+        number,
+        title: forkcastEipTitle(number) ?? (cleanEipTitle(label ?? '') || `EIP-${number}`),
+        status: null,
+        url,
+        ...(layer ? { layer } : {}),
+      })),
+  ];
 }
 
 const STATUS_MAP = {
@@ -314,29 +394,17 @@ function parseSameSpecAs(md) {
   // Use link text if it looks like a valid devnet ID, otherwise fall back to URL slug
   const referenced = /^[a-z0-9-]+-devnet-\d+$/.test(linkText) ? linkText : urlSlug;
   // The spec file it points at is stored under the renamed id.
-  return renameDevnetSeries(referenced);
+  return renameDevnetSeries(devnetOnPage(referenced, id));
 }
 
 async function main() {
-  const [{ md, editedAt }, genesisTime] = await Promise.all([
+  const [{ md, sourceUrl, title, editedAt }, genesisTime] = await Promise.all([
     fetchMarkdown(),
     fetchGenesisTime(),
   ]);
 
   const sameSpecAs = parseSameSpecAs(md);
   const sections = sameSpecAs ? [] : parseSpecSections(md);
-
-  // A page someone reserved but has not written is not a spec. Failing here
-  // keeps it out of the data, and stops the series probe in
-  // scrape-all-devnet-specs.mjs from counting it as a discovered devnet.
-  const isWritten =
-    sameSpecAs ||
-    sections.some(
-      (section) => section.heading !== '' || section.blocks.some((block) => block.type !== 'prose'),
-    );
-  if (!isWritten) {
-    throw new Error(`${id}: the spec page has no content yet`);
-  }
 
   let spec;
   if (sameSpecAs) {
@@ -350,8 +418,8 @@ async function main() {
     const refSpec = JSON.parse(readFileSync(refPath, 'utf-8'));
     spec = {
       id,
-      title: parseTitle(md),
-      sourceUrl: SOURCE_URL,
+      title: title ?? parseTitle(md),
+      sourceUrl,
       scrapedAt: new Date().toISOString(),
       sameSpecAs,
       announcements: [],
@@ -364,11 +432,11 @@ async function main() {
   } else {
     spec = {
       id,
-      title: parseTitle(md),
-      sourceUrl: SOURCE_URL,
+      title: title ?? parseTitle(md),
+      sourceUrl,
       scrapedAt: new Date().toISOString(),
       announcements: parseAnnouncements(md),
-      eips: withTableDetails(parseEipTable(md), sections),
+      eips: parseEips(md, sections),
       elClientSupport: parseClientMatrix(
         md,
         /## Execution Layer Client Support|### Implementation tracker EL/,

@@ -1,0 +1,191 @@
+{
+  "id": "orb-devnet-2",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": "**Goal**  \nMeasure how Orbit handles 160 to 640 scheduled votes per slot on 200 nodes, with 5% of stake publishing blocks 2 seconds late. Gloas, Heze and Izar are active from epoch 0. Use [orb-devnet-1](https://notes.ethereum.org/@ethpandaops/orb-devnet-1) as the baseline for settings not listed here.\n\n**Launch**  \nOnce Prysm, Lighthouse, Teku and Lodestar have `orb-devnet-2` branches and the open blockers below are complete.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "**Goal**"
+            },
+            {
+              "type": "prose",
+              "text": "Measure how Orbit handles 160 to 640 scheduled votes per slot on 200 nodes, with 5% of stake publishing blocks 2 seconds late. Gloas, Heze and Izar are active from epoch 0. Use [orb-devnet-1](https://notes.ethereum.org/@ethpandaops/orb-devnet-1) as the baseline for settings not listed here."
+            },
+            {
+              "type": "prose",
+              "text": "**Launch**"
+            },
+            {
+              "type": "prose",
+              "text": "Once Prysm, Lighthouse, Teku and Lodestar have `orb-devnet-2` branches and the open blockers below are complete."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Component",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Consensus spec",
+              "[`ethereum/consensus-specs@3da78e0f`](https://github.com/ethereum/consensus-specs/commit/3da78e0f1886539ed991758d1f278d6370a19f4d), one commit on top of `v1.7.5` on [`orbit-measurements-v1.7.5`](https://github.com/ethereum/consensus-specs/tree/orbit-measurements-v1.7.5) (`v1.7.3` on orb-devnet-1)"
+            ],
+            [
+              "Seed derivation",
+              "[ERC-8517 `@7bfb4399`](https://github.com/ethereum/ERCs/blob/7bfb439981cf7b719c8879552f9e0ccd34a02e9c/ERCS/erc-8517.md), generation `0` for initial validator keys"
+            ],
+            [
+              "Keystore",
+              "[ERC-8519 `@6604c3ba`](https://github.com/ethereum/ERCs/blob/6604c3ba0df34ad6c5be614cdf0027e63d8e1fed/ERCS/erc-8519.md), version `5`, with support for pruned devnet keys"
+            ],
+            [
+              "`eth-xmss-vrf`",
+              "[`ethereum/eth-xmss-vrf@9fecc3ce`](https://github.com/ethereum/eth-xmss-vrf/commit/9fecc3ce987f890132b48a9708e29dfa5fb3d0dd), tag `v0.7.0` as specified in ERC-8519"
+            ],
+            [
+              "Telemetry",
+              "[`ethDreamer/pq-measurement-spec@fbd01887`](https://github.com/ethDreamer/pq-measurement-spec/tree/fbd01887e8869c4a4c8415082b25b15324648a5e), wire `eth.telemetry/0.6`. As on [orb-devnet-1](https://notes.ethereum.org/@ethpandaops/orb-devnet-1), all clients enable `cl`, `orbit` and `cl-attestation` via `--telemetry-events`. Lighthouse, Teku and Prysm also enable `cl-ptc`. Lighthouse also enables `bandwidth`."
+            ],
+            [
+              "Core size",
+              "4,096 to 19,456 in steps of 1,024. Each level keeps the same core validators for two epochs. The 16 levels repeat every 32 epochs (fixed at 7,168 on orb-devnet-1)."
+            ],
+            [
+              "Votes per slot (core + orbit)",
+              "160 to 640 scheduled votes, increasing by 32 every two epochs (256 on orb-devnet-1). The 1,024-seat orbit is redrawn each epoch and contributes 32 votes per slot."
+            ],
+            [
+              "`ATTESTING_SET_LIMIT`",
+              "32,768 (16,384 on orb-devnet-1)"
+            ],
+            [
+              "`MAX_ATTESTATION_SIGNATURES_PER_BLOCK`",
+              "1,600 (1,024 on orb-devnet-1)"
+            ],
+            [
+              "Nodes",
+              "200 nodes, with 50 each running Prysm, Lighthouse, Teku and Lodestar (51 nodes on orb-devnet-1)"
+            ],
+            [
+              "Execution layer",
+              "Geth on all 200 nodes"
+            ],
+            [
+              "Validators",
+              "45,216 on both devnets, about 226 per node on orb-devnet-2"
+            ],
+            [
+              "Late blocks",
+              "10 Lodestar nodes representing 5% of stake publish their blocks 2 seconds late (no configured delay on orb-devnet-1)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What v1.7.5 changes here",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**Attester slashings.** Set `ATTESTER_SLASHINGS_DISABLED_EPOCH` to `0` in the devnet config. Izar enforces this setting, and orb-devnet-1 used `501248`. The override disables attester slashings from genesis. [Izar block validation](https://github.com/ethereum/consensus-specs/blob/3da78e0f1886539ed991758d1f278d6370a19f4d/specs/izar/fork-choice.md#L85-L87) · [orb-devnet-1 config](https://github.com/ethpandaops/ethereum-devnets/blob/e6e9b85df258ad1d7903bd76199bbf8cf2eba274/networks/orb/devnet-1/config/network-config/config.yaml#L161)"
+            },
+            {
+              "text": "**Deposits and top-ups.** All 45,216 validators start at genesis. Post-genesis deposits and top-ups are outside this devnet’s scope. Izar includes the new EIP-8394 deposit requests. For deposits and top-ups sent through a legacy contract, Izar queues a refund to the execution address in `0x01`, `0x02` or `0xB0` withdrawal credentials. Requests with other prefixes are discarded. [EIP-8394](https://eips.ethereum.org/EIPS/eip-8394) · [Legacy deposit refunds](https://github.com/ethereum/consensus-specs/blob/3da78e0f1886539ed991758d1f278d6370a19f4d/specs/izar/beacon-chain.md#new-queue_legacy_deposit_refund)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "What we measure",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Compare results at each two-epoch core size. In the first cycle, epochs 0–1 schedule 160 votes per slot. Epochs 6–7 match orb-devnet-1’s load of 7,168 core validators and 256 votes per slot. Epochs 30–31 reach 640 votes per slot, and epoch 32 returns to 160. Each pair gives two observations with the same core membership and a fresh orbit each epoch. [Measurements schedule](https://github.com/ethereum/consensus-specs/commit/3da78e0f1886539ed991758d1f278d6370a19f4d)"
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "Record block size, arrival time and the number of attestation signatures included. At 2,264 bytes per signature, 160 signatures occupy 0.36 MB and 640 occupy 1.45 MB. A catch-up block at the 1,600-signature cap carries 3.62 MB of attestation signatures alone, before compression. [Signature size](https://github.com/ethereum/consensus-specs/blob/3da78e0f1886539ed991758d1f278d6370a19f4d/specs/izar/beacon-chain.md#L393)"
+            },
+            {
+              "text": "Track head votes, missed slots, orphaned blocks and finality at each core size."
+            },
+            {
+              "text": "For the 10 delayed Lodestar nodes, measure how often peers receive their blocks by the attestation deadline, 3 seconds after slot start. Use blocks from the other proposers as the baseline."
+            },
+            {
+              "text": "Record CPU, memory and bandwidth by node class. Use Lighthouse’s `bandwidth` profile for the protocol-level breakdown."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Validator keys and caches",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Use the pinned ERC-8517 derivation for new validator keys and the pinned ERC-8519 version-5 format for the devnet keystores. Regenerate older keystore files with the merged checksum rules. For pruned keys, record the actual `xmss_log_lifetime` and `vrf_log_lifetime`. Check each validator’s XMSS public key and VRF root against genesis. [Keystore checksum update](https://github.com/ethereum/ERCs/pull/2446) · [Devnet key ranges](https://github.com/ethereum/ERCs/blob/6604c3ba0df34ad6c5be614cdf0027e63d8e1fed/ERCS/erc-8519.md#key-ranges)"
+        },
+        {
+          "type": "prose",
+          "text": "The existing pruned keys use level-10 XMSS caches. To carry those caches forward, export them in the pinned format at a level the receiving client supports. ERC-8519 requires XMSS cache readers and writers to support level 13 and recommends it for export. The earlier level-13 test covered a few full-range validators. For VRF caches, the default level is `ceil(vrf_log_lifetime / 2)`. [XMSS cache rules](https://github.com/ethereum/ERCs/blob/6604c3ba0df34ad6c5be614cdf0027e63d8e1fed/ERCS/erc-8519.md#xmss-cache) · [VRF cache rules](https://github.com/ethereum/ERCs/blob/6604c3ba0df34ad6c5be614cdf0027e63d8e1fed/ERCS/erc-8519.md#vrf-cache)"
+        }
+      ]
+    },
+    {
+      "heading": "Blockers",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "Consensus spec [`v1.7.5`](https://github.com/ethereum/consensus-specs/tree/v1.7.5) released.",
+              "checked": true
+            },
+            {
+              "text": "Orbit measurements commit [`3da78e0f`](https://github.com/ethereum/consensus-specs/commit/3da78e0f1886539ed991758d1f278d6370a19f4d) rebased directly onto `v1.7.5`.",
+              "checked": true
+            },
+            {
+              "text": "Generate Izar genesis with the pinned consensus spec, the epoch-0 slashing override and the initial attesting sets.",
+              "checked": false
+            },
+            {
+              "text": "Verify Dora can follow the pinned spec across a core-size change and the epoch-32 reset.",
+              "checked": false
+            },
+            {
+              "text": "Verify Prysm, Lighthouse, Teku and Lodestar can load their assigned pruned validator keys and caches.",
+              "checked": false
+            },
+            {
+              "text": "Enable and verify the 2-second block-publication delay on the 10 designated Lodestar nodes.",
+              "checked": false
+            },
+            {
+              "text": "Publish `orb-devnet-2` branches for Prysm, Lighthouse, Teku and Lodestar.",
+              "checked": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

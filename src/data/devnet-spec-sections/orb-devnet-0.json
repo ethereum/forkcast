@@ -1,0 +1,395 @@
+{
+  "id": "orb-devnet-0",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":mega: **Launch target: Wednesday 2026-12-16.** 3-client devnet (Lodestar, Lighthouse, Prysm and Teku all run locally; pick pending). Commit hashes for every item below are needed by **Tuesday 2026-12-15 EOD**; anything missing pushes the launch to Friday or drops the item.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":mega: **Launch target: Wednesday 2026-12-16.** 3-client devnet (Lodestar, Lighthouse, Prysm and Teku all run locally; pick pending). Commit hashes for every item below are needed by **Tuesday 2026-12-15 EOD**; anything missing pushes the launch to Friday or drops the item."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** Orbit consensus at genesis with 160-bit `leanXMSS`, the devnet-0 EIP-8483 PQ registration contracts as `hegota-devnet-0` (all PQ material registered at genesis), and MaxEB kept at Electra's 2,048 ETH (`MAX_EFFECTIVE_BALANCE_ELECTRA`) for now.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** Orbit consensus at genesis with 160-bit `leanXMSS`, the devnet-0 EIP-8483 PQ registration contracts as `hegota-devnet-0` (all PQ material registered at genesis), and MaxEB kept at Electra's 2,048 ETH (`MAX_EFFECTIVE_BALANCE_ELECTRA`) for now."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "text": "Draft. Nothing below is pinned yet; commits marked tentative are current heads, not final pins.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "Draft. Nothing below is pinned yet; commits marked tentative are current heads, not final pins."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Targets",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Component",
+            "Target",
+            "Owner",
+            "Status"
+          ],
+          "rows": [
+            [
+              "leanVM (`leanXMSS` / `leanSPHINCS` at 160 bits)",
+              "[`bindings-v0.24.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.24.0) (`8b49ee6b`), compatible with `0.24.0-beta.1`: keys and signatures are unchanged",
+              "@jsign @t.wambsgans",
+              ":white_check_mark:"
+            ],
+            [
+              "Orbit consensus spec",
+              "[`ethereum/consensus-specs@pq-orbit`](https://github.com/ethereum/consensus-specs/tree/pq-orbit) ([`eda0e51e`](https://github.com/ethereum/consensus-specs/commit/eda0e51e7ff0411b57e2947a285225c4f5ad059a), tentative; leanVM 0.24 sizes from [PR-6005](https://github.com/ethereum/consensus-specs/pull/6005), `CORE_SIZE` 7,168, `ORBIT_SIZE` 1,024)",
+              "@fradamt",
+              ":white_check_mark:"
+            ],
+            [
+              "Orbit EIP",
+              "[EIP-8558](https://github.com/ethereum/EIPs/blob/92808c5065daa5690cd46c1e6973bd30e8ae6be2/EIPS/eip-8558.md) at `92808c50`, added in [PR-12904 - Add EIP: Post-Quantum Orbit Consensus](https://github.com/ethereum/EIPs/pull/12904) Merged :heavy_check_mark:. It still has `CORE_SIZE` 6,144, `ORBIT_SIZE` 2,048 and `MAX_EFFECTIVE_BALANCE_PQ` 8,192 ETH; orb-devnet-0 follows the `pq-orbit` spec (7,168 / 1,024, MaxEB 2,048)",
+              "@fradamt",
+              ":white_check_mark:"
+            ],
+            [
+              "PQ registration contract",
+              "[sys-asm#60 - Add EIP-8483 PQ registration contracts (devnet-0)](https://github.com/ethereum/sys-asm/pull/60) at [`fa4dbd67`](https://github.com/ethereum/sys-asm/commit/fa4dbd67441bbf3ef0dacccb1dbc3b3759b3bb1a), the bytecode `hegota-devnet-0` execution clients have built in, at `0x0000A087e18201ADFAb5f03b33Cb571F7E158344` (validators) and `0x00001d225e8c1148b8f9C412a514727f9808ee20` (builders). These record 72/36-byte `pq_data` and check 144-bit signatures, so registrations after genesis are not supported on this devnet",
+              "@potuz @jtraglia @jsign",
+              ":white_check_mark:"
+            ],
+            [
+              "MaxEB",
+              "2,048 ETH (`MAX_EFFECTIVE_BALANCE_ELECTRA`) for now, as in `pq-orbit` since [`c49bb00d`](https://github.com/ethereum/consensus-specs/commit/c49bb00df); EIP-8558's 8,192 ETH `MAX_EFFECTIVE_BALANCE_PQ` is deferred",
+              "@fradamt",
+              ":white_check_mark:"
+            ],
+            [
+              "Telemetry",
+              "[`ethDreamer/pq-measurement-spec`](https://github.com/ethDreamer/pq-measurement-spec) (`fbd01887`, wire `eth.telemetry/0.6`): every client implements the `cl`, `orbit` and `cl-attestation` profiles on its `orb-devnet-0` branch (request)",
+              "@ethDreamer",
+              ":white_check_mark:"
+            ],
+            [
+              "Execution layer",
+              "geth [`ethpandaops/geth:hegota-devnet-0`](https://hub.docker.com/r/ethpandaops/geth/tags?name=hegota-devnet-0), enough for orbit at genesis; its leanSPHINCS precompile is still on leanVM 0.23, so no PQ transactions",
+              "",
+              ":white_check_mark:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "leanVM 0.24 changes (vs 0.23 on hegota-devnet-0)",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Not interoperable with 0.23 (`PROTOCOL_VERSION` 9); all keys must be regenerated."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "",
+            "0.23",
+            "0.24"
+          ],
+          "rows": [
+            [
+              "Security",
+              "144-bit",
+              "160-bit"
+            ],
+            [
+              "Public key / message",
+              "36 B",
+              "40 B"
+            ],
+            [
+              "`leanXMSS` signature",
+              "1,894 B",
+              "2,264 B (starts with the 4-byte LE leaf index)"
+            ],
+            [
+              "`leanSPHINCS` signature",
+              "5,646 B",
+              "6,772 B"
+            ],
+            [
+              "`leanVRF` root / value / proof",
+              "",
+              "40 B / 40 B / 1,320 B"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Spec PRs & Dependencies",
+      "blocks": [
+        {
+          "type": "list",
+          "label": "Consensus Specs (`pq-orbit`)",
+          "items": [
+            {
+              "text": "[PR-6005 - Use the leanVM 0.24 sizes for keys, roots and signatures](https://github.com/ethereum/consensus-specs/pull/6005) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-5989 - Pq orbit registration consolidations](https://github.com/ethereum/consensus-specs/pull/5989) Draft :exclamation:"
+            },
+            {
+              "text": "[PR-5991 - Include only core attestations after the minimum inclusion delay](https://github.com/ethereum/consensus-specs/pull/5991) Draft :exclamation:"
+            },
+            {
+              "text": "[PR-5992 - Do not penalize orbit validators whose inclusion slot is empty](https://github.com/ethereum/consensus-specs/pull/5992) Draft :exclamation:"
+            },
+            {
+              "text": "[PR-5993 - Pack late core attestations before late orbit attestations](https://github.com/ethereum/consensus-specs/pull/5993) Draft :exclamation:"
+            },
+            {
+              "text": "[PR-5994 - Reward orbit validators whose inclusion slot is empty](https://github.com/ethereum/consensus-specs/pull/5994) Draft :exclamation:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "EIP-8483 (PQ registration contract)",
+          "items": [
+            {
+              "text": "[PR-12906 - Update EIP-8483: charge a constant registration fee](https://github.com/ethereum/EIPs/pull/12906) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-12911 - Update EIP-8483: add consolidation target and sweep threshold fields](https://github.com/ethereum/EIPs/pull/12911) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-12925 - Update EIP-8483: drop the leaf-0 check from the bytecode](https://github.com/ethereum/EIPs/pull/12925) Merged :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-12927 - Update EIP-8483: 80-byte PQ data and consolidations without PQ material](https://github.com/ethereum/EIPs/pull/12927) Draft :exclamation:"
+            },
+            {
+              "text": "[PR-60 - Add EIP-8483 PQ registration contracts (devnet-0)](https://github.com/ethereum/sys-asm/pull/60) Open :exclamation:"
+            },
+            {
+              "text": "[PR-62 - Add EIP-8483 PQ registration contracts (devnet-1)](https://github.com/ethereum/sys-asm/pull/62) Draft :exclamation:"
+            },
+            {
+              "text": "[PR-4183 - feat(spec-specs,test-forks,test-types,tests): update EIP-8483 to constant fee and any-leaf proofs](https://github.com/ethereum/execution-specs/pull/4183) Draft :exclamation:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "MaxEB",
+          "items": [
+            {
+              "text": "`MAX_EFFECTIVE_BALANCE_PQ` = 8,192 ETH with a per-validator cap in bytes 1–2 of compounding withdrawal credentials was in the initial `pq-orbit` spec ([PR-5982](https://github.com/ethereum/consensus-specs/pull/5982)); [`c49bb00d`](https://github.com/ethereum/consensus-specs/commit/c49bb00df) reverted it to Electra's 2,048 ETH. orb-devnet-0 sticks with 2,048 ETH for now; EIP-8558 still lists 8,192 ETH."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Genesis validators",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "24,000 validators, all `0x02` compounding, interleaved in chunks of 25 (one high, two low) so every node's key range gets both kinds:"
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Group",
+            "Validators",
+            "Balance per validator",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "High",
+              "8,000",
+              "1,000–2,000 ETH (avg 1,486)",
+              "11.89M ETH"
+            ],
+            [
+              "Low",
+              "16,000",
+              "32–100 ETH (avg 66)",
+              "1.06M ETH"
+            ],
+            [
+              "**Total**",
+              "**24,000**",
+              "",
+              "**12.95M ETH**"
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "With `CORE_SIZE` 7,168 and `ORBIT_SIZE` 1,024, the core at genesis is filled entirely by high-balance validators (cut-off around 1,100 ETH); the remaining 832 high and all 16,000 low validators make up the orbit pool. Balances stay under Electra's 2,048 ETH cap."
+        }
+      ]
+    },
+    {
+      "heading": "Fork schedule",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Fork",
+            "Epoch"
+          ],
+          "rows": [
+            [
+              "Gloas",
+              "0"
+            ],
+            [
+              "Heze",
+              "0"
+            ],
+            [
+              "PQ (orbit)",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Clients",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Layer",
+            "Client",
+            "Branch / Image",
+            "Telemetry (`cl`, `orbit`, `cl-attestation`)"
+          ],
+          "rows": [
+            [
+              "CL",
+              "Lodestar",
+              "[`ChainSafe/lodestar@orb-devnet-0`](https://github.com/ChainSafe/lodestar/tree/orb-devnet-0) (`e28e8c3`), `ethpandaops/lodestar:orb-devnet-0`",
+              ":white_check_mark: `e28e8c3`"
+            ],
+            [
+              "CL",
+              "Lighthouse",
+              "[`sigp/lighthouse@orb-devnet-0`](https://github.com/sigp/lighthouse/tree/orb-devnet-0) (`e39992a`), `ethpandaops/lighthouse:orb-devnet-0`",
+              ":white_check_mark: `815fe16`, `52f04d4`"
+            ],
+            [
+              "CL",
+              "Prysm",
+              "[`OffchainLabs/prysm@orb-devnet-0`](https://github.com/OffchainLabs/prysm/tree/orb-devnet-0) (`434aac5`), `ethpandaops/prysm-beacon-chain:orb-devnet-0`, `ethpandaops/prysm-validator:orb-devnet-0`",
+              ":x: not started"
+            ],
+            [
+              "CL",
+              "Teku",
+              "[`Consensys/teku@orb-devnet-0`](https://github.com/Consensys/teku/tree/orb-devnet-0) (`20abf3f`), `ethpandaops/teku:orb-devnet-0`",
+              ":white_check_mark: `771df6b`, `1a6fa96`"
+            ],
+            [
+              "EL",
+              "geth",
+              "`ethpandaops/geth:hegota-devnet-0`",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Local Kurtosis (`ethereum-package@pq-orb`, 32 validators per client, Gloas/Heze/PQ at genesis), 2026-12-16 with the branch heads above:"
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "Minimal preset: all four clients propose, attest and finalize together (blocks in 101 of 101 slots, finalized epoch 10 at slot 101)."
+            },
+            {
+              "text": "Mainnet preset (`CORE_SIZE` 64, `ORBIT_SIZE` 16): blocks in 176 of 176 slots, all four finalize and the attesting sets hold 64 core and 16 orbit validators. Prysm's beacon node used to stall for about 3 minutes after some finalized checkpoint updates; fixed in `77300bf` (no lag over 300 slots)."
+            },
+            {
+              "text": "Every validator client loads the ERC-8519 keystores from `eth2-val-tools pq-keys`; Lighthouse also reads the precomputed `.xmss` / `.vrf` caches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Pre-launch Checklist",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "leanVM 160-bit release tagged: `bindings-v0.24.0`",
+              "checked": true
+            },
+            {
+              "text": "Orbit consensus spec commit hash pinned (tentative `eda0e51e`)",
+              "checked": false
+            },
+            {
+              "text": "PQ registration contract pinned: sys-asm#60 `fa4dbd67`, same bytecode as the `hegota-devnet-0` execution clients",
+              "checked": true
+            },
+            {
+              "text": "MaxEB decided: 2,048 ETH for now",
+              "checked": true
+            },
+            {
+              "text": "3 clients picked (Lodestar, Lighthouse, Prysm and Teku all have `orb-devnet-0` branches and images that finalize locally)",
+              "checked": false
+            },
+            {
+              "text": "Genesis tooling updated: `eth2-val-tools` keys on 0.24 ([eth2-val-tools#4](https://github.com/ethpandaops/eth2-val-tools/pull/4) merged, [eth2-val-tools#5](https://github.com/ethpandaops/eth2-val-tools/pull/5) for the 0.24.0 release), [eth-beacon-genesis#126](https://github.com/ethpandaops/eth-beacon-genesis/pull/126), [ethereum-genesis-generator#360](https://github.com/ethpandaops/ethereum-genesis-generator/pull/360), [ethereum-package#1568](https://github.com/ethpandaops/ethereum-package/pull/1568); all open",
+              "checked": false
+            },
+            {
+              "text": "Telemetry profiles `cl`, `orbit` and `cl-attestation` on every `orb-devnet-0` branch (Lodestar, Lighthouse and Teku done; Prysm missing)",
+              "checked": false
+            },
+            {
+              "text": "Local Kurtosis interop passing: minimal and mainnet presets finalize with all four clients, and a 10,000-validator mainnet-preset network (2,500 per client, `CORE_SIZE` 7,168, `ORBIT_SIZE` 1,024) finalizes",
+              "checked": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Related: [pq-devnet-5](https://notes.ethereum.org/@ethpandaops/pq-devnet-5) · [hegota-devnet-0](https://notes.ethereum.org/@ethpandaops/hegota-devnet-0)"
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,7 @@ export function specEipTitles(id: string): Record<string, string> {
   const spec = getDevnetSpec(id);
   if (!spec) return {};
 
-  const previous = previousSpecIds(sections).flatMap((previousId) => {
+  const previous = previousSpecIds(sections, id).flatMap((previousId) => {
     const previousSpec = getDevnetSpec(previousId);
     return previousSpec
       ? [{ id: previousId, eips: previousSpec.eips.map((eip) => eip.number) }]

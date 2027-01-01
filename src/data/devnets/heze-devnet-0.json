@@ -1,18 +1,17 @@
 {
   "id": "heze-devnet-0",
   "title": "heze-devnet-0",
-  "sourceUrl": "https://notes.ethereum.org/@ethpandaops/heze-devnet-0",
-  "scrapedAt": "2027-01-01T18:25:37.644Z",
+  "scrapedAt": "2026-12-17T18:25:10.419Z",
   "announcements": [
-    "**Goal:** test the Heze fork on production code, with tens of thousands of PQ registrations already queued when it activates. Gloas at genesis, Heze one day later, no Izar.\n\n**Launch:** once 3 CLs and 3 ELs have `heze-devnet-0` images that pass the tests below."
+    "heze-devnet-0 targets to launch on the 31st of Aug 2026.",
+    "**Scope.** First devnet for [EIP-7805 FOCIL](https://eips.ethereum.org/EIPS/eip-7805) on the **Heze** fork. \nClient images build from the common `heze-devnet-0` branch.\n[bogota-devnet-0 ](https://notes.ethereum.org/@ethpandaops/bogota-devnet-0) (EIP-8141) is kept on a separate devnet track."
   ],
   "eips": [
     {
-      "number": 8483,
-      "title": "[`consensus-specs@v1.7.5`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.5)",
-      "status": null,
-      "url": "https://eips.ethereum.org/EIPS/eip-8483",
-      "layer": "CL (Heze)"
+      "number": 7805,
+      "title": "Fork-choice enforced Inclusion Lists (FOCIL)",
+      "status": "new",
+      "url": "https://eips.ethereum.org/EIPS/eip-7805"
     }
   ],
   "elClientSupport": {
@@ -23,9 +22,19 @@
     "clients": [],
     "matrix": []
   },
+  "goals": {
+    "heading": "Testing focus",
+    "items": [
+      "**IL lifecycle e2e**: 16-member IL committee per slot builds/gossips ILs, proposer aggregates, attesters enforce — verify blocks satisfying all stored ILs get voted, non-compliant ones don't.",
+      "**Timing windows**: view freeze cutoff (7500 bps), IL submission deadline (6667 bps), proposer IL cutoff (9167 bps) — check client behavior around the boundaries, especially with late/equivocating ILs.",
+      "**FOCIL × ePBS interaction**: IL satisfaction for `NOT_VALIDATED` payloads (deferred payload processing), the IL bitlist in builder bids, IL compliance when the payload arrives separately from the block.",
+      "**IL req/resp**: syncing/late nodes fetching ILs via the new req/resp protocol ([PR-5424](https://github.com/ethereum/consensus-specs/pull/5424)) and store handling of req/resp-sourced ILs ([PR-5513](https://github.com/ethereum/consensus-specs/pull/5513)).",
+      "**Censorship-resistance validation**: run a censoring proposer/builder and verify IL-forced transactions still land — no purpose-built tooling exists yet (no assertoor tasks, no spamoor IL scenarios)"
+    ]
+  },
   "specReferences": {
     "consensusSpecs": null,
     "executionSpecs": null
   },
-  "editedAt": "2027-01-01T14:42:48.000Z"
+  "editedAt": "2026-09-29T12:04:55.000Z"
 }

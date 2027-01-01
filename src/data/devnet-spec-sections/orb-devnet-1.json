@@ -1,0 +1,652 @@
+{
+  "id": "orb-devnet-1",
+  "sections": [
+    {
+      "heading": "",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":rocket: **orb-devnet-1 is live.** Genesis: 2026-12-28 14:01 UTC. [Dora](https://dora.orb-devnet-1.ethpandaops.io/) · [Forkmon](https://forkmon.orb-devnet-1.ethpandaops.io/) · [Faucet](https://faucet.orb-devnet-1.ethpandaops.io/) · [Config](https://github.com/ethpandaops/ethereum-devnets/tree/master/networks/orb/devnet-1)",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":rocket: **orb-devnet-1 is live.** Genesis: 2026-12-28 14:01 UTC. [Dora](https://dora.orb-devnet-1.ethpandaops.io/) · [Forkmon](https://forkmon.orb-devnet-1.ethpandaops.io/) · [Faucet](https://faucet.orb-devnet-1.ethpandaops.io/) · [Config](https://github.com/ethpandaops/ethereum-devnets/tree/master/networks/orb/devnet-1)"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "info",
+          "text": ":checkered_flag: **Scope.** Orbit consensus on gossipsub with **Izar at genesis**: Gloas, Heze and Izar (with orbit) are all active from epoch 0. Validators start with leanVM 0.25.0 XMSS keys and VRF roots in the genesis state, already at their final balances. The network keeps the node layout, balances and chain ID of orb-devnet-0, so the two can be compared directly, and runs for a week or more. **MaxEB is 8,192 ETH**, but no validator starts above 2,048 ETH.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": ":checkered_flag: **Scope.** Orbit consensus on gossipsub with **Izar at genesis**: Gloas, Heze and Izar (with orbit) are all active from epoch 0. Validators start with leanVM 0.25.0 XMSS keys and VRF roots in the genesis state, already at their final balances. The network keeps the node layout, balances and chain ID of orb-devnet-0, so the two can be compared directly, and runs for a week or more. **MaxEB is 8,192 ETH**, but no validator starts above 2,048 ETH."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "text": "**No fork transition on this devnet.** PQ registrations, mass consolidation at the fork, and the Heze to Izar upgrade are left to a later devnet. Spec and crypto are pinned: **`consensus-specs v1.7.3`** and **leanVM `bindings-v0.25.0`**. Please do not move ahead of either.",
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "**No fork transition on this devnet.** PQ registrations, mass consolidation at the fork, and the Heze to Izar upgrade are left to a later devnet. Spec and crypto are pinned: **`consensus-specs v1.7.3`** and **leanVM `bindings-v0.25.0`**. Please do not move ahead of either."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Targets",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Component",
+            "Target"
+          ],
+          "rows": [
+            [
+              "Consensus spec",
+              "[`consensus-specs@v1.7.3`](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.3) (`f6c55716`, published 2026-12-24; orbit included in Izar; `CORE_SIZE` 7,168, `ORBIT_SIZE` 1,024). Later changes on `master` are not included"
+            ],
+            [
+              "Orbit EIP",
+              "[EIP-8558](https://github.com/ethereum/EIPs/blob/92808c5065daa5690cd46c1e6973bd30e8ae6be2/EIPS/eip-8558.md) (still lists `CORE_SIZE` 6,144, `ORBIT_SIZE` 2,048; orb-devnet-1 follows `v1.7.3`)"
+            ],
+            [
+              "Execution requests",
+              "The same seven request lists as Heze. `v1.7.3` removes the voluntary exit (`0x07`) and sweep threshold (`0x08`) requests ([PR-6069](https://github.com/ethereum/consensus-specs/pull/6069)), which changes the request type and its root, so **`v1.7.2` and `v1.7.3` clients do not interoperate**"
+            ],
+            [
+              "Attester slashings",
+              "Enabled from genesis. [EIP-8560](https://eips.ethereum.org/EIPS/eip-8560) only disables them before Izar, so `ATTESTER_SLASHINGS_DISABLED_EPOCH` has no effect here"
+            ],
+            [
+              "MaxEB",
+              "8,192 ETH (`MAX_EFFECTIVE_BALANCE_IZAR`)"
+            ],
+            [
+              "leanVM",
+              "[`bindings-v0.25.0`](https://github.com/leanEthereum/leanVM/releases/tag/bindings-v0.25.0) (`9e2be15f`), single-layer leanXMSS at 160 bits. The spec's test vectors are made with 0.26; their signatures and VRF proofs also verify with 0.25"
+            ],
+            [
+              "PQ registration contract",
+              "[`sys-asm@38c6ece0`](https://github.com/ethereum/sys-asm/commit/38c6ece09e) in the genesis allocation, as the EL images expect. Not used: Izar ignores PQ registration requests"
+            ],
+            [
+              "Telemetry",
+              "Same as orb-devnet-0: [`ethDreamer/pq-measurement-spec@fbd01887`](https://github.com/ethDreamer/pq-measurement-spec/tree/fbd01887), wire `eth.telemetry/0.6`, `cl`, `orbit` and `cl-attestation` profiles. Lighthouse, Teku and Prysm also send `cl-ptc`, and Lighthouse sends `bandwidth`"
+            ],
+            [
+              "Execution layer",
+              "Bogota at genesis, same images as hegota-devnet-1: `ethpandaops/<el>:hegota-devnet-1`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Changes since orb-devnet-0",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Change",
+            "orb-devnet-0",
+            "orb-devnet-1"
+          ],
+          "rows": [
+            [
+              "Fork schedule",
+              "Gloas, Heze and the separate PQ fork at genesis",
+              "Gloas, Heze and Izar at genesis, with orbit part of Izar"
+            ],
+            [
+              "Consensus spec",
+              "`pq-orbit` branch (`eda0e51e`)",
+              "`v1.7.3` release"
+            ],
+            [
+              "leanVM",
+              "0.24.0",
+              "0.25.0 (new public key and leaf index encoding; orb-devnet-0's keys converted, not regenerated)"
+            ],
+            [
+              "Validator record",
+              "Withdrawal credentials",
+              "Execution address and `max_effective_balance`"
+            ],
+            [
+              "MaxEB",
+              "2,048 ETH",
+              "8,192 ETH (highest genesis balance is still 2,048 ETH)"
+            ],
+            [
+              "Nodes",
+              "50",
+              "51: the same layout plus one Grandine node"
+            ],
+            [
+              "Validators",
+              "45,116",
+              "45,216: the same balances plus 100 validators for Grandine"
+            ],
+            [
+              "EL images",
+              "`hegota-devnet-0`",
+              "`hegota-devnet-1`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Fork schedule",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Fork",
+            "Epoch"
+          ],
+          "rows": [
+            [
+              "Gloas",
+              "0"
+            ],
+            [
+              "Heze (Hegotá, EL Bogota)",
+              "0"
+            ],
+            [
+              "Izar (with orbit)",
+              "0"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Genesis validators",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "45,216 validators with 22.8M ETH on 51 nodes. This is orb-devnet-0's layout plus one Grandine node. Every node runs Geth."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Node class",
+            "Nodes",
+            "Host",
+            "Validators",
+            "Stake",
+            "Stake share"
+          ],
+          "rows": [
+            [
+              "Big operators (supernodes)",
+              "10",
+              "`c-8-intel`",
+              "10,867",
+              "5.49M ETH",
+              "24.1%"
+            ],
+            [
+              "Mid-size operators",
+              "15",
+              "`c-8-intel`",
+              "18,249",
+              "8.81M ETH",
+              "38.6%"
+            ],
+            [
+              "Staking operators",
+              "15",
+              "`c-4-intel`",
+              "15,000",
+              "7.73M ETH",
+              "33.9%"
+            ],
+            [
+              "Home stakers",
+              "11",
+              "`c-4-intel`",
+              "1,100",
+              "0.77M ETH",
+              "3.4%"
+            ],
+            [
+              "**Total**",
+              "**51**",
+              "",
+              "**45,216**",
+              "**22.80M ETH**",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "CL",
+            "Nodes",
+            "Validators",
+            "Stake share"
+          ],
+          "rows": [
+            [
+              "Lighthouse",
+              "10",
+              "9,025",
+              "17.0%"
+            ],
+            [
+              "Prysm",
+              "10",
+              "9,025",
+              "18.3%"
+            ],
+            [
+              "Silver",
+              "10",
+              "9,020",
+              "21.4%"
+            ],
+            [
+              "Teku",
+              "9",
+              "8,925",
+              "23.4%"
+            ],
+            [
+              "Lodestar",
+              "9",
+              "8,921",
+              "18.3%"
+            ],
+            [
+              "ethlambda",
+              "1",
+              "100",
+              "0.8%"
+            ],
+            [
+              "Nimbus",
+              "1",
+              "100",
+              "0.8%"
+            ],
+            [
+              "Grandine",
+              "1",
+              "100",
+              "under 0.1%"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Balance at genesis",
+            "Validators",
+            "Stake"
+          ],
+          "rows": [
+            [
+              "32 ETH",
+              "25,641",
+              "0.82M ETH"
+            ],
+            [
+              "33–64 ETH",
+              "2,900",
+              "0.14M ETH"
+            ],
+            [
+              "65–1,024 ETH",
+              "5,800",
+              "2.08M ETH"
+            ],
+            [
+              "1,025–2,048 ETH",
+              "10,875",
+              "19.76M ETH"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "**Balances don't follow node class.** They are mixed evenly across the validator range, so home staker nodes also hold validators of up to 2,048 ETH. Assigning balances and bandwidth by node class is left for a later devnet."
+            },
+            {
+              "text": "**Bandwidth:** the network config sets no per-node bandwidth caps."
+            },
+            {
+              "text": "**Credentials:** every validator uses `0x02`, so each one has an execution address in Izar."
+            },
+            {
+              "text": "**Sweep thresholds:** 8,192 ETH for every validator."
+            },
+            {
+              "text": "**Core and orbit:** the core (7,168 seats) starts with validators of 1,838 ETH and above. The orbit (1,024 per epoch) is drawn from the remaining 38,048."
+            },
+            {
+              "text": "**Signing leaves:** Lighthouse and ethlambda start at leaf 200,000, past every leaf used on orb-devnet-0. The other clients reuse leaves from the start, which the network accepts but which weakens those keys. Don't use them for anything of value."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Open",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "`silver-geth-5` and `silver-geth-9` are not following the head."
+            },
+            {
+              "text": "Dora's Izar support is still in an open PR: [dora#981](https://github.com/ethpandaops/dora/pull/981)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Tests",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "Consolidations, exits and partial withdrawals need validators that have been active for 256 epochs (`SHARD_COMMITTEE_PERIOD`), about 27 hours after genesis. EL requests name a validator by 8 zero bytes followed by its 40-byte XMSS public key."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Case",
+            "Expected"
+          ],
+          "rows": [
+            [
+              "Izar genesis",
+              "All clients compute the same genesis state root, core and orbit"
+            ],
+            [
+              "Block production and finality",
+              "Every client proposes and attests, and the chain finalizes with only core votes counting"
+            ],
+            [
+              "Orbit rotation",
+              "A new orbit of 1,024 every epoch, drawn only from validators outside the core"
+            ],
+            [
+              "Core changes",
+              "A validator whose balance rises above the lowest core member enters the core, limited by churn"
+            ],
+            [
+              "Missed slots and late attestations",
+              "Core and orbit attestations are included in later blocks without breaking the block size limits"
+            ],
+            [
+              "New deposit with an XMSS key",
+              "Validator is created with the sweep threshold in its credentials and activates"
+            ],
+            [
+              "Top-up of an existing validator",
+              "Balance rises, effective balance is capped at its sweep threshold"
+            ],
+            [
+              "Balance above the sweep threshold",
+              "The excess is swept to the execution address"
+            ],
+            [
+              "Consolidation request `A → T` that fits under `T`'s threshold",
+              "`A` exits through the consolidation churn, then its balance moves to `T`"
+            ],
+            [
+              "Consolidation request that exceeds `T`'s threshold by more than 1 ETH",
+              "Ignored"
+            ],
+            [
+              "Full exit through a withdrawal request",
+              "Validator exits and leaves the core or orbit"
+            ],
+            [
+              "Partial withdrawal request",
+              "Balance above 32 ETH can be withdrawn"
+            ],
+            [
+              "Request from an address that does not control the validator",
+              "Ignored"
+            ],
+            [
+              "Non-finality (a third of the core offline), then recovery",
+              "Chain keeps producing blocks and finalizes again"
+            ],
+            [
+              "Checkpoint sync into a running Izar network",
+              "New node syncs and follows the head"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Hosts",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "All nodes run on DigitalOcean, on `c-4-intel` / `c-8-intel` and never plain `c-N` or shared sizes: leanVM needs AVX-512 with GFNI and VPCLMULQDQ, checked on every host after provisioning. Teku's smaller nodes use `c2-4vcpu-8gb-intel` for its 100 GB disk. Blobs and data columns are kept for 256 epochs (orb-devnet-0 nodes ran out of disk with the default). The gas limit is 200M."
+        }
+      ]
+    },
+    {
+      "heading": "Tooling",
+      "blocks": [
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Tool",
+            "Status"
+          ],
+          "rows": [
+            [
+              "Genesis generator",
+              "Izar genesis on `v1.7.3` with attesting sets, XMSS keys and VRF roots ([eth-beacon-genesis#133](https://github.com/ethpandaops/eth-beacon-genesis/pull/133), [ethereum-genesis-generator#369](https://github.com/ethpandaops/ethereum-genesis-generator/pull/369) and [#370](https://github.com/ethpandaops/ethereum-genesis-generator/pull/370), merged)"
+            ],
+            [
+              "Validator keys",
+              "orb-devnet-0's precomputed set, converted from leanVM 0.24 to 0.25"
+            ],
+            [
+              "dora",
+              "Izar with core and orbit ([dora#981](https://github.com/ethpandaops/dora/pull/981), open)"
+            ],
+            [
+              "assertoor",
+              "Deposits, exits, withdrawals and consolidations with XMSS keys, for the cases above"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Clients",
+      "blocks": [
+        {
+          "type": "prose",
+          "text": "All branches must match `v1.7.3` and load leanVM 0.25.0 keys."
+        },
+        {
+          "type": "table",
+          "label": null,
+          "header": [
+            "Layer",
+            "Client",
+            "Branch",
+            "Status"
+          ],
+          "rows": [
+            [
+              "CL",
+              "Lodestar",
+              "[`ChainSafe/lodestar@orb-devnet-1`](https://github.com/ChainSafe/lodestar/tree/orb-devnet-1) (`b3eb3594`), image `ethpandaops/lodestar:orb-devnet-1`",
+              "Live on 9 nodes"
+            ],
+            [
+              "CL",
+              "Lighthouse",
+              "[`sigp/lighthouse@orb-devnet-1`](https://github.com/sigp/lighthouse/tree/orb-devnet-1) (`eaabe7c7`), image `ethpandaops/lighthouse:orb-devnet-1`",
+              "Live on 10 nodes"
+            ],
+            [
+              "CL",
+              "Prysm",
+              "[`OffchainLabs/prysm@orb-devnet-1`](https://github.com/OffchainLabs/prysm/tree/orb-devnet-1) (`dd5846af`), image `ethpandaops/prysm-beacon-chain:orb-devnet-1`",
+              "Live on 10 nodes"
+            ],
+            [
+              "CL",
+              "Teku",
+              "[`Consensys-Incorporated/teku@orb-devnet-1`](https://github.com/Consensys-Incorporated/teku/tree/orb-devnet-1) (`8551e7c3`), image `ethpandaops/teku:orb-devnet-1`",
+              "Live on 9 nodes"
+            ],
+            [
+              "CL",
+              "Silver",
+              "[`gattaca-com/pq-silver@orb-devnet-1`](https://github.com/gattaca-com/pq-silver/tree/orb-devnet-1) (`348fa319`), image `ethpandaops/silver:orb-devnet-1`",
+              "Live on 10 nodes"
+            ],
+            [
+              "CL",
+              "Nimbus",
+              "[`status-im/nimbus-eth2@orb-devnet-1`](https://github.com/status-im/nimbus-eth2/tree/orb-devnet-1) (`91c2272a`), image `ethpandaops/nimbus-eth2:orb-devnet-1`",
+              "Live on 1 node"
+            ],
+            [
+              "CL",
+              "ethlambda",
+              "[`lambdaclass/ethlambda@orb-devnet-1`](https://github.com/lambdaclass/ethlambda/tree/orb-devnet-1) (`5c83de8a`), image `ethpandaops/ethlambda:orb-devnet-1`",
+              "Live on 1 node"
+            ],
+            [
+              "CL",
+              "Grandine",
+              "[`grandinetech/grandine@orb-devnet-1`](https://github.com/grandinetech/grandine/tree/orb-devnet-1) (`847578cf`), image `ethpandaops/grandine:orb-devnet-1`",
+              "Live on 1 node"
+            ],
+            [
+              "CL",
+              "Caplin",
+              "[`erigontech/erigon@orb-devnet-1`](https://github.com/erigontech/erigon/tree/orb-devnet-1) (`2d95d6d5`), image `ethpandaops/caplin:orb-devnet-1`",
+              "Not on the network"
+            ],
+            [
+              "EL",
+              "Geth",
+              "`ethpandaops/geth:hegota-devnet-1` (`137e737c`)",
+              "Live on all 51 nodes"
+            ],
+            [
+              "EL",
+              "Nethermind, Reth, Erigon, Ethrex, Nimbus",
+              "`ethpandaops/<el>:hegota-devnet-1`",
+              "Not on the network"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "PRs",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "[PR-6014 - Introduce specs for Izar](https://github.com/ethereum/consensus-specs/pull/6014) :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-6044 - Add EIP-8558 to Izar](https://github.com/ethereum/consensus-specs/pull/6044) :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-6056 - Remove EIP-8205 preregistrations](https://github.com/ethereum/consensus-specs/pull/6056) :heavy_check_mark:"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "label": "New in `v1.7.3`",
+          "items": [
+            {
+              "text": "[PR-6069 - Remove voluntary exit and sweep threshold requests](https://github.com/ethereum/consensus-specs/pull/6069) :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-6076 - Reject gossip blocks with mismatched signature counts](https://github.com/ethereum/consensus-specs/pull/6076) :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-6077 - Check attestation data in `is_valid_single_attestation_for_block`](https://github.com/ethereum/consensus-specs/pull/6077) :heavy_check_mark:"
+            },
+            {
+              "text": "[PR-6072 - Make EIP-8560 activation epoch configurable](https://github.com/ethereum/consensus-specs/pull/6072) :heavy_check_mark: (no effect with Izar at genesis)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Left for a later devnet",
+      "blocks": [
+        {
+          "type": "list",
+          "label": null,
+          "items": [
+            {
+              "text": "Heze to Izar fork transition, including clients switching from BLS to XMSS keys."
+            },
+            {
+              "text": "PQ registrations through the EIP-8483 contract, and mass consolidation at the fork."
+            },
+            {
+              "text": "The mini-fork that stops PQ registration processing about 4 days before Izar ([ACDC #194](https://forkcast.org/calls/acdc/194/))."
+            },
+            {
+              "text": "EIP-8483 contracts without the registration fee."
+            },
+            {
+              "text": "Balances and bandwidth caps assigned by node class, with validators above 2,048 ETH at genesis."
+            },
+            {
+              "text": "Attester and proposer slashings."
+            },
+            {
+              "text": "ELs other than Geth."
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "text": "Previous devnet: https://notes.ethereum.org/@ethpandaops/orb-devnet-0 · Related: [pq-devnet-5](https://notes.ethereum.org/@ethpandaops/pq-devnet-5)"
+        }
+      ]
+    }
+  ]
+}

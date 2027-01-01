@@ -27,7 +27,7 @@ export function forkGroupOf(series: string): string {
 /** What the index needs from a scraped devnet spec. */
 export interface IndexSpec {
   id: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   announcements: readonly string[];
   genesisTime?: number;
 }

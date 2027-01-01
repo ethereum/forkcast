@@ -336,8 +336,8 @@ const PqaiPageInner: React.FC = () => {
                               <time dateTime={devnetDate.date}>{formatDay(devnetDate.date)}</time>
                             </>
                           )}
-                          {devnetDate && spec && ' · '}
-                          {spec && (
+                          {devnetDate && spec?.sourceUrl && ' · '}
+                          {spec?.sourceUrl && (
                             <ExternalLink href={spec.sourceUrl} linkType="devnet" className={mutedLinkClass}>
                               Devnet spec
                             </ExternalLink>

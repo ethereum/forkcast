@@ -420,8 +420,8 @@ function SpecHeaderLink({ href, label }: { href: string; label: string }) {
 const specEipNumbers = (spec: DevnetSpec) => spec.eips.map((eip) => eip.number);
 
 /** The predecessor devnets a spec names, with the EIPs each ran. One with no scraped spec is skipped. */
-function previousSpecs(sections: SpecSection[]) {
-  return previousSpecIds(sections).flatMap((id) => {
+function previousSpecs(devnetId: string, sections: SpecSection[]) {
+  return previousSpecIds(sections, devnetId).flatMap((id) => {
     const previous = getDevnetSpec(id);
     return previous ? [{ id, eips: specEipNumbers(previous) }] : [];
   });
@@ -489,7 +489,7 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
     sections ? hasClientSupport(sections, kind) : false;
   const hasEl = spec.elClientSupport.matrix.length > 0;
   const hasCl = spec.clClientSupport.matrix.length > 0;
-  const dropped = sections ? droppedEips(specEipNumbers(spec), sections, previousSpecs(sections)) : [];
+  const dropped = sections ? droppedEips(specEipNumbers(spec), sections, previousSpecs(spec.id, sections)) : [];
   const inlineMatrices = {
     elClients:
       hasEl && placed('elClients') ? <ClientMatrix data={spec.elClientSupport} /> : undefined,
@@ -534,7 +534,7 @@ function DevnetSpecContent({ spec, networkEntry, metadata, eipTitles }: { spec: 
                 label="ethPandaOps Dashboard"
               />
             )}
-            <SpecHeaderLink href={spec.sourceUrl} label="View Specification" />
+            {spec.sourceUrl && <SpecHeaderLink href={spec.sourceUrl} label="View Specification" />}
             {/* The date the spec page last changed, kept beside the link to it so it
                 can't be read as the network's or this page's. */}
             <span>

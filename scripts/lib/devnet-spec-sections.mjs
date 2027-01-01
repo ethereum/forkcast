@@ -230,3 +230,107 @@ export function eipTableDetails(sections) {
   }
   return details;
 }
+
+const EIP_LINKS = /\[EIP-(\d+)\]\((https?:\/\/[^\s)]+)\)/g;
+
+// "No EIP-8141", "Excludes: EIP-8141 or EIP-7851": EIPs a layer leaves out.
+const EIP_NAME = String.raw`\[?EIP-\d+(?:\]\([^\s)]+\))?`;
+const EXCLUDED_EIPS = new RegExp(
+  String.raw`\b(?:no|not|without|minus|except|exclud(?:es?|ed|ing)|remov(?:es?|ed|ing)|drop(?:s|ped|ping)?)(?:\s*:\s*|\s+)(?:the\s+)?${EIP_NAME}(?:(?:\s*,\s*(?:(?:or|and)\s+)?|\s+(?:or|and)\s+)${EIP_NAME})*`,
+  'gi',
+);
+
+const isScopeTable = (header) =>
+  columnOf(header, /^layer$/i) !== -1 && columnOf(header, /^EIPs$/i) !== -1;
+
+/** The layers a cell names: "CL (Heze)", "**EL**", "CL + EL", "Consensus". */
+function layersIn(cell) {
+  const layers = [];
+  if (/\b(?:CL|consensus)\b/i.test(cell)) layers.push('CL');
+  if (/\b(?:EL|execution)\b/i.test(cell)) layers.push('EL');
+  return layers;
+}
+
+/**
+ * The EIPs of a scope table, which has a row per layer and lists that layer's
+ * EIPs together in one cell ("| CL (Heze) | [EIP-8483](…) PQ registrations,
+ * [EIP-8365](…) no new `0x00` validators | … |"). An EIP is in scope when it is
+ * linked; a bare mention in another layer's row only adds that layer to it.
+ * Empty when the spec has no such table.
+ *
+ * @returns {{ number: number, url: string, label: string, layer: string }[]}
+ */
+export function scopeTableEips(sections) {
+  for (const block of sections.flatMap((section) => section.blocks)) {
+    if (block.type !== 'table' || !isScopeTable(block.header)) continue;
+    const layerColumn = columnOf(block.header, /^layer$/i);
+    const eipsColumn = columnOf(block.header, /^EIPs$/i);
+
+    const rows = block.rows.map((row) => ({
+      layers: layersIn(row[layerColumn] ?? ''),
+      cell: (row[eipsColumn] ?? '').replace(EXCLUDED_EIPS, ''),
+    }));
+    const eips = new Map();
+    for (const { cell } of rows) {
+      const links = [...cell.matchAll(EIP_LINKS)];
+      links.forEach((link, i) => {
+        const label = cell
+          .slice(link.index + link[0].length, links[i + 1]?.index)
+          .replace(/[\s,]+$/, '')
+          .trim();
+        const number = Number(link[1]);
+        if (!eips.has(number)) eips.set(number, { number, url: link[2], label });
+      });
+    }
+    if (eips.size === 0) continue;
+    return [...eips.values()].map((eip) => {
+      const mention = new RegExp(`\\bEIP-${eip.number}\\b`);
+      const layers = ['CL', 'EL'].filter((layer) =>
+        rows.some((row) => row.layers.includes(layer) && mention.test(row.cell)),
+      );
+      return { ...eip, layer: layers.join(' + ') };
+    });
+  }
+  return [];
+}
+
+const isComponentTable = (header) => /^component$/i.test(header[0] ?? '');
+
+/**
+ * The EIPs a component table targets ("| Orbit EIP | [EIP-8558](…) at … |"),
+ * from the rows whose component is an EIP. An EIP linked in another row is
+ * context for that component, not a target.
+ *
+ * @returns {{ number: number, url: string }[]}
+ */
+export function componentTableEips(sections) {
+  const eips = new Map();
+  for (const block of sections.flatMap((section) => section.blocks)) {
+    if (block.type !== 'table' || !isComponentTable(block.header)) continue;
+    for (const [component = '', target = ''] of block.rows) {
+      const link = /\bEIPs?\b/.test(component) && target.matchAll(EIP_LINKS).next().value;
+      if (link && !eips.has(Number(link[1]))) {
+        eips.set(Number(link[1]), { number: Number(link[1]), url: link[2] });
+      }
+    }
+  }
+  return [...eips.values()];
+}
+
+/** A spec's markdown without its scope and component tables, for parsers that expect a row per EIP. */
+export function withoutSummaryTables(md) {
+  let inTable = false;
+  let dropping = false;
+  return md
+    .split('\n')
+    .filter((line) => {
+      const isRow = line.trim().startsWith('|');
+      if (isRow && !inTable) {
+        const header = splitTableRow(line);
+        dropping = isScopeTable(header) || isComponentTable(header);
+      }
+      inTable = isRow;
+      return !(isRow && dropping);
+    })
+    .join('\n');
+}

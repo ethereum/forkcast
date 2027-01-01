@@ -1,4 +1,5 @@
 import type { SpecBlock, SpecListItem, SpecSection } from '../../types/devnet-spec-sections';
+import { devnetOnPage } from '../../../scripts/lib/devnet-spec-pages.mjs';
 
 type ListBlock = Extract<SpecBlock, { type: 'list' }>;
 
@@ -166,13 +167,14 @@ const PREVIOUS_SPEC = /Previous[^.]*?notes\.ethereum\.org\/@ethpandaops\/([a-z0-
 
 /**
  * The devnets a spec names as its predecessors, in the "Previous devnet spec:"
- * lines authors close a page with. A joint devnet names one per layer.
+ * lines authors close a page with. A joint devnet names one per layer. `id` is
+ * the devnet whose spec this is.
  */
-export function previousSpecIds(sections: readonly SpecSection[]): string[] {
+export function previousSpecIds(sections: readonly SpecSection[], id?: string): string[] {
   const ids = sections
     .flatMap((section) => section.blocks)
     .filter((block) => block.type === 'prose')
-    .flatMap((block) => [...block.text.matchAll(PREVIOUS_SPEC)].map((match) => match[1]));
+    .flatMap((block) => [...block.text.matchAll(PREVIOUS_SPEC)].map((match) => devnetOnPage(match[1], id)));
   return [...new Set(ids)];
 }
 

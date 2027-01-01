@@ -25,10 +25,10 @@
       ]
     },
     "spec": "2026-12-29T18:28:18.823Z",
-    "discord": "2026-12-29T20:35:31.564000+00:00"
+    "discord": "2026-12-31T15:54:25.019000+00:00"
   },
   "verdict": {
-    "generated": "2026-12-30",
+    "generated": "2027-01-01",
     "standing": [
       "2026-12-08-01",
       "2026-12-08-02",
@@ -59,7 +59,7 @@
     "lines": [
       {
         "label": "timeline",
-        "text": "Hegota-devnet-1 went live on 2026-12-29, with the Heze/Bogota fork activating at epoch 20 at 17:09 UTC and the network finalizing, per parithosh on Discord.",
+        "text": "hegota-devnet-1 went live on 2026-12-29, with the Heze/Bogota fork activating at epoch 20 at 17:09 UTC and finalizing, per parithosh on Discord.",
         "entries": [
           "2026-12-29-01"
         ]
@@ -72,15 +72,95 @@
         ]
       },
       {
+        "label": "timeline",
+        "text": "hegota-devnet-1 is frozen, according to jsign on Discord.",
+        "entries": [
+          "2026-12-20-01",
+          "2026-12-22-06"
+        ]
+      },
+      {
         "label": "scope",
-        "text": "Base scope per the spec: everything in hegota-devnet-0 upgraded to 160-bit cryptography via leanVM bindings-v0.25.0, breaking devnet-0 compatibility and regenerating all keys and genesis.",
+        "text": "Base scope is everything in hegota-devnet-0 upgraded to 160-bit cryptography with leanVM bindings-v0.25.0, breaking compatibility so all keys and genesis regenerate.",
         "entries": [
           "2026-12-18-03"
         ]
       },
       {
         "label": "scope",
-        "text": "Client targets: CLs target consensus-specs v1.7.3 and the EL stays on tests-hegota-devnet@v1.0.0, mainly to test FOCIL; scope tracks the Berlin Interop decision log.",
+        "text": "EIP-8141 is included with an RLP plus SHAKE256 40-byte sighash, a total gas cap and a 48 gas/byte protocol-verifier proof floor.",
+        "entries": [
+          "2026-12-17-02",
+          "2026-12-21-02"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-4758 is added, replacing the EIP-8141 frame-transaction self-destruct ban, per Mario Vega on ACDT #108 and the spec.",
+        "entries": [
+          "2026-12-21-01"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8483 is included with 80B/40B pq_data, 0x01 validators and a constant 0.0005 ETH fee, using little-endian per jsign on Discord.",
+        "entries": [
+          "2026-12-21-05",
+          "2026-12-20-01"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-7851 is included with SETSELFDELEGATE in initcode and an ERC-7562 deployment frame mempool exception.",
+        "entries": [
+          "2026-12-21-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8151 is included at 2,800 gas with the TSTORE vouch removed.",
+        "entries": [
+          "2026-12-21-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8565, the VOUCH opcode, is included in the draft spec scope.",
+        "entries": [
+          "2026-12-21-04"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8015, removing deposit and eth1data fields, is listed in the spec as unchanged.",
+        "entries": [
+          "2026-12-18-07"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8365, disallowing new 0x00 validators, is listed in the spec as unchanged.",
+        "entries": [
+          "2026-12-18-07"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8148 is removed from Heze in the draft spec scope (consensus-specs#6018).",
+        "entries": [
+          "2026-12-17-10"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "EIP-8560 activates at ATTESTER_SLASHINGS_DISABLED_EPOCH, which the network config sets to 0 so v1.7.2 and v1.7.3 clients agree.",
+        "entries": [
+          "2026-12-24-02"
+        ]
+      },
+      {
+        "label": "scope",
+        "text": "Client targets are consensus-specs v1.7.3 for CLs and EL release tests-hegota-devnet@v1.0.0, with scope tracking the Berlin Interop decision log.",
         "entries": [
           "2026-12-24-01",
           "2026-12-22-03"
@@ -88,128 +168,77 @@
       },
       {
         "label": "scope",
-        "text": "EIP-8141 is included with RLP plus a SHAKE256-320 40-byte sighash, tx hash as 32B sighash, a total gas cap and a 48 gas/byte proof floor.",
-        "entries": [
-          "2026-12-21-02",
-          "2026-12-17-02"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-4758 (deactivate SELFDESTRUCT via SENDALL) is added, replacing the EIP-8141 frame self-destruct ban, per Mario Vega on ACDT #108 and the spec.",
-        "entries": [
-          "2026-12-21-01"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8483 is included with 80B/40B pq_data, 0x01 validators, a constant 0.0005 ETH fee, PoP-less consolidations and a standalone leanXMSS verifier.",
-        "entries": [
-          "2026-12-21-05"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-7851 (SETSELFDELEGATE in initcode), EIP-8151 (2,800 gas, TSTORE vouch removed) and EIP-8565 (VOUCH opcode) are in the draft spec scope.",
-        "entries": [
-          "2026-12-21-04"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8015 (remove deposit and eth1data fields) and EIP-8365 (disallow new 0x00 validators) are listed in the spec as unchanged.",
-        "entries": [
-          "2026-12-18-07"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "EIP-8560 activates at ATTESTER_SLASHINGS_DISABLED_EPOCH in v1.7.3, with the network config setting it to 0 so v1.7.2 and v1.7.3 clients agree.",
-        "entries": [
-          "2026-12-24-02"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "PQ registration is kept by validators and builders on exit or consolidation, and PQ consolidations to exiting targets are ignored, per parithosh on Discord.",
+        "text": "PQ registration is kept when validators and builders exit or consolidate, and PQ consolidations to exiting targets are ignored, per parithosh on Discord.",
         "entries": [
           "2026-12-23-03"
         ]
       },
       {
         "label": "scope",
-        "text": "EIP-8148 is removed from Heze per the draft spec scope.",
-        "entries": [
-          "2026-12-17-10"
-        ]
-      },
-      {
-        "label": "scope",
-        "text": "Follow-ups on the 36B pubkey / keccak(pk) design go into devnet-1, per qu0b on Discord alone.",
+        "text": "Follow-ups on the 36B pubkey / keccak(pk) design go into devnet-1, per qu0b on Discord.",
         "entries": [
           "2026-12-11-01"
         ]
       },
       {
         "label": "deferred",
-        "text": "Latest finalized EIP-8483 changes wait for hegota-devnet-2 because devnet-1 is frozen, per jsign on Discord.",
+        "text": "Latest finalized EIP-8483 changes wait for hegota-devnet-2, per jsign on Discord.",
         "entries": [
           "2026-12-22-06"
         ]
       },
       {
         "label": "deferred",
-        "text": "Endianness stays little-endian in devnet-1; jsign on Discord proposes deciding it \"now or never\" for devnet-2, favoring big-endian.",
-        "entries": [
-          "2026-12-20-01",
-          "2026-12-20-02"
-        ]
-      },
-      {
-        "label": "deferred",
-        "text": "Frame base gas stays at 12,000 in devnet-1, with 9,000 deferred to devnet-2 unless ACDT on 2026-12-28 decided otherwise.",
+        "text": "Frame base gas stays at 12,000; 9,000 is deferred to devnet-2 unless ACDT decides otherwise, with devnet-2 gas decisions at ACDT 2026-12-28.",
         "entries": [
           "2026-12-21-03"
         ]
       },
       {
         "label": "deferred",
-        "text": "Defining frame gas as reservoir gas was not pushed for devnet-1 and will be analyzed for devnet-2, per ACDT #108.",
+        "text": "Frame gas as reservoir gas, proposed by jochem-brouwer, was not pushed for devnet 1 and will be analyzed for devnet 2.",
         "entries": [
           "2026-12-21-06"
         ]
       },
       {
         "label": "deferred",
-        "text": "The linear versus tree hash choice for signing is for devnet-2 at the earliest, with the decision set for the ACD week of 2026-12-28.",
+        "text": "The linear versus tree hash choice for signing is for devnet 2 at the earliest, with a decision at ACD the week of 2026-12-28.",
         "entries": [
           "2026-12-21-07"
         ]
       },
       {
         "label": "deferred",
-        "text": "Smaller nice-to-have changes are left for devnet-2 while big security-relevant changes go in now, per Stefan Starflinger.",
+        "text": "Endianness change is proposed on Discord by jsign as now-or-never for hegota-devnet-2, where he would vote for big-endian.",
         "entries": [
-          "2026-12-17-05"
+          "2026-12-20-02"
         ]
       },
       {
         "label": "deferred",
-        "text": "The devnet-2 spec freeze and SSZ2 gate was set for ACDE on 2026-12-29 at 14:00 UTC.",
+        "text": "SSZ2 is gated at the devnet-2 spec freeze, set per the spec for ACDE on 2026-12-29 at 14:00 UTC.",
         "entries": [
           "2026-12-18-02"
         ]
       },
       {
+        "label": "deferred",
+        "text": "Smaller nice-to-have changes are left for Hegota devnet 2, with big security changes made now, per Stefan Starflinger.",
+        "entries": [
+          "2026-12-17-05"
+        ]
+      },
+      {
         "label": "open",
-        "text": "Delegate call restrictions remain open; Ansgar Dietrichs recommended no restrictions, with a final ecosystem decision wanted between devnet 0 and devnet 1.",
+        "text": "Delegate call restrictions: Ansgar Dietrichs recommended none, with a final ecosystem decision due between devnet 0 and devnet 1.",
         "entries": [
           "2026-12-08-02"
         ]
       },
       {
         "label": "open",
-        "text": "Ansgar Dietrichs proposed that devnet-1 keep flexibility for one round of incorporating app-layer feedback.",
+        "text": "App-layer feedback: Ansgar Dietrichs proposed devnet 1 have flexibility to be one round of incorporating app-layer feedback.",
         "entries": [
           "2026-12-08-01"
         ]

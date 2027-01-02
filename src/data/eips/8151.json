@@ -44,7 +44,7 @@
       "description": "Once an account adopts code other than an EIP-7702 delegation, contracts using ecRecover stop accepting its old key's signatures."
     },
     "appDevs": {
-      "description": "Successful recovery costs 6100 gas cold or 3200 warm, so fixed-3000-gas calls run out of gas. Recovery in contract code skips the check."
+      "description": "Successful recovery costs 5900 gas cold or 3000 warm, so fixed-3000-gas calls run out of gas when the address is cold. Recovery in contract code skips the check."
     },
     "walletDevs": {
       "description": "No transaction format or signing change; only the ecRecover precompile is modified."
@@ -71,8 +71,8 @@
     "Returns empty output like an invalid signature, not a revert, so existing failure checks still work"
   ],
   "tradeoffs": [
-    "Every successful recovery costs 3100 more gas cold or 200 warm, so tight transactions may fail",
-    "Calls forwarding a fixed 3000 gas to the precompile run out of gas whenever recovery succeeds",
+    "Successful recovery of a cold address costs 2900 more gas, so tight transactions may fail",
+    "Calls forwarding a fixed 3000 gas to the precompile fail when the recovered address is cold",
     "Recovery stops being a pure function, so layer 2 fault proofs assuming purity may become incorrect",
     "Contracts doing signature recovery in their own code bypass the restriction entirely"
   ],
